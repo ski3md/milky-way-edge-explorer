@@ -393,7 +393,7 @@
      "sim": "orbit2d",
      "state": {
       "M": 2,
-      "r": 6771,
+      "r": 15000,
       "v": 1
      },
      "label": {
@@ -450,7 +450,7 @@
      }
     },
     "manipulate": {
-     "en": "Set planet mass to 2 and keep distance the same. Then change the satellite's mass and see that nothing about the orbit changes."
+     "en": "Starting 15,000 km from the center, set planet mass to 2 and keep the distance the same. Then change the satellite's mass and see that nothing about the orbit changes. (The model keeps the planet's density fixed, so a heavier planet is also larger.)"
     },
     "measure": {
      "en": "Compare the speed readout at the start for planet mass 1 and planet mass 2 (speed setting 1 = circular)."
