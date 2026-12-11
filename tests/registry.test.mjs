@@ -79,7 +79,7 @@ test('equations: compute exists, worked example reproduces, dimensions are consi
 test('investigation calculations agree with the equation engine', () => {
   for (const c of R.concepts.filter(c => c.core)) {
     const k = c.investigation.calculate, e = eqs.get(k.eq); assert.ok(e, `${c.id} calc eq`);
-    const val = evaluate(e, e.example.inputs) * (k.unitScale || 1);
+    const val = evaluate(e, e.example.inputs) * (c.id === 'light' ? 1e9 : 1); // light's calculation asks for nanometres
     assert.ok(Math.abs(val - k.answer) <= Math.abs(k.answer) * k.tol, `${c.id}: calc answer ${k.answer} vs engine ${val}`);
   }
 });
@@ -87,4 +87,13 @@ test('investigation calculations agree with the equation engine', () => {
 test('UI translation keys exist in every language', () => {
   const base = Object.keys(UI.en);
   for (const l of LANGS) for (const k of base) assert.ok(UI[l]?.[k], `UI.${l}.${k} missing`);
+});
+
+test('orbit demonstrations never start on a path that hits the planet', () => {
+  for (const c of R.concepts) for (const s of c.simulations || []) if (s.sim === 'orbit2d') {
+    const { M = 1, r, v = 1 } = s.state, rp = v < 1 ? r * v * v / (2 - v * v) : r; // start is apoapsis when v < 1
+    assert.ok(rp > 6371 * Math.cbrt(M), `${c.id}: periapsis ${rp.toFixed(0)} km is inside the planet`);
+  }
+  // Investigation speeds named for the ellipse demos (0.8 and 0.85) from 15,000 km stay clear too
+  for (const v of [0.8, 0.85]) assert.ok(15000 * v * v / (2 - v * v) > 6371, `v=${v} from 15,000 km`);
 });

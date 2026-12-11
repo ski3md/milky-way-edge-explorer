@@ -29,7 +29,7 @@
  },
  "newton-1687": {
   "citation": "Newton, I. (1687). Philosophiæ Naturalis Principia Mathematica. London.",
-  "url": "https://www.gutenberg.org/ebooks/28233",
+  "url": "https://archive.org/search?query=Philosophiae+Naturalis+Principia+Mathematica+1687",
   "licence": "Public domain",
   "type": "historical",
   "verified": false
@@ -49,11 +49,12 @@
   "verified": "doi-from-memory"
  },
  "hafele-keating-1972": {
-  "citation": "Hafele, J. C., & Keating, R. E. (1972). Around-the-world atomic clocks: predicted and observed relativistic time gains. Science, 177, 166–170.",
+  "citation": "Hafele, J. C., & Keating, R. E. (1972). Around-the-world atomic clocks: predicted relativistic time gains. Science, 177, 166–168; and Around-the-world atomic clocks: observed relativistic time gains. Science, 177, 168–170.",
   "url": "https://doi.org/10.1126/science.177.4044.166",
   "licence": "Cited, not reproduced",
   "type": "peer-reviewed",
-  "verified": "doi-from-memory"
+  "verified": "doi-from-memory",
+  "note": "Two companion papers; DOI given for the first (predicted). The second is 10.1126/science.177.4044.168."
  },
  "chou-2010": {
   "citation": "Chou, C. W., Hume, D. B., Rosenband, T., & Wineland, D. J. (2010). Optical clocks and relativity. Science, 329, 1630–1633.",
@@ -163,5 +164,12 @@
   "licence": "Not reproduced",
   "type": "design-reference",
   "verified": true
+ },
+ "touboul-2022": {
+  "citation": "Touboul, P., et al. (MICROSCOPE Collaboration) (2022). MICROSCOPE mission: final results of the test of the equivalence principle. Physical Review Letters, 129, 121102.",
+  "url": "https://doi.org/10.1103/PhysRevLett.129.121102",
+  "licence": "Cited, not reproduced",
+  "type": "peer-reviewed",
+  "verified": "doi-from-memory"
  }
 }
