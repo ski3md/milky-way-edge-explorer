@@ -87,3 +87,33 @@ test('Local Group galaxies are placed at their catalogue distance and direction 
     close(-p.y / g.dKly, Math.sin(g.b * Math.PI / 180), 1e-9, `${g.id} latitude (scene +y = south)`);
   }
 });
+
+test('clock split, light stretching and model energy (black hole instruments)', () => {
+  const s3 = P.clockSplit(3, 0);
+  close(s3.total, Math.sqrt(1 / 3), 1e-12, 'hovering at 3 M: 57.7% (lesson text says about 58%)');
+  const s = P.clockSplit(10, 0.6);
+  close(s.gravity, Math.sqrt(0.8), 1e-12, 'gravity factor at 10 M'); close(s.speed, 0.8, 1e-12, 'speed factor at 0.6 c'); close(s.total, s.gravity * s.speed, 1e-12, 'factors multiply');
+  close(P.stretchedNm(530, 0.5), 1060, 1e-12, 'half-speed clock doubles wavelength');
+  assert.equal(P.stretchedNm(530, 0), Infinity);
+  // energy is conserved along a coasting orbit in the model potential (velocity-Verlet, no thrust)
+  const rs = 2; let x = 20, z = 0, vx = 0, vz = 0.8 * Math.sqrt(20) / (20 - rs);
+  const acc = (x, z) => { const r = Math.hypot(x, z), g = -1 / ((r - rs) ** 2) / r; return [g * x, g * z]; };
+  const E0 = P.pnEnergy(20, Math.hypot(vx, vz), rs).total; let [ax, az] = acc(x, z), Emax = 0;
+  for (let i = 0; i < 200000; i++) { const h = 0.01; vx += ax * h / 2; vz += az * h / 2; x += vx * h; z += vz * h; [ax, az] = acc(x, z); vx += ax * h / 2; vz += az * h / 2;
+    if (i % 1000 === 0) Emax = Math.max(Emax, Math.abs(P.pnEnergy(Math.hypot(x, z), Math.hypot(vx, vz), rs).total / E0 - 1)); }
+  assert.ok(Emax < 1e-4, `energy drift ${Emax}`);
+  // pull: 10-Sun hole at 20 M, rs = 2 M → GM/(18 M)² in g
+  near(P.pnPullG(20, 2, 10), (P.C ** 2 / (10 * P.M_METRE_PER_SUN)) / 324 / 9.81, 1e-12, 'pull in g');
+  assert.deepEqual(P.wavelengthRGB(800), null); assert.ok(P.wavelengthRGB(530)[1] > 200, 'green is green');
+});
+
+test('GPS satellite clock gain matches Ashby (2003): about 38 µs/day', async () => {
+  const { evaluate } = await import('../shared/equations.js');
+  const R = JSON.parse((await import('node:fs')).readFileSync(new URL('../concepts/registry.json', import.meta.url)));
+  const eq = R.equations.find(e => e.id === 'gps-drift');
+  const d = evaluate(eq, { r: 26561000 });
+  assert.ok(Math.abs(d - 38.5) < 0.5, `GPS drift ${d}`);
+  // the two parts: gravity ≈ +45.7, speed ≈ −7.2 µs/day
+  const GM = 6.674e-11 * 5.972e24, c = 2.998e8;
+  near(GM / c ** 2 * (1 / 6371000 - 1 / 26561000) * 86400e6, 45.7, 0.01, 'gravity part'); near(GM / (2 * 26561000 * c ** 2) * 86400e6, 7.2, 0.01, 'speed part');
+});

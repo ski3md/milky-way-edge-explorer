@@ -46,6 +46,27 @@ export const tidalG = (r, massSun, L = 2) => 2 * C ** 2 * L / (r ** 3 * (massSun
 export const hawkingKelvin = massSun => 6.17e-8 / massSun;
 // Static clock rate at radius r (Schwarzschild): dτ/dt = √(1 − 2/r)
 export const staticClockRate = r => Math.sqrt(Math.max(0, 1 - 2 / r));
+// Clock rate split into its two causes (geometric units, r in M, v in c, rH = horizon radius):
+// gravity factor √(1 − rH/r) and speed factor √(1 − v²); exact for a non-spinning hole when v is the locally measured speed.
+export function clockSplit(r, v, rH = 2) {
+  const gravity = Math.sqrt(Math.max(0, 1 - rH / r)), speed = Math.sqrt(Math.max(0, 1 - v * v));
+  return { gravity, speed, total: gravity * speed };
+}
+// Light sent sideways by a clock running at `rate` reaches a distant observer stretched by 1/rate (1 + z).
+export const stretchedNm = (nm, rate) => rate > 0 ? nm / rate : Infinity;
+// Model (pseudo-Newtonian, Paczyński–Wiita) energy per unit mass in units of c²: kinetic v²/2, potential −1/(r − rs).
+export const pnEnergy = (r, v, rs) => ({ kinetic: v * v / 2, potential: -1 / (r - rs), total: v * v / 2 - 1 / (r - rs) });
+// Gravitational pull in g at r (in M) of a black hole of massSun, for the model potential: GM/(r − rs)² in SI.
+export const pnPullG = (r, rs, massSun) => C ** 2 / (massSun * M_METRE_PER_SUN) / ((r - rs) ** 2) / 9.81;
+// Approximate colour of a wavelength (nm) for display: returns null outside 380–750 nm.
+export function wavelengthRGB(nm) {
+  if (!(nm >= 380 && nm <= 750)) return null;
+  let r = 0, g = 0, b = 0;
+  if (nm < 440) { r = (440 - nm) / 60; b = 1; } else if (nm < 490) { g = (nm - 440) / 50; b = 1; } else if (nm < 510) { g = 1; b = (510 - nm) / 20; }
+  else if (nm < 580) { r = (nm - 510) / 70; g = 1; } else if (nm < 645) { r = 1; g = (645 - nm) / 65; } else r = 1;
+  const f = nm < 420 ? 0.3 + 0.7 * (nm - 380) / 40 : nm > 700 ? 0.3 + 0.7 * (750 - nm) / 50 : 1;
+  return [r, g, b].map(x => Math.round(255 * Math.pow(x * f, 0.8)));
+}
 
 // ---------- Sky coordinates ----------
 const D2R = Math.PI / 180;

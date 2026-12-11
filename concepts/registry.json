@@ -608,6 +608,13 @@
       "en": "Fly with thrusters",
       "es": "Vuela con propulsores"
      }
+    },
+    {
+     "href": "../black-hole/#lesson=5",
+     "label": {
+      "en": "Force, momentum and energy near a black hole",
+      "es": "Fuerza, momento y energía cerca de un agujero negro"
+     }
     }
    ],
    "applications": [
@@ -1016,6 +1023,13 @@
       "en": "Energy bars on an ellipse",
       "es": "Barras de energía en una elipse"
      }
+    },
+    {
+     "href": "../black-hole/#lesson=5",
+     "label": {
+      "en": "Force, momentum and energy near a black hole",
+      "es": "Fuerza, momento y energía cerca de un agujero negro"
+     }
     }
    ],
    "applications": [
@@ -1199,6 +1213,13 @@
      "label": {
       "en": "Hovering near a black hole",
       "es": "Flotando cerca de un agujero negro"
+     }
+    },
+    {
+     "href": "../black-hole/#lesson=3",
+     "label": {
+      "en": "Gravity and speed, split apart",
+      "es": "Gravedad y rapidez, por separado"
      }
     }
    ],
@@ -1637,6 +1658,15 @@
    ],
    "refs": [
     "openstax-up1"
+   ],
+   "simulations": [
+    {
+     "href": "../black-hole/#lesson=5",
+     "label": {
+      "en": "Force, momentum and energy near a black hole",
+      "es": "Fuerza, momento y energía cerca de un agujero negro"
+     }
+    }
    ]
   },
   {
@@ -1822,7 +1852,8 @@
   {
    "id": "gps",
    "disciplines": [
-    "engineering"
+    "engineering",
+    "physics"
    ],
    "title": {
     "en": "GPS relativity correction",
@@ -1844,6 +1875,12 @@
    "levels": {
     "beginner": {
      "en": "Each GPS satellite carries atomic clocks. Weaker gravity makes them run fast, their speed makes them run slow, and the net is corrected in the system design."
+    },
+    "intermediate": {
+     "en": "Two effects compete. A GPS satellite orbits 20,200 km up, where gravity is weaker, so its clock runs fast by about 45.7 microseconds per day. It also moves at about 3.9 km/s, which slows it by about 7.2 microseconds per day. The net is about 38 microseconds per day fast. Light travels about 11 km in 38 microseconds, so without correction position errors would build up by kilometres every day."
+    },
+    "advanced": {
+     "en": "The satellite clocks are tuned slightly slow before launch so that in orbit they tick at the right average rate; receivers then correct a small extra term from the orbit's slight ellipticity. Earth's rotation also matters for the ground clock (the Sagnac effect). Very low orbits flip the balance: for a satellite 400 km up, like the International Space Station, speed wins and the clock runs about 25 microseconds per day slow."
     }
    },
    "edges": [
@@ -1861,6 +1898,115 @@
    ],
    "refs": [
     "ashby-2003"
+   ],
+   "simulations": [
+    {
+     "sim": "orbit2d",
+     "state": {
+      "M": 1,
+      "r": 26561,
+      "v": 1
+     },
+     "label": {
+      "en": "A satellite at GPS height",
+      "es": "Un satélite a la altura del GPS"
+     }
+    },
+    {
+     "href": "../black-hole/#lesson=3",
+     "label": {
+      "en": "The same two effects near a black hole",
+      "es": "Los mismos dos efectos cerca de un agujero negro"
+     }
+    }
+   ],
+   "mechanism": {
+    "en": "Weaker gravity speeds a clock up; orbital speed slows it down; for GPS the gravity effect is larger."
+   },
+   "investigation": {
+    "observe": {
+     "en": "The satellite in the simulation orbits at GPS height, 26,561 km from Earth's center. Its readings include how much its clock gains or loses per day compared with a clock on the ground."
+    },
+    "predict": {
+     "q": {
+      "en": "A GPS satellite sits high above Earth (weaker gravity) and moves at about 3.9 km/s. Compared with a ground clock, does its clock run fast or slow?"
+     },
+     "options": {
+      "en": [
+       "Slow: its speed wins",
+       "Fast: weaker gravity wins",
+       "The same: the effects cancel"
+      ]
+     },
+     "answer": 1,
+     "feedback": {
+      "en": "Fast, by about 38 microseconds a day: gravity adds about 45.7, speed takes away about 7.2."
+     }
+    },
+    "manipulate": {
+     "en": "Keep the speed at 1.00 (circular orbit). Set the start distance to 26,561 km, then to 6,771 km (400 km up, like the International Space Station)."
+    },
+    "measure": {
+     "en": "Record the \"clock vs ground\" reading at both distances."
+    },
+    "calculate": {
+     "eq": "gps-drift",
+     "prompt": {
+      "en": "Find the daily clock gain for a GPS orbit, r = 26,561 km (2.6561 × 10⁷ m). Answer in microseconds per day."
+     },
+     "answer": 38.5,
+     "tol": 0.02
+    },
+    "explain": {
+     "en": "Going up out of Earth's gravity well speeds a clock up; moving fast slows it. High orbits are dominated by the gravity effect, low orbits by the speed effect."
+    },
+    "apply": {
+     "en": "Light covers about 11 km in 38 microseconds, so GPS clocks are tuned slightly slow before launch. Near a black hole the same two effects are vastly stronger."
+    },
+    "recall": "assessment"
+   },
+   "assessment": [
+    {
+     "q": {
+      "en": "Why does a GPS clock run fast compared with the ground?"
+     },
+     "options": {
+      "en": [
+       "It moves fast",
+       "It sits higher, in weaker gravity, and that effect is bigger than the speed effect",
+       "The satellite is colder"
+      ]
+     },
+     "answer": 1,
+     "why": {
+      "en": "Gravity: about +45.7 µs/day. Speed: about −7.2 µs/day."
+     }
+    },
+    {
+     "q": {
+      "en": "For a satellite 400 km up, which effect wins?"
+     },
+     "options": {
+      "en": [
+       "Gravity: it runs fast",
+       "Speed: it runs slow",
+       "Neither"
+      ]
+     },
+     "answer": 1,
+     "why": {
+      "en": "Low and fast: about 25 µs per day slow."
+     }
+    }
+   ],
+   "history": [
+    {
+     "kind": "history",
+     "text": {
+      "en": "The relativistic clock correction was built into GPS from the start; Neil Ashby's 2003 review explains each term as the system uses it."
+     },
+     "source": "ashby-2003"
+    }
    ]
   },
   {
@@ -2651,6 +2797,106 @@
     "gullberg-2020"
    ],
    "core": false
+  },
+  {
+   "id": "redshift",
+   "disciplines": [
+    "physics",
+    "astronomy"
+   ],
+   "core": false,
+   "title": {
+    "en": "Redshift and blueshift",
+    "es": "Corrimiento al rojo y al azul"
+   },
+   "aliases": {
+    "en": [
+     "redshift",
+     "blueshift",
+     "gravitational redshift",
+     "Doppler shift",
+     "Doppler effect"
+    ],
+    "es": [
+     "corrimiento al rojo",
+     "corrimiento al azul",
+     "efecto Doppler"
+    ]
+   },
+   "hover": {
+    "en": "Light arrives stretched (redder) when it climbs out of gravity or comes from something moving away, and squeezed (bluer) from something moving closer.",
+    "es": "La luz llega estirada (más roja) al salir de la gravedad o desde algo que se aleja, y comprimida (más azul) desde algo que se acerca."
+   },
+   "levels": {
+    "beginner": {
+     "en": "Light is a wave. If the source moves away from you, the waves arrive stretched out and the light looks redder. If it moves toward you, the waves bunch up and look bluer. Light climbing out of strong gravity also arrives stretched."
+    },
+    "intermediate": {
+     "en": "Two causes, often together. Motion (the Doppler effect): sources moving away are redshifted, sources approaching are blueshifted. Gravity: light leaving a deep gravity well arrives with a longer wavelength, by the same factor that a clock there runs slow. In the Black Hole Lab, the disk's approaching side is bluer and brighter, the receding side redder and dimmer, and everything close to the hole is reddened by gravity."
+    },
+    "advanced": {
+     "en": "For a source hovering at radius r from a non-spinning mass, the wavelength stretches by 1/√(1 − 2GM/rc²). At 3 times the mass (in geometric units) that is √3 ≈ 1.73. Galaxies far away are also redshifted because space itself expands while their light travels, a third cause that this site does not model yet."
+    }
+   },
+   "mechanism": {
+    "en": "Wave crests are spread out by motion away from you or by a slower-ticking source deep in gravity."
+   },
+   "edges": [
+    {
+     "to": "light",
+     "type": "prerequisite"
+    },
+    {
+     "to": "time-dilation",
+     "type": "prerequisite"
+    },
+    {
+     "to": "event-horizon",
+     "type": "related"
+    },
+    {
+     "to": "velocity",
+     "type": "related"
+    }
+   ],
+   "equations": [
+    "gravitational-redshift"
+   ],
+   "simulations": [
+    {
+     "href": "../black-hole/#lesson=8",
+     "label": {
+      "en": "Redshift colouring near a black hole",
+      "es": "Colores de corrimiento cerca de un agujero negro"
+     }
+    },
+    {
+     "sim": "spectrum",
+     "state": {
+      "lam": 530
+     },
+     "label": {
+      "en": "Where 530 nm sits in the spectrum",
+      "es": "Dónde está 530 nm en el espectro"
+     }
+    }
+   ],
+   "applications": [
+    {
+     "field": "medicine",
+     "title": {
+      "en": "Doppler ultrasound"
+     },
+     "text": {
+      "en": "Doppler ultrasound measures blood flow from the frequency shift of sound echoes off moving red blood cells: the same Doppler effect, with sound instead of light."
+     },
+     "concept": "velocity"
+    }
+   ],
+   "refs": [
+    "openstax-up3",
+    "openstax-astro"
+   ]
   }
  ],
  "equations": [
@@ -4347,6 +4593,116 @@
      "For a circular orbit, gravity from the mass inside supplies the centripetal force: G M m / r² = m v² / r.",
      "Solve for the mass: M = v² r / G.",
      "Divide by the Sun's mass to express it in Suns."
+    ]
+   }
+  },
+  {
+   "id": "gravitational-redshift",
+   "title": {
+    "en": "Gravitational redshift",
+    "es": "Corrimiento gravitacional al rojo"
+   },
+   "latex": "\\frac{\\lambda_{\\text{far}}}{\\lambda_{\\text{sent}}} = \\frac{1}{\\sqrt{1 - \\dfrac{2GM}{r c^2}}}",
+   "symbols": {
+    "G": {
+     "tex": "G",
+     "name": {
+      "en": "gravitational constant"
+     },
+     "unit": "N·m²/kg²",
+     "dims": {
+      "L": 3,
+      "M": -1,
+      "T": -2
+     },
+     "value": 6.674e-11,
+     "const": true
+    },
+    "M": {
+     "tex": "M",
+     "name": {
+      "en": "mass"
+     },
+     "unit": "kg",
+     "dims": {
+      "M": 1
+     },
+     "value": 1.989e+31,
+     "min": 1e+29,
+     "max": 1e+41,
+     "scale": "log",
+     "concept": "mass"
+    },
+    "r": {
+     "tex": "r",
+     "name": {
+      "en": "distance from center"
+     },
+     "unit": "m",
+     "dims": {
+      "L": 1
+     },
+     "value": 88620.0,
+     "min": 30000.0,
+     "max": 1000000000000.0,
+     "scale": "log"
+    },
+    "c": {
+     "tex": "c",
+     "name": {
+      "en": "speed of light"
+     },
+     "unit": "m/s",
+     "dims": {
+      "L": 1,
+      "T": -1
+     },
+     "value": 299800000.0,
+     "const": true,
+     "concept": "speed-of-light"
+    }
+   },
+   "output": {
+    "sym": "s",
+    "tex": "\\lambda_{\\text{far}}/\\lambda_{\\text{sent}}",
+    "name": {
+     "en": "stretch factor of the wavelength"
+    },
+    "unit": "×",
+    "dims": {},
+    "concept": "redshift"
+   },
+   "groups": [
+    {
+     "G": 1,
+     "M": 1,
+     "r": -1,
+     "c": -2
+    }
+   ],
+   "assumptions": {
+    "en": [
+     "Non-spinning mass",
+     "Light source at rest (hovering)",
+     "Observer far away"
+    ]
+   },
+   "example": {
+    "label": {
+     "en": "Hovering at 3 M (three times the mass in geometric units) of a 10-Sun black hole"
+    },
+    "inputs": {
+     "M": 1.989e+31,
+     "r": 44310.0
+    },
+    "expect": 1.7321,
+    "tol": 0.005
+   },
+   "derivation": {
+    "en": [
+     "A clock at r ticks slower than a far clock by √(1 − 2GM/(rc²)).",
+     "Each wave crest is one tick of the source; far away the crests arrive spread out by the same factor.",
+     "So the wavelength grows by 1/√(1 − 2GM/(rc²))."
     ]
    }
   }
