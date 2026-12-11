@@ -21,6 +21,17 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;line-height:1.1}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--edge);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#sky{max-width:min(1160px,96vw);width:96vw;background:#0b0d1c;color:var(--ink);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px}
+#sky::backdrop{background:rgba(0,0,0,.6)}
+#sky .skyhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#sky h2{font-size:18px;margin:0}
+#sky .skyscroll{overflow-x:auto;margin:8px 0;border-radius:10px}
+#skyCv{width:100%;min-width:760px;height:auto;border-radius:10px;background:#03040b;display:block}
+#sky .skyopts{border:0;display:flex;flex-wrap:wrap;gap:6px 16px;padding:0;margin:0 0 8px}
+#sky .skyopts label{display:flex;gap:6px;align-items:center;min-height:32px}
+#sky .note{font-size:13px;color:var(--mute)}
+#skyList ul{font-size:13px;margin:6px 0 0 18px;padding:0}
 </style>
 </head>
 <body>
@@ -166,6 +177,8 @@ input[type=range]{width:100%;accent-color:var(--edge);height:28px}
   <button data-v="edge" aria-pressed="false">Edge-on</button>
   <button data-v="sun" aria-pressed="false">Ride with the Sun</button>
   <button data-v="halo" aria-pressed="false">Whole halo</button>
+  <button data-v="local" aria-pressed="false">Local Group</button>
+  <button id="skyBtn" type="button">Sky from Earth</button>
   <button data-v="free" aria-pressed="true">Free</button>
   <button id="chartBtn" style="display:none">Chart</button>
 </nav>
@@ -186,6 +199,8 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { galacticToScene } from './shared/physics.js';
+import { GALAXIES, STARS, COALSACK, DARK_CONSTELLATIONS } from './shared/sky.js';
 
 // ---------- Physics (teaching model; 1 scene unit = 1,000 light-years) ----------
 const KLY_PER_MYR = 0.003336;       // 1 km/s ≈ 0.003336 thousand light-years per million years
@@ -199,7 +214,7 @@ const omega = (v, r) => v * KLY_PER_MYR / Math.max(r, 0.5); // radians per Myr
 
 // ---------- State ----------
 const S = { dm: 1, dmTarget: 1, warp: 8, paused: false, edge: 39, bright: 1, tF: 0, tK: 0, sim: 0, sunAngle: 0,
-  layers: { young: true, old: true, bar: true, ring: true, orbit: true, halo: true, gc: true, dmc: false, sun: true, labels: true, glow: true } };
+  layers: { young: true, old: true, bar: true, dust: true, gmc: true, ring: true, orbit: true, halo: true, gc: true, lg: false, dmc: false, sun: true, labels: true, glow: true } };
 const rnd = Math.random;
 const gauss = (m = 0, s = 1) => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return m + s * Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
 
@@ -210,10 +225,10 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 stage.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x03050d);
-const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 3000);
+const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 12000);
 camera.position.set(0, 58, 82);
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true; controls.dampingFactor = 0.07; controls.minDistance = 6; controls.maxDistance = 900; controls.rotateSpeed = 0.5;
+controls.enableDamping = true; controls.dampingFactor = 0.07; controls.minDistance = 6; controls.maxDistance = 7000; controls.rotateSpeed = 0.5;
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.85, 0.45, 0.0);
@@ -223,7 +238,7 @@ composer.addPass(bloom); composer.addPass(new OutputPass());
 const uniforms = { uTF: { value: 0 }, uTK: { value: 0 }, uSim: { value: 0 }, uClock: { value: 0 }, uPx: { value: 1 }, uKn: { value: KN }, uB: { value: 1 } };
 const vert = `
 attribute vec4 aOrb; attribute vec3 aCol; attribute float aSize;
-uniform float uTF,uTK,uSim,uClock,uPx,uKn,uMode,uSpin,uB;
+uniform float uTF,uTK,uSim,uClock,uPx,uKn,uMode,uSpin,uB,uLife;
 varying vec3 vC; varying float vA;
 float vflat(float r){return ${V0.toFixed(1)}*(1.0-exp(-r/2.5));}
 float vvis(float r){float x=max(r/4.0,0.001);float M=1.0-exp(-x)*(1.0+x);return uKn*sqrt(M/x);}
@@ -236,21 +251,28 @@ void main(){
   gl_PointSize=clamp(aSize*uPx*300.0/-mv.z, 1.0, 48.0);
   gl_Position=projectionMatrix*mv;
   vC=aCol; vA=(0.78+0.22*sin(uClock*(1.3+aOrb.w*3.0)+aOrb.w*60.0))*uB;
+  if(uLife>0.5){ // young stars are born, shine and die: lifetimes of ~8-70 million years in this model
+    float life=8.0+60.0*aOrb.w, age=mod(uSim+aOrb.w*977.0, life);
+    vA*=smoothstep(0.0,1.5,age)*(1.0-smoothstep(life*0.55,life,age)); vC=mix(aCol, vec3(1.0,0.85,0.7), age/life*0.6); }
 }`;
 const frag = `
 uniform float uOp; varying vec3 vC; varying float vA;
 void main(){ float d=length(gl_PointCoord-0.5); if(d>0.5) discard;
   float a=pow(1.0-d*2.0,1.8)*uOp*vA; gl_FragColor=vec4(vC*a,a); }`;
-function cloud(list, { mode = 0, spin = 0, op = 1 } = {}) {
+const fragDust = `
+uniform float uOp; varying vec3 vC; varying float vA;
+void main(){ float d=length(gl_PointCoord-0.5); if(d>0.5) discard;
+  gl_FragColor=vec4(vC, pow(1.0-d*2.0,1.2)*uOp); }`;
+function cloud(list, { mode = 0, spin = 0, op = 1, life = 0, dust = false } = {}) {
   const n = list.length, orb = new Float32Array(n * 4), col = new Float32Array(n * 3), size = new Float32Array(n), pos = new Float32Array(n * 3);
   list.forEach((s, i) => { orb.set([s.r, s.t, s.y, rnd()], i * 4); col.set(s.c, i * 3); size[i] = s.s; });
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   g.setAttribute('aOrb', new THREE.BufferAttribute(orb, 4)); g.setAttribute('aCol', new THREE.BufferAttribute(col, 3)); g.setAttribute('aSize', new THREE.BufferAttribute(size, 1));
   g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e4);
-  const m = new THREE.ShaderMaterial({ vertexShader: vert, fragmentShader: frag, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { ...uniforms, uMode: { value: mode }, uSpin: { value: spin }, uOp: { value: op } } });
-  const p = new THREE.Points(g, m); p.frustumCulled = false; return p;
+  const m = new THREE.ShaderMaterial({ vertexShader: vert, fragmentShader: dust ? fragDust : frag, transparent: true, depthWrite: false, blending: dust ? THREE.NormalBlending : THREE.AdditiveBlending,
+    uniforms: { ...uniforms, uMode: { value: mode }, uSpin: { value: spin }, uOp: { value: op }, uLife: { value: life } } });
+  const p = new THREE.Points(g, m); p.frustumCulled = false; if (dust) p.renderOrder = 10; p.userData.list = list; return p;
 }
 const cyl = (x, y, z) => ({ r: Math.hypot(x, z), t: Math.atan2(z, x), y });
 
@@ -267,6 +289,20 @@ function genYoung(edge) {
     out.push({ r: Math.max(0.6, r + gauss(0, 0.9)), t: th, y: gauss(0, 0.12 + 0.003 * r),
       c: knot ? [1, 0.42, 0.66] : [0.45 + rnd() * 0.25, 0.75 + rnd() * 0.2, 1], s: knot ? 0.6 + rnd() * 0.4 : 0.22 + rnd() * 0.32 });
   }
+  return out;
+}
+// Dust lanes on the inner (concave) edge of each arm: gas inside corotation overtakes the arm from behind and is compressed there, and giant molecular clouds strung along the arms.
+function genDust(edge) {
+  const out = [], b = Math.tan(13 * Math.PI / 180), arms = [0, Math.PI / 2, Math.PI, 1.5 * Math.PI];
+  while (out.length < 16000) { const r = 3.5 + rnd() * (edge + 14); if (rnd() > Math.exp(-(r - 3.5) / 24)) continue;
+    const th = Math.log(r / 3.5) / b + arms[(rnd() * 4) | 0] + 0.16 + gauss(0, 0.05);
+    out.push({ r: Math.max(0.6, r + gauss(0, 0.5)), t: th, y: gauss(0, 0.08 + 0.002 * r), c: [0.05 + rnd() * 0.03, 0.03, 0.02], s: 0.7 + rnd() * 0.9 }); }
+  return out;
+}
+function genClouds(edge) {
+  const out = [], b = Math.tan(13 * Math.PI / 180), arms = [0, Math.PI / 2, Math.PI, 1.5 * Math.PI];
+  for (let k = 0; k < 220; k++) { const r0 = 4 + rnd() * (edge - 2), th0 = Math.log(r0 / 3.5) / b + arms[(rnd() * 4) | 0] + 0.08, n = 18 + (rnd() * 20 | 0);
+    for (let i = 0; i < n; i++) { const x = r0 * Math.cos(th0) + gauss(0, 0.35), z = r0 * Math.sin(th0) + gauss(0, 0.35); out.push({ ...cyl(x, gauss(0, 0.1), z), c: [0.75, 0.28 + rnd() * 0.1, 0.22], s: 0.5 + rnd() * 0.6 }); } }
   return out;
 }
 function genOld() {
@@ -307,10 +343,27 @@ G.gc = cloud(clusters, { mode: 1, spin: DIR * 0.002, op: 0.95 });
 G.dmc = cloud(dmParts, { mode: 1, spin: DIR * 0.0015, op: 0.11 });
 function rebuildYoung() {
   if (G.young) { scene.remove(G.young); G.young.geometry.dispose(); G.young.material.dispose(); }
-  G.young = cloud(genYoung(S.edge), { mode: 1, spin: DIR * 0.0256, op: 0.95 }); // arms are a pattern turning at its own speed
+  G.young = cloud(genYoung(S.edge), { mode: 1, spin: DIR * 0.0256, op: 0.95, life: 1 }); // arms are a pattern turning at its own speed
   G.young.visible = S.layers.young; scene.add(G.young);
+  for (const k of ['dust', 'gmc']) if (G[k]) { scene.remove(G[k]); G[k].geometry.dispose(); G[k].material.dispose(); }
+  G.dust = cloud(genDust(S.edge), { mode: 1, spin: DIR * 0.0256, op: 0.5, dust: true }); G.dust.visible = S.layers.dust; scene.add(G.dust);
+  G.gmc = cloud(genClouds(S.edge), { mode: 1, spin: DIR * 0.0256, op: 0.35 }); G.gmc.visible = S.layers.gmc; scene.add(G.gmc);
 }
-Object.values(G).forEach(o => scene.add(o)); rebuildYoung();
+Object.values(G).forEach(o => scene.add(o));
+// ---------- Local Group: real directions and distances (catalogue), illustrative shapes ----------
+const SUN0 = { x: SUN_R * Math.cos(Math.PI * 0.25 + 0), z: SUN_R * Math.sin(Math.PI * 0.25) };
+const LG = (() => { const grp = new THREE.Group(); const out = [];
+  for (const g of GALAXIES) { const c = galacticToScene(g.l, g.b, g.dKly, SUN0, DIR), pts = [], spiral = g.id === 'm31' || g.id === 'm33';
+    const n = spiral ? 9000 : 1500, R0 = g.size / 2, tilt = new THREE.Euler(g.id === 'm31' ? 1.35 : 0.9, rnd() * 3, 0.4);
+    for (let i = 0; i < n; i++) { let v;
+      if (spiral) { const r = -R0 * 0.35 * Math.log(1 - rnd() * 0.95), th = rnd() * 6.283 + (i % 2 ? Math.log(r + 1) * 2.5 : 0); v = new THREE.Vector3(r * Math.cos(th), gauss(0, R0 * 0.02), r * Math.sin(th)); }
+      else if (g.id === 'sgr-dsph') v = new THREE.Vector3(gauss(0, R0 * 0.9), gauss(0, R0 * 0.15), gauss(0, R0 * 0.2));
+      else v = new THREE.Vector3(gauss(0, R0 * 0.45), gauss(0, R0 * 0.25), gauss(0, R0 * 0.3));
+      v.applyEuler(tilt).add(new THREE.Vector3(c.x, c.y, c.z));
+      const k = rnd(); pts.push({ ...cyl(v.x, v.y, v.z), c: [0.85 + 0.15 * k, 0.8 + 0.1 * k, 0.75 + 0.25 * (1 - k)], s: (g.dKly > 1000 ? 14 : 1.1) * (0.6 + rnd() * 0.8) }); }
+    const p = cloud(pts, { mode: 1, spin: 0, op: g.dKly > 1000 ? 0.55 : 0.35 }); grp.add(p); out.push({ ...g, pos: new THREE.Vector3(c.x, c.y, c.z) }); }
+  scene.add(grp); return { grp, list: out }; })();
+rebuildYoung();
 const core = new THREE.Mesh(new THREE.SphereGeometry(1.1, 24, 24), new THREE.MeshBasicMaterial({ color: 0xfff1c0 })); scene.add(core);
 
 function ringLine(r, color, op, dashed) {
@@ -329,18 +382,22 @@ const LAYERS = [
   ['young', 'Young stars', 'Blue spiral arms, only inside the edge', '#8fd3ff'],
   ['old', 'Older disk stars', 'Amber stars, many migrated past the edge', '#ffb86b'],
   ['bar', 'Central bar and bulge', 'Old stars crowded near the center', '#ffd27a'],
+  ['dust', 'Dust lanes', 'Dark dust that blocks starlight', '#a07850'],
+  ['gmc', 'Molecular clouds', 'Cold gas where stars are born (false colour)', '#ff8a7a'],
   ['ring', 'Star-forming edge', 'Where new stars stop forming', '#4ff0d2'],
   ['orbit', "Sun's orbit", 'The path we travel', '#ffe066'],
   ['sun', 'Sun marker', 'About 26,000 light-years out', '#ffe066'],
   ['halo', 'Stellar halo', 'Sparse ancient stars around the disk', '#c7d2ff'],
   ['gc', 'Globular clusters', 'Tight balls of very old stars', '#fff1c8'],
+  ['lg', 'Neighbour galaxies', 'Magellanic Clouds, Andromeda and others', '#ffe7b0'],
   ['dmc', 'Reveal dark matter', 'Invisible in reality: shown as a violet haze', '#b794ff'],
   ['labels', 'Labels', 'Names on the scene', '#e9edff'],
   ['glow', 'Glow effect', 'Turn off if the page feels slow', '#e9edff']];
 document.getElementById('layers').insertAdjacentHTML('beforeend', LAYERS.map(([k, t, d, c]) =>
   `<label class="sw" style="--c:${c}"><input type="checkbox" id="ly-${k}" ${S.layers[k] ? 'checked' : ''}><span>${t}<small>${d}</small></span></label>`).join(''));
 function applyLayers() {
-  for (const k of ['young', 'old', 'bar', 'halo', 'gc', 'dmc']) G[k].visible = S.layers[k];
+  for (const k of ['young', 'old', 'bar', 'halo', 'gc', 'dmc', 'dust', 'gmc']) if (G[k]) G[k].visible = S.layers[k];
+  LG.grp.visible = S.layers.lg;
   ring.visible = S.layers.ring; orbitLine.visible = S.layers.orbit; sun.visible = S.layers.sun;
   LAYERS.forEach(([k]) => { document.getElementById('ly-' + k).checked = S.layers[k]; });
 }
@@ -375,12 +432,13 @@ function goView(v) {
   follow = v === 'sun';
   const presets = { top: [0, 150, 0.01], edge: [0, 7, 150], halo: [0, 260, 460] };
   if (v === 'free') { tween = null; return; }
-  let to = presets[v] ? new THREE.Vector3(...presets[v]) : sunCam();
-  tween = { from: camera.position.clone(), to, fromT: controls.target.clone(), toT: new THREE.Vector3(), t: 0 };
+  let to = presets[v] ? new THREE.Vector3(...presets[v]) : sunCam(), toT = new THREE.Vector3();
+  if (v === 'local') { const m31 = LG.list.find(g => g.id === 'm31').pos; toT = m31.clone().multiplyScalar(0.5); const side = new THREE.Vector3().crossVectors(m31, new THREE.Vector3(0, 1, 0)).normalize(); to = toT.clone().addScaledVector(side, 2600).add(new THREE.Vector3(0, 1400, 0)); S.layers.lg = true; applyLayers(); }
+  tween = { from: camera.position.clone(), to, fromT: controls.target.clone(), toT, t: 0 };
 }
 function sunCam() { const d = sunPos.clone().normalize(); return sunPos.clone().add(d.multiplyScalar(9)).add(new THREE.Vector3(0, 3.2, 0)); }
 document.querySelectorAll('#views button[data-v]').forEach(b => b.onclick = () => goView(b.dataset.v));
-controls.addEventListener('start', () => { if (tween && tween.t < 1) return; if (follow) { follow = false; document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === 'free')); } });
+controls.addEventListener('start', () => { if (tween && tween.t < 1) return; if (follow) { follow = false; document.querySelectorAll('#views button[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === 'free')); } });
 
 // ---------- Labels ----------
 const labels = [
@@ -389,13 +447,14 @@ const labels = [
   { t: 'Edge of star birth', cls: 'edge', p: () => new THREE.Vector3(S.edge * Math.cos(-2.2), 0.5, S.edge * Math.sin(-2.2)), on: () => S.layers.ring },
   { t: 'Migrated old stars', cls: 'old', p: () => new THREE.Vector3(56 * Math.cos(2.5), -1, 56 * Math.sin(2.5)), on: () => S.layers.old },
   { t: 'Stellar halo', cls: '', p: () => new THREE.Vector3(-60, 70, 40), on: () => S.layers.halo },
-  { t: 'Dark matter halo', cls: 'dm', p: () => new THREE.Vector3(0, 230, 0), on: () => S.layers.dmc }];
+  { t: 'Dark matter halo', cls: 'dm', p: () => new THREE.Vector3(0, 230, 0), on: () => S.layers.dmc },
+  ...LG.list.map(g => ({ lg: true, t: `${g.name} · ${g.dKly >= 1000 ? (g.dKly / 1000).toFixed(1) + ' million' : Math.round(g.dKly).toLocaleString() + ',000'} ly`, cls: '', p: () => g.pos, on: () => S.layers.lg }))];
 labels.forEach(l => { l.el = document.createElement('div'); l.el.className = 'lab ' + l.cls; l.el.textContent = l.t; $('labels').appendChild(l.el); });
 const tmp = new THREE.Vector3();
 function placeLabels() {
   const w = innerWidth, h = innerHeight;
   for (const l of labels) {
-    if (!S.layers.labels || !l.on()) { l.el.style.display = 'none'; continue; }
+    if (!S.layers.labels || !l.on() || (!l.lg && camera.position.length() > 900)) { l.el.style.display = 'none'; continue; }
     tmp.copy(l.p()).project(camera);
     if (tmp.z > 1 || Math.abs(tmp.x) > 1.1 || Math.abs(tmp.y) > 1.1) { l.el.style.display = 'none'; continue; }
     l.el.style.display = 'block'; l.el.style.left = ((tmp.x + 1) / 2 * w) + 'px'; l.el.style.top = ((1 - tmp.y) / 2 * h) + 'px';
@@ -449,10 +508,14 @@ const TOUR = [
   { t: 'Welcome to the Milky Way', p: 'Our galaxy is a spinning disk about 100,000 light-years across, holding hundreds of billions of stars. Each unit here is 1,000 light-years. Everything you see is moving. At the very center sits Sagittarius A*, a black hole of about 4 million Suns. <a href="black-hole/" style="color:var(--edge)">Fly to it in the Black Hole Lab →</a>', v: 'top', set: { young: true, old: true, ring: false, halo: false, gc: false, dmc: false }, c: 'speed' },
   { t: 'Where we live', p: 'The Sun sits about 26,000 light-years from the center. In this model it takes roughly 220 million years to go around once. Since the dinosaurs first appeared, the Sun has made only about one lap.', v: 'sun', set: { sun: true, orbit: true }, c: 'speed' },
   { t: 'The edge of star birth', p: 'New blue stars form only out to about 35,000–40,000 light-years. A 2026 study found this by mapping stellar ages: ages drop outward, then rise again. The turning point marks the edge.', v: 'top', set: { ring: true, young: true }, c: 'age' },
+  { t: 'Dust and newborn stars', p: 'Dark dust lanes hug the inner edge of each spiral arm, where gas is squeezed as it catches up with the arm. The pink clouds (false colour) are cold molecular gas where stars are born. Watch the blue stars: each one switches on, shines and fades within tens of millions of years in this model, so blue light marks recent star birth. Our galaxy makes about 1.65 Suns of new stars each year.', v: 'top', set: { dust: true, gmc: true, young: true, old: true, ring: false }, c: 'age' },
   { t: 'Stars that wandered out', p: 'Turn off the young stars and look past the teal ring. Old amber stars are still there. They were born further in and were nudged outward over billions of years by the spiral arms and the bar.', v: 'top', set: { young: false, old: true, ring: true }, c: 'age' },
   { t: 'The halo', p: 'Above and below the thin disk floats a sparse round halo of ancient stars and globular clusters. Seen edge-on, the disk is surprisingly thin, like a vinyl record.', v: 'edge', set: { young: true, halo: true, gc: true }, c: 'age' },
   { t: 'The invisible majority', p: 'Most of the Milky Way\'s mass is dark matter: a huge invisible halo, shown here as violet haze. We cannot see it, but we feel its gravity in how fast stars orbit.', v: 'halo', set: { dmc: true, halo: true, gc: true }, c: 'speed', dm: true },
   { t: 'Switch it off', p: 'Now the model uses only the visible matter. Watch the speed chart: outer stars should crawl, and the Sun slows. Real stars do not do this. That mismatch is one of the strongest clues that dark matter exists.', v: 'top', set: { dmc: false, young: false, old: true }, c: 'speed', dm: false, warp: 25 },
+  { t: 'Weigh the galaxy', p: 'Speed measures mass. A circular orbit needs v² = G M / r, so the Sun\'s 230 km/s at 26,000 light-years means about 10¹¹ Suns inside its orbit, more than all the stars in the whole galaxy. <a href="learn/#/c/galaxy-rotation?depth=4" style="color:var(--edge)">Do the calculation yourself →</a>', v: 'top', set: { dmc: false, young: true }, c: 'speed', dm: true },
+  { t: 'Our neighbours', p: 'Zoom out. The Large and Small Magellanic Clouds orbit us about 160,000 and 200,000 light-years away; the Sagittarius dwarf galaxy, about 85,000 away, is being torn apart by our gravity. Andromeda is about 2.5 million light-years away: its light left it before our own species existed. The Persian astronomer al-Ṣūfī recorded it as a small cloud in 964 CE. Directions and distances are catalogue values; shapes are drawings.', v: 'local', set: { lg: true }, c: 'speed' },
+  { t: 'The sky from Earth', p: 'From the Southern Hemisphere the dust lanes form shapes that many peoples read as animals: the Emu in the Sky in Aboriginal Australian traditions, the llama Yacana in the Andes. <a href="#sky=1" style="color:var(--edge)">Open the sky chart →</a>', v: 'sun', set: { dust: true }, c: 'speed' },
   { t: 'Your turn', p: 'Flip dark matter on and off, slide the edge, ride with the Sun. Then try the quiz tab.', v: 'free', set: { young: true, old: true, ring: true, halo: true, gc: true }, c: 'speed', dm: true }];
 let tourI = 0;
 function showStep(i) {
@@ -521,15 +584,79 @@ function tick() {
 }
 window.__gxReady = true; $('loader').remove(); drawChart(); tick();
 // Deep links: #tour=N (0-based step), #view=top|edge|sun|halo, #dm=0|1
+
+// ---------- Sky from Earth: galactic-coordinate chart built from catalogue positions ----------
+const skyDlg = document.getElementById('sky'), skyCv = document.getElementById('skyCv'), sk = skyCv.getContext('2d');
+const SKY = { l0: 232, l1: 375, b0: -22, b1: 22 }; // l runs 232°…360°/0°…15°; drawn increasing to the right
+const lx = l => { let L = l < 100 ? l + 360 : l; return (L - SKY.l0) / (SKY.l1 - SKY.l0) * skyCv.width; };
+const by = b => (SKY.b1 - b) / (SKY.b1 - SKY.b0) * skyCv.height;
+const skyBg = (() => { const c = document.createElement('canvas'); c.width = skyCv.width; c.height = skyCv.height; const g = c.getContext('2d');
+  const R = (seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647)(7); // fixed seed: same picture each time
+  const glow = g.createLinearGradient(0, by(14), 0, by(-14)); glow.addColorStop(0, 'rgba(120,130,190,0)'); glow.addColorStop(0.5, 'rgba(150,160,215,.22)'); glow.addColorStop(1, 'rgba(120,130,190,0)');
+  g.fillStyle = glow; g.fillRect(0, by(14), c.width, by(-14) - by(14));
+  for (let i = 0; i < 26000; i++) { const L = SKY.l0 + R() * (SKY.l1 - SKY.l0), z = Math.abs(L - 360) / 60, b = (R() + R() + R() - 1.5) * (5 + 4 * z) ;
+    const a = 0.25 + 0.5 * R(); g.fillStyle = `rgba(${200 + 55 * R() | 0},${200 + 40 * R() | 0},255,${Math.min(1, a * 1.3 * Math.exp(-z * 0.35))})`; g.fillRect(lx(L > 360 ? L - 360 : L), by(b), 1.3, 1.3); }
+  for (let i = 0; i < 1600; i++) { const L = SKY.l0 + R() * (SKY.l1 - SKY.l0), b = (R() - 0.5) * 44; g.fillStyle = `rgba(220,225,255,${0.2 + 0.6 * R()})`; g.fillRect(lx(L > 360 ? L - 360 : L), by(b), 1, 1); }
+  // dust: dark lane along the plane, thicker toward the center (illustration)
+  for (let i = 0; i < 2600; i++) { const L = SKY.l0 + R() * (SKY.l1 - SKY.l0), z = 1 - Math.min(1, Math.abs(L - 360) / 110), b = (R() + R() - 1) * (1.5 + 3 * z) + 1.2 * Math.sin(L / 9);
+    g.fillStyle = `rgba(3,4,11,${0.45 + 0.4 * z})`; g.beginPath(); g.arc(lx(L > 360 ? L - 360 : L), by(b), 3 + 6 * R() * z, 0, 7); g.fill(); }
+  const cs = COALSACK; g.fillStyle = 'rgba(2,3,8,.85)'; g.beginPath(); g.ellipse(lx(cs.l), by(cs.b), cs.w / 2 / (SKY.l1 - SKY.l0) * c.width, cs.h / 2 / (SKY.b1 - SKY.b0) * c.height, 0, 0, 7); g.fill();
+  return c; })();
+const DC_COL = { emu: '#ffc861', yacana: '#4ff0d2', machacuay: '#ff9db8' };
+function drawSky() {
+  const W = skyCv.width, H = skyCv.height; sk.clearRect(0, 0, W, H); sk.drawImage(skyBg, 0, 0);
+  sk.font = '13px Inter, sans-serif'; sk.strokeStyle = 'rgba(255,255,255,.12)'; sk.fillStyle = 'rgba(255,255,255,.45)'; sk.lineWidth = 1;
+  for (let L = 240; L <= 370; L += 20) { const x = lx(L % 360); sk.beginPath(); sk.moveTo(x, 0); sk.lineTo(x, H); sk.stroke(); sk.fillText(`l=${L % 360}°`, x + 3, H - 6); }
+  sk.beginPath(); sk.moveTo(0, by(0)); sk.lineTo(W, by(0)); sk.stroke(); sk.fillText('galactic plane b=0°', 6, by(0) - 5);
+  for (const d of DARK_CONSTELLATIONS) { if (!document.querySelector(`[data-dc="${d.id}"]`).checked) continue;
+    sk.strokeStyle = DC_COL[d.id]; sk.lineWidth = 3; sk.setLineDash(d.id === 'yacana' ? [3, 5] : [8, 6]); sk.beginPath(); d.path.forEach((p, i) => i ? sk.lineTo(lx(p.l), by(p.b)) : sk.moveTo(lx(p.l), by(p.b))); sk.stroke();
+    if (d.body) { sk.beginPath(); sk.ellipse(lx(d.body.l), by(d.body.b), d.body.w / (SKY.l1 - SKY.l0) * W / 2, d.body.h / (SKY.b1 - SKY.b0) * H / 2, d.body.tilt || 0, 0, 7); sk.stroke(); }
+    for (const leg of d.legs || []) { sk.beginPath(); leg.forEach((p, i) => i ? sk.lineTo(lx(p.l), by(p.b)) : sk.moveTo(lx(p.l), by(p.b))); sk.stroke(); }
+    if (d.head) { sk.beginPath(); sk.arc(lx(d.head.l), by(d.head.b), 14, 0, 7); sk.stroke(); }
+    if (d.eyes) for (const e of d.eyes) { sk.beginPath(); sk.arc(lx(e.l), by(e.b), 9, 0, 7); sk.stroke(); }
+    sk.setLineDash([]); sk.fillStyle = DC_COL[d.id]; sk.font = '600 15px Sora, sans-serif'; sk.fillText(d.name.split(' (')[0].split(',')[0], lx(d.label.l), by(d.label.b)); sk.font = '13px Inter, sans-serif'; }
+  for (const st of STARS) { const x = lx(st.l), y = by(st.b), gc = st.id === 'sgr-a';
+    sk.fillStyle = gc ? '#ff8a5c' : '#fff'; sk.beginPath(); sk.arc(x, y, gc ? 5 : 3.2, 0, 7); sk.fill();
+    if (document.getElementById('skyStarLbl').checked) { sk.fillStyle = gc ? '#ffb08f' : 'rgba(255,255,255,.85)'; sk.fillText(st.name.split(' (')[0], x + 6, y - 6); } }
+  if (document.getElementById('skyStarLbl').checked) { sk.fillStyle = 'rgba(255,255,255,.7)'; sk.fillText('Coalsack', lx(COALSACK.l) - 24, by(COALSACK.b) + 26); }
+}
+async function fillSkyList() {
+  let src = {}; try { src = await (await fetch('concepts/sources.json')).json(); } catch (e) { /* list still shows names */ }
+  const cite = k => src[k] ? `<a href="${src[k].url}" rel="noopener">${src[k].citation.split('.')[0]}</a>` : k;
+  const fmtLB = o => `l ${o.l.toFixed(1)}°, b ${o.b.toFixed(1)}°`;
+  document.getElementById('skyList').innerHTML = `<ul>${STARS.map(s => `<li>${s.name}: ${fmtLB(s)} (catalogue)</li>`).join('')}<li>${COALSACK.name}: ${fmtLB(COALSACK)} (approximate centre)</li>
+    ${DARK_CONSTELLATIONS.map(d => `<li><b>${d.name}</b> — ${d.culture}. Outline traced through ${d.path.length} points. Sources: ${d.sources.map(cite).join('; ')}</li>`).join('')}</ul>`;
+}
+function openSky() { drawSky(); if (!skyDlg.open) skyDlg.showModal(); }
+document.getElementById('skyBtn').onclick = openSky;
+document.getElementById('skyClose').onclick = () => skyDlg.close();
+skyDlg.addEventListener('close', () => { if (/sky=1/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); });
+skyDlg.querySelectorAll('input').forEach(i => i.onchange = drawSky);
+skyCv.setAttribute('aria-label', 'Chart of the southern Milky Way with the Southern Cross, Alpha and Beta Centauri, Scorpius, Sagittarius and the dark constellations; a text list follows.');
+fillSkyList();
 function applyHash() {
   const q = new URLSearchParams(location.hash.slice(1));
   if (q.has('dm')) setDM(q.get('dm') !== '0');
   if (q.has('tour')) { document.querySelector('#panel .tabs button[data-pane=tour]').click(); showStep(+q.get('tour')); }
   if (q.has('view')) goView(q.get('view'));
+  if (q.get('sky') === '1') openSky();
 }
 addEventListener('hashchange', applyHash); applyHash();
 import('./shared/shell.js').then(m => m.initShell({ autolink: ['#tourBody', '#dmNote', '#cnote', '#explore .note', '#panel header p'] })).catch(e => console.warn('concept shell unavailable', e));
-window.__gx = { S, get tourI() { return tourI; } };
+window.__gx = { S, G, LG, SUN0, camera, get tourI() { return tourI; } };
 </script>
+<dialog id="sky" aria-labelledby="skyTitle">
+  <div class="skyhead"><h2 id="skyTitle">The southern Milky Way from Earth</h2><button type="button" id="skyClose" class="btn">Close</button></div>
+  <p class="note">Looking along the Milky Way from Canis Major (left) to the galactic center in Sagittarius (right), in galactic coordinates. Star and cloud positions are <b>observed</b> catalogue values; the glowing band and dust are an <b>illustration</b> of the model; the figures are <b>cultural knowledge</b> from published sources, traced approximately.</p>
+  <div class="skyscroll" tabindex="0" aria-label="Sky chart, scrolls sideways on small screens"><canvas id="skyCv" width="1100" height="420" role="img" aria-describedby="skyList"></canvas></div>
+  <fieldset class="skyopts"><legend>Show</legend>
+    <label><input type="checkbox" data-dc="emu" checked> Emu in the Sky</label>
+    <label><input type="checkbox" data-dc="yacana" checked> Yacana (llama)</label>
+    <label><input type="checkbox" data-dc="machacuay" checked> Mach'acuay (serpent)</label>
+    <label><input type="checkbox" id="skyStarLbl" checked> Star names</label>
+  </fieldset>
+  <details><summary>Objects and sources (text list)</summary><div id="skyList"></div></details>
+  <p class="note">Some sky knowledge is restricted within communities. Only published, public accounts appear here, credited to their sources; specialist or community review is still pending.</p>
+</dialog>
 </body>
 </html>

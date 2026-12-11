@@ -171,5 +171,75 @@
   "licence": "Cited, not reproduced",
   "type": "peer-reviewed",
   "verified": "doi-from-memory"
+ },
+ "pietrzynski-2019": {
+  "citation": "Pietrzyński, G., et al. (2019). A distance to the Large Magellanic Cloud that is precise to one per cent. Nature 567, 200–203.",
+  "url": "https://arxiv.org/abs/1903.08096",
+  "licence": "Cited (open preprint)",
+  "type": "paper",
+  "verified": true
+ },
+ "mcconnachie-2012": {
+  "citation": "McConnachie, A. W. (2012). The observed properties of dwarf galaxies in and around the Local Group. Astronomical Journal 144, 4.",
+  "url": "https://arxiv.org/abs/1204.1562",
+  "licence": "Cited (open preprint)",
+  "type": "paper",
+  "verified": true
+ },
+ "licquia-2015": {
+  "citation": "Licquia, T. C., & Newman, J. A. (2015). Improved estimates of the Milky Way's stellar mass and star formation rate from hierarchical Bayesian meta-analysis. Astrophysical Journal 806, 96.",
+  "url": "https://arxiv.org/abs/1407.1078",
+  "licence": "Cited (open preprint)",
+  "type": "paper",
+  "verified": true
+ },
+ "sawala-2025": {
+  "citation": "Sawala, T., et al. (2025). No certainty of a Milky Way–Andromeda collision. Nature Astronomy.",
+  "url": "https://arxiv.org/abs/2408.00064",
+  "licence": "Cited (open preprint)",
+  "type": "paper",
+  "verified": true
+ },
+ "rubin-1970": {
+  "citation": "Rubin, V. C., & Ford, W. K. (1970). Rotation of the Andromeda Nebula from a spectroscopic survey of emission regions. Astrophysical Journal 159, 379.",
+  "url": "https://ui.adsabs.harvard.edu/abs/1970ApJ...159..379R/abstract",
+  "licence": "Cited",
+  "type": "paper",
+  "verified": false
+ },
+ "sciencemuseum-alsufi": {
+  "citation": "Walker-Meikle, K. Updating stars and observing the Andromeda Galaxy. Science Museum Group blog.",
+  "url": "https://blog.sciencemuseum.org.uk/updating-stars-and-observing-the-andromeda-galaxy",
+  "licence": "Cited (linked, not reproduced)",
+  "type": "museum",
+  "verified": true
+ },
+ "fuller-2014": {
+  "citation": "Fuller, R. S., Anderson, M. G., Norris, R. P., & Trudgett, M. (2014). The Emu sky knowledge of the Kamilaroi and Euahlayi peoples. Journal of Astronomical History and Heritage 17(2), 171–179.",
+  "url": "https://arxiv.org/abs/1403.0304",
+  "licence": "Cited (open preprint)",
+  "type": "paper",
+  "verified": true
+ },
+ "norris-2016": {
+  "citation": "Norris, R. P. (2016). Dawes Review 5: Australian Aboriginal astronomy and navigation. Publications of the Astronomical Society of Australia 33, e039.",
+  "url": "https://arxiv.org/abs/1607.02215",
+  "licence": "Cited (open preprint)",
+  "type": "paper",
+  "verified": true
+ },
+ "gullberg-2020": {
+  "citation": "Gullberg, S. R., Hamacher, D. W., Martín-López, A., Mejuto, J., Munro, A. M., & Orchiston, W. (2020). A cultural comparison of the 'dark constellations' in the Milky Way. Journal of Astronomical History and Heritage 23(2), 390–404.",
+  "url": "http://hdl.handle.net/11336/151485",
+  "licence": "Cited (open repository copy)",
+  "type": "paper",
+  "verified": true
+ },
+ "urton-1981": {
+  "citation": "Urton, G. (1981). Animals and astronomy in the Quechua universe. Proceedings of the American Philosophical Society 125(2), 110–127.",
+  "url": "http://nrs.harvard.edu/urn-3:HUL.InstRepos:33703660",
+  "licence": "Cited",
+  "type": "paper",
+  "verified": true
  }
 }

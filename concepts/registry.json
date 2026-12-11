@@ -28,6 +28,10 @@
   "history": {
    "en": "History of science",
    "es": "Historia de la ciencia"
+  },
+  "culture": {
+   "en": "Culture & sky knowledge",
+   "es": "Cultura y saberes del cielo"
   }
  },
  "evidenceClasses": {
@@ -69,6 +73,14 @@
    "desc": {
     "en": "What a documented source says people did or thought.",
     "es": "Lo que una fuente documentada dice que la gente hizo o pensó."
+   }
+  },
+  "culture": {
+   "en": "Cultural knowledge",
+   "es": "Saber cultural",
+   "desc": {
+    "en": "Knowledge of a living culture, reported from a published source with attribution; not a scientific claim.",
+    "es": "Saber de una cultura viva, tomado de una fuente publicada y atribuida; no es una afirmación científica."
    }
   }
  },
@@ -2091,6 +2103,553 @@
    "refs": [
     "abbe-1873"
    ]
+  },
+  {
+   "id": "interstellar-medium",
+   "disciplines": [
+    "astronomy",
+    "physics"
+   ],
+   "title": {
+    "en": "Interstellar dust and gas",
+    "es": "Polvo y gas interestelar"
+   },
+   "aliases": {
+    "en": [
+     "interstellar medium",
+     "dust lanes",
+     "dust lane",
+     "molecular clouds",
+     "molecular cloud",
+     "interstellar dust"
+    ],
+    "es": [
+     "medio interestelar",
+     "polvo interestelar",
+     "nubes moleculares"
+    ]
+   },
+   "hover": {
+    "en": "The thin gas and tiny dust grains between the stars. Dust dims and reddens starlight; cold, dense gas clouds are where new stars are born.",
+    "es": "El gas tenue y los granos de polvo entre las estrellas. El polvo atenúa y enrojece la luz; las nubes frías de gas son donde nacen estrellas."
+   },
+   "levels": {
+    "beginner": {
+     "en": "Space between the stars is not empty. There is a very thin gas, and tiny grains of dust, like soot. Looking through a lot of dust is like looking at street lights through smoke: they look dimmer and redder. The dark lanes you see in photos of the Milky Way are clouds of dust blocking the stars behind them."
+    },
+    "intermediate": {
+     "en": "By mass the material between the stars is about 99% gas (mostly hydrogen and helium) and about 1% dust: grains of silicate and carbon smaller than a micrometre. Dust absorbs and scatters blue light more than red, so stars behind it look redder (\"reddening\"), and the dust re-emits the energy as infrared. The coldest, densest gas forms molecular clouds, only about 10–20 degrees above absolute zero; these are where stars form. In spiral galaxies, dust lanes run along the inner edge of each arm, where gas is squeezed as it overtakes the arm."
+    },
+    "advanced": {
+     "en": "Toward the center of our galaxy, dust dims visible light by roughly 30 magnitudes, a factor of about 10¹², so the central black hole is studied in infrared, radio and X-rays, which pass through dust. Molecular hydrogen itself barely glows when cold, so astronomers map molecular clouds using carbon monoxide, which does, and then convert. In this site's galaxy view the dust lanes and molecular clouds are drawn as a model on the arms; the false-colour clouds are illustrations, not images."
+    }
+   },
+   "mechanism": {
+    "en": "Tiny grains block short wavelengths best, so dust dims and reddens light; cold gas can collapse into stars."
+   },
+   "edges": [
+    {
+     "to": "light",
+     "type": "prerequisite"
+    },
+    {
+     "to": "star-formation",
+     "type": "explains"
+    },
+    {
+     "to": "gravity",
+     "type": "related"
+    },
+    {
+     "to": "dark-constellations",
+     "type": "explains"
+    },
+    {
+     "to": "microscopy-resolution",
+     "type": "related"
+    }
+   ],
+   "simulations": [
+    {
+     "href": "../#view=edge",
+     "label": {
+      "en": "See the dark dust lane edge-on",
+      "es": "Ver la franja de polvo de canto"
+     }
+    },
+    {
+     "href": "../#view=top",
+     "label": {
+      "en": "Dust lanes along the spiral arms",
+      "es": "Franjas de polvo en los brazos"
+     }
+    }
+   ],
+   "applications": [
+    {
+     "field": "medicine",
+     "title": {
+      "en": "Seeing through tissue"
+     },
+     "text": {
+      "en": "Tissue, like dust, scatters and absorbs short wavelengths most. Pulse oximeters use red and infrared light partly because these get through skin and blood, just as astronomers use infrared to see through dust."
+     },
+     "concept": "light"
+    }
+   ],
+   "refs": [
+    "openstax-astro"
+   ],
+   "core": false
+  },
+  {
+   "id": "star-formation",
+   "disciplines": [
+    "astronomy",
+    "physics"
+   ],
+   "title": {
+    "en": "Star formation and the life of stars",
+    "es": "Formación y vida de las estrellas"
+   },
+   "aliases": {
+    "en": [
+     "star formation",
+     "star-forming",
+     "stellar nursery",
+     "stellar nurseries",
+     "star birth",
+     "young stars"
+    ],
+    "es": [
+     "formación estelar",
+     "estrellas jóvenes",
+     "guardería estelar"
+    ]
+   },
+   "hover": {
+    "en": "Stars are born when a cold, dense gas cloud collapses under its own gravity; big stars live a few million years, small ones billions.",
+    "es": "Las estrellas nacen cuando una nube fría y densa colapsa por su propia gravedad."
+   },
+   "levels": {
+    "beginner": {
+     "en": "A star starts as a clump in a cold cloud of gas. Gravity pulls the clump tighter, and squeezing it heats the middle. When the center gets hot enough, hydrogen starts fusing into helium, and the star shines. Big, heavy stars burn fast and blue and die young; small stars burn slowly for billions of years."
+    },
+    "intermediate": {
+     "en": "Collapse wins when gravity is stronger than the gas pressure holding the cloud up, which favours cold, dense, massive clouds. One cloud breaks into many pieces, so stars are born in clusters. The most massive stars shine blue and live only a few million years, so blue light marks places where stars formed recently: that is why spiral arms look blue. Our galaxy turns gas into stars at about 1.65 Suns per year (a combined estimate from many measurements)."
+    },
+    "advanced": {
+     "en": "A star's lifetime scales roughly as its fuel divided by its brightness; since brightness rises much faster than mass, lifetime falls steeply with mass (about M⁻²·⁵ for Sun-like and heavier stars). Massive stars end as supernovae, returning carbon, oxygen, iron and other elements to the gas; the next stars, planets and people are built from that enriched material. In this site's galaxy view each young star fades over an illustrative 8–68 million years; real lifetimes run from about 3 million years for the heaviest stars to tens of billions for the lightest."
+    }
+   },
+   "mechanism": {
+    "en": "Gravity beats pressure in cold dense gas; the collapsing core heats until fusion starts."
+   },
+   "edges": [
+    {
+     "to": "gravity",
+     "type": "prerequisite"
+    },
+    {
+     "to": "interstellar-medium",
+     "type": "prerequisite"
+    },
+    {
+     "to": "energy",
+     "type": "related"
+    },
+    {
+     "to": "mass",
+     "type": "related"
+    },
+    {
+     "to": "light",
+     "type": "related"
+    }
+   ],
+   "simulations": [
+    {
+     "href": "../#view=top",
+     "label": {
+      "en": "Watch young stars switch on and fade in the arms",
+      "es": "Ver estrellas jóvenes encenderse y apagarse"
+     }
+    }
+   ],
+   "refs": [
+    "openstax-astro",
+    "licquia-2015"
+   ],
+   "core": false
+  },
+  {
+   "id": "galaxy-rotation",
+   "disciplines": [
+    "astronomy",
+    "physics"
+   ],
+   "title": {
+    "en": "Galaxy rotation and dark matter",
+    "es": "Rotación galáctica y materia oscura"
+   },
+   "aliases": {
+    "en": [
+     "rotation curve",
+     "rotation curves",
+     "dark matter",
+     "dark matter halo",
+     "weigh the galaxy",
+     "flat rotation curve"
+    ],
+    "es": [
+     "curva de rotación",
+     "materia oscura",
+     "halo de materia oscura"
+    ]
+   },
+   "hover": {
+    "en": "Stars far out in a galaxy orbit about as fast as stars closer in. Visible matter cannot hold them, which is the main evidence for dark matter.",
+    "es": "Las estrellas lejanas orbitan casi tan rápido como las cercanas; la materia visible no basta: evidencia de materia oscura."
+   },
+   "levels": {
+    "beginner": {
+     "en": "In the solar system, far planets move slower than near ones, because most of the mass is in the middle. In galaxies, far-out stars do not slow down much. Something unseen must be adding extra pull: astronomers call it dark matter."
+    },
+    "intermediate": {
+     "en": "For a circular orbit, speed tells you the mass inside: v² = G M / r, so M = v² r / G. The Sun moves at about 230 km/s, 26,000 light-years from the center, which means roughly 10¹¹ Suns of mass inside its orbit. Farther out the speeds stay nearly flat, so the mass keeps growing with distance even where there are few stars. In the 1970s Vera Rubin and Kent Ford measured this flatness in other spiral galaxies, starting with Andromeda."
+    },
+    "advanced": {
+     "en": "The flat curve requires mass to grow about in proportion to radius, as a roughly spherical halo would. Independent evidence comes from gravitational lensing, galaxy-cluster motions and the cosmic microwave background. Modified-gravity theories try to explain rotation curves without new matter; they are actively tested. This site's model compares a flat 230 km/s curve with a visible-matter-only curve that falls off; the visible-only curve is a teaching model, not a fit to data."
+    }
+   },
+   "mechanism": {
+    "en": "Orbital speed measures the pull, and the pull measures the mass inside the orbit."
+   },
+   "edges": [
+    {
+     "to": "orbit",
+     "type": "prerequisite"
+    },
+    {
+     "to": "gravity",
+     "type": "prerequisite"
+    },
+    {
+     "to": "mass",
+     "type": "prerequisite"
+    },
+    {
+     "to": "velocity",
+     "type": "related"
+    },
+    {
+     "to": "local-group",
+     "type": "related"
+    },
+    {
+     "to": "event-horizon",
+     "type": "application"
+    }
+   ],
+   "equations": [
+    "enclosed-mass",
+    "orbital-speed"
+   ],
+   "simulations": [
+    {
+     "href": "../#view=top&dm=1",
+     "label": {
+      "en": "Galaxy with dark matter",
+      "es": "Galaxia con materia oscura"
+     }
+    },
+    {
+     "href": "../#view=top&dm=0",
+     "label": {
+      "en": "Galaxy with visible matter only",
+      "es": "Galaxia solo con materia visible"
+     }
+    },
+    {
+     "href": "../dark-matter/",
+     "label": {
+      "en": "Dark Matter Clock Lab",
+      "es": "Laboratorio del reloj de materia oscura"
+     }
+    }
+   ],
+   "history": [
+    {
+     "kind": "history",
+     "text": {
+      "en": "Vera Rubin and Kent Ford measured the rotation of the Andromeda galaxy in 1970 and, with later surveys of many spiral galaxies, showed that outer rotation speeds stay high."
+     },
+     "source": "rubin-1970"
+    }
+   ],
+   "refs": [
+    "openstax-astro",
+    "rubin-1970",
+    "licquia-2015"
+   ],
+   "investigation": {
+    "observe": {
+     "en": "In the Milky Way view, switch dark matter off and on. With visible matter only, the speed curve falls away beyond a few thousand light-years and the Sun slows down."
+    },
+    "predict": {
+     "q": {
+      "en": "The Sun orbits at 230 km/s. Will the mass inside its orbit come out larger or smaller than all the stars in the whole galaxy (about 6 × 10¹⁰ Suns)?"
+     },
+     "options": {
+      "en": [
+       "Smaller",
+       "About the same",
+       "Larger"
+      ]
+     },
+     "answer": 2,
+     "feedback": {
+      "en": "About 10¹¹ Suns sit inside the Sun's orbit alone, more than every star in the galaxy combined. Gas adds some; the rest is unseen. The gap grows farther out."
+     }
+    },
+    "manipulate": {
+     "en": "Open the galaxy in top view. Turn dark matter off, then on. Watch the speed chart and the Sun's lap time."
+    },
+    "measure": {
+     "en": "Read the Sun's speed in the galaxy view: about 230 km/s with dark matter, about 164 km/s with visible matter only."
+    },
+    "calculate": {
+     "eq": "enclosed-mass",
+     "prompt": {
+      "en": "Weigh the galaxy inside the Sun's orbit: v = 230 km/s (2.30 × 10⁵ m/s), r = 26,000 light-years (2.46 × 10²⁰ m). Answer in Suns."
+     },
+     "answer": 98000000000.0,
+     "tol": 0.02
+    },
+    "explain": {
+     "en": "Speed tells you the pull, and the pull tells you the mass inside the orbit. The stars and gas we see do not add up to that mass, and flat speeds farther out need even more unseen mass."
+    },
+    "apply": {
+     "en": "The same method weighs Andromeda, clusters of galaxies, and the black hole at our galaxy's center: stars orbiting it imply about 4 million Suns packed into a tiny region."
+    },
+    "recall": "assessment"
+   },
+   "assessment": [
+    {
+     "q": {
+      "en": "Why do astronomers think galaxies contain dark matter?"
+     },
+     "options": {
+      "en": [
+       "Dark clouds block starlight",
+       "Outer stars orbit too fast for the visible mass to hold them",
+       "Galaxies are getting dimmer"
+      ]
+     },
+     "answer": 1,
+     "why": {
+      "en": "Dark dust clouds are ordinary matter. The evidence is the speed of outer stars and gas."
+     }
+    },
+    {
+     "q": {
+      "en": "If orbital speed stays the same while the radius doubles, the mass inside the orbit…"
+     },
+     "options": {
+      "en": [
+       "halves",
+       "stays the same",
+       "doubles"
+      ]
+     },
+     "answer": 2,
+     "why": {
+      "en": "M = v² r / G: same speed, twice the radius, twice the mass."
+     }
+    }
+   ],
+   "core": false
+  },
+  {
+   "id": "local-group",
+   "disciplines": [
+    "astronomy"
+   ],
+   "title": {
+    "en": "The Local Group of galaxies",
+    "es": "El Grupo Local de galaxias"
+   },
+   "aliases": {
+    "en": [
+     "Local Group",
+     "Andromeda",
+     "Andromeda galaxy",
+     "Magellanic Clouds",
+     "Large Magellanic Cloud",
+     "Small Magellanic Cloud",
+     "Triangulum galaxy",
+     "M31",
+     "M33",
+     "Sagittarius dwarf"
+    ],
+    "es": [
+     "Grupo Local",
+     "Andrómeda",
+     "Nubes de Magallanes"
+    ]
+   },
+   "hover": {
+    "en": "Our galaxy's neighbourhood: the Milky Way, Andromeda, Triangulum and dozens of smaller galaxies bound together by gravity.",
+    "es": "El vecindario de nuestra galaxia: la Vía Láctea, Andrómeda, Triángulo y decenas de galaxias menores."
+   },
+   "levels": {
+    "beginner": {
+     "en": "From the Southern Hemisphere you can see two other galaxies with your eyes alone: the Large and Small Magellanic Clouds. From a dark site in the north you can see Andromeda as a faint smudge. The light you see from Andromeda left it about 2.5 million years ago."
+    },
+    "intermediate": {
+     "en": "Distances: Large Magellanic Cloud about 162,000 light-years (measured to 1% with eclipsing binary stars); Small Magellanic Cloud about 200,000; the Sagittarius dwarf galaxy about 85,000, being pulled apart by our galaxy's tides; Andromeda about 2.5 million; Triangulum about 2.7 million. In this site's galaxy view the directions and distances come from catalogues; the shapes and sizes are illustrations."
+    },
+    "advanced": {
+     "en": "Andromeda is moving toward us. Simulations that include the Large Magellanic Cloud and Triangulum, and the uncertainties in all their positions, motions and masses, give only about a 50% chance that the Milky Way and Andromeda merge within the next 10 billion years (Sawala et al. 2025)."
+    }
+   },
+   "mechanism": {
+    "en": "Gravity binds neighbouring galaxies; distance means we see each as it was when its light left."
+   },
+   "edges": [
+    {
+     "to": "gravity",
+     "type": "prerequisite"
+    },
+    {
+     "to": "speed-of-light",
+     "type": "related"
+    },
+    {
+     "to": "galaxy-rotation",
+     "type": "related"
+    },
+    {
+     "to": "light",
+     "type": "related"
+    }
+   ],
+   "simulations": [
+    {
+     "href": "../#view=local",
+     "label": {
+      "en": "Fly out to the Local Group",
+      "es": "Volar al Grupo Local"
+     }
+    }
+   ],
+   "history": [
+    {
+     "kind": "history",
+     "text": {
+      "en": "In his Book of Fixed Stars (964 CE), the Persian astronomer ʿAbd al-Raḥmān al-Ṣūfī described a small cloud in the constellation Andromeda: the earliest surviving written record of another galaxy."
+     },
+     "source": "sciencemuseum-alsufi"
+    }
+   ],
+   "refs": [
+    "mcconnachie-2012",
+    "pietrzynski-2019",
+    "sawala-2025",
+    "sciencemuseum-alsufi"
+   ],
+   "core": false
+  },
+  {
+   "id": "dark-constellations",
+   "disciplines": [
+    "culture",
+    "astronomy",
+    "history"
+   ],
+   "title": {
+    "en": "Dark constellations of the Milky Way",
+    "es": "Constelaciones oscuras de la Vía Láctea"
+   },
+   "aliases": {
+    "en": [
+     "dark constellations",
+     "dark constellation",
+     "Emu in the Sky",
+     "Yacana",
+     "Mach'acuay",
+     "Coalsack"
+    ],
+    "es": [
+     "constelaciones oscuras",
+     "Emú del Cielo",
+     "Yacana"
+    ]
+   },
+   "hover": {
+    "en": "Figures made from the dark dust clouds of the Milky Way rather than from bright stars, known in many Southern Hemisphere sky traditions.",
+    "es": "Figuras formadas por las nubes oscuras de la Vía Láctea, no por estrellas brillantes."
+   },
+   "levels": {
+    "beginner": {
+     "en": "From a dark place in the Southern Hemisphere, the Milky Way shows dark patches and lanes: clouds of dust blocking the stars behind. Many peoples see animals in those dark shapes. In Aboriginal Australian traditions an emu stretches along the Milky Way, its head in the dark Coalsack beside the Southern Cross. In the Andes, Quechua-speaking communities see a llama, Yacana, with two bright stars as its eyes."
+    },
+    "intermediate": {
+     "en": "Kamilaroi and Euahlayi knowledge holders describe how the Emu in the Sky changes its position in the evening sky through the year, and connect those changes with emu behaviour on the ground, including the season for collecting eggs (Fuller et al. 2014). In the community of Misminay near Cusco, Gary Urton documented a set of dark-cloud animals including the llama Yacana, whose eyes are α and β Centauri, and the serpent Mach'acuay (Urton 1981). These are ways of knowing the sky in their own right, used for calendars and teaching, not only stories."
+    },
+    "advanced": {
+     "en": "A comparison across many Southern Hemisphere cultures finds dark constellations in the same dust lanes, from Australia and the Torres Strait to the Andes, the Gran Chaco and southern Africa (Gullberg et al. 2020). The site's sky chart computes every outline position from catalogue star coordinates, so outlines are approximate tracings of published descriptions. Some sky knowledge is restricted within communities; only published, public accounts appear here, attributed to their sources, and specialist or community review is still pending."
+    }
+   },
+   "mechanism": {
+    "en": "The dust that dims starlight also draws the shapes; cultures read them as figures tied to seasons and life on the ground."
+   },
+   "edges": [
+    {
+     "to": "interstellar-medium",
+     "type": "prerequisite"
+    },
+    {
+     "to": "light",
+     "type": "related"
+    },
+    {
+     "to": "local-group",
+     "type": "related"
+    }
+   ],
+   "simulations": [
+    {
+     "href": "../#sky=1",
+     "label": {
+      "en": "Open the sky-from-Earth chart",
+      "es": "Abrir el mapa del cielo desde la Tierra"
+     }
+    }
+   ],
+   "history": [
+    {
+     "kind": "culture",
+     "text": {
+      "en": "Emu in the Sky: described in detail by Kamilaroi and Euahlayi knowledge holders, and known to many other Aboriginal nations."
+     },
+     "source": "fuller-2014"
+    },
+    {
+     "kind": "culture",
+     "text": {
+      "en": "Yacana and Mach'acuay: dark-cloud animals documented in the Quechua community of Misminay, Peru."
+     },
+     "source": "urton-1981"
+    }
+   ],
+   "refs": [
+    "fuller-2014",
+    "norris-2016",
+    "urton-1981",
+    "gullberg-2020"
+   ],
+   "core": false
   }
  ],
  "equations": [
@@ -3679,6 +4238,114 @@
     "en": [
      "The fluid above an area A has mass ρ A h and weight ρ A h g.",
      "Pressure is force per area: P = ρ g h."
+    ]
+   }
+  },
+  {
+   "id": "enclosed-mass",
+   "title": {
+    "en": "Weighing a galaxy from an orbit",
+    "es": "Pesar una galaxia a partir de una órbita"
+   },
+   "latex": "M_{\\text{inside}} = \\frac{v^2 r}{G\\,M_\\odot}",
+   "symbols": {
+    "v": {
+     "tex": "v",
+     "name": {
+      "en": "orbital speed"
+     },
+     "unit": "m/s",
+     "dims": {
+      "L": 1,
+      "T": -1
+     },
+     "value": 230000.0,
+     "min": 10000.0,
+     "max": 500000.0,
+     "scale": "log",
+     "concept": "velocity"
+    },
+    "r": {
+     "tex": "r",
+     "name": {
+      "en": "orbit radius"
+     },
+     "unit": "m",
+     "dims": {
+      "L": 1
+     },
+     "value": 2.4598e+20,
+     "min": 1e+19,
+     "max": 3e+21,
+     "scale": "log"
+    },
+    "G": {
+     "tex": "G",
+     "name": {
+      "en": "gravitational constant"
+     },
+     "unit": "N·m²/kg²",
+     "dims": {
+      "L": 3,
+      "M": -1,
+      "T": -2
+     },
+     "value": 6.674e-11,
+     "const": true
+    },
+    "Msun": {
+     "tex": "M_\\odot",
+     "name": {
+      "en": "mass of the Sun"
+     },
+     "unit": "kg",
+     "dims": {
+      "M": 1
+     },
+     "value": 1.989e+30,
+     "const": true,
+     "concept": "mass"
+    }
+   },
+   "output": {
+    "sym": "M",
+    "tex": "M_{\\text{inside}}",
+    "name": {
+     "en": "mass inside the orbit, in Suns"
+    },
+    "unit": "Suns",
+    "dims": {},
+    "concept": "mass"
+   },
+   "dimForm": {
+    "v": 2,
+    "r": 1,
+    "G": -1,
+    "Msun": -1
+   },
+   "assumptions": {
+    "en": [
+     "Circular orbit",
+     "Mass arranged roughly spherically (for a flat disk the answer changes by a factor of order one)",
+     "Newtonian gravity"
+    ]
+   },
+   "example": {
+    "label": {
+     "en": "The Sun: 230 km/s at 26,000 light-years"
+    },
+    "inputs": {
+     "v": 230000.0,
+     "r": 2.4598e+20
+    },
+    "expect": 98000000000.0,
+    "tol": 0.01
+   },
+   "derivation": {
+    "en": [
+     "For a circular orbit, gravity from the mass inside supplies the centripetal force: G M m / r² = m v² / r.",
+     "Solve for the mass: M = v² r / G.",
+     "Divide by the Sun's mass to express it in Suns."
     ]
    }
   }

@@ -117,6 +117,20 @@ async def run(p, engine):
     await axe(tp, engine, 'mobile concept page')
     await tctx.close()
 
+    # Phase 1 hub: galaxy weighing investigation and cultural-knowledge labelling
+    ctx = await b.new_context(viewport={'width': 1400, 'height': 900}); pg = await ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
+    await pg.goto(U + '#/c/galaxy-rotation?depth=4'); await pg.wait_for_timeout(1800)
+    inv = pg.locator('#main [data-inv]')
+    await inv.locator('[data-ans]').fill('5e10'); await inv.locator('[data-chk]').click()
+    wrong = await inv.locator('#calc-galaxy-rotation-fb').inner_text()
+    await inv.locator('[data-ans]').fill('9.8e10'); await inv.locator('[data-chk]').click()
+    right = await inv.locator('#calc-galaxy-rotation-fb').inner_text()
+    check(engine, 'weigh the galaxy: 9.8e10 Suns accepted, 5e10 rejected', right.startswith('Correct') and not wrong.startswith('Correct'), f'{wrong[:30]} | {right[:30]}')
+    await pg.goto(U + '#/c/dark-constellations?depth=3'); await pg.wait_for_timeout(1200)
+    check(engine, 'dark constellations: entries labelled as cultural knowledge', await pg.locator('#main .kev.culture').count() >= 2)
+    await axe(pg, engine, 'dark constellations page')
+    await ctx.close()
+
     # Reduced motion: simulations start paused
     rctx = await b.new_context(reduced_motion='reduce'); rp = await rctx.new_page(); await rp.goto(U + '#/c/orbit?depth=4'); await rp.wait_for_timeout(1200)
     check(engine, 'reduced motion: simulation starts paused', (await rp.locator('[data-play]').inner_text()) == 'Play')
@@ -142,6 +156,25 @@ async def run_apps(p, engine):
     await pg.locator('[data-shell=concepts]').click(); await pg.locator('#kq').fill('orbit'); await pg.wait_for_timeout(200)
     check(engine, 'galaxy: concept search in the shell', await pg.locator('#kres .kterm[data-c=orbit]').count() == 1)
     await pg.keyboard.press('Escape'); await axe(pg, engine, 'Milky Way app')
+    # Phase 1: dust, molecular clouds, Local Group, sky from Earth
+    st = await pg.evaluate("""() => { const g = window.__gx; return { dust: !!g.G.dust && g.G.dust.visible, gmc: !!g.G.gmc && g.G.gmc.visible, n: g.LG.list.length,
+        d: Object.fromEntries(g.LG.list.map(x => [x.id, Math.hypot(x.pos.x - g.SUN0.x, x.pos.y, x.pos.z - g.SUN0.z)])) }; }""")
+    check(engine, 'galaxy: dust lanes and molecular clouds drawn', st['dust'] and st['gmc'])
+    check(engine, 'galaxy: five Local Group galaxies at catalogue distance from the Sun', st['n'] == 5 and abs(st['d']['m31'] - 2500) < 1e-3 and abs(st['d']['lmc'] - 161.7) < 1e-3, json.dumps(st['d']))
+    await pg.goto(B + '#view=local'); await pg.wait_for_timeout(3500)
+    dist = await pg.evaluate('window.__gx.camera.position.length()')
+    check(engine, 'galaxy: Local Group view flies out to the neighbours', dist > 1500, f'{dist:.0f}')
+    await pg.goto(B + '#sky=1'); await pg.wait_for_function('window.__shell', timeout=30000); await pg.wait_for_timeout(1500)
+    check(engine, 'galaxy: sky chart opens from a deep link', await pg.evaluate("document.getElementById('sky').open"))
+    lst = await pg.locator('#skyList').text_content()
+    check(engine, 'sky: text list names figures, cultures and sources', all(k in lst for k in ['Emu in the Sky', 'Kamilaroi', 'Yacana', 'Quechua', 'Fuller', 'Urton']), lst[:120])
+    px = await pg.evaluate("""() => { const c = document.getElementById('skyCv'), g = c.getContext('2d'); const sum = () => { const d = g.getImageData(0,0,c.width,c.height).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += d[i] + d[i+1]; return s; };
+        const a = sum(); document.querySelectorAll('#sky [data-dc]').forEach(i => { i.checked = false; i.dispatchEvent(new Event('change')); }); const b = sum();
+        document.querySelectorAll('#sky [data-dc]').forEach(i => { i.checked = true; i.dispatchEvent(new Event('change')); }); return [a, b]; }""")
+    check(engine, 'sky: figure outlines can be switched off and on', px[0] > px[1], str(px))
+    await axe(pg, engine, 'sky chart dialog')
+    await pg.keyboard.press('Escape'); await pg.wait_for_timeout(300)
+    check(engine, 'sky: Escape closes the chart and clears the link', not await pg.evaluate("document.getElementById('sky').open") and 'sky=1' not in pg.url)
     # Black hole
     await pg.goto(B + 'black-hole/#mode=hover&r=3'); await pg.wait_for_function('window.__shell', timeout=30000); await pg.wait_for_timeout(1500)
     st = await pg.evaluate('({h: window.__bh.hover, x: window.__bh.x})')

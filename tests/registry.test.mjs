@@ -23,7 +23,7 @@ test('every concept has a title and hover definition in every language', () => {
 });
 
 test('core concepts are complete (levels, investigation, assessment, references)', () => {
-  for (const c of R.concepts.filter(c => c.core)) {
+  for (const c of R.concepts.filter(c => c.core || c.investigation)) {
     for (const lv of ['beginner', 'intermediate', 'advanced']) assert.ok(c.levels?.[lv]?.en, `${c.id} level ${lv}`);
     const inv = c.investigation; assert.ok(inv, `${c.id} investigation`);
     for (const step of ['observe', 'predict', 'manipulate', 'measure', 'calculate', 'explain', 'apply', 'recall']) assert.ok(inv[step], `${c.id} step ${step}`);
@@ -77,7 +77,7 @@ test('equations: compute exists, worked example reproduces, dimensions are consi
 });
 
 test('investigation calculations agree with the equation engine', () => {
-  for (const c of R.concepts.filter(c => c.core)) {
+  for (const c of R.concepts.filter(c => c.investigation)) {
     const k = c.investigation.calculate, e = eqs.get(k.eq); assert.ok(e, `${c.id} calc eq`);
     const val = evaluate(e, e.example.inputs) * (c.id === 'light' ? 1e9 : 1); // light's calculation asks for nanometres
     assert.ok(Math.abs(val - k.answer) <= Math.abs(k.answer) * k.tol, `${c.id}: calc answer ${k.answer} vs engine ${val}`);
@@ -96,4 +96,15 @@ test('orbit demonstrations never start on a path that hits the planet', () => {
   }
   // Investigation speeds named for the ellipse demos (0.8 and 0.85) from 15,000 km stay clear too
   for (const v of [0.8, 0.85]) assert.ok(15000 * v * v / (2 - v * v) > 6371, `v=${v} from 15,000 km`);
+});
+
+test('history and culture entries carry a known evidence class', () => {
+  for (const c of R.concepts) for (const h of c.history || []) assert.ok(R.evidenceClasses[h.kind], `${c.id} history kind ${h.kind}`);
+});
+
+test('the galaxy-weighing investigation matches the shared physics module', async () => {
+  const P = await import('../shared/physics.js');
+  const inv = R.concepts.find(c => c.id === 'galaxy-rotation').investigation.calculate;
+  const m = P.enclosedMassSuns(230, 26);
+  assert.ok(Math.abs(m - inv.answer) / inv.answer < 0.01, `physics.js ${m} vs registry ${inv.answer}`);
 });

@@ -66,3 +66,24 @@ test('galactic → scene placement is consistent with the galaxy page', () => {
   close(ahead.z - sun.z, dir * Math.cos(th), 1e-9, 'l=90 is the direction the Sun moves (z)');
   close(P.galacticToScene(0, 90, 1, sun).y, -1, 1e-9, 'north galactic pole is scene −y');
 });
+
+test('catalogue positions convert to the known galactic coordinates (cross-check of hand-entered values)', async () => {
+  const { STARS, GALAXIES, COALSACK } = await import('../shared/sky.js');
+  const want = { acrux: [300.13, -0.36], 'alpha-cen': [315.73, -0.68], 'beta-cen': [311.77, 1.25], antares: [351.95, 15.06], adhara: [239.83, -11.33], shaula: [351.74, -2.21],
+    lmc: [280.47, -32.89], smc: [302.80, -44.30], m31: [121.17, -21.57], m33: [133.61, -31.33], 'sgr-dsph': [5.57, -14.17] };
+  for (const o of [...STARS, ...GALAXIES]) if (want[o.id]) {
+    let dl = Math.abs(o.l - want[o.id][0]); dl = Math.min(dl, 360 - dl);
+    assert.ok(dl < 0.4 && Math.abs(o.b - want[o.id][1]) < 0.4, `${o.id}: got l=${o.l.toFixed(2)} b=${o.b.toFixed(2)}`);
+  }
+  assert.ok(Math.abs(COALSACK.l - 301) < 2 && Math.abs(COALSACK.b + 1) < 2, `Coalsack near l=301, b=-1: ${COALSACK.l.toFixed(1)}, ${COALSACK.b.toFixed(1)}`);
+});
+
+test('Local Group galaxies are placed at their catalogue distance and direction from the Sun', async () => {
+  const { GALAXIES } = await import('../shared/sky.js');
+  const sun = { x: 26 * Math.cos(0.785), z: 26 * Math.sin(0.785) };
+  for (const g of GALAXIES) {
+    const p = P.galacticToScene(g.l, g.b, g.dKly, sun);
+    close(Math.hypot(p.x - sun.x, p.y, p.z - sun.z), g.dKly, 1e-6, `${g.id} distance from Sun`);
+    close(-p.y / g.dKly, Math.sin(g.b * Math.PI / 180), 1e-9, `${g.id} latitude (scene +y = south)`);
+  }
+});
