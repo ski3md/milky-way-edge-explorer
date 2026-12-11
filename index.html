@@ -41,6 +41,7 @@ button,input{font:inherit;color:inherit}
 #panel header{padding:16px 18px 10px}
 #panel header h1{font-size:21px}
 #panel header p{margin:6px 0 0;color:var(--mute);font-size:13px}
+nav.site{display:flex;gap:12px;font-size:12px;margin-bottom:8px;flex-wrap:wrap}nav.site a{color:var(--mute);text-decoration:none}nav.site a[aria-current]{color:var(--ink)}nav.site a:hover{color:var(--edge)}
 .tabs{display:flex;gap:4px;padding:0 12px;border-bottom:1px solid var(--line)}
 .tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;padding:10px 4px;color:var(--mute);cursor:pointer;min-height:44px}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--edge)}
@@ -73,6 +74,7 @@ input[type=range]{width:100%;accent-color:var(--edge);height:28px}
 </style>
 <aside id="panel" class="card" aria-label="Controls">
   <header>
+    <nav class="site"><a href="./" aria-current="page">Milky Way</a><a href="dark-matter/">Dark matter</a><a href="black-hole/">Black holes</a></nav>
     <h1>Milky Way Edge Explorer</h1>
     <p>Where does our galaxy end? It depends on what you count. Watch it spin, then switch off dark matter.</p>
   </header>
@@ -381,7 +383,7 @@ controls.addEventListener('start', () => { if (tween && tween.t < 1) return; if 
 
 // ---------- Labels ----------
 const labels = [
-  { t: 'Galactic center', cls: '', p: () => new THREE.Vector3(0, 2.5, 0), on: () => true },
+  { t: 'Galactic center · Sgr A*', cls: '', p: () => new THREE.Vector3(0, 2.5, 0), on: () => true },
   { t: 'Sun · 26,000 ly', cls: 'sun', p: () => sunPos.clone().add(new THREE.Vector3(0, 1, 0)), on: () => S.layers.sun },
   { t: 'Edge of star birth', cls: 'edge', p: () => new THREE.Vector3(S.edge * Math.cos(-2.2), 0.5, S.edge * Math.sin(-2.2)), on: () => S.layers.ring },
   { t: 'Migrated old stars', cls: 'old', p: () => new THREE.Vector3(56 * Math.cos(2.5), -1, 56 * Math.sin(2.5)), on: () => S.layers.old },
@@ -443,7 +445,7 @@ const ro = new ResizeObserver(drawChart); ro.observe(cv);
 
 // ---------- Guided tour ----------
 const TOUR = [
-  { t: 'Welcome to the Milky Way', p: 'Our galaxy is a spinning disk about 100,000 light-years across, holding hundreds of billions of stars. Each unit here is 1,000 light-years. Everything you see is moving.', v: 'top', set: { young: true, old: true, ring: false, halo: false, gc: false, dmc: false }, c: 'speed' },
+  { t: 'Welcome to the Milky Way', p: 'Our galaxy is a spinning disk about 100,000 light-years across, holding hundreds of billions of stars. Each unit here is 1,000 light-years. Everything you see is moving. At the very center sits Sagittarius A*, a black hole of about 4 million Suns. <a href="black-hole/" style="color:var(--edge)">Fly to it in the Black Hole Lab →</a>', v: 'top', set: { young: true, old: true, ring: false, halo: false, gc: false, dmc: false }, c: 'speed' },
   { t: 'Where we live', p: 'The Sun sits about 26,000 light-years from the center. In this model it takes roughly 220 million years to go around once. Since the dinosaurs first appeared, the Sun has made only about one lap.', v: 'sun', set: { sun: true, orbit: true }, c: 'speed' },
   { t: 'The edge of star birth', p: 'New blue stars form only out to about 35,000–40,000 light-years. A 2026 study found this by mapping stellar ages: ages drop outward, then rise again. The turning point marks the edge.', v: 'top', set: { ring: true, young: true }, c: 'age' },
   { t: 'Stars that wandered out', p: 'Turn off the young stars and look past the teal ring. Old amber stars are still there. They were born further in and were nudged outward over billions of years by the spiral arms and the bar.', v: 'top', set: { young: false, old: true, ring: true }, c: 'age' },
