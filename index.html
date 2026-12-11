@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Milky Way Edge Explorer</title>
+<meta name="description" content="An interactive, real-time 3D model of the Milky Way galaxy for learning and exploration. Stars orbit at realistic speeds, a switch removes dark matter so you can watch the outer galaxy slow down, and live charts show orbital speed and star ages versus distance. Includes a guided tour, camera views, and a short quiz, like a planetarium show you can drive.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a planetarium show you can drive; calm, precise, a little awe.
+   IDEA: an observatory console looking at a live galaxy.
+   PICTURE: the galaxy itself, full-bleed, stars moving at their real relative speeds.
+   COLOUR and TYPE: deep space black; young-star blue, old-star amber, dark-matter violet, edge teal; Sora + Inter.
+   LAYOUT: galaxy fills the screen; control console left, live readouts top-right, chart bottom-right, views bottom. */
+:root{color-scheme:dark;--bg:#03050d;--panel:rgba(9,13,30,.84);--line:rgba(160,180,255,.15);--ink:#e9edff;--mute:#9ba7c9;--young:#8fd3ff;--old:#ffb86b;--dm:#b794ff;--edge:#4ff0d2;--sun:#ffe066}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;line-height:1.1}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--edge);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0}#stage canvas{display:block;width:100%;height:100%}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:2}
+.lab{position:absolute;transform:translate(-50%,-120%);font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(3,6,18,.72);border:1px solid var(--line);white-space:nowrap;backdrop-filter:blur(4px)}
+.lab.sun{color:var(--sun);border-color:rgba(255,224,102,.5)}.lab.edge{color:var(--edge);border-color:rgba(79,240,210,.45)}.lab.dm{color:var(--dm)}.lab.old{color:var(--old)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#loader{position:fixed;inset:0;display:grid;place-items:center;z-index:20;background:var(--bg);text-align:center;padding:24px}
+#loader p{color:var(--mute);max-width:36ch}
+</style>
+<div id="stage"></div>
+<div id="labels"></div>
+<div id="loader"><div><h2>Milky Way Edge Explorer</h2><p id="loadmsg">Loading the 3D galaxy…</p></div></div>
+
+<style>
+#panel{position:fixed;left:14px;top:14px;bottom:14px;width:350px;z-index:5;display:flex;flex-direction:column;overflow:hidden}
+#panel header{padding:16px 18px 10px}
+#panel header h1{font-size:21px}
+#panel header p{margin:6px 0 0;color:var(--mute);font-size:13px}
+.tabs{display:flex;gap:4px;padding:0 12px;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;padding:10px 4px;color:var(--mute);cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--edge)}
+.pane{overflow-y:auto;padding:14px 16px 18px;flex:1}
+.pane[hidden]{display:none}
+.blk{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:rgba(255,255,255,.02)}
+.blk h3{font-size:14px;margin-bottom:6px}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:10px;padding:8px;cursor:pointer;min-height:44px;font-size:13px}
+.seg button[aria-pressed=true]{background:rgba(183,148,255,.18);border-color:var(--dm)}
+.seg button.vis[aria-pressed=true]{background:rgba(255,184,107,.16);border-color:var(--old)}
+.row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--mute);margin:8px 0 2px}
+.row b{color:var(--ink);font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--edge);height:28px}
+.sw{display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer;font-size:14px}
+.sw input{appearance:none;width:38px;height:22px;border-radius:11px;background:#2a3150;position:relative;flex:none;cursor:pointer;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#cfd6f5;transition:transform .2s}
+.sw input:checked{background:var(--c,var(--edge))}.sw input:checked::after{transform:translateX(16px);background:#fff}
+.sw small{display:block;color:var(--mute);font-size:12px}
+.btn{border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:40px}
+.btn.pri{background:var(--edge);color:#032;border-color:var(--edge);font-weight:600}
+.tour-step h3{font-size:18px;margin-bottom:8px}
+.tour-step p{margin:0 0 10px}
+.dots{display:flex;gap:5px;margin:10px 0}.dots i{width:8px;height:8px;border-radius:50%;background:#2a3150}.dots i.on{background:var(--edge)}
+.q{margin-bottom:14px}.q p{margin:0 0 6px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;margin:4px 0;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:9px;padding:8px 10px;cursor:pointer;min-height:40px;font-size:14px}
+.q button.ok{border-color:#4ade80;background:rgba(74,222,128,.12)}.q button.no{border-color:#f87171;background:rgba(248,113,113,.1)}
+.q .why{font-size:13px;color:var(--mute);margin-top:4px}
+</style>
+<aside id="panel" class="card" aria-label="Controls">
+  <header>
+    <h1>Milky Way Edge Explorer</h1>
+    <p>Where does our galaxy end? It depends on what you count. Watch it spin, then switch off dark matter.</p>
+  </header>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-pane="explore">Explore</button>
+    <button role="tab" aria-selected="false" data-pane="tour">Guided tour</button>
+    <button role="tab" aria-selected="false" data-pane="quiz">Quiz</button>
+  </div>
+  <div class="pane" id="explore">
+    <div class="blk">
+      <h3>What holds the galaxy together?</h3>
+      <div class="seg">
+        <button id="dmOn" aria-pressed="true">With dark matter</button>
+        <button id="dmOff" class="vis" aria-pressed="false">Visible matter only</button>
+      </div>
+      <p class="note" id="dmNote"></p>
+    </div>
+    <div class="blk">
+      <h3>Time machine</h3>
+      <div class="row"><span>Speed</span><b id="warpV"></b></div>
+      <input type="range" id="warp" min="0" max="40" step="0.5" value="8" aria-label="Simulation speed">
+      <div style="display:flex;gap:8px;margin-top:6px"><button class="btn" id="pause">Pause</button><button class="btn" id="rewind">Reset clock</button></div>
+    </div>
+    <div class="blk">
+      <h3>Edge of star birth</h3>
+      <div class="row"><span>Radius</span><b id="edgeV"></b></div>
+      <input type="range" id="edge" min="35" max="45" step="1" value="39" aria-label="Star-forming edge radius">
+      <p class="note">A 2026 study of stellar ages put the edge near 35,000–40,000 light-years. Slide it and the young blue stars regrow inside the new boundary.</p>
+    </div>
+    <div class="blk" id="layers">
+      <h3>Layers</h3>
+    </div>
+    <div class="blk">
+      <div class="row"><span>Star brightness</span><b id="brV"></b></div>
+      <input type="range" id="bright" min="0.3" max="2" step="0.05" value="1" aria-label="Star brightness">
+    </div>
+  </div>
+  <div class="pane" id="tour" hidden>
+    <div class="tour-step" id="tourBody"></div>
+    <div class="dots" id="tourDots"></div>
+    <div style="display:flex;gap:8px"><button class="btn" id="tPrev">Back</button><button class="btn pri" id="tNext">Next</button></div>
+  </div>
+  <div class="pane" id="quiz" hidden><div id="quizBody"></div><p class="note" id="score"></p></div>
+</aside>
+
+<style>
+#hud{position:fixed;right:14px;top:14px;z-index:5;padding:12px 16px;display:grid;grid-template-columns:repeat(3,auto);gap:4px 22px}
+#hud div span{display:block;font-size:11px;color:var(--mute)}
+#hud div b{font:600 20px/1.2 Sora,sans-serif;white-space:nowrap}
+#chart{position:fixed;right:14px;bottom:76px;z-index:5;width:380px;padding:10px 12px 8px}
+#chart .tabs{padding:0;border:0;margin-bottom:4px}
+#chart .tabs button{min-height:34px;font-size:13px}
+#chart .fig{position:relative;height:200px}#chart canvas{position:absolute;inset:0;width:100%;height:100%}
+#chart p{margin:4px 0 0;font-size:12px;color:var(--mute)}
+#views{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:5;display:flex;gap:6px;padding:6px;flex-wrap:wrap;justify-content:center}
+#views button{border:0;background:none;border-radius:10px;padding:8px 12px;cursor:pointer;min-height:40px;font-size:13px;color:var(--mute)}
+#views button[aria-pressed=true]{background:rgba(79,240,210,.14);color:var(--ink)}
+#menuBtn{display:none}
+@media (max-width:1100px){#views{left:380px;transform:none;right:14px;justify-content:flex-start}}
+@media (max-width:760px){
+  #panel{top:auto;left:8px;right:8px;width:auto;bottom:8px;height:52vh;transform:translateY(calc(100% + 20px));transition:transform .3s}
+  #panel.open{transform:none}
+  #menuBtn{display:block;position:fixed;left:8px;bottom:8px;z-index:6}
+  #views{left:auto;right:8px;bottom:8px;transform:none;max-width:calc(100% - 110px)}
+  #views button{padding:6px 8px}
+  #hud{right:8px;top:8px;grid-template-columns:repeat(3,auto);gap:2px 12px;padding:8px 10px}#hud div b{font-size:15px}
+  #chart{right:8px;left:8px;width:auto;top:74px;bottom:auto}#chart .fig{height:150px}
+  #chart{display:none}body.chart #chart{display:block}
+  body.menu #views,body.menu #chart{display:none}
+  #chartBtn{display:block!important}
+}
+</style>
+<div id="hud" class="card" aria-live="polite">
+  <div><span>Simulated time</span><b id="hT">0 Myr</b></div>
+  <div><span>Sun's laps around the center</span><b id="hL">0.00</b></div>
+  <div><span>Sun's orbital speed</span><b id="hV">230 km/s</b></div>
+</div>
+<div id="chart" class="card">
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-c="speed">Orbital speed vs distance</button>
+    <button role="tab" aria-selected="false" data-c="age">Star age vs distance</button>
+  </div>
+  <div class="fig"><canvas id="cv"></canvas></div>
+  <p id="cnote"></p>
+</div>
+<nav id="views" class="card" aria-label="Camera views">
+  <button data-v="top" aria-pressed="false">Top-down</button>
+  <button data-v="edge" aria-pressed="false">Edge-on</button>
+  <button data-v="sun" aria-pressed="false">Ride with the Sun</button>
+  <button data-v="halo" aria-pressed="false">Whole halo</button>
+  <button data-v="free" aria-pressed="true">Free</button>
+  <button id="chartBtn" style="display:none">Chart</button>
+</nav>
+<button id="menuBtn" class="btn pri">Controls</button>
+
+<script>
+// Show a clear message if the 3D engine cannot load (e.g. offline).
+window.__gxReady=false;
+setTimeout(()=>{if(!window.__gxReady){const m=document.getElementById('loadmsg');if(m)m.textContent='The 3D engine did not load. This page needs internet access to cdn.jsdelivr.net. Try reloading.';}},15000);
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+// ---------- Physics (teaching model; 1 scene unit = 1,000 light-years) ----------
+const KLY_PER_MYR = 0.003336;       // 1 km/s ≈ 0.003336 thousand light-years per million years
+const V0 = 230, SUN_R = 26, DIR = -1; // flat speed (km/s), Sun distance (kly); spiral arms trail
+const vFlat = r => V0 * (1 - Math.exp(-r / 2.5));
+const mVis = x => 1 - Math.exp(-x) * (1 + x);
+let kPeak = 0; for (let r = 0.5; r < 80; r += 0.1) kPeak = Math.max(kPeak, Math.sqrt(mVis(r / 4) / (r / 4)));
+const KN = V0 / kPeak;
+const vVis = r => KN * Math.sqrt(mVis(r / 4) / Math.max(r / 4, 1e-3));
+const omega = (v, r) => v * KLY_PER_MYR / Math.max(r, 0.5); // radians per Myr
+
+// ---------- State ----------
+const S = { dm: 1, dmTarget: 1, warp: 8, paused: false, edge: 39, bright: 1, tF: 0, tK: 0, sim: 0, sunAngle: 0,
+  layers: { young: true, old: true, bar: true, ring: true, orbit: true, halo: true, gc: true, dmc: false, sun: true, labels: true, glow: true } };
+const rnd = Math.random;
+const gauss = (m = 0, s = 1) => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return m + s * Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+
+// ---------- Renderer ----------
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x03050d);
+const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 3000);
+camera.position.set(0, 58, 82);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.07; controls.minDistance = 6; controls.maxDistance = 900; controls.rotateSpeed = 0.5;
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.85, 0.45, 0.0);
+composer.addPass(bloom); composer.addPass(new OutputPass());
+
+// ---------- Star shader: every star stores (radius, start angle, height, seed) ----------
+const uniforms = { uTF: { value: 0 }, uTK: { value: 0 }, uSim: { value: 0 }, uClock: { value: 0 }, uPx: { value: 1 }, uKn: { value: KN }, uB: { value: 1 } };
+const vert = `
+attribute vec4 aOrb; attribute vec3 aCol; attribute float aSize;
+uniform float uTF,uTK,uSim,uClock,uPx,uKn,uMode,uSpin,uB;
+varying vec3 vC; varying float vA;
+float vflat(float r){return ${V0.toFixed(1)}*(1.0-exp(-r/2.5));}
+float vvis(float r){float x=max(r/4.0,0.001);float M=1.0-exp(-x)*(1.0+x);return uKn*sqrt(M/x);}
+void main(){
+  float r=aOrb.x, th=aOrb.y;
+  if(uMode<0.5){ th += ${DIR.toFixed(1)}*(vflat(r)*uTF + vvis(r)*uTK)*${KLY_PER_MYR}/max(r,0.5); }
+  else { th += uSpin*uSim; }
+  vec3 p=vec3(r*cos(th), aOrb.z, r*sin(th));
+  vec4 mv=modelViewMatrix*vec4(p,1.0);
+  gl_PointSize=clamp(aSize*uPx*300.0/-mv.z, 1.0, 48.0);
+  gl_Position=projectionMatrix*mv;
+  vC=aCol; vA=(0.78+0.22*sin(uClock*(1.3+aOrb.w*3.0)+aOrb.w*60.0))*uB;
+}`;
+const frag = `
+uniform float uOp; varying vec3 vC; varying float vA;
+void main(){ float d=length(gl_PointCoord-0.5); if(d>0.5) discard;
+  float a=pow(1.0-d*2.0,1.8)*uOp*vA; gl_FragColor=vec4(vC*a,a); }`;
+function cloud(list, { mode = 0, spin = 0, op = 1 } = {}) {
+  const n = list.length, orb = new Float32Array(n * 4), col = new Float32Array(n * 3), size = new Float32Array(n), pos = new Float32Array(n * 3);
+  list.forEach((s, i) => { orb.set([s.r, s.t, s.y, rnd()], i * 4); col.set(s.c, i * 3); size[i] = s.s; });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('aOrb', new THREE.BufferAttribute(orb, 4)); g.setAttribute('aCol', new THREE.BufferAttribute(col, 3)); g.setAttribute('aSize', new THREE.BufferAttribute(size, 1));
+  g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e4);
+  const m = new THREE.ShaderMaterial({ vertexShader: vert, fragmentShader: frag, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { ...uniforms, uMode: { value: mode }, uSpin: { value: spin }, uOp: { value: op } } });
+  const p = new THREE.Points(g, m); p.frustumCulled = false; return p;
+}
+const cyl = (x, y, z) => ({ r: Math.hypot(x, z), t: Math.atan2(z, x), y });
+
+// Young stars: four logarithmic spiral arms, cut off at the star-forming edge
+function genYoung(edge) {
+  const out = [], b = Math.tan(13 * Math.PI / 180), arms = [0, Math.PI / 2, Math.PI, 1.5 * Math.PI];
+  let tries = 0;
+  while (out.length < 26000 && tries++ < 400000) {
+    const r = 3.5 + rnd() * (edge + 10);
+    if (rnd() > Math.exp(-(r - 3.5) / 22)) continue;                 // fewer stars far out
+    if (rnd() > 1 / (1 + Math.exp((r - edge) / 1.3))) continue;      // star formation shuts off at the edge
+    const th = Math.log(r / 3.5) / b + arms[(rnd() * 4) | 0] + gauss(0, 0.11 + 0.002 * r);
+    const knot = rnd() < 0.05;
+    out.push({ r: Math.max(0.6, r + gauss(0, 0.9)), t: th, y: gauss(0, 0.12 + 0.003 * r),
+      c: knot ? [1, 0.42, 0.66] : [0.45 + rnd() * 0.25, 0.75 + rnd() * 0.2, 1], s: knot ? 0.6 + rnd() * 0.4 : 0.22 + rnd() * 0.32 });
+  }
+  return out;
+}
+function genOld() {
+  const out = [];
+  for (let i = 0; i < 30000; i++) {
+    const r = Math.min(75, 1.2 - 9 * Math.log(1 - rnd() * 0.9995));
+    out.push({ r, t: rnd() * 6.2832, y: gauss(0, 0.3 + 0.014 * r), c: [0.95 + rnd() * 0.05, 0.6 + rnd() * 0.22, 0.3 + rnd() * 0.15], s: 0.14 + rnd() * 0.22 });
+  }
+  return out;
+}
+function genBar() {
+  const out = [];
+  for (let i = 0; i < 9000; i++) {
+    const bulge = rnd() < 0.45;
+    const x = bulge ? gauss(0, 3) : gauss(0, 5.5), z = bulge ? gauss(0, 3) : gauss(0, 1.7), y = bulge ? gauss(0, 2.2) : gauss(0, 1.1);
+    out.push({ ...cyl(x, y, z), c: [1, 0.82 + rnd() * 0.12, 0.45 + rnd() * 0.2], s: 0.2 + rnd() * 0.3 });
+  }
+  return out;
+}
+function powerShell(n, rmin, rmax, k, flat) { // density ∝ r^-k inside a flattened sphere
+  const out = [], a = 3 - k;
+  for (let i = 0; i < n; i++) {
+    const u = rnd(), r = Math.pow(Math.pow(rmin, a) + u * (Math.pow(rmax, a) - Math.pow(rmin, a)), 1 / a);
+    const ph = Math.acos(2 * rnd() - 1), th = rnd() * 6.2832;
+    out.push(cyl(r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph) * flat, r * Math.sin(ph) * Math.sin(th)));
+  }
+  return out;
+}
+const haloStars = powerShell(6000, 10, 170, 3.5, 0.72).map(p => ({ ...p, c: [0.75 + rnd() * 0.15, 0.8 + rnd() * 0.15, 0.95], s: 0.25 + rnd() * 0.35 }));
+const clusters = powerShell(160, 6, 130, 3.2, 0.8).map(p => ({ ...p, c: [1, 0.93, 0.75], s: 1.6 + rnd() * 1.4 }));
+const dmParts = powerShell(14000, 15, 520, 2.4, 0.85).map(p => ({ ...p, c: [0.55, 0.38, 1], s: 1.2 + rnd() * 1.8 }));
+
+const G = {};
+G.old = cloud(genOld(), { mode: 0, op: 0.55 });
+G.bar = cloud(genBar(), { mode: 1, spin: DIR * 0.04, op: 0.8 });
+G.halo = cloud(haloStars, { mode: 1, spin: DIR * 0.002, op: 0.7 });
+G.gc = cloud(clusters, { mode: 1, spin: DIR * 0.002, op: 0.95 });
+G.dmc = cloud(dmParts, { mode: 1, spin: DIR * 0.0015, op: 0.11 });
+function rebuildYoung() {
+  if (G.young) { scene.remove(G.young); G.young.geometry.dispose(); G.young.material.dispose(); }
+  G.young = cloud(genYoung(S.edge), { mode: 1, spin: DIR * 0.0256, op: 0.95 }); // arms are a pattern turning at its own speed
+  G.young.visible = S.layers.young; scene.add(G.young);
+}
+Object.values(G).forEach(o => scene.add(o)); rebuildYoung();
+const core = new THREE.Mesh(new THREE.SphereGeometry(1.1, 24, 24), new THREE.MeshBasicMaterial({ color: 0xfff1c0 })); scene.add(core);
+
+function ringLine(r, color, op, dashed) {
+  const pts = []; for (let i = 0; i <= 256; i++) { const a = i / 256 * 6.2832; pts.push(new THREE.Vector3(r * Math.cos(a), 0, r * Math.sin(a))); }
+  const g = new THREE.BufferGeometry().setFromPoints(pts);
+  const m = dashed ? new THREE.LineDashedMaterial({ color, transparent: true, opacity: op, dashSize: 1.2, gapSize: 1.2 }) : new THREE.LineBasicMaterial({ color, transparent: true, opacity: op });
+  const l = new THREE.Line(g, m); if (dashed) l.computeLineDistances(); return l;
+}
+let ring = ringLine(S.edge, 0x4ff0d2, 0.9); scene.add(ring);
+const orbitLine = ringLine(SUN_R, 0xffe066, 0.35, true); scene.add(orbitLine);
+const sun = new THREE.Mesh(new THREE.SphereGeometry(0.45, 16, 16), new THREE.MeshBasicMaterial({ color: 0xffe066 })); scene.add(sun);
+const SUN_T0 = Math.PI * 0.25;
+
+// ---------- Layers UI ----------
+const LAYERS = [
+  ['young', 'Young stars', 'Blue spiral arms, only inside the edge', '#8fd3ff'],
+  ['old', 'Older disk stars', 'Amber stars, many migrated past the edge', '#ffb86b'],
+  ['bar', 'Central bar and bulge', 'Old stars crowded near the center', '#ffd27a'],
+  ['ring', 'Star-forming edge', 'Where new stars stop forming', '#4ff0d2'],
+  ['orbit', "Sun's orbit", 'The path we travel', '#ffe066'],
+  ['sun', 'Sun marker', 'About 26,000 light-years out', '#ffe066'],
+  ['halo', 'Stellar halo', 'Sparse ancient stars around the disk', '#c7d2ff'],
+  ['gc', 'Globular clusters', 'Tight balls of very old stars', '#fff1c8'],
+  ['dmc', 'Reveal dark matter', 'Invisible in reality: shown as a violet haze', '#b794ff'],
+  ['labels', 'Labels', 'Names on the scene', '#e9edff'],
+  ['glow', 'Glow effect', 'Turn off if the page feels slow', '#e9edff']];
+document.getElementById('layers').insertAdjacentHTML('beforeend', LAYERS.map(([k, t, d, c]) =>
+  `<label class="sw" style="--c:${c}"><input type="checkbox" id="ly-${k}" ${S.layers[k] ? 'checked' : ''}><span>${t}<small>${d}</small></span></label>`).join(''));
+function applyLayers() {
+  for (const k of ['young', 'old', 'bar', 'halo', 'gc', 'dmc']) G[k].visible = S.layers[k];
+  ring.visible = S.layers.ring; orbitLine.visible = S.layers.orbit; sun.visible = S.layers.sun;
+  LAYERS.forEach(([k]) => { document.getElementById('ly-' + k).checked = S.layers[k]; });
+}
+LAYERS.forEach(([k]) => document.getElementById('ly-' + k).addEventListener('change', e => { S.layers[k] = e.target.checked; applyLayers(); }));
+
+// ---------- Controls ----------
+const $ = id => document.getElementById(id);
+function setDM(on) { S.dmTarget = on ? 1 : 0; $('dmOn').setAttribute('aria-pressed', on); $('dmOff').setAttribute('aria-pressed', !on); drawChart(); }
+$('dmOn').onclick = () => setDM(true); $('dmOff').onclick = () => setDM(false);
+$('warp').oninput = e => { S.warp = +e.target.value; $('warpV').textContent = S.warp + ' million yr / s'; };
+$('warp').oninput({ target: $('warp') });
+$('pause').onclick = () => { S.paused = !S.paused; $('pause').textContent = S.paused ? 'Play' : 'Pause'; };
+$('rewind').onclick = () => { S.tF = S.tK = S.sim = S.sunAngle = 0; };
+$('edge').oninput = e => { S.edge = +e.target.value; $('edgeV').textContent = (S.edge * 1000).toLocaleString() + ' ly'; };
+$('edge').onchange = () => { scene.remove(ring); ring = ringLine(S.edge, 0x4ff0d2, 0.9); scene.add(ring); rebuildYoung(); applyLayers(); drawChart(); };
+$('edge').oninput({ target: $('edge') });
+$('bright').oninput = e => { S.bright = +e.target.value; uniforms.uB.value = S.bright; $('brV').textContent = S.bright.toFixed(2) + '×'; };
+$('bright').oninput({ target: $('bright') });
+document.querySelectorAll('#panel .tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#panel .tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+  document.querySelectorAll('.pane').forEach(p => p.hidden = p.id !== b.dataset.pane);
+  if (b.dataset.pane === 'tour') showStep(tourI);
+});
+$('chartBtn').onclick = () => { document.body.classList.toggle('chart'); drawChart(); };
+$('menuBtn').onclick = () => { $('panel').classList.toggle('open'); document.body.classList.toggle('menu', $('panel').classList.contains('open')); $('menuBtn').textContent = $('panel').classList.contains('open') ? 'Close' : 'Controls'; };
+
+// ---------- Camera views ----------
+let tween = null, follow = false;
+const sunPos = new THREE.Vector3();
+function goView(v) {
+  document.querySelectorAll('#views button[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  follow = v === 'sun';
+  const presets = { top: [0, 150, 0.01], edge: [0, 7, 150], halo: [0, 260, 460] };
+  if (v === 'free') { tween = null; return; }
+  let to = presets[v] ? new THREE.Vector3(...presets[v]) : sunCam();
+  tween = { from: camera.position.clone(), to, fromT: controls.target.clone(), toT: new THREE.Vector3(), t: 0 };
+}
+function sunCam() { const d = sunPos.clone().normalize(); return sunPos.clone().add(d.multiplyScalar(9)).add(new THREE.Vector3(0, 3.2, 0)); }
+document.querySelectorAll('#views button[data-v]').forEach(b => b.onclick = () => goView(b.dataset.v));
+controls.addEventListener('start', () => { if (tween && tween.t < 1) return; if (follow) { follow = false; document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === 'free')); } });
+
+// ---------- Labels ----------
+const labels = [
+  { t: 'Galactic center', cls: '', p: () => new THREE.Vector3(0, 2.5, 0), on: () => true },
+  { t: 'Sun · 26,000 ly', cls: 'sun', p: () => sunPos.clone().add(new THREE.Vector3(0, 1, 0)), on: () => S.layers.sun },
+  { t: 'Edge of star birth', cls: 'edge', p: () => new THREE.Vector3(S.edge * Math.cos(-2.2), 0.5, S.edge * Math.sin(-2.2)), on: () => S.layers.ring },
+  { t: 'Migrated old stars', cls: 'old', p: () => new THREE.Vector3(56 * Math.cos(2.5), -1, 56 * Math.sin(2.5)), on: () => S.layers.old },
+  { t: 'Stellar halo', cls: '', p: () => new THREE.Vector3(-60, 70, 40), on: () => S.layers.halo },
+  { t: 'Dark matter halo', cls: 'dm', p: () => new THREE.Vector3(0, 230, 0), on: () => S.layers.dmc }];
+labels.forEach(l => { l.el = document.createElement('div'); l.el.className = 'lab ' + l.cls; l.el.textContent = l.t; $('labels').appendChild(l.el); });
+const tmp = new THREE.Vector3();
+function placeLabels() {
+  const w = innerWidth, h = innerHeight;
+  for (const l of labels) {
+    if (!S.layers.labels || !l.on()) { l.el.style.display = 'none'; continue; }
+    tmp.copy(l.p()).project(camera);
+    if (tmp.z > 1 || Math.abs(tmp.x) > 1.1 || Math.abs(tmp.y) > 1.1) { l.el.style.display = 'none'; continue; }
+    l.el.style.display = 'block'; l.el.style.left = ((tmp.x + 1) / 2 * w) + 'px'; l.el.style.top = ((1 - tmp.y) / 2 * h) + 'px';
+  }
+}
+
+// ---------- Chart ----------
+let chartMode = 'speed';
+const cv = $('cv'), cx = cv.getContext('2d');
+const ageSamples = Array.from({ length: 220 }, () => { const r = 2 + rnd() * 66; return { r, j: gauss(0, 0.9) }; });
+const ageAt = (r, e) => r < e ? 10 - 7 * Math.pow(r / e, 0.8) : 3 + 4 * (1 - Math.exp(-(r - e) / 12));
+function drawChart() {
+  const dpr = Math.min(devicePixelRatio, 2), W = cv.clientWidth, H = cv.clientHeight;
+  if (!W) return;
+  cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
+  const L = 38, R = 8, T = 10, B = 24, xm = 70;
+  const X = r => L + r / xm * (W - L - R);
+  const ymax = chartMode === 'speed' ? 300 : 12, Y = v => T + (1 - v / ymax) * (H - T - B);
+  cx.font = '11px Inter'; cx.fillStyle = '#9ba7c9'; cx.strokeStyle = 'rgba(160,180,255,.12)'; cx.lineWidth = 1;
+  const yt = chartMode === 'speed' ? [0, 100, 200, 300] : [0, 4, 8, 12];
+  yt.forEach(v => { cx.beginPath(); cx.moveTo(L, Y(v)); cx.lineTo(W - R, Y(v)); cx.stroke(); cx.fillText(v, 4, Y(v) + 4); });
+  [0, 20, 40, 60].forEach(r => cx.fillText(r + 'k ly', X(r) - 10, H - 6));
+  cx.fillText(chartMode === 'speed' ? 'km/s' : 'billion yr', W > 300 ? L + 4 : 4, T + 10);
+  // edge marker
+  cx.strokeStyle = 'rgba(79,240,210,.7)'; cx.setLineDash([4, 4]); cx.beginPath(); cx.moveTo(X(S.edge), T); cx.lineTo(X(S.edge), H - B); cx.stroke(); cx.setLineDash([]);
+  const curve = (f, col, w) => { cx.strokeStyle = col; cx.lineWidth = w; cx.beginPath(); for (let r = 0.5; r <= xm; r += 0.5) { const p = [X(r), Y(f(r))]; r === 0.5 ? cx.moveTo(...p) : cx.lineTo(...p); } cx.stroke(); };
+  if (chartMode === 'speed') {
+    curve(vFlat, 'rgba(183,148,255,' + (0.35 + 0.65 * S.dm) + ')', 2);
+    curve(vVis, 'rgba(255,184,107,' + (0.35 + 0.65 * (1 - S.dm)) + ')', 2);
+    const vNow = r => S.dm * vFlat(r) + (1 - S.dm) * vVis(r);
+    curve(vNow, '#ffffff', 3);
+    const sv = vNow(SUN_R); cx.fillStyle = '#ffe066'; cx.beginPath(); cx.arc(X(SUN_R), Y(sv), 5, 0, 7); cx.fill();
+    cx.fillStyle = '#b794ff'; cx.fillText('with dark matter', X(46), Y(vFlat(46)) - 8);
+    cx.fillStyle = '#ffb86b'; cx.fillText('visible matter only', X(44), Y(vVis(48)) + 16);
+    $('cnote').textContent = 'Measured speeds stay flat far out (violet). Visible matter alone predicts a fall-off (amber). The gap is the evidence for dark matter. Teaching model, not a fit to data.';
+  } else {
+    ageSamples.forEach(s => { const a = Math.max(0.3, ageAt(s.r, S.edge) + s.j); const k = a / 11; cx.fillStyle = `rgba(${150 + 105 * k | 0},${200 - 40 * k | 0},${255 - 150 * k | 0},.7)`; cx.beginPath(); cx.arc(X(s.r), Y(a), 2, 0, 7); cx.fill(); });
+    curve(r => ageAt(r, S.edge), '#ffffff', 2.5);
+    cx.fillStyle = '#4ff0d2'; cx.fillText('youngest here = edge', Math.min(X(S.edge) + 6, W - 120), T + 12);
+    cx.fillStyle = '#ffe066'; cx.beginPath(); cx.arc(X(SUN_R), Y(ageAt(SUN_R, S.edge)), 5, 0, 7); cx.fill();
+    $('cnote').textContent = 'Average star age falls outward, then rises again past the edge: a U shape. Older stars out there were born inside and migrated. Shape is illustrative, after Fiteni et al. 2026.';
+  }
+}
+document.querySelectorAll('#chart .tabs button').forEach(b => b.onclick = () => {
+  chartMode = b.dataset.c; document.querySelectorAll('#chart .tabs button').forEach(x => x.setAttribute('aria-selected', x === b)); drawChart();
+});
+const ro = new ResizeObserver(drawChart); ro.observe(cv);
+
+// ---------- Guided tour ----------
+const TOUR = [
+  { t: 'Welcome to the Milky Way', p: 'Our galaxy is a spinning disk about 100,000 light-years across, holding hundreds of billions of stars. Each unit here is 1,000 light-years. Everything you see is moving.', v: 'top', set: { young: true, old: true, ring: false, halo: false, gc: false, dmc: false }, c: 'speed' },
+  { t: 'Where we live', p: 'The Sun sits about 26,000 light-years from the center. In this model it takes roughly 220 million years to go around once. Since the dinosaurs first appeared, the Sun has made only about one lap.', v: 'sun', set: { sun: true, orbit: true }, c: 'speed' },
+  { t: 'The edge of star birth', p: 'New blue stars form only out to about 35,000–40,000 light-years. A 2026 study found this by mapping stellar ages: ages drop outward, then rise again. The turning point marks the edge.', v: 'top', set: { ring: true, young: true }, c: 'age' },
+  { t: 'Stars that wandered out', p: 'Turn off the young stars and look past the teal ring. Old amber stars are still there. They were born further in and were nudged outward over billions of years by the spiral arms and the bar.', v: 'top', set: { young: false, old: true, ring: true }, c: 'age' },
+  { t: 'The halo', p: 'Above and below the thin disk floats a sparse round halo of ancient stars and globular clusters. Seen edge-on, the disk is surprisingly thin, like a vinyl record.', v: 'edge', set: { young: true, halo: true, gc: true }, c: 'age' },
+  { t: 'The invisible majority', p: 'Most of the Milky Way\'s mass is dark matter: a huge invisible halo, shown here as violet haze. We cannot see it, but we feel its gravity in how fast stars orbit.', v: 'halo', set: { dmc: true, halo: true, gc: true }, c: 'speed', dm: true },
+  { t: 'Switch it off', p: 'Now the model uses only the visible matter. Watch the speed chart: outer stars should crawl, and the Sun slows. Real stars do not do this. That mismatch is one of the strongest clues that dark matter exists.', v: 'top', set: { dmc: false, young: false, old: true }, c: 'speed', dm: false, warp: 25 },
+  { t: 'Your turn', p: 'Flip dark matter on and off, slide the edge, ride with the Sun. Then try the quiz tab.', v: 'free', set: { young: true, old: true, ring: true, halo: true, gc: true }, c: 'speed', dm: true }];
+let tourI = 0;
+function showStep(i) {
+  tourI = Math.max(0, Math.min(TOUR.length - 1, i)); const s = TOUR[tourI];
+  $('tourBody').innerHTML = `<h3>${s.t}</h3><p>${s.p}</p>`;
+  $('tourDots').innerHTML = TOUR.map((_, k) => `<i class="${k === tourI ? 'on' : ''}"></i>`).join('');
+  Object.assign(S.layers, s.set); applyLayers();
+  if (s.dm !== undefined) setDM(s.dm);
+  if (s.warp) { $('warp').value = s.warp; $('warp').oninput({ target: $('warp') }); }
+  document.querySelector(`#chart .tabs button[data-c=${s.c}]`).click();
+  goView(s.v);
+  $('tPrev').disabled = tourI === 0; $('tNext').textContent = tourI === TOUR.length - 1 ? 'Start over' : 'Next';
+}
+$('tNext').onclick = () => showStep(tourI === TOUR.length - 1 ? 0 : tourI + 1);
+$('tPrev').onclick = () => showStep(tourI - 1);
+
+// ---------- Quiz ----------
+const QUIZ = [
+  { q: 'The "edge" found in 2026 is the edge of…', a: ['The whole galaxy', 'Where new stars stop forming', 'The dark matter halo'], k: 1, w: 'Old stars, the halo and dark matter all reach much further.' },
+  { q: 'Why are there old stars beyond the edge?', a: ['They formed there recently', 'They migrated outward from inside', 'They fell in from other galaxies only'], k: 1, w: 'Gravity from spiral arms and the bar slowly pushes stars outward.' },
+  { q: 'Without dark matter, outer stars would orbit…', a: ['Faster', 'At the same speed', 'Slower'], k: 2, w: 'Less mass inside their orbit means less pull, so slower orbits.' },
+  { q: 'About how long does the Sun take to orbit the center?', a: ['1 year', 'About 220 million years', '13.8 billion years'], k: 1, w: 'It has gone around only about 20 times in the Sun\'s life.' },
+  { q: 'What does the U-shaped age profile tell us?', a: ['Where star formation stops', 'Where the Sun is', 'How big the halo is'], k: 0, w: 'The youngest average age marks the edge of the star-forming disk.' }];
+let score = 0, answered = 0;
+$('quizBody').innerHTML = QUIZ.map((x, i) => `<div class="q" data-i="${i}"><p>${i + 1}. ${x.q}</p>${x.a.map((a, j) => `<button data-j="${j}">${a}</button>`).join('')}<div class="why" hidden></div></div>`).join('');
+document.querySelectorAll('.q').forEach(d => d.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || d.dataset.done) return;
+  const x = QUIZ[d.dataset.i], ok = +b.dataset.j === x.k; d.dataset.done = 1; answered++; if (ok) score++;
+  b.classList.add(ok ? 'ok' : 'no'); d.querySelectorAll('button')[x.k].classList.add('ok');
+  const w = d.querySelector('.why'); w.hidden = false; w.textContent = (ok ? 'Right. ' : 'Not quite. ') + x.w;
+  $('score').textContent = `Score: ${score} / ${answered}` + (answered === QUIZ.length ? (score === QUIZ.length ? ' — perfect!' : ' — try the tour, then retake.') : '');
+}));
+
+// ---------- Loop ----------
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h); composer.setSize(w, h); camera.aspect = w / h; if (w > 760) camera.setViewOffset(w, h, -Math.min(190, w * 0.13), 0, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); uniforms.uPx.value = Math.min(devicePixelRatio, 2) * h / 900; }
+addEventListener('resize', resize); resize();
+const clock = new THREE.Clock(); let frame = 0;
+function tick() {
+  const dt = Math.min(clock.getDelta(), 0.05); frame++;
+  const prev = S.dm; S.dm += (S.dmTarget - S.dm) * Math.min(1, dt * 1.8); if (Math.abs(S.dm - S.dmTarget) < 0.002) S.dm = S.dmTarget;
+  const myr = S.paused ? 0 : S.warp * dt;
+  S.tF += myr * S.dm; S.tK += myr * (1 - S.dm); S.sim += myr;
+  const vs = S.dm * vFlat(SUN_R) + (1 - S.dm) * vVis(SUN_R);
+  S.sunAngle += omega(vs, SUN_R) * myr;
+  uniforms.uTF.value = S.tF; uniforms.uTK.value = S.tK; uniforms.uSim.value = S.sim; uniforms.uClock.value += dt;
+  const a = SUN_T0 + DIR * S.sunAngle; sunPos.set(SUN_R * Math.cos(a), 0.4, SUN_R * Math.sin(a)); sun.position.copy(sunPos);
+  if (tween) {
+    tween.t = Math.min(1, tween.t + dt / 1.6); const e = tween.t < .5 ? 4 * tween.t ** 3 : 1 - (-2 * tween.t + 2) ** 3 / 2;
+    if (follow) tween.to.copy(sunCam());
+    camera.position.lerpVectors(tween.from, tween.to, e); controls.target.lerpVectors(tween.fromT, tween.toT, e);
+    if (tween.t >= 1) tween = null;
+  } else if (follow) { camera.position.copy(sunCam()); controls.target.set(0, 0, 0); }
+  controls.update();
+  $('hT').textContent = S.sim < 1000 ? S.sim.toFixed(0) + ' Myr' : (S.sim / 1000).toFixed(2) + ' Gyr';
+  $('hL').textContent = (S.sunAngle / 6.2832).toFixed(2);
+  $('hV').textContent = vs.toFixed(0) + ' km/s';
+  if (prev !== S.dm || frame % 30 === 0) {
+    $('dmNote').textContent = S.dm > 0.5
+      ? `Dark matter on: the Sun moves at about ${vFlat(SUN_R).toFixed(0)} km/s and one lap takes about ${(6.2832 / omega(vFlat(SUN_R), SUN_R)).toFixed(0)} million years.`
+      : `Visible matter only: the Sun could only be held at about ${vVis(SUN_R).toFixed(0)} km/s, a lap would take ${(6.2832 / omega(vVis(SUN_R), SUN_R)).toFixed(0)} million years, and outer stars lag badly.`;
+    if (prev !== S.dm) drawChart();
+  }
+  placeLabels();
+  if (S.layers.glow) composer.render(); else renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+window.__gxReady = true; $('loader').remove(); drawChart(); tick();
+</script>
+</body>
+</html>
