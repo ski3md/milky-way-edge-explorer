@@ -292,16 +292,17 @@ function genYoung(edge) {
   return out;
 }
 // Dust lanes on the inner (concave) edge of each arm: gas inside corotation overtakes the arm from behind and is compressed there, and giant molecular clouds strung along the arms.
+const COROT = V0 * KLY_PER_MYR / 0.0256; // corotation radius (kly) where stars move with the arm pattern (~30 kly)
 function genDust(edge) {
   const out = [], b = Math.tan(13 * Math.PI / 180), arms = [0, Math.PI / 2, Math.PI, 1.5 * Math.PI];
   while (out.length < 16000) { const r = 3.5 + rnd() * (edge + 14); if (rnd() > Math.exp(-(r - 3.5) / 24)) continue;
-    const th = Math.log(r / 3.5) / b + arms[(rnd() * 4) | 0] + 0.16 + gauss(0, 0.05);
+    const th = Math.log(r / 3.5) / b + arms[(rnd() * 4) | 0] + (r < COROT ? 0.16 : -0.16) + gauss(0, 0.05); // beyond corotation the arm overtakes the gas, so the lane moves to the outer edge
     out.push({ r: Math.max(0.6, r + gauss(0, 0.5)), t: th, y: gauss(0, 0.08 + 0.002 * r), c: [0.05 + rnd() * 0.03, 0.03, 0.02], s: 0.7 + rnd() * 0.9 }); }
   return out;
 }
 function genClouds(edge) {
   const out = [], b = Math.tan(13 * Math.PI / 180), arms = [0, Math.PI / 2, Math.PI, 1.5 * Math.PI];
-  for (let k = 0; k < 220; k++) { const r0 = 4 + rnd() * (edge - 2), th0 = Math.log(r0 / 3.5) / b + arms[(rnd() * 4) | 0] + 0.08, n = 18 + (rnd() * 20 | 0);
+  for (let k = 0; k < 220; k++) { const r0 = 4 + rnd() * (edge - 2), th0 = Math.log(r0 / 3.5) / b + arms[(rnd() * 4) | 0] + (r0 < COROT ? 0.08 : -0.08), n = 18 + (rnd() * 20 | 0);
     for (let i = 0; i < n; i++) { const x = r0 * Math.cos(th0) + gauss(0, 0.35), z = r0 * Math.sin(th0) + gauss(0, 0.35); out.push({ ...cyl(x, gauss(0, 0.1), z), c: [0.75, 0.28 + rnd() * 0.1, 0.22], s: 0.5 + rnd() * 0.6 }); } }
   return out;
 }
@@ -508,13 +509,13 @@ const TOUR = [
   { t: 'Welcome to the Milky Way', p: 'Our galaxy is a spinning disk about 100,000 light-years across, holding hundreds of billions of stars. Each unit here is 1,000 light-years. Everything you see is moving. At the very center sits Sagittarius A*, a black hole of about 4 million Suns. <a href="black-hole/" style="color:var(--edge)">Fly to it in the Black Hole Lab →</a>', v: 'top', set: { young: true, old: true, ring: false, halo: false, gc: false, dmc: false }, c: 'speed' },
   { t: 'Where we live', p: 'The Sun sits about 26,000 light-years from the center. In this model it takes roughly 220 million years to go around once. Since the dinosaurs first appeared, the Sun has made only about one lap.', v: 'sun', set: { sun: true, orbit: true }, c: 'speed' },
   { t: 'The edge of star birth', p: 'New blue stars form only out to about 35,000–40,000 light-years. A 2026 study found this by mapping stellar ages: ages drop outward, then rise again. The turning point marks the edge.', v: 'top', set: { ring: true, young: true }, c: 'age' },
-  { t: 'Dust and newborn stars', p: 'Dark dust lanes hug the inner edge of each spiral arm, where gas is squeezed as it catches up with the arm. The pink clouds (false colour) are cold molecular gas where stars are born. Watch the blue stars: each one switches on, shines and fades within tens of millions of years in this model, so blue light marks recent star birth. Our galaxy makes about 1.65 Suns of new stars each year.', v: 'top', set: { dust: true, gmc: true, young: true, old: true, ring: false }, c: 'age' },
+  { t: 'Dust and newborn stars', p: 'In the inner galaxy, dark dust lanes hug the inner edge of each spiral arm, where gas is squeezed as it catches up with the arm. The pink clouds (false colour) are cold molecular gas where stars are born. Watch the blue stars: each one switches on, shines and fades within tens of millions of years in this model, so blue light marks recent star birth. Our galaxy makes about 1.65 Suns of new stars each year.', v: 'top', set: { dust: true, gmc: true, young: true, old: true, ring: false }, c: 'age' },
   { t: 'Stars that wandered out', p: 'Turn off the young stars and look past the teal ring. Old amber stars are still there. They were born further in and were nudged outward over billions of years by the spiral arms and the bar.', v: 'top', set: { young: false, old: true, ring: true }, c: 'age' },
   { t: 'The halo', p: 'Above and below the thin disk floats a sparse round halo of ancient stars and globular clusters. Seen edge-on, the disk is surprisingly thin, like a vinyl record.', v: 'edge', set: { young: true, halo: true, gc: true }, c: 'age' },
   { t: 'The invisible majority', p: 'Most of the Milky Way\'s mass is dark matter: a huge invisible halo, shown here as violet haze. We cannot see it, but we feel its gravity in how fast stars orbit.', v: 'halo', set: { dmc: true, halo: true, gc: true }, c: 'speed', dm: true },
   { t: 'Switch it off', p: 'Now the model uses only the visible matter. Watch the speed chart: outer stars should crawl, and the Sun slows. Real stars do not do this. That mismatch is one of the strongest clues that dark matter exists.', v: 'top', set: { dmc: false, young: false, old: true }, c: 'speed', dm: false, warp: 25 },
-  { t: 'Weigh the galaxy', p: 'Speed measures mass. A circular orbit needs v² = G M / r, so the Sun\'s 230 km/s at 26,000 light-years means about 10¹¹ Suns inside its orbit, more than all the stars in the whole galaxy. <a href="learn/#/c/galaxy-rotation?depth=4" style="color:var(--edge)">Do the calculation yourself →</a>', v: 'top', set: { dmc: false, young: true }, c: 'speed', dm: true },
-  { t: 'Our neighbours', p: 'Zoom out. The Large and Small Magellanic Clouds orbit us about 160,000 and 200,000 light-years away; the Sagittarius dwarf galaxy, about 85,000 away, is being torn apart by our gravity. Andromeda is about 2.5 million light-years away: its light left it before our own species existed. The Persian astronomer al-Ṣūfī recorded it as a small cloud in 964 CE. Directions and distances are catalogue values; shapes are drawings.', v: 'local', set: { lg: true }, c: 'speed' },
+  { t: 'Weigh the galaxy', p: 'Speed measures mass. A circular orbit needs v² = G M / r, so the Sun\'s 230 km/s at 26,000 light-years means about 10¹¹ Suns inside its orbit (assuming the mass is spread roughly in a sphere), more than all the stars in the whole galaxy. <a href="learn/#/c/galaxy-rotation?depth=4" style="color:var(--edge)">Do the calculation yourself →</a>', v: 'top', set: { dmc: false, young: true }, c: 'speed', dm: true },
+  { t: 'Our neighbours', p: 'Zoom out. The Large and Small Magellanic Clouds orbit us about 160,000 and 210,000 light-years away; the Sagittarius dwarf galaxy, about 85,000 away, is being torn apart by our gravity. Andromeda is about 2.5 million light-years away: its light left it before our own species existed. The Persian astronomer al-Ṣūfī recorded it as a small cloud in 964 CE, the earliest known written record of Andromeda. Directions and distances are catalogue values; shapes are drawings.', v: 'local', set: { lg: true }, c: 'speed' },
   { t: 'The sky from Earth', p: 'From the Southern Hemisphere the dust lanes form shapes that many peoples read as animals: the Emu in the Sky in Aboriginal Australian traditions, the llama Yacana in the Andes. <a href="#sky=1" style="color:var(--edge)">Open the sky chart →</a>', v: 'sun', set: { dust: true }, c: 'speed' },
   { t: 'Your turn', p: 'Flip dark matter on and off, slide the edge, ride with the Sun. Then try the quiz tab.', v: 'free', set: { young: true, old: true, ring: true, halo: true, gc: true }, c: 'speed', dm: true }];
 let tourI = 0;
@@ -587,8 +588,8 @@ window.__gxReady = true; $('loader').remove(); drawChart(); tick();
 
 // ---------- Sky from Earth: galactic-coordinate chart built from catalogue positions ----------
 const skyDlg = document.getElementById('sky'), skyCv = document.getElementById('skyCv'), sk = skyCv.getContext('2d');
-const SKY = { l0: 232, l1: 375, b0: -22, b1: 22 }; // l runs 232°…360°/0°…15°; drawn increasing to the right
-const lx = l => { let L = l < 100 ? l + 360 : l; return (L - SKY.l0) / (SKY.l1 - SKY.l0) * skyCv.width; };
+const SKY = { l0: 232, l1: 375, b0: -22, b1: 22 }; // l runs 232°…360°/0°…15°
+const lx = l => { let L = l < 100 ? l + 360 : l; return (SKY.l1 - L) / (SKY.l1 - SKY.l0) * skyCv.width; }; // longitude increases to the LEFT, as on the real sky with north up
 const by = b => (SKY.b1 - b) / (SKY.b1 - SKY.b0) * skyCv.height;
 const skyBg = (() => { const c = document.createElement('canvas'); c.width = skyCv.width; c.height = skyCv.height; const g = c.getContext('2d');
   const R = (seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647)(7); // fixed seed: same picture each time
@@ -602,12 +603,12 @@ const skyBg = (() => { const c = document.createElement('canvas'); c.width = sky
     g.fillStyle = `rgba(3,4,11,${0.45 + 0.4 * z})`; g.beginPath(); g.arc(lx(L > 360 ? L - 360 : L), by(b), 3 + 6 * R() * z, 0, 7); g.fill(); }
   const cs = COALSACK; g.fillStyle = 'rgba(2,3,8,.85)'; g.beginPath(); g.ellipse(lx(cs.l), by(cs.b), cs.w / 2 / (SKY.l1 - SKY.l0) * c.width, cs.h / 2 / (SKY.b1 - SKY.b0) * c.height, 0, 0, 7); g.fill();
   return c; })();
-const DC_COL = { emu: '#ffc861', yacana: '#4ff0d2', machacuay: '#ff9db8' };
+const DC_COL = { emu: '#ffc861', yacana: '#4ff0d2', machacuay: '#ff9db8', yutu: '#b6dcff' };
 function drawSky() {
   const W = skyCv.width, H = skyCv.height; sk.clearRect(0, 0, W, H); sk.drawImage(skyBg, 0, 0);
   sk.font = '13px Inter, sans-serif'; sk.strokeStyle = 'rgba(255,255,255,.12)'; sk.fillStyle = 'rgba(255,255,255,.45)'; sk.lineWidth = 1;
   for (let L = 240; L <= 370; L += 20) { const x = lx(L % 360); sk.beginPath(); sk.moveTo(x, 0); sk.lineTo(x, H); sk.stroke(); sk.fillText(`l=${L % 360}°`, x + 3, H - 6); }
-  sk.beginPath(); sk.moveTo(0, by(0)); sk.lineTo(W, by(0)); sk.stroke(); sk.fillText('galactic plane b=0°', 6, by(0) - 5);
+  sk.beginPath(); sk.moveTo(0, by(0)); sk.lineTo(W, by(0)); sk.stroke(); sk.fillText('galactic plane b=0°', W * 0.36, by(0) - 5);
   for (const d of DARK_CONSTELLATIONS) { if (!document.querySelector(`[data-dc="${d.id}"]`).checked) continue;
     sk.strokeStyle = DC_COL[d.id]; sk.lineWidth = 3; sk.setLineDash(d.id === 'yacana' ? [3, 5] : [8, 6]); sk.beginPath(); d.path.forEach((p, i) => i ? sk.lineTo(lx(p.l), by(p.b)) : sk.moveTo(lx(p.l), by(p.b))); sk.stroke();
     if (d.body) { sk.beginPath(); sk.ellipse(lx(d.body.l), by(d.body.b), d.body.w / (SKY.l1 - SKY.l0) * W / 2, d.body.h / (SKY.b1 - SKY.b0) * H / 2, d.body.tilt || 0, 0, 7); sk.stroke(); }
@@ -622,7 +623,8 @@ function drawSky() {
 }
 async function fillSkyList() {
   let src = {}; try { src = await (await fetch('concepts/sources.json')).json(); } catch (e) { /* list still shows names */ }
-  const cite = k => src[k] ? `<a href="${src[k].url}" rel="noopener">${src[k].citation.split('.')[0]}</a>` : k;
+  const short = c => { const m = c.match(/^([^,]+),.*?\((\d{4})\)/); return m ? `${m[1]} ${m[2]}` : c.split('. ')[0]; };
+  const cite = k => src[k] ? `<a href="${src[k].url}" rel="noopener">${short(src[k].citation)}</a>` : k;
   const fmtLB = o => `l ${o.l.toFixed(1)}°, b ${o.b.toFixed(1)}°`;
   document.getElementById('skyList').innerHTML = `<ul>${STARS.map(s => `<li>${s.name}: ${fmtLB(s)} (catalogue)</li>`).join('')}<li>${COALSACK.name}: ${fmtLB(COALSACK)} (approximate centre)</li>
     ${DARK_CONSTELLATIONS.map(d => `<li><b>${d.name}</b> — ${d.culture}. Outline traced through ${d.path.length} points. Sources: ${d.sources.map(cite).join('; ')}</li>`).join('')}</ul>`;
@@ -630,8 +632,9 @@ async function fillSkyList() {
 function openSky() { drawSky(); if (!skyDlg.open) skyDlg.showModal(); }
 document.getElementById('skyBtn').onclick = openSky;
 document.getElementById('skyClose').onclick = () => skyDlg.close();
-skyDlg.addEventListener('close', () => { if (/sky=1/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); });
+skyDlg.addEventListener('close', () => { const q = new URLSearchParams(location.hash.slice(1)); if (q.has('sky')) { q.delete('sky'); const h = q.toString(); history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : '')); } });
 skyDlg.querySelectorAll('input').forEach(i => i.onchange = drawSky);
+window.__sky = { lx, DC: DARK_CONSTELLATIONS };
 skyCv.setAttribute('aria-label', 'Chart of the southern Milky Way with the Southern Cross, Alpha and Beta Centauri, Scorpius, Sagittarius and the dark constellations; a text list follows.');
 fillSkyList();
 function applyHash() {
@@ -647,12 +650,13 @@ window.__gx = { S, G, LG, SUN0, camera, get tourI() { return tourI; } };
 </script>
 <dialog id="sky" aria-labelledby="skyTitle">
   <div class="skyhead"><h2 id="skyTitle">The southern Milky Way from Earth</h2><button type="button" id="skyClose" class="btn">Close</button></div>
-  <p class="note">Looking along the Milky Way from Canis Major (left) to the galactic center in Sagittarius (right), in galactic coordinates. Star and cloud positions are <b>observed</b> catalogue values; the glowing band and dust are an <b>illustration</b> of the model; the figures are <b>cultural knowledge</b> from published sources, traced approximately.</p>
+  <p class="note">Looking along the Milky Way from the galactic center in Sagittarius (left) to Canis Major (right), in galactic coordinates, with galactic north up — as the sky appears, not mirrored. Star and cloud positions are <b>observed</b> catalogue values; the glowing band and dust are an <b>illustration</b> of the model; the figures are <b>cultural knowledge</b> from published sources, traced approximately.</p>
   <div class="skyscroll" tabindex="0" aria-label="Sky chart, scrolls sideways on small screens"><canvas id="skyCv" width="1100" height="420" role="img" aria-describedby="skyList"></canvas></div>
   <fieldset class="skyopts"><legend>Show</legend>
     <label><input type="checkbox" data-dc="emu" checked> Emu in the Sky</label>
     <label><input type="checkbox" data-dc="yacana" checked> Yacana (llama)</label>
     <label><input type="checkbox" data-dc="machacuay" checked> Mach'acuay (serpent)</label>
+    <label><input type="checkbox" data-dc="yutu" checked> Yutu (tinamou)</label>
     <label><input type="checkbox" id="skyStarLbl" checked> Star names</label>
   </fieldset>
   <details><summary>Objects and sources (text list)</summary><div id="skyList"></div></details>

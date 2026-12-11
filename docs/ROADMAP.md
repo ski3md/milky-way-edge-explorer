@@ -9,7 +9,7 @@ This file is the durable plan. Progress and evidence live in `LEDGER.md`.
 - Every claim on screen carries an evidence class:
   **Observed** (measured), **Reconstructed** (derived from observations by a published analysis),
   **Model** (our numerical model), **Illustration** (artistic, not to scale or not physical).
-- Every source is registered in `shared/sources.js` with citation, link and licence.
+- Every source is registered in `concepts/sources.json` with citation, link and licence.
 - Learning sequence for investigations: Observe → Predict → Manipulate → Measure → Calculate → Explain → Apply → Recall,
   with Beginner / Intermediate / Advanced depth.
 - Epistemic labels kept distinct: scientific evidence, historical record, mythology/sky story, theology, philosophy.
@@ -40,8 +40,8 @@ This file is the durable plan. Progress and evidence live in `LEDGER.md`.
 | 0 | Reconcile three apps; shared physics module, source registry, evidence classes, i18n, validation panel | Done (see ledger E1) |
 | 0a | Knowledge architecture: concept registry, hyperlinked terms, contextual help (hover/focus/touch), concept cards (levels 0–4), concept maps (master, discipline, local), search, breadcrumbs, back/forward, history, bookmarks, deep links, interactive equations with dimensional analysis, navigation shell in all apps | Done (E2) |
 | 0b | Vertical demo: gravity, mass, force, orbital mechanics, energy, time dilation, light — each with simulation, investigation sequence, equations, applications, history, assessment | Done (E2); independent review E3 |
-| 1 | Milky Way: dust and molecular gas, star-formation life cycle, Local Group galaxies, sky-from-Earth view with dark constellations, investigation "Weigh the galaxy"; concepts added to registry | Next after E3 fixes |
-| 2 | Black Hole Lab: force, momentum and energy overlays; speed vs gravity time slowing split; GPS clock investigation; redshift colouring | Planned |
+| 1 | Milky Way: dust and molecular gas, star-formation life cycle, Local Group galaxies, sky-from-Earth view with dark constellations, investigation "Weigh the galaxy"; concepts added to registry | Done (E4) |
+| 2 | **Next.** Black Hole Lab: force, momentum and energy overlays; speed vs gravity time slowing split; GPS clock investigation; redshift colouring | Planned |
 | 3 | Star stuff: element origins, molecules (inorganic and organic), molecular clouds; scale navigator cosmic → planetary → molecular → cellular → human | Planned |
 | 4 | Solar system: Kepler's laws from the same gravity engine, tides, seasons | Planned |
 | 5 | Medicine bridges: signal averaging (evoked potentials), limit of detection, PET and MRI physics, radiation dose | Planned |

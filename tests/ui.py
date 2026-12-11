@@ -160,7 +160,7 @@ async def run_apps(p, engine):
     st = await pg.evaluate("""() => { const g = window.__gx; return { dust: !!g.G.dust && g.G.dust.visible, gmc: !!g.G.gmc && g.G.gmc.visible, n: g.LG.list.length,
         d: Object.fromEntries(g.LG.list.map(x => [x.id, Math.hypot(x.pos.x - g.SUN0.x, x.pos.y, x.pos.z - g.SUN0.z)])) }; }""")
     check(engine, 'galaxy: dust lanes and molecular clouds drawn', st['dust'] and st['gmc'])
-    check(engine, 'galaxy: five Local Group galaxies at catalogue distance from the Sun', st['n'] == 5 and abs(st['d']['m31'] - 2500) < 1e-3 and abs(st['d']['lmc'] - 161.7) < 1e-3, json.dumps(st['d']))
+    check(engine, 'galaxy: five Local Group galaxies at catalogue distance from the Sun', st['n'] == 5 and abs(st['d']['m31'] - 2500) < 1e-3 and abs(st['d']['lmc'] - 161.7) < 1e-3 and abs(st['d']['m33'] - 2640) < 1e-3, json.dumps(st['d']))
     await pg.goto(B + '#view=local'); await pg.wait_for_timeout(3500)
     dist = await pg.evaluate('window.__gx.camera.position.length()')
     check(engine, 'galaxy: Local Group view flies out to the neighbours', dist > 1500, f'{dist:.0f}')
@@ -171,6 +171,9 @@ async def run_apps(p, engine):
     px = await pg.evaluate("""() => { const c = document.getElementById('skyCv'), g = c.getContext('2d'); const sum = () => { const d = g.getImageData(0,0,c.width,c.height).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += d[i] + d[i+1]; return s; };
         const a = sum(); document.querySelectorAll('#sky [data-dc]').forEach(i => { i.checked = false; i.dispatchEvent(new Event('change')); }); const b = sum();
         document.querySelectorAll('#sky [data-dc]').forEach(i => { i.checked = true; i.dispatchEvent(new Event('change')); }); return [a, b]; }""")
+    flip = await pg.evaluate("(() => { const x = window.__sky.lx; return [x(315.73), x(300.13)]; })()")
+    check(engine, 'sky: chart is not mirrored (α Centauri left of Acrux, as on the sky)', flip[0] < flip[1], str(flip))
+    check(engine, 'sky: Yacana does not include the Coalsack (that is Yutu)', await pg.evaluate("!window.__sky.DC.find(d => d.id === 'yacana').path.some(p => p.id === 'coalsack')"))
     check(engine, 'sky: figure outlines can be switched off and on', px[0] > px[1], str(px))
     await axe(pg, engine, 'sky chart dialog')
     await pg.keyboard.press('Escape'); await pg.wait_for_timeout(300)

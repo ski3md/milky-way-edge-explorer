@@ -2138,7 +2138,7 @@
      "en": "Space between the stars is not empty. There is a very thin gas, and tiny grains of dust, like soot. Looking through a lot of dust is like looking at street lights through smoke: they look dimmer and redder. The dark lanes you see in photos of the Milky Way are clouds of dust blocking the stars behind them."
     },
     "intermediate": {
-     "en": "By mass the material between the stars is about 99% gas (mostly hydrogen and helium) and about 1% dust: grains of silicate and carbon smaller than a micrometre. Dust absorbs and scatters blue light more than red, so stars behind it look redder (\"reddening\"), and the dust re-emits the energy as infrared. The coldest, densest gas forms molecular clouds, only about 10–20 degrees above absolute zero; these are where stars form. In spiral galaxies, dust lanes run along the inner edge of each arm, where gas is squeezed as it overtakes the arm."
+     "en": "By mass the material between the stars is about 99% gas (mostly hydrogen and helium) and about 1% dust: grains of silicate and carbon smaller than a micrometre. Dust absorbs and scatters blue light more than red, so stars behind it look redder (\"reddening\"), and the dust re-emits the energy as infrared. The coldest, densest gas forms molecular clouds, only about 10–20 degrees above absolute zero; these are where stars form. In spiral galaxies, dust lanes run along the inner edge of each arm in the inner galaxy, where gas is squeezed as it overtakes the arm; beyond corotation, where the arm pattern moves faster than the gas, the lane moves to the outer edge."
     },
     "advanced": {
      "en": "Toward the center of our galaxy, dust dims visible light by roughly 30 magnitudes, a factor of about 10¹², so the central black hole is studied in infrared, radio and X-rays, which pass through dust. Molecular hydrogen itself barely glows when cold, so astronomers map molecular clouds using carbon monoxide, which does, and then convert. In this site's galaxy view the dust lanes and molecular clouds are drawn as a model on the arms; the false-colour clouds are illustrations, not images."
@@ -2316,7 +2316,7 @@
      "en": "In the solar system, far planets move slower than near ones, because most of the mass is in the middle. In galaxies, far-out stars do not slow down much. Something unseen must be adding extra pull: astronomers call it dark matter."
     },
     "intermediate": {
-     "en": "For a circular orbit, speed tells you the mass inside: v² = G M / r, so M = v² r / G. The Sun moves at about 230 km/s, 26,000 light-years from the center, which means roughly 10¹¹ Suns of mass inside its orbit. Farther out the speeds stay nearly flat, so the mass keeps growing with distance even where there are few stars. In the 1970s Vera Rubin and Kent Ford measured this flatness in other spiral galaxies, starting with Andromeda."
+     "en": "For a circular orbit, speed tells you the mass inside: v² = G M / r, so M = v² r / G. The Sun moves at about 230 km/s, 26,000 light-years from the center, which means roughly 10¹¹ Suns of mass inside its orbit (assuming the mass is spread roughly in a sphere; a flat disk needs somewhat less). Farther out the speeds stay nearly flat, so the mass keeps growing with distance even where there are few stars. In the 1970s Vera Rubin and Kent Ford measured this flatness in other spiral galaxies, starting with Andromeda."
     },
     "advanced": {
      "en": "The flat curve requires mass to grow about in proportion to radius, as a roughly spherical halo would. Independent evidence comes from gravitational lensing, galaxy-cluster motions and the cosmic microwave background. Modified-gravity theories try to explain rotation curves without new matter; they are actively tested. This site's model compares a flat 230 km/s curve with a visible-matter-only curve that falls off; the visible-only curve is a teaching model, not a fit to data."
@@ -2421,7 +2421,7 @@
     "calculate": {
      "eq": "enclosed-mass",
      "prompt": {
-      "en": "Weigh the galaxy inside the Sun's orbit: v = 230 km/s (2.30 × 10⁵ m/s), r = 26,000 light-years (2.46 × 10²⁰ m). Answer in Suns."
+      "en": "Weigh the galaxy inside the Sun's orbit: v = 230 km/s (2.30 × 10⁵ m/s), r = 26,000 light-years (2.46 × 10²⁰ m). Answer in Suns. Assume the mass is spread roughly in a sphere."
      },
      "answer": 98000000000.0,
      "tol": 0.02
@@ -2507,7 +2507,7 @@
      "en": "From the Southern Hemisphere you can see two other galaxies with your eyes alone: the Large and Small Magellanic Clouds. From a dark site in the north you can see Andromeda as a faint smudge. The light you see from Andromeda left it about 2.5 million years ago."
     },
     "intermediate": {
-     "en": "Distances: Large Magellanic Cloud about 162,000 light-years (measured to 1% with eclipsing binary stars); Small Magellanic Cloud about 200,000; the Sagittarius dwarf galaxy about 85,000, being pulled apart by our galaxy's tides; Andromeda about 2.5 million; Triangulum about 2.7 million. In this site's galaxy view the directions and distances come from catalogues; the shapes and sizes are illustrations."
+     "en": "Distances: Large Magellanic Cloud about 162,000 light-years (measured to 1% with eclipsing binary stars); Small Magellanic Cloud about 210,000; the Sagittarius dwarf galaxy about 85,000, being pulled apart by our galaxy's tides; Andromeda about 2.5 million; Triangulum about 2.6 million. In this site's galaxy view the directions and distances come from catalogues; the shapes and sizes are illustrations."
     },
     "advanced": {
      "en": "Andromeda is moving toward us. Simulations that include the Large Magellanic Cloud and Triangulum, and the uncertainties in all their positions, motions and masses, give only about a 50% chance that the Milky Way and Andromeda merge within the next 10 billion years (Sawala et al. 2025)."
@@ -2547,7 +2547,7 @@
     {
      "kind": "history",
      "text": {
-      "en": "In his Book of Fixed Stars (964 CE), the Persian astronomer ʿAbd al-Raḥmān al-Ṣūfī described a small cloud in the constellation Andromeda: the earliest surviving written record of another galaxy."
+      "en": "In his Book of Fixed Stars (964 CE), the Persian astronomer ʿAbd al-Raḥmān al-Ṣūfī described a small cloud in the constellation Andromeda: the earliest known written record of the Andromeda galaxy."
      },
      "source": "sciencemuseum-alsufi"
     }
@@ -2578,7 +2578,8 @@
      "Emu in the Sky",
      "Yacana",
      "Mach'acuay",
-     "Coalsack"
+     "Coalsack",
+     "Yutu"
     ],
     "es": [
      "constelaciones oscuras",
@@ -2595,10 +2596,10 @@
      "en": "From a dark place in the Southern Hemisphere, the Milky Way shows dark patches and lanes: clouds of dust blocking the stars behind. Many peoples see animals in those dark shapes. In Aboriginal Australian traditions an emu stretches along the Milky Way, its head in the dark Coalsack beside the Southern Cross. In the Andes, Quechua-speaking communities see a llama, Yacana, with two bright stars as its eyes."
     },
     "intermediate": {
-     "en": "Kamilaroi and Euahlayi knowledge holders describe how the Emu in the Sky changes its position in the evening sky through the year, and connect those changes with emu behaviour on the ground, including the season for collecting eggs (Fuller et al. 2014). In the community of Misminay near Cusco, Gary Urton documented a set of dark-cloud animals including the llama Yacana, whose eyes are α and β Centauri, and the serpent Mach'acuay (Urton 1981). These are ways of knowing the sky in their own right, used for calendars and teaching, not only stories."
+     "en": "Kamilaroi and Euahlayi knowledge holders describe how the Emu in the Sky changes its position in the evening sky through the year, and connect those changes with emu behaviour on the ground, including the season for collecting eggs (Fuller et al. 2014). In the community of Misminay near Cusco, Gary Urton documented a set of dark-cloud animals including the llama Yacana, whose eyes are α and β Centauri, the tinamou Yutu in the Coalsack, and the serpent Mach'acuay (Urton 1981). These are ways of knowing the sky in their own right, used for calendars and teaching, not only stories."
     },
     "advanced": {
-     "en": "A comparison across many Southern Hemisphere cultures finds dark constellations in the same dust lanes, from Australia and the Torres Strait to the Andes, the Gran Chaco and southern Africa (Gullberg et al. 2020). The site's sky chart computes every outline position from catalogue star coordinates, so outlines are approximate tracings of published descriptions. Some sky knowledge is restricted within communities; only published, public accounts appear here, attributed to their sources, and specialist or community review is still pending."
+     "en": "A comparison across cultures, mostly in the Southern Hemisphere, finds dark constellations in the same dust lanes, including Aboriginal and Torres Strait Islander, Inca, Moqoit (Gran Chaco), Tupi, Bugis, southern African, Polynesian and Maya traditions (Gullberg et al. 2020). The site's sky chart computes every outline position from catalogue star coordinates, so outlines are approximate tracings of published descriptions. Some sky knowledge is restricted within communities; only published, public accounts appear here, attributed to their sources, and specialist or community review is still pending."
     }
    },
    "mechanism": {
