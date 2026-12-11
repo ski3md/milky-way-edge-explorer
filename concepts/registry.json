@@ -32,6 +32,10 @@
   "culture": {
    "en": "Culture & sky knowledge",
    "es": "Cultura y saberes del cielo"
+  },
+  "chemistry": {
+   "en": "Chemistry",
+   "es": "Química"
   }
  },
  "evidenceClasses": {
@@ -2313,6 +2317,10 @@
     {
      "to": "microscopy-resolution",
      "type": "related"
+    },
+    {
+     "to": "molecule",
+     "type": "related"
     }
    ],
    "simulations": [
@@ -2897,6 +2905,621 @@
     "openstax-up3",
     "openstax-astro"
    ]
+  },
+  {
+   "id": "atom",
+   "disciplines": [
+    "chemistry",
+    "physics"
+   ],
+   "title": {
+    "en": "Atoms and elements",
+    "es": "Átomos y elementos"
+   },
+   "aliases": {
+    "en": [
+     "atom",
+     "atoms",
+     "element",
+     "elements",
+     "atomic number",
+     "nucleus",
+     "periodic table"
+    ],
+    "es": [
+     "átomo",
+     "átomos",
+     "elemento",
+     "elementos",
+     "tabla periódica"
+    ]
+   },
+   "hover": {
+    "en": "The smallest piece of an element. A tiny nucleus of protons and neutrons, with electrons around it; the number of protons decides the element.",
+    "es": "La parte más pequeña de un elemento: un núcleo diminuto con electrones alrededor; el número de protones decide el elemento."
+   },
+   "levels": {
+    "beginner": {
+     "en": "Everything around you is made of atoms, far too small to see: about ten million of them side by side would span a millimetre. There are 92 kinds found in nature, called elements. Carbon, oxygen and iron are elements."
+    },
+    "intermediate": {
+     "en": "An atom has a nucleus of protons and neutrons, surrounded by electrons. The number of protons (the atomic number) decides which element it is: 1 for hydrogen, 6 for carbon, 26 for iron. Almost all the mass sits in the nucleus, which is about 100,000 times smaller across than the atom. Chemistry is mostly about the outer electrons, which atoms share or swap to form bonds."
+    },
+    "advanced": {
+     "en": "Atoms of the same element can have different numbers of neutrons (isotopes). Some are stable; others decay, which medicine uses: iodine-131 in thyroid treatment and fluorine-18 in PET scans. The periodic table groups elements by how their outer electrons are arranged, which is why elements in the same column behave alike."
+    }
+   },
+   "mechanism": {
+    "en": "Protons set the element; electrons set the chemistry; the nucleus holds the mass."
+   },
+   "edges": [
+    {
+     "to": "mass",
+     "type": "related"
+    },
+    {
+     "to": "molecule",
+     "type": "explains"
+    },
+    {
+     "to": "nucleosynthesis",
+     "type": "related"
+    },
+    {
+     "to": "scale",
+     "type": "related"
+    }
+   ],
+   "simulations": [
+    {
+     "href": "../stuff/#zoom=-9.6",
+     "label": {
+      "en": "Zoom to a single atom",
+      "es": "Acercarse a un átomo"
+     }
+    },
+    {
+     "href": "../stuff/#el=Fe",
+     "label": {
+      "en": "Iron in the element table",
+      "es": "El hierro en la tabla"
+     }
+    }
+   ],
+   "history": [
+    {
+     "kind": "history",
+     "text": {
+      "en": "The idea that matter is made of smallest parts appeared in several ancient traditions. Atomism in classical Indian philosophy, such as the Vaiśeṣika school, likely dates from several centuries before the common era, and may predate the Greek atomists."
+     },
+     "source": "sep-atomism"
+    }
+   ],
+   "refs": [
+    "openstax-ap",
+    "sep-atomism"
+   ],
+   "core": false
+  },
+  {
+   "id": "nucleosynthesis",
+   "disciplines": [
+    "astronomy",
+    "chemistry",
+    "physics"
+   ],
+   "title": {
+    "en": "Where the elements came from",
+    "es": "El origen de los elementos"
+   },
+   "aliases": {
+    "en": [
+     "nucleosynthesis",
+     "star stuff",
+     "origin of the elements",
+     "supernova",
+     "supernovae",
+     "neutron star merger",
+     "neutron stars"
+    ],
+    "es": [
+     "nucleosíntesis",
+     "origen de los elementos",
+     "supernova"
+    ]
+   },
+   "hover": {
+    "en": "Hydrogen and helium came from the Big Bang. Almost every heavier element was made in stars, in exploding stars, or in collisions of dead stars.",
+    "es": "El hidrógeno y el helio vienen del Big Bang; casi todo lo demás se hizo en estrellas."
+   },
+   "levels": {
+    "beginner": {
+     "en": "The first atoms were almost all hydrogen and helium. Stars squeeze them together (fusion) to make carbon, oxygen and more. When stars die, they throw these atoms back into space, where they become part of new stars, planets and people. You are made of star stuff."
+    },
+    "intermediate": {
+     "en": "Different events make different elements. Sun-like stars, late in life, make carbon, nitrogen and many heavier elements such as strontium and barium, and puff them out. Massive stars make oxygen, magnesium, silicon and calcium and throw them out when they explode as supernovae. Exploding white dwarfs make much of the iron, nickel and manganese. Colliding neutron stars make gold, platinum, uranium and probably much of the iodine. Fusion stops at iron, because making heavier nuclei costs energy instead of releasing it."
+    },
+    "advanced": {
+     "en": "Elements heavier than iron are mostly built by neutron capture: slowly in dying low-mass stars (the s-process) or rapidly in neutron-rich explosions and mergers (the r-process). The 2017 neutron-star merger seen in gravitational waves (GW170817) glowed in the way expected from freshly made heavy elements. The table on this site shows only the main source of each element; most have several, and some shares are still debated."
+    }
+   },
+   "mechanism": {
+    "en": "Fusion in stars builds elements up to iron; neutron capture in dying stars and stellar collisions builds the rest."
+   },
+   "edges": [
+    {
+     "to": "star-formation",
+     "type": "prerequisite"
+    },
+    {
+     "to": "atom",
+     "type": "prerequisite"
+    },
+    {
+     "to": "mass-energy",
+     "type": "related"
+    },
+    {
+     "to": "interstellar-medium",
+     "type": "related"
+    }
+   ],
+   "simulations": [
+    {
+     "href": "../stuff/#el=Au",
+     "label": {
+      "en": "Where your atoms were made",
+      "es": "Dónde se hicieron tus átomos"
+     }
+    },
+    {
+     "href": "../#tour=3",
+     "label": {
+      "en": "Stars being born and dying in the galaxy",
+      "es": "Estrellas que nacen y mueren en la galaxia"
+     }
+    }
+   ],
+   "applications": [
+    {
+     "field": "medicine",
+     "title": {
+      "en": "Iodine and the thyroid"
+     },
+     "text": {
+      "en": "The iodine in thyroid hormone was most likely made in colliding neutron stars. Radioactive iodine-131, made in reactors, is used to image and treat thyroid disease because the gland concentrates iodine."
+     },
+     "concept": "atom"
+    }
+   ],
+   "history": [
+    {
+     "kind": "history",
+     "text": {
+      "en": "In her 1925 thesis Cecilia Payne showed that stars are made mostly of hydrogen and helium, using the ionisation equation of the Indian astrophysicist Meghnad Saha to read stellar spectra."
+     },
+     "source": "britannica-payne"
+    }
+   ],
+   "refs": [
+    "johnson-2019",
+    "nasa-svs-origins",
+    "britannica-payne"
+   ],
+   "core": false
+  },
+  {
+   "id": "molecule",
+   "disciplines": [
+    "chemistry"
+   ],
+   "title": {
+    "en": "Molecules and chemical bonds",
+    "es": "Moléculas y enlaces químicos"
+   },
+   "aliases": {
+    "en": [
+     "molecule",
+     "molecules",
+     "chemical bond",
+     "chemical bonds",
+     "covalent bond",
+     "ionic bond",
+     "bonds"
+    ],
+    "es": [
+     "molécula",
+     "moléculas",
+     "enlace químico"
+    ]
+   },
+   "hover": {
+    "en": "Atoms held together by shared or swapped electrons. The shape of a molecule decides much of what it does.",
+    "es": "Átomos unidos por electrones compartidos o cedidos; la forma decide lo que hace."
+   },
+   "levels": {
+    "beginner": {
+     "en": "Atoms join together to make molecules. Two hydrogen atoms and one oxygen atom make a molecule of water. Atoms join by sharing or swapping their outer electrons."
+    },
+    "intermediate": {
+     "en": "In a covalent bond atoms share electrons (water, methane). In an ionic bond one atom gives electrons to another and the charged ions attract (table salt). Molecules have definite shapes: water bends at 104.5°, carbon dioxide is straight, methane points to the corners of a tetrahedron. Shape and charge decide how molecules stick to each other, dissolve and react."
+    },
+    "advanced": {
+     "en": "Bond lengths are about 0.1 nanometres. In space, over two hundred kinds of molecules have been found, from hydrogen and carbon monoxide to methanol and larger organic molecules, many formed on icy dust grains. In the body, the shapes of molecules decide which enzyme or receptor they fit, the basis of drug design."
+    }
+   },
+   "mechanism": {
+    "en": "Electrons shared or transferred between atoms hold them at fixed distances and angles."
+   },
+   "edges": [
+    {
+     "to": "atom",
+     "type": "prerequisite"
+    },
+    {
+     "to": "organic-matter",
+     "type": "explains"
+    },
+    {
+     "to": "interstellar-medium",
+     "type": "related"
+    },
+    {
+     "to": "energy",
+     "type": "related"
+    }
+   ],
+   "simulations": [
+    {
+     "href": "../stuff/#mol=h2o",
+     "label": {
+      "en": "Turn a water molecule",
+      "es": "Girar una molécula de agua"
+     }
+    },
+    {
+     "href": "../stuff/#mol=nacl",
+     "label": {
+      "en": "A salt crystal",
+      "es": "Un cristal de sal"
+     }
+    }
+   ],
+   "refs": [
+    "openstax-ap"
+   ],
+   "core": false
+  },
+  {
+   "id": "organic-matter",
+   "disciplines": [
+    "chemistry",
+    "medicine"
+   ],
+   "title": {
+    "en": "Organic and inorganic matter",
+    "es": "Materia orgánica e inorgánica"
+   },
+   "aliases": {
+    "en": [
+     "organic",
+     "inorganic",
+     "organic molecules",
+     "organic molecule",
+     "organic chemistry",
+     "inorganic matter",
+     "organic matter"
+    ],
+    "es": [
+     "orgánico",
+     "inorgánico",
+     "química orgánica"
+    ]
+   },
+   "hover": {
+    "en": "Organic molecules are built on carbon bonded to hydrogen; everything else is inorganic. The border is a convention, not a law of nature.",
+    "es": "Las moléculas orgánicas se basan en carbono unido a hidrógeno; la frontera es una convención."
+   },
+   "levels": {
+    "beginner": {
+     "en": "Organic molecules have a backbone of carbon atoms joined to hydrogen: sugars, fats, proteins and DNA. Inorganic matter includes water, salt, rocks and metals. Living things are made of both."
+    },
+    "intermediate": {
+     "en": "Carbon can make four bonds and form chains and rings, so it builds an almost endless variety of molecules. By convention, carbon dioxide, carbonates and cyanides are counted as inorganic even though they contain carbon. \"Organic\" in chemistry does not mean \"from living things\": organic molecules such as methanol form in space with no life involved."
+    },
+    "advanced": {
+     "en": "In 1828 Friedrich Wöhler made urea, a compound from the body, from inorganic starting materials, a step in giving up the idea that living things contain a special \"vital force\". In pathology the split appears every day: tissue is fixed by cross-linking its organic proteins, while inorganic calcium deposits are what the von Kossa stain picks out."
+    }
+   },
+   "mechanism": {
+    "en": "Carbon's four bonds and its chains and rings make organic chemistry; the inorganic label covers the rest by convention."
+   },
+   "edges": [
+    {
+     "to": "molecule",
+     "type": "prerequisite"
+    },
+    {
+     "to": "atom",
+     "type": "prerequisite"
+    },
+    {
+     "to": "nucleosynthesis",
+     "type": "related"
+    }
+   ],
+   "simulations": [
+    {
+     "href": "../stuff/#mol=ch4",
+     "label": {
+      "en": "Methane, the simplest organic molecule",
+      "es": "Metano, la molécula orgánica más simple"
+     }
+    },
+    {
+     "href": "../stuff/#mol=hcn",
+     "label": {
+      "en": "Hydrogen cyanide, a borderline case",
+      "es": "Cianuro de hidrógeno, un caso límite"
+     }
+    }
+   ],
+   "refs": [
+    "openstax-ap"
+   ],
+   "core": false
+  },
+  {
+   "id": "mass-energy",
+   "disciplines": [
+    "physics",
+    "astronomy",
+    "medicine"
+   ],
+   "title": {
+    "en": "Mass and energy (E = mc²)",
+    "es": "Masa y energía (E = mc²)"
+   },
+   "aliases": {
+    "en": [
+     "E = mc²",
+     "E=mc2",
+     "mass-energy",
+     "mass energy",
+     "fusion",
+     "nuclear fusion",
+     "annihilation"
+    ],
+    "es": [
+     "E = mc²",
+     "fusión nuclear",
+     "equivalencia masa-energía"
+    ]
+   },
+   "hover": {
+    "en": "A little mass can turn into a lot of energy: E = mc². Stars shine by turning about 0.7% of the mass of the hydrogen they fuse into light and heat.",
+    "es": "Un poco de masa puede convertirse en mucha energía: E = mc²."
+   },
+   "levels": {
+    "beginner": {
+     "en": "Einstein found that mass is a very concentrated form of energy. Inside the Sun, hydrogen fuses into helium, and the helium weighs a little less than the hydrogen it came from. The missing bit of mass comes out as sunlight."
+    },
+    "intermediate": {
+     "en": "E = mc², with c the speed of light, about 300,000 km per second. Because c² is huge, a tiny mass is a vast energy: fusing 1 kg of hydrogen into helium loses about 7 grams, released as about 6.4 × 10¹⁴ joules, roughly what a large power station makes in a week. The Sun turns about 4 million tonnes of mass into energy every second."
+    },
+    "advanced": {
+     "en": "In a PET scan, a positron from a tracer such as fluorine-18 meets an electron and both vanish; their mass becomes two gamma rays of 511 keV each, flying in opposite directions, which the scanner detects in pairs. 511 keV is exactly the electron's mass times c²."
+    }
+   },
+   "mechanism": {
+    "en": "Mass and energy are the same thing in different forms; c² converts between them."
+   },
+   "edges": [
+    {
+     "to": "energy",
+     "type": "prerequisite"
+    },
+    {
+     "to": "mass",
+     "type": "prerequisite"
+    },
+    {
+     "to": "speed-of-light",
+     "type": "prerequisite"
+    },
+    {
+     "to": "nucleosynthesis",
+     "type": "explains"
+    },
+    {
+     "to": "star-formation",
+     "type": "related"
+    }
+   ],
+   "equations": [
+    "mass-energy"
+   ],
+   "simulations": [
+    {
+     "href": "../stuff/#el=He",
+     "label": {
+      "en": "Helium in the element table",
+      "es": "El helio en la tabla"
+     }
+    }
+   ],
+   "applications": [
+    {
+     "field": "medicine",
+     "title": {
+      "en": "PET scans"
+     },
+     "text": {
+      "en": "PET imaging detects the pairs of 511 keV gamma rays made when a positron and an electron annihilate, turning their mass into energy."
+     },
+     "concept": "mass-energy"
+    }
+   ],
+   "investigation": {
+    "observe": {
+     "en": "The Sun has shone steadily for about 4.6 billion years. Chemical burning could not last that long: something far more concentrated powers it."
+    },
+    "predict": {
+     "q": {
+      "en": "When four hydrogen nuclei fuse into one helium nucleus, what fraction of their mass turns into energy?"
+     },
+     "options": {
+      "en": [
+       "About 70%",
+       "About 7%",
+       "About 0.7%"
+      ]
+     },
+     "answer": 2,
+     "feedback": {
+      "en": "About 0.7%. Small, but multiplied by c² it is enormous."
+     }
+    },
+    "manipulate": {
+     "en": "In the equation below, slide the mass that disappears from a grain of sand (about 1 milligram) up to a kilogram and watch the energy."
+    },
+    "measure": {
+     "en": "Read the masses: four hydrogen-1 atoms weigh 4.031300 atomic mass units; one helium-4 atom weighs 4.002603. Find the difference as a fraction."
+    },
+    "calculate": {
+     "eq": "mass-energy",
+     "prompt": {
+      "en": "Fusing 1 kg of hydrogen into helium makes 7.12 g (0.00712 kg) of mass disappear. How much energy is released, in joules?"
+     },
+     "answer": 640000000000000.0,
+     "tol": 0.02
+    },
+    "explain": {
+     "en": "The helium nucleus is more tightly bound than four separate protons; that binding shows up as lower mass, and the difference leaves as light, heat and neutrinos."
+    },
+    "apply": {
+     "en": "Divide the Sun's power (3.8 × 10²⁶ watts) by c² and you get about 4 million tonnes of mass lost every second. In hospitals the same equation explains PET scans."
+    },
+    "recall": "assessment"
+   },
+   "assessment": [
+    {
+     "q": {
+      "en": "Why does the Sun lose mass as it shines?"
+     },
+     "options": {
+      "en": [
+       "It burns like a fire",
+       "Fusion turns about 0.7% of the fused mass into energy",
+       "It evaporates into space"
+      ]
+     },
+     "answer": 1,
+     "why": {
+      "en": "Fusion products weigh less than the ingredients; E = mc² accounts for the difference."
+     }
+    },
+    {
+     "q": {
+      "en": "In a PET scan, each gamma ray has 511 keV because…"
+     },
+     "options": {
+      "en": [
+       "that is the tracer's half-life",
+       "that is an electron's mass expressed as energy",
+       "the scanner is tuned to it by choice"
+      ]
+     },
+     "answer": 1,
+     "why": {
+      "en": "An electron and a positron each have mass equivalent to 511 keV; annihilation turns that mass into two photons."
+     }
+    }
+   ],
+   "refs": [
+    "openstax-up3",
+    "openstax-astro"
+   ],
+   "core": false
+  },
+  {
+   "id": "scale",
+   "disciplines": [
+    "mathematics",
+    "physics"
+   ],
+   "title": {
+    "en": "Powers of ten and scale",
+    "es": "Potencias de diez y escala"
+   },
+   "aliases": {
+    "en": [
+     "scale",
+     "powers of ten",
+     "orders of magnitude",
+     "order of magnitude",
+     "nanometre",
+     "micrometre",
+     "light-year"
+    ],
+    "es": [
+     "escala",
+     "potencias de diez",
+     "órdenes de magnitud"
+    ]
+   },
+   "hover": {
+    "en": "Each power of ten is ten times bigger or smaller. The universe spans about 36 powers of ten, from a proton to the galaxy.",
+    "es": "Cada potencia de diez es diez veces mayor o menor."
+   },
+   "levels": {
+    "beginner": {
+     "en": "A red blood cell is about 7 micrometres across: you could line up about 140 of them in a millimetre. A virus is about 70 times smaller again. The Milky Way is so large we measure it in light-years, the distance light travels in a year."
+    },
+    "intermediate": {
+     "en": "Scientific notation writes sizes as powers of ten: the Sun is 1.39 × 10⁹ m across, a water molecule about 2.8 × 10⁻¹⁰ m. Going from a person (about 1 m) to an atom (10⁻¹⁰ m) is ten steps of ten; to the edge of the galaxy (10²¹ m) is twenty-one steps the other way."
+    },
+    "advanced": {
+     "en": "Light microscopes cannot separate details much smaller than about 0.2 micrometres, set by the wavelength of light; that is why viruses need electron microscopes. Pathologists use red blood cells (7–8 µm) as a built-in ruler when judging the size of cells on a slide."
+    }
+   },
+   "mechanism": {
+    "en": "Multiplying by ten again and again covers enormous ranges in a few steps."
+   },
+   "edges": [
+    {
+     "to": "microscopy-resolution",
+     "type": "related"
+    },
+    {
+     "to": "atom",
+     "type": "related"
+    },
+    {
+     "to": "local-group",
+     "type": "related"
+    }
+   ],
+   "simulations": [
+    {
+     "href": "../stuff/#zoom=-5",
+     "label": {
+      "en": "Zoom to a red blood cell",
+      "es": "Acercarse a un glóbulo rojo"
+     }
+    },
+    {
+     "href": "../stuff/#zoom=21",
+     "label": {
+      "en": "Zoom out to the galaxy",
+      "es": "Alejarse hasta la galaxia"
+     }
+    }
+   ],
+   "refs": [
+    "openstax-up1"
+   ],
+   "core": false
   }
  ],
  "equations": [
@@ -4704,6 +5327,86 @@
      "A clock at r ticks slower than a far clock by √(1 − 2GM/(rc²)).",
      "Each wave crest is one tick of the source; far away the crests arrive spread out by the same factor.",
      "So the wavelength grows by 1/√(1 − 2GM/(rc²))."
+    ]
+   }
+  },
+  {
+   "id": "mass-energy",
+   "title": {
+    "en": "Mass turned into energy",
+    "es": "Masa convertida en energía"
+   },
+   "latex": "E = \\Delta m\\,c^2",
+   "symbols": {
+    "dm": {
+     "tex": "\\Delta m",
+     "name": {
+      "en": "mass that disappears"
+     },
+     "unit": "kg",
+     "dims": {
+      "M": 1
+     },
+     "value": 0.00712,
+     "min": 1e-31,
+     "max": 10,
+     "scale": "log",
+     "concept": "mass"
+    },
+    "c": {
+     "tex": "c",
+     "name": {
+      "en": "speed of light"
+     },
+     "unit": "m/s",
+     "dims": {
+      "L": 1,
+      "T": -1
+     },
+     "value": 299800000.0,
+     "const": true,
+     "concept": "speed-of-light"
+    }
+   },
+   "output": {
+    "sym": "E",
+    "tex": "E",
+    "name": {
+     "en": "energy released"
+    },
+    "unit": "J",
+    "dims": {
+     "M": 1,
+     "L": 2,
+     "T": -2
+    },
+    "concept": "energy"
+   },
+   "dimForm": {
+    "dm": 1,
+    "c": 2
+   },
+   "assumptions": {
+    "en": [
+     "Δm is the difference between the masses before and after (for fusing 1 kg of hydrogen into helium, about 0.71% of 1 kg)",
+     "Some of the energy leaves as neutrinos, which escape the star"
+    ]
+   },
+   "example": {
+    "label": {
+     "en": "Fusing 1 kg of hydrogen into helium (Δm = 7.12 g)"
+    },
+    "inputs": {
+     "dm": 0.00712
+    },
+    "expect": 640000000000000.0,
+    "tol": 0.01
+   },
+   "derivation": {
+    "en": [
+     "Four hydrogen-1 atoms weigh 4 × 1.007825 = 4.031300 atomic mass units; one helium-4 atom weighs 4.002603.",
+     "The difference, 0.028697 units, is 0.712% of the starting mass.",
+     "That mass leaves as energy: multiply by c²."
     ]
    }
   }

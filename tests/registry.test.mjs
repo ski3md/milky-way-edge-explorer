@@ -108,3 +108,15 @@ test('the galaxy-weighing investigation matches the shared physics module', asyn
   const m = P.enclosedMassSuns(230, 26);
   assert.ok(Math.abs(m - inv.answer) / inv.answer < 0.01, `physics.js ${m} vs registry ${inv.answer}`);
 });
+
+test('element origins table: 92 elements, unique symbols and grid cells, known origin keys, body composition ≈ 100%', async () => {
+  const { ELEMENTS, ORIGINS, BODY, IN_YOU } = await import('../shared/elements.js');
+  assert.equal(ELEMENTS.length, 92);
+  assert.equal(new Set(ELEMENTS.map(e => e.sym)).size, 92);
+  assert.equal(new Set(ELEMENTS.map(e => e.row + ',' + e.col)).size, 92, 'no two elements share a grid cell');
+  for (const e of ELEMENTS) { assert.ok(e.row >= 1 && e.row <= 9 && e.col >= 1 && e.col <= 18, e.sym); for (const o of e.origins) assert.ok(ORIGINS[o], `${e.sym} origin ${o}`); }
+  const by = Object.fromEntries(ELEMENTS.map(e => [e.sym, e]));
+  assert.deepEqual([by.Fe.row, by.Fe.col], [4, 8]); assert.deepEqual([by.Au.row, by.Au.col], [6, 11]); assert.deepEqual([by.U.row, by.U.col], [9, 6]); assert.deepEqual([by.Hf.row, by.Hf.col], [6, 4]);
+  const sum = BODY.reduce((a, [, p]) => a + p, 0); assert.ok(Math.abs(sum - 100) < 0.5, `body total ${sum}`);
+  for (const s of Object.keys(IN_YOU)) assert.ok(by[s], s);
+});

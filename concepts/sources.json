@@ -241,5 +241,40 @@
   "licence": "Cited",
   "type": "paper",
   "verified": true
+ },
+ "johnson-2019": {
+  "citation": "Johnson, J. A. (2019). Populating the periodic table: Nucleosynthesis of the elements. Science 363(6426), 474–478.",
+  "url": "https://news.osu.edu/the-stuff-of-the-universe-keeps-changing/",
+  "licence": "Cited (university news summary linked)",
+  "type": "paper",
+  "verified": true
+ },
+ "nasa-svs-origins": {
+  "citation": "NASA Goddard Scientific Visualization Studio. Periodic Table of the Elements: Origins of the Elements (drawing on data compiled by Jennifer Johnson).",
+  "url": "https://svs.gsfc.nasa.gov/13873",
+  "licence": "Cited (linked, not reproduced)",
+  "type": "agency",
+  "verified": true
+ },
+ "openstax-ap": {
+  "citation": "OpenStax. Anatomy and Physiology, chapter 2: The Chemical Level of Organization.",
+  "url": "https://openstax.org/books/anatomy-and-physiology/pages/2-chapter-review",
+  "licence": "CC BY 4.0 (cited, not copied)",
+  "type": "textbook",
+  "verified": true
+ },
+ "sep-atomism": {
+  "citation": "Stanford Encyclopedia of Philosophy. Ancient Atomism (including atomism in classical Indian philosophy).",
+  "url": "https://plato.stanford.edu/entries/atomism-ancient/",
+  "licence": "Cited",
+  "type": "encyclopedia",
+  "verified": true
+ },
+ "britannica-payne": {
+  "citation": "Encyclopaedia Britannica. Cecilia Payne-Gaposchkin.",
+  "url": "https://www.britannica.com/biography/Cecilia-Payne-Gaposchkin",
+  "licence": "Cited",
+  "type": "encyclopedia",
+  "verified": true
  }
 }

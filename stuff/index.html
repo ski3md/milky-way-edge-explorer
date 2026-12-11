@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star Stuff: from galaxies to atoms</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Zoom from the Milky Way to an atomic nucleus, see which cosmic event made each element in your body, and turn real molecules from space and from life.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a museum guide with a microscope and a telescope. IDEA: you are made of star stuff; follow it down the scale.
+   COLOUR: night background; origin colours shared with the element table. LAYOUT: one readable column, three instruments. */
+:root{color-scheme:dark;--bg:#05060f;--panel:#0d0f20;--line:rgba(200,190,255,.15);--ink:#ecebff;--mute:#a7a5c9;--gold:#ffc861;--teal:#4ff0d2;--vio:#b794ff;--red:#ff6b7d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.15;margin:0 0 8px}
+a{color:var(--teal)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:18px}
+nav.site{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;align-items:center;margin-bottom:14px}
+nav.site a{color:var(--mute);text-decoration:none}nav.site a[aria-current]{color:var(--ink)}
+nav.site button{all:unset;cursor:pointer;color:var(--mute);min-height:24px}nav.site button:focus-visible{outline:2px solid currentColor}
+header p{color:var(--mute);max-width:760px;margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.btn{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:10px;padding:6px 12px;cursor:pointer;min-height:36px}
+.btn[aria-pressed=true],.btn.pri{background:var(--gold);color:#221700;border-color:transparent}
+.note{color:var(--mute);font-size:14px}
+.ev{display:inline-block;font-size:11px;border:1px solid currentColor;border-radius:999px;padding:0 7px;margin-right:4px;vertical-align:1px}
+.ev.obs{color:#9be7a6}.ev.rec{color:#b6dcff}.ev.ill{color:#ffd59a}.ev.model{color:#d7c2ff}
+/* scale */
+#scaleCv{width:100%;height:420px;display:block;background:#020309;border-radius:12px}
+.scrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.scrow input[type=range]{flex:1 1 320px}
+#jump{display:flex;flex-wrap:wrap;gap:6px}
+#fov{font-family:Sora;font-size:18px}
+/* table */
+#ptable{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px}
+#ptable button{aspect-ratio:1;border:0;border-radius:6px;cursor:pointer;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1.05;color:#0a0a14;position:relative;overflow:hidden}
+#ptable button small{font-size:9px}#ptable button.dim{color:#ecebff}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#ptable button[aria-pressed=true]{outline:3px solid #fff;outline-offset:1px}
+#ptable .gap{font-size:10px;color:var(--mute);display:flex;align-items:center;justify-content:center}
+#legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0;font-size:13px}
+#legend span i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#elInfo{min-height:110px}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+#body .bar{display:grid;grid-template-columns:110px 1fr 54px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+#body .bar i{height:12px;border-radius:6px;background:#1c1f3a;overflow:hidden;display:block}#body .bar u{display:block;height:100%}
+/* molecules */
+#molSvg{width:100%;height:360px;display:block;background:#020309;border-radius:12px;touch-action:none}
+#molList{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:12px;border-radius:999px;padding:1px 8px;margin-right:4px;border:1px solid var(--line)}
+.tag.org{color:#9be7a6}.tag.inorg{color:#b6dcff}.tag.bord{color:#ffd59a}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}.ptscroll{overflow-x:auto}#ptable{min-width:640px}#scaleCv{height:320px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <nav class="site" aria-label="Site"><a href="../learn/">Concepts</a><a href="../">Milky Way</a><a href="../dark-matter/">Dark matter</a><a href="../black-hole/">Black holes</a><a href="./" aria-current="page">Star stuff</a><button type="button" data-shell="concepts">Concept help</button></nav>
+  <h1>Star stuff</h1>
+  <p id="intro">Apart from hydrogen and a little helium and lithium, nearly every atom in your body was made inside stars, or when stars died or collided. Zoom from the galaxy down to a single atom, find out which cosmic event made each element, and turn the molecules those atoms build, both in space and in you.</p>
+</header>
+
+<section class="card" aria-labelledby="hScale">
+  <h2 id="hScale">Zoom: from the galaxy to an atomic nucleus</h2>
+  <p class="note"><span class="ev obs">Observed</span> sizes are measured values, rounded. <span class="ev ill">Illustration</span> every object is drawn as a circle of its typical size.</p>
+  <canvas id="scaleCv" width="1100" height="420" role="img" aria-describedby="scaleList"></canvas>
+  <div class="scrow"><label for="zoom">Width of view</label><input type="range" id="zoom" min="-15.5" max="21.5" step="0.05" value="0.6" aria-describedby="fov"><span id="fov" aria-live="polite"></span></div>
+  <div id="jump" role="group" aria-label="Jump to"></div>
+  <p class="note" id="scaleNote"></p>
+  <details><summary>All sizes (text list)</summary><ul id="scaleList" class="note"></ul></details>
+</section>
+
+<section class="card" aria-labelledby="hEl">
+  <h2 id="hEl">Where your atoms were made</h2>
+  <p class="note"><span class="ev rec">Reconstructed</span> main cosmic source of each element, simplified from Johnson (2019) as drawn in NASA Goddard's <a href="https://svs.gsfc.nasa.gov/13873" rel="noopener">Origins of the Elements</a> table. Most elements have several sources; only the main ones are coloured.</p>
+  <div id="legend"></div>
+  <div class="grid2">
+    <div class="ptscroll" tabindex="0" aria-label="Periodic table, scrolls sideways on small screens"><div id="ptable" role="group" aria-label="Periodic table, elements 1 to 92"></div></div>
+    <div><div id="elInfo" class="card" style="margin:0" aria-live="polite"></div>
+      <div id="body" style="margin-top:14px"><h3>What you are made of, by mass</h3><div id="bodyBars"></div><p class="note">Approximate percentages for an adult; textbook values differ by a few tenths. Colours show where each element mainly came from.</p></div></div>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="hMol">
+  <h2 id="hMol">Molecules: atoms holding hands</h2>
+  <p class="note"><span class="ev obs">Observed</span> bond lengths and angles are measured values. <span class="ev ill">Illustration</span> atoms are drawn as balls of roughly relative size.</p>
+  <div id="molList" role="group" aria-label="Choose a molecule"></div>
+  <div class="grid2">
+    <div><svg id="molSvg" viewBox="-200 -150 400 300" role="img" aria-labelledby="molName molFacts"></svg>
+      <div class="scrow"><label for="turn">Turn</label><input type="range" id="turn" min="0" max="360" value="30"><label><input type="checkbox" id="spinM" checked> Spin</label></div></div>
+    <div><h3 id="molName"></h3><div id="molFacts"></div></div>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="hE">
+  <h2 id="hE">Starlight from mass</h2>
+  <p>Inside the Sun, four hydrogen nuclei fuse into one helium nucleus. The helium weighs about 0.7% less than the four hydrogens it came from. That missing mass leaves as energy, E = mc². <a href="../learn/#/c/mass-energy?depth=4">Calculate how much energy one kilogram of hydrogen releases →</a></p>
+</section>
+<p class="note">Sources: J. A. Johnson (2019), Science 363:474; NASA Goddard Scientific Visualization Studio, Origins of the Elements; OpenStax Anatomy and Physiology, chapter 2; molecular geometries from standard reference values. See each concept in the <a href="../learn/">concept hub</a> for full references.</p>
+</div>
+
+<script type="module">
+import { ELEMENTS, ORIGINS, IN_YOU, BODY } from '../shared/elements.js';
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ================= Zoom =================
+// [name, size in metres, colour, note]
+const THINGS = [
+  ['Milky Way disk', 9.5e20, '#b6dcff', 'about 100,000 light-years across'],
+  ['Distance to the nearest star (Proxima Centauri)', 4.0e16, '#ffd59a', '4.2 light-years'],
+  ['Orbit of Neptune', 9.0e12, '#7cc4ff', 'the planets\' neighbourhood'],
+  ['Sun', 1.39e9, '#ffc861', '109 Earths across'],
+  ['Earth', 1.27e7, '#4fa3ff', ''],
+  ['Moon', 3.47e6, '#c9cbe0', ''],
+  ['Human', 1.7, '#ff9db8', 'height'],
+  ['Width of a human hair', 7e-5, '#d7c2ff', 'roughly 50–100 µm'],
+  ['Red blood cell', 7.5e-6, '#ff6b7d', '7–8 µm; pathologists use it as a built-in ruler on slides'],
+  ['E. coli bacterium', 2e-6, '#9be7a6', 'about 2 µm long'],
+  ['Smallest detail a light microscope can separate', 2e-7, '#ffffff', 'about 0.2 µm, set by the wavelength of light'],
+  ['Influenza virus', 1e-7, '#4ff0d2', 'about 100 nm: needs an electron microscope'],
+  ['Ribosome', 2.5e-8, '#ffd59a', 'about 25 nm; builds proteins'],
+  ['DNA double helix (width)', 2e-9, '#b794ff', '2 nm'],
+  ['Water molecule', 2.8e-10, '#7cc4ff', 'about 0.28 nm'],
+  ['Hydrogen atom', 1.06e-10, '#ecebff', 'about 0.1 nm'],
+  ['Proton (atomic nucleus of hydrogen)', 1.7e-15, '#ff8a5c', 'about 100,000 times smaller than the atom'],
+];
+const sc = $('scaleCv'), sx = sc.getContext('2d');
+function fmtLen(m) {
+  const U = [[9.461e15, 'light-years'], [1e3, 'km'], [1, 'm'], [1e-3, 'mm'], [1e-6, 'µm'], [1e-9, 'nm'], [1e-12, 'pm'], [1e-15, 'fm']];
+  for (const [u, n] of U) if (m >= u * 0.999) { const v = m / u; return `${Number(v.toPrecision(v >= 100 ? 3 : 2)).toLocaleString()} ${n}`; }
+  return m.toExponential(1) + ' m';
+}
+function drawScale() {
+  const z = +$('zoom').value, W = sc.width, H = sc.height, view = 10 ** z; // metres across the canvas
+  sx.clearRect(0, 0, W, H); const cx = W / 2, cy = H / 2;
+  const vis = [];
+  for (const [name, size, col, note] of THINGS) {
+    const d = size / view * W; if (d > W * 6 || d < 1.5) continue;
+    const a = d > W * 1.2 ? Math.max(0, 1 - (d - W * 1.2) / (W * 4.8)) : 1;
+    sx.globalAlpha = 0.85 * a; sx.strokeStyle = col; sx.lineWidth = 2; sx.beginPath(); sx.arc(cx, cy, d / 2, 0, 7); sx.stroke();
+    sx.globalAlpha = 0.08 * a; sx.fillStyle = col; sx.fill(); sx.globalAlpha = 1;
+    vis.push({ name, size, col, d, a });
+  }
+  // labels: the visible circles, smallest first, stacked down the left
+  vis.sort((p, q) => q.d - p.d); sx.font = '15px Inter, sans-serif'; sx.textBaseline = 'middle';
+  vis.filter(v => v.a > 0.3).slice(-5).forEach((v, i, arr) => { const y = 28 + i * 26; sx.fillStyle = v.col; sx.fillText(`${v.name} · ${fmtLen(v.size)}`, 16, y);
+    const x0 = 16 + sx.measureText(`${v.name} · ${fmtLen(v.size)}`).width + 6, th = Math.atan2(y - cy, x0 - cx), ex = cx + v.d / 2 * Math.cos(th), ey = cy + v.d / 2 * Math.sin(th);
+    if (v.d / 2 < Math.hypot(x0 - cx, y - cy)) { sx.strokeStyle = v.col; sx.globalAlpha = 0.45; sx.beginPath(); sx.moveTo(x0, y); sx.lineTo(ex, ey); sx.stroke(); sx.globalAlpha = 1; } });
+  // scale bar
+  const bar = 10 ** Math.floor(Math.log10(view / 4)), bw = bar / view * W; sx.fillStyle = '#ecebff'; sx.fillRect(W - 30 - bw, H - 30, bw, 4); sx.font = '13px Inter'; sx.fillText(fmtLen(bar), W - 30 - bw, H - 44);
+  $('fov').textContent = 'View ' + fmtLen(view) + ' wide';
+  const eye = view < 3e-4 && view > 3e-7 ? 'Below about 0.1 mm you need a microscope.' : view <= 3e-7 && view > 1e-12 ? 'Smaller than the wavelength of light: a light microscope cannot separate these; electron microscopes and X-ray methods can.' : view <= 1e-12 ? 'Inside the atom: almost all its mass sits in a nucleus about 100,000 times smaller than the atom.' : view > 1e14 ? 'Beyond the solar system: distances are easier in light-years.' : '';
+  $('scaleNote').textContent = eye;
+  sc.setAttribute('aria-label', `Zoom view ${fmtLen(view)} wide showing ${vis.filter(v => v.a > 0.3).map(v => v.name).join(', ') || 'nothing at this scale'}`);
+}
+$('zoom').oninput = drawScale;
+$('scaleList').innerHTML = THINGS.map(([n, s, , note]) => `<li>${n}: ${fmtLen(s)}${note ? ` (${note})` : ''}</li>`).join('');
+$('jump').innerHTML = THINGS.map(([n, s], i) => `<button class="btn" data-i="${i}">${n.split(' (')[0]}</button>`).join('');
+let zAnim = null;
+document.querySelectorAll('#jump button').forEach(b => b.onclick = () => { const target = Math.log10(THINGS[+b.dataset.i][1] * 1.6), from = +$('zoom').value;
+  if (reduce) { $('zoom').value = target; drawScale(); return; } const t0 = performance.now(); cancelAnimationFrame(zAnim);
+  const go = now => { const k = Math.min(1, (now - t0) / 1200), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; $('zoom').value = from + (target - from) * e; drawScale(); if (k < 1) zAnim = requestAnimationFrame(go); }; zAnim = requestAnimationFrame(go); });
+drawScale();
+
+// ================= Elements =================
+$('legend').innerHTML = Object.values(ORIGINS).map(o => `<span><i style="background:${o.col}"></i>${o.en}</span>`).join('');
+const bg = e => { const c = e.origins.map(k => ORIGINS[k].col); return c.length === 1 ? c[0] : `linear-gradient(135deg, ${c.map((x, i) => `${x} ${i / c.length * 100}% ${(i + 1) / c.length * 100}%`).join(', ')})`; };
+const pt = $('ptable');
+pt.innerHTML = ELEMENTS.map(e => `<button type="button" style="grid-row:${e.row + (e.row >= 8 ? 0.5 : 0) | 0};grid-column:${e.col};background:${bg(e)}" data-z="${e.z}" aria-pressed="false"${['mixed', 'none'].includes(e.origins[0]) ? ' class="dim"' : ''}><small>${e.z}</small><b>${e.sym}</b><span class="sr">, ${e.name}: ${e.origins.map(k => ORIGINS[k].en).join(' and ')}</span></button>`).join('')
+  + `<div class="gap" style="grid-row:6;grid-column:3">57–71</div><div class="gap" style="grid-row:7;grid-column:3">89–92</div>`;
+function showEl(z) {
+  const e = ELEMENTS[z - 1]; pt.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.z === z));
+  $('elInfo').innerHTML = `<h3>${e.name} <span class="note">(${e.sym}, atomic number ${e.z})</span></h3>
+    ${e.origins.map(k => `<p><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${ORIGINS[k].col};margin-right:6px"></i><b>${ORIGINS[k].en}.</b> ${ORIGINS[k].text}</p>`).join('')}
+    ${IN_YOU[e.sym] ? `<p><b>In you:</b> ${IN_YOU[e.sym]}</p>` : ''}`;
+}
+pt.querySelectorAll('button').forEach(b => b.onclick = () => showEl(+b.dataset.z));
+showEl(26);
+const bySym = Object.fromEntries(ELEMENTS.map(e => [e.sym, e]));
+$('bodyBars').innerHTML = BODY.map(([s, p]) => { const e = bySym[s]; return `<div class="bar"><button class="btn" style="min-height:28px;padding:0 8px" data-z="${e.z}">${e.name}</button><i><u style="width:${Math.max(1.5, p / 65 * 100)}%;background:${bg(e)}"></u></i><span>${p}%</span></div>`; }).join('');
+document.querySelectorAll('#bodyBars button').forEach(b => b.onclick = () => showEl(+b.dataset.z));
+
+// ================= Molecules =================
+const CPK = { H: ['#f2f2f2', 0.31], C: ['#808a99', 0.7], N: ['#4f7dff', 0.65], O: ['#ff4f4f', 0.66], Na: ['#ab5cf2', 0.56], Cl: ['#1ff01f', 1.0] }; // Na⁺ and Cl⁻ in proportion to their ionic radii (1.02 and 1.81 Å)
+const MOLS = [
+  { id: 'h2', name: 'Hydrogen, H₂', kind: 'inorg', atoms: [['H', -0.37, 0, 0], ['H', 0.37, 0, 0]], facts: 'The most common molecule in the universe. Cold clouds of it are where stars are born. Bond length 0.74 Å (0.074 nm).' },
+  { id: 'h2o', name: 'Water, H₂O', kind: 'inorg', atoms: [['O', 0, 0.06, 0], ['H', 0.7575, -0.5265, 0], ['H', -0.7575, -0.5265, 0]], facts: 'Bent at 104.5°, which makes one end slightly negative and the other slightly positive. That is why water dissolves salts and sticks to itself. About 60% of an adult\'s body weight. Found as ice on dust grains in space and in comets.' },
+  { id: 'co', name: 'Carbon monoxide, CO', kind: 'inorg', atoms: [['C', -0.564, 0, 0], ['O', 0.564, 0, 0]], facts: 'After H₂, the most common molecule astronomers map in space: it glows at radio wavelengths, so it traces the cold gas where stars form. In the body it binds haemoglobin about 200 times more tightly than oxygen.' },
+  { id: 'co2', name: 'Carbon dioxide, CO₂', kind: 'inorg', atoms: [['O', -1.16, 0, 0], ['C', 0, 0, 0], ['O', 1.16, 0, 0]], facts: 'Straight line. Contains carbon but is classed as inorganic by convention. You breathe it out; plants build sugars from it.' },
+  { id: 'ch4', name: 'Methane, CH₄', kind: 'org', atoms: [['C', 0, 0, 0], ['H', 0.629, 0.629, 0.629], ['H', 0.629, -0.629, -0.629], ['H', -0.629, 0.629, -0.629], ['H', -0.629, -0.629, 0.629]], facts: 'The simplest organic molecule: one carbon bonded to four hydrogens, pointing to the corners of a tetrahedron at 109.5°. That tetrahedral carbon is the shape behind all of organic chemistry.' },
+  { id: 'nh3', name: 'Ammonia, NH₃', kind: 'inorg', atoms: [['N', 0, 0.28, 0], ['H', 0.9394, -0.096, 0], ['H', -0.4697, -0.096, 0.8135], ['H', -0.4697, -0.096, -0.8135]], facts: 'A low pyramid with angles of about 107°. In 1968 it became the first molecule with more than two atoms found in interstellar space. In the body, the liver turns it into urea.' },
+  { id: 'hcn', name: 'Hydrogen cyanide, HCN', kind: 'bord', atoms: [['H', -1.065, 0, 0], ['C', 0, 0, 0], ['N', 1.156, 0, 0]], facts: 'Has a carbon–hydrogen bond, yet chemists often class cyanides as inorganic: the border is a convention, not a law of nature. Common in comets and space, and a likely ingredient in early chemistry on Earth. Toxic: it blocks the cell\'s use of oxygen.' },
+  { id: 'meoh', name: 'Methanol, CH₃OH', kind: 'org', atoms: [['C', 0, 0, 0], ['O', 1.427, 0, 0], ['H', 1.73, 0.907, 0], ['H', -0.364, -1.0275, 0], ['H', -0.364, 0.514, 0.89], ['H', -0.364, 0.514, -0.89]], facts: 'One of the most abundant organic molecules in star-forming clouds, made on icy dust grains. Poisonous to people: the liver converts it to formic acid.' },
+  { id: 'nacl', name: 'Table salt, NaCl crystal', kind: 'inorg', atoms: (() => { const a = []; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (let k = -1; k <= 1; k++) a.push([(i + j + k) % 2 ? 'Na' : 'Cl', i * 2.82, j * 2.82, k * 2.82]); return a; })(), lattice: 2.82,
+    facts: 'Not separate molecules but a repeating lattice of sodium and chloride ions, 0.282 nm apart, held by electric attraction (ionic bonds). Dissolved, these ions carry nerve signals and set the salt balance of blood.' },
+];
+const KIND = { org: ['org', 'Organic'], inorg: ['inorg', 'Inorganic'], bord: ['bord', 'Borderline'] };
+let mol = MOLS[1], ang = 0.5, tilt = 0.35;
+$('molList').innerHTML = MOLS.map(m => `<button class="btn" data-m="${m.id}" aria-pressed="${m === mol}">${m.name.split(',')[0]}</button>`).join('');
+const molSvg = $('molSvg');
+function drawMol() {
+  const S = mol.lattice ? 31 : 85, c = Math.cos(ang), s = Math.sin(ang), ct = Math.cos(tilt), st = Math.sin(tilt);
+  const P = mol.atoms.map(([el, x, y, z], i) => { const X = x * c + z * s, Z = -x * s + z * c, Y = y * ct - Z * st, Z2 = y * st + Z * ct; return { el, i, x, y, z, X: X * S, Y: -Y * S, d: Z2 }; });
+  let out = '';
+  const bonds = []; for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const p = mol.atoms[i], q = mol.atoms[j], L = Math.hypot(p[1] - q[1], p[2] - q[2], p[3] - q[3]); if (mol.lattice ? Math.abs(L - mol.lattice) < 0.01 : L < 1.6) bonds.push([P[i], P[j]]); }
+  for (const [a, b] of bonds) out += `<line x1="${a.X.toFixed(1)}" y1="${a.Y.toFixed(1)}" x2="${b.X.toFixed(1)}" y2="${b.Y.toFixed(1)}" stroke="#8b8fb5" stroke-width="${mol.lattice ? 1.5 : 6}" stroke-linecap="round" opacity="${mol.lattice ? .5 : .9}"/>`;
+  for (const p of [...P].sort((a, b) => a.d - b.d)) { const [col, r] = CPK[p.el]; const R = r * S * (mol.lattice ? 0.42 : 0.55) * (1 + p.d * 0.05);
+    out += `<circle cx="${p.X.toFixed(1)}" cy="${p.Y.toFixed(1)}" r="${R.toFixed(1)}" fill="${col}" stroke="#000" stroke-opacity=".4"/>` + (R > 11 ? `<text x="${p.X.toFixed(1)}" y="${(p.Y + 5).toFixed(1)}" text-anchor="middle" font-size="${Math.min(16, R * 0.8).toFixed(0)}" fill="#0a0a14" font-family="Inter" font-weight="600">${p.el}</text>` : ''); }
+  molSvg.innerHTML = out;
+}
+function pick(id) { mol = MOLS.find(m => m.id === id); document.querySelectorAll('#molList button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === id));
+  const [cls, lab] = KIND[mol.kind]; $('molName').textContent = mol.name;
+  $('molFacts').innerHTML = `<p><span class="tag ${cls}">${lab}</span></p><p>${mol.facts}</p><p class="note">Organic molecules are built on carbon bonded to hydrogen, usually with oxygen or nitrogen too. Carbon dioxide, carbonates and cyanides are traditionally counted as inorganic.</p>`; drawMol(); }
+document.querySelectorAll('#molList button').forEach(b => b.onclick = () => pick(b.dataset.m));
+$('turn').oninput = e => { ang = +e.target.value * Math.PI / 180; drawMol(); };
+$('spinM').checked = !reduce;
+let drag = null; molSvg.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY, ang, tilt]; molSvg.setPointerCapture(e.pointerId); });
+molSvg.addEventListener('pointermove', e => { if (!drag) return; ang = drag[2] + (e.clientX - drag[0]) * 0.01; tilt = Math.max(-1.4, Math.min(1.4, drag[3] + (e.clientY - drag[1]) * 0.01)); drawMol(); });
+molSvg.addEventListener('pointerup', () => drag = null);
+let lastT = performance.now();
+function loop(now) { const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now; if ($('spinM').checked && !drag && !document.hidden) { ang += dt * 0.6; $('turn').value = ((ang * 180 / Math.PI) % 360 + 360) % 360; drawMol(); } requestAnimationFrame(loop); }
+pick('h2o'); requestAnimationFrame(loop);
+
+// deep links: #el=Fe, #mol=ch4, #zoom=<log10 metres>
+function applyHash() { const q = new URLSearchParams(location.hash.slice(1));
+  if (q.has('el')) { const e = ELEMENTS.find(x => x.sym.toLowerCase() === q.get('el').toLowerCase()); if (e) { showEl(e.z); $('hEl').scrollIntoView(); } }
+  if (q.has('mol') && MOLS.some(m => m.id === q.get('mol'))) { pick(q.get('mol')); $('hMol').scrollIntoView(); }
+  if (q.has('zoom')) { $('zoom').value = +q.get('zoom'); drawScale(); } }
+addEventListener('hashchange', applyHash); applyHash();
+window.__stuff = { ELEMENTS, MOLS, get mol() { return mol; }, drawScale };
+import('../shared/shell.js').then(m => m.initShell({ autolink: ['#intro', '#scaleNote', '#elInfo', '#molFacts', '#hE + p'] })).catch(e => console.warn('concept shell unavailable', e));
+</script>
+</body>
+</html>
