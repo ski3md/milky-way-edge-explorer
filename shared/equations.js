@@ -4,7 +4,7 @@ export const COMPUTE = {
   'newton-gravitation': ({ G, M, m, r }) => G * M * m / (r * r),
   'newton-second-law': ({ m, a }) => m * a,
   'orbital-speed': ({ G, M, r }) => Math.sqrt(G * M / r),
-  'gravitational-redshift': ({ G, M, r, c }) => 1 / Math.sqrt(Math.max(1e-15, 1 - 2 * G * M / (r * c * c))),
+  'gravitational-redshift': ({ G, M, r, c }) => { const k = 2 * G * M / (r * c * c); return k >= 1 ? NaN : 1 / Math.sqrt(1 - k); }, // NaN inside the horizon: no light escapes
   'enclosed-mass': ({ v, r, G, Msun }) => v * v * r / (G * Msun),
   'kepler-third': ({ G, M, r }) => 2 * Math.PI * Math.sqrt(r ** 3 / (G * M)),
   'kinetic-energy': ({ m, v }) => 0.5 * m * v * v,

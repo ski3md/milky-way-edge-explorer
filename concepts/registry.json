@@ -1880,7 +1880,7 @@
      "en": "Two effects compete. A GPS satellite orbits 20,200 km up, where gravity is weaker, so its clock runs fast by about 45.7 microseconds per day. It also moves at about 3.9 km/s, which slows it by about 7.2 microseconds per day. The net is about 38 microseconds per day fast. Light travels about 11 km in 38 microseconds, so without correction position errors would build up by kilometres every day."
     },
     "advanced": {
-     "en": "The satellite clocks are tuned slightly slow before launch so that in orbit they tick at the right average rate; receivers then correct a small extra term from the orbit's slight ellipticity. Earth's rotation also matters for the ground clock (the Sagnac effect). Very low orbits flip the balance: for a satellite 400 km up, like the International Space Station, speed wins and the clock runs about 25 microseconds per day slow."
+     "en": "The satellite clocks are tuned slightly slow before launch so that in orbit they tick at the right average rate; receivers then correct a small extra term from the orbit's slight ellipticity. Receivers also correct for Earth turning while the signal travels (the Sagnac effect). Very low orbits flip the balance: for a satellite 400 km up, like the International Space Station, speed wins and the clock runs about 25 microseconds per day slow."
     }
    },
    "edges": [
@@ -2835,7 +2835,7 @@
      "en": "Two causes, often together. Motion (the Doppler effect): sources moving away are redshifted, sources approaching are blueshifted. Gravity: light leaving a deep gravity well arrives with a longer wavelength, by the same factor that a clock there runs slow. In the Black Hole Lab, the disk's approaching side is bluer and brighter, the receding side redder and dimmer, and everything close to the hole is reddened by gravity."
     },
     "advanced": {
-     "en": "For a source hovering at radius r from a non-spinning mass, the wavelength stretches by 1/√(1 − 2GM/rc²). At 3 times the mass (in geometric units) that is √3 ≈ 1.73. Galaxies far away are also redshifted because space itself expands while their light travels, a third cause that this site does not model yet."
+     "en": "For a source hovering at radius r from a non-spinning mass, the wavelength stretches by 1/√(1 − 2GM/rc²). At r = 3GM/c² (3 M in the lab's units) that is √3 ≈ 1.73. Galaxies far away are also redshifted because space itself expands while their light travels, a third cause that this site does not model yet."
     }
    },
    "mechanism": {
@@ -4684,12 +4684,13 @@
     "en": [
      "Non-spinning mass",
      "Light source at rest (hovering)",
-     "Observer far away"
+     "Observer far away",
+     "Only outside the horizon (r > 2GM/c²); inside, no light escapes"
     ]
    },
    "example": {
     "label": {
-     "en": "Hovering at 3 M (three times the mass in geometric units) of a 10-Sun black hole"
+     "en": "Hovering at r = 3GM/c² from a 10-Sun black hole (3 M in the lab's units)"
     },
     "inputs": {
      "M": 1.989e+31,
