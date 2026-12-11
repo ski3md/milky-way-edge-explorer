@@ -1,0 +1,173 @@
+"""Interface validation panel. Serves the site locally and exercises it in Chromium and WebKit (Safari's engine).
+Run: python3 tests/ui.py   (needs: pip playwright; browsers installed; axe-core at AXE path)
+Each check prints PASS/FAIL; the exit code is the number of failures."""
+import asyncio, os, sys, threading, http.server, socketserver, functools, json
+from playwright.async_api import async_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PORT = None
+AXE = os.environ.get('AXE', '/tmp/axe/node_modules/axe-core/axe.min.js')
+results = []
+
+def serve():
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    h = functools.partial(Quiet, directory=ROOT)
+    global PORT
+    socketserver.ThreadingTCPServer.allow_reuse_address = True
+    srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), h); PORT = srv.server_address[1]; srv.serve_forever()
+
+def check(engine, name, ok, detail=''):
+    results.append((engine, name, bool(ok), detail)); print(f"{'PASS' if ok else 'FAIL'} [{engine}] {name} {detail}")
+
+async def axe(pg, engine, label):
+    await pg.add_script_tag(path=AXE)
+    r = await pg.evaluate("""async () => { const r = await axe.run(document, {runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});
+        return r.violations.map(v => ({id:v.id, impact:v.impact, n:v.nodes.length, t:v.nodes[0]?.target?.join(' ')})); }""")
+    check(engine, f'axe WCAG 2.2 AA: {label}', not r, json.dumps(r)[:600] if r else 'no violations')
+
+async def run(p, engine):
+    proxy = os.environ.get('HTTPS_PROXY'); kw = dict(proxy={'server': proxy, 'bypass': '127.0.0.1,localhost'} if proxy else None)
+    b = await (p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'], **kw) if engine == 'chromium' else p.webkit.launch(**kw))
+    ctx = await b.new_context(viewport={'width': 1400, 'height': 900}); pg = await ctx.new_page(); errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    U = f'http://127.0.0.1:{PORT}/learn/'
+    await pg.goto(U + '#/'); await pg.wait_for_function('window.__hub'); await pg.wait_for_timeout(800)
+    check(engine, 'hub home renders core tiles', await pg.locator('.tile').count() == 7)
+    await axe(pg, engine, 'home')
+
+    # Tooltip: hover, hoverable, Escape-dismissible, focus
+    await pg.goto(U + '#/c/gravity?depth=4'); await pg.wait_for_timeout(1500)
+    term = pg.locator('#main .kdef .kterm').first; await term.hover(); await pg.wait_for_timeout(150)
+    tip = pg.locator('#ktip')
+    check(engine, 'tooltip appears on hover', await tip.is_visible())
+    check(engine, 'tooltip linked by aria-describedby', await term.get_attribute('aria-describedby') == 'ktip')
+    bb = await tip.bounding_box(); await pg.mouse.move(bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2, steps=5); await pg.wait_for_timeout(700)
+    check(engine, 'tooltip stays open while pointer is on it (WCAG 1.4.13 hoverable)', await tip.is_visible())
+    await pg.keyboard.press('Escape'); await pg.wait_for_timeout(100)
+    check(engine, 'Escape dismisses tooltip without moving pointer (WCAG 1.4.13 dismissible)', not await tip.is_visible())
+    await pg.mouse.move(5, 5); await term.focus(); await pg.wait_for_timeout(100)
+    check(engine, 'tooltip appears on keyboard focus', await tip.is_visible())
+    h1 = await pg.locator('#main h1').inner_text()
+    await pg.keyboard.press('Enter'); await pg.wait_for_timeout(300)
+    insp = await pg.locator('#insp h3').inner_text() if await pg.locator('#insp h3').count() else ''
+    check(engine, 'Enter opens the concept in the inspector', bool(insp), insp)
+    check(engine, 'inspecting keeps the main page (state preserved)', await pg.locator('#main h1').inner_text() == h1 and await pg.locator('#main [data-sim] svg').count() == 1)
+
+    # Equation widget: worked example and slider
+    w = pg.locator('#main [data-eqw="newton-gravitation"]')
+    await w.locator('[data-ex]').click(); out = await w.locator('[id$="-out"]').inner_text()
+    check(engine, 'worked example reproduces 687 N', '687' in out, out)
+    dim = await w.locator('.kdim').inner_text(); check(engine, 'dimensional check shown and consistent', '✓' in dim, dim)
+    sl = w.locator('input[type=range]').first; await sl.focus(); await pg.keyboard.press('End'); out2 = await w.locator('[id$="-out"]').inner_text()
+    check(engine, 'moving a variable recomputes the output', out2 != out, out2)
+
+    # Investigation
+    inv = pg.locator('#main [data-inv]')
+    await inv.locator('[data-q="pred-gravity"][data-i="1"]').click(); fb = await inv.locator('#pred-gravity-fb').inner_text()
+    check(engine, 'prediction gives explanatory feedback', fb.startswith('Correct') and '1/4' in fb, fb)
+    await inv.locator('[data-ans]').fill('687'); await inv.locator('[data-chk]').click()
+    check(engine, 'calculation answer is checked', (await inv.locator('#calc-gravity-fb').inner_text()).startswith('Correct'))
+    await inv.locator('[data-rec]').click(); check(engine, 'measurement recorded from live simulation', await inv.locator('[data-tab] tr').count() == 1)
+
+    # Simulation state ↔ URL
+    await pg.goto(U + '#/c/orbit?depth=4&M=2&r=9000&v=0.9'); await pg.wait_for_timeout(1200)
+    check(engine, 'deep link restores simulation state', await pg.locator('#o-M').input_value() == '2' and await pg.locator('#o-r').input_value() == '9000')
+    await pg.locator('#o-v').fill('1.2'); await pg.locator('#o-v').dispatch_event('input'); await pg.wait_for_timeout(100)
+    check(engine, 'changing the simulation updates the URL', 'v=1.2' in await pg.evaluate('location.hash'))
+
+    # Navigation: map link, back, forward, bookmarks, history
+    await pg.goto(U + '#/c/gravity'); await pg.wait_for_timeout(600)
+    await pg.locator('#main .kcard svg a[data-c="mass"]').first.click(); await pg.wait_for_timeout(500)
+    check(engine, 'concept-map node navigates', (await pg.evaluate('location.hash')).startswith('#/c/mass'))
+    await pg.locator('#main [data-back]').click(); await pg.wait_for_timeout(500)
+    check(engine, 'Back returns to previous concept', (await pg.evaluate('location.hash')).startswith('#/c/gravity'))
+    await pg.locator('#main [data-fwd]').click(); await pg.wait_for_timeout(500)
+    check(engine, 'Forward goes forward again', (await pg.evaluate('location.hash')).startswith('#/c/mass'))
+    await pg.locator('#main [data-bm="mass"]').click(); await pg.wait_for_timeout(200)
+    check(engine, 'bookmark appears in navigation', await pg.locator('#bms a[href="#/c/mass"]').count() == 1)
+    check(engine, 'exploration history lists visited concepts', await pg.locator('#recent a[href="#/c/gravity"]').count() == 1)
+
+    # Search combobox
+    await pg.locator('#q').fill('sed rate'); await pg.wait_for_timeout(100); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(400)
+    check(engine, 'search by alias and Enter opens the concept', (await pg.evaluate('location.hash')) == '#/c/sedimentation')
+
+    # Master map and discipline map
+    await pg.goto(U + '#/map/master'); await pg.wait_for_timeout(500)
+    n = await pg.locator('#main svg a[data-c]').count(); check(engine, 'master map shows every concept', n == len(json.load(open(os.path.join(ROOT, 'concepts/registry.json')))['concepts']), str(n))
+    await axe(pg, engine, 'master map')
+    await pg.goto(U + '#/c/time-dilation?depth=4'); await pg.wait_for_timeout(1500)
+    await axe(pg, engine, 'masterclass page (time dilation)')
+
+    # Language
+    await pg.select_option('#lang', 'es'); await pg.goto(U + '#/c/gravity'); await pg.wait_for_timeout(500)
+    check(engine, 'Spanish terminology loads', (await pg.locator('#main h1').inner_text()).strip() == 'Gravedad')
+    await pg.select_option('#lang', 'en')
+    check(engine, 'no uncaught script errors', not errs, '; '.join(errs)[:300])
+    await ctx.close()
+
+    # Touch: first tap shows definition, second tap opens inspector drawer (narrow screen)
+    tctx = await b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=engine == 'chromium')
+    tp = await tctx.new_page(); await tp.goto(U + '#/c/gravity'); await tp.wait_for_timeout(1200)
+    t1 = tp.locator('#main .kdef .kterm').first; await t1.tap(); await tp.wait_for_timeout(200)
+    check(engine, 'touch: first tap shows definition', await tp.locator('#ktip').is_visible())
+    check(engine, 'touch: first tap does not navigate away', not await tp.evaluate("document.getElementById('insp').classList.contains('open')"))
+    await t1.tap(); await tp.wait_for_timeout(400)
+    check(engine, 'touch: second tap opens the concept panel', await tp.evaluate("document.getElementById('insp').classList.contains('open')"))
+    await axe(tp, engine, 'mobile concept page')
+    await tctx.close()
+
+    # Reduced motion: simulations start paused
+    rctx = await b.new_context(reduced_motion='reduce'); rp = await rctx.new_page(); await rp.goto(U + '#/c/orbit?depth=4'); await rp.wait_for_timeout(1200)
+    check(engine, 'reduced motion: simulation starts paused', (await rp.locator('[data-play]').inner_text()) == 'Play')
+    await rctx.close(); await b.close()
+
+
+async def run_apps(p, engine):
+    proxy = os.environ.get('HTTPS_PROXY'); kw = dict(proxy={'server': proxy, 'bypass': '127.0.0.1,localhost'} if proxy else None)
+    b = await (p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'], **kw) if engine == 'chromium' else p.webkit.launch(**kw))
+    ctx = await b.new_context(viewport={'width': 1400, 'height': 900}); pg = await ctx.new_page(); errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    B = f'http://127.0.0.1:{PORT}/'
+    # Galaxy
+    await pg.goto(B + '#tour=6'); await pg.wait_for_function('window.__shell', timeout=30000); await pg.wait_for_timeout(1500)
+    check(engine, 'galaxy: deep link opens tour step 7', await pg.evaluate('window.__gx.tourI') == 6)
+    term = pg.locator('#tourBody .kterm').first
+    check(engine, 'galaxy: tour text is hyperlinked from the registry', await pg.locator('#tourBody .kterm').count() >= 1)
+    t0 = await pg.evaluate('window.__gx.S.sim'); await term.click(); await pg.wait_for_timeout(1200)
+    check(engine, 'galaxy: term opens inspector drawer', await pg.evaluate("document.getElementById('kdrawer').classList.contains('open')"))
+    check(engine, 'galaxy: simulation keeps running while inspecting', await pg.evaluate('window.__gx.S.sim') > t0 and await pg.evaluate('window.__gx.tourI') == 6)
+    await pg.keyboard.press('Escape'); await pg.wait_for_timeout(300)
+    check(engine, 'galaxy: Escape closes drawer', not await pg.evaluate("document.getElementById('kdrawer').classList.contains('open')"))
+    await pg.locator('[data-shell=concepts]').click(); await pg.locator('#kq').fill('orbit'); await pg.wait_for_timeout(200)
+    check(engine, 'galaxy: concept search in the shell', await pg.locator('#kres .kterm[data-c=orbit]').count() == 1)
+    await pg.keyboard.press('Escape'); await axe(pg, engine, 'Milky Way app')
+    # Black hole
+    await pg.goto(B + 'black-hole/#mode=hover&r=3'); await pg.wait_for_function('window.__shell', timeout=30000); await pg.wait_for_timeout(1500)
+    st = await pg.evaluate('({h: window.__bh.hover, x: window.__bh.x})')
+    check(engine, 'black hole: deep link hover at 3 M', st['h'] and abs(st['x'] - 3) < 1e-6, str(st))
+    rate = await pg.locator('#hRate').inner_text(); check(engine, 'black hole: clock rate at 3 M is 58% (√(1−2/3))', rate.strip() == '58%', rate)
+    await pg.goto(B + 'black-hole/#lesson=0'); await pg.wait_for_timeout(1500)
+    lt = pg.locator('#lessonBody .kterm').first; check(engine, 'black hole: lesson text hyperlinked', await lt.count() == 1)
+    t0 = await pg.evaluate('window.__bh.t'); await lt.click(); await pg.wait_for_timeout(1000)
+    check(engine, 'black hole: inspector opens and flight keeps running', await pg.evaluate("document.getElementById('kdrawer').classList.contains('open')") and await pg.evaluate('window.__bh.t') > t0)
+    await pg.keyboard.press('Escape'); await axe(pg, engine, 'Black Hole Lab')
+    # Dark matter
+    await pg.goto(B + 'dark-matter/'); await pg.wait_for_function('window.__shell', timeout=30000); await pg.wait_for_timeout(1500)
+    k = pg.locator('.kids .kterm').first; check(engine, 'dark matter: explanations hyperlinked', await k.count() >= 1)
+    await k.click(); await pg.wait_for_timeout(500)
+    check(engine, 'dark matter: inspector opens', await pg.evaluate("document.getElementById('kdrawer').classList.contains('open')"))
+    await pg.keyboard.press('Escape'); await axe(pg, engine, 'Dark Matter Clock Lab')
+    check(engine, 'apps: no uncaught script errors', not errs, '; '.join(errs)[:300])
+    await b.close()
+
+async def main():
+    threading.Thread(target=serve, daemon=True).start()
+    while PORT is None: await asyncio.sleep(0.05)
+    async with async_playwright() as p:
+        for engine in (sys.argv[1:] or ['chromium', 'webkit']):
+            await run(p, engine); await run_apps(p, engine)
+    fails = [r for r in results if not r[2]]
+    print(f"\n{len(results) - len(fails)} of {len(results)} checks passed")
+    sys.exit(len(fails))
+asyncio.run(main())

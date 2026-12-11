@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Milky Way Edge Explorer</title>
+<link rel="icon" href="data:,">
 <meta name="description" content="An interactive, real-time 3D model of the Milky Way galaxy for learning and exploration. Stars orbit at realistic speeds, a switch removes dark matter so you can watch the outer galaxy slow down, and live charts show orbital speed and star ages versus distance. Includes a guided tour, camera views, and a short quiz, like a planetarium show you can drive.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -41,7 +42,7 @@ button,input{font:inherit;color:inherit}
 #panel header{padding:16px 18px 10px}
 #panel header h1{font-size:21px}
 #panel header p{margin:6px 0 0;color:var(--mute);font-size:13px}
-nav.site{display:flex;gap:12px;font-size:12px;margin-bottom:8px;flex-wrap:wrap}nav.site a{color:var(--mute);text-decoration:none}nav.site a[aria-current]{color:var(--ink)}nav.site a:hover{color:var(--edge)}
+nav.site{display:flex;gap:12px;font-size:12px;margin-bottom:8px;flex-wrap:wrap}nav.site a{color:var(--mute);text-decoration:none}nav.site a[aria-current]{color:var(--ink)}nav.site a:hover{color:var(--edge)}nav.site button{all:unset;cursor:pointer;color:var(--mute);min-height:24px}nav.site button:hover{color:var(--ink)}nav.site button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .tabs{display:flex;gap:4px;padding:0 12px;border-bottom:1px solid var(--line)}
 .tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;padding:10px 4px;color:var(--mute);cursor:pointer;min-height:44px}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--edge)}
@@ -74,7 +75,7 @@ input[type=range]{width:100%;accent-color:var(--edge);height:28px}
 </style>
 <aside id="panel" class="card" aria-label="Controls">
   <header>
-    <nav class="site"><a href="./" aria-current="page">Milky Way</a><a href="dark-matter/">Dark matter</a><a href="black-hole/">Black holes</a></nav>
+    <nav class="site" aria-label="Site"><a href="learn/">Concepts</a><a href="./" aria-current="page">Milky Way</a><a href="dark-matter/">Dark matter</a><a href="black-hole/">Black holes</a><button type="button" data-shell="concepts">Concept help</button></nav>
     <h1>Milky Way Edge Explorer</h1>
     <p>Where does our galaxy end? It depends on what you count. Watch it spin, then switch off dark matter.</p>
   </header>
@@ -519,6 +520,16 @@ function tick() {
   requestAnimationFrame(tick);
 }
 window.__gxReady = true; $('loader').remove(); drawChart(); tick();
+// Deep links: #tour=N (0-based step), #view=top|edge|sun|halo, #dm=0|1
+function applyHash() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  if (q.has('dm')) setDM(q.get('dm') !== '0');
+  if (q.has('tour')) { document.querySelector('#panel .tabs button[data-pane=tour]').click(); showStep(+q.get('tour')); }
+  if (q.has('view')) goView(q.get('view'));
+}
+addEventListener('hashchange', applyHash); applyHash();
+import('./shared/shell.js').then(m => m.initShell({ autolink: ['#tourBody', '#dmNote', '#cnote', '#explore .note', '#panel header p'] })).catch(e => console.warn('concept shell unavailable', e));
+window.__gx = { S, get tourI() { return tourI; } };
 </script>
 </body>
 </html>

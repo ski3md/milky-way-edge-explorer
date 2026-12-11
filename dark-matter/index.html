@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dark Matter Clock Lab</title>
+<link rel="icon" href="data:,">
 <meta name="description" content="An interactive dark matter lab for kids and curious adults, in English, Spanish and Haitian Creole. Tune an ultralight dark matter field, pick an atomic or nuclear clock, and watch a hidden wobble emerge from noisy clock readings in real time. Includes a 3D field view, a detection-reach chart, a wave interference playground, word-matching, flashcards, a powers-of-ten game and a quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -37,7 +38,7 @@ section{padding:36px 0}h2{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
 .hero p{color:var(--mute);max-width:62ch;font-size:17px;margin:12px 0 0}
 </style>
 <div class="wrap">
-  <div class="top"><nav style="display:flex;gap:14px;flex-wrap:wrap;font-size:14px"><a href="../" style="color:var(--mute);text-decoration:none">Milky Way</a><b>Dark Matter Clock Lab</b><a href="../black-hole/" style="color:var(--mute);text-decoration:none">Black holes</a></nav>
+  <div class="top"><nav aria-label="Site" style="display:flex;gap:14px;flex-wrap:wrap;font-size:14px;align-items:center"><a href="../learn/" style="color:var(--mute);text-decoration:none">Concepts</a><a href="../" style="color:var(--mute);text-decoration:none">Milky Way</a><b>Dark Matter Clock Lab</b><a href="../black-hole/" style="color:var(--mute);text-decoration:none">Black holes</a><button type="button" data-shell="concepts" class="btn" style="min-height:36px;padding:4px 12px">Concept help</button></nav>
     <label><span class="sr" data-i="lang" style="position:absolute;left:-9999px">Language</span>
     <select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="ht">Kreyòl Ayisyen</option></select></label>
   </div>
@@ -206,7 +207,7 @@ section{padding:36px 0}h2{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
   <h2 data-i="s5">Games</h2>
   <div class="games">
     <div class="card"><h3 data-i="vocabT">Match the words</h3><div class="vgrid" id="vgrid"></div><div class="fb" id="vfb" aria-live="polite"></div><button class="btn" id="vnew" data-i="vocabNew">New words</button></div>
-    <div class="card"><h3 data-i="flashT">Flashcards</h3><div class="flip" id="flip" role="button" tabindex="0" aria-label="Flip card"><div><div class="f a" id="fa"></div><div class="f b" id="fb"></div></div></div><p class="note" data-i="flip" style="margin:0 0 8px">Tap the card to flip it.</p><button class="btn" id="fnext" data-i="next">Next card</button></div>
+    <div class="card"><h3 data-i="flashT">Flashcards</h3><div class="flip" id="flip" role="button" tabindex="0" aria-describedby="flipHint"><div><div class="f a" id="fa"></div><div class="f b" id="fb"></div></div></div><p class="note" id="flipHint" data-i="flip" style="margin:0 0 8px">Tap the card to flip it.</p><button class="btn" id="fnext" data-i="next">Next card</button></div>
     <div class="card"><h3 data-i="powT">Powers of ten</h3><div class="pq" id="pq"></div><div class="choices" id="pc"></div><div class="fb" id="pfb" aria-live="polite"></div><p class="note"><span data-i="streak">Streak</span>: <b id="pst">0</b></p></div>
     <div class="card"><h3 data-i="quizT">Quick quiz</h3><div id="qz"></div><p class="note" id="qs"></p></div>
   </div>
@@ -450,6 +451,7 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 setLang($('lang').value); requestAnimationFrame(loop);
+import('../shared/shell.js').then(m => m.initShell({ autolink: ['.hero p', '#lab .help', '#lab .note', '.kids p', '.reach .note', '.ripple .note'] })).catch(e => console.warn('concept shell unavailable', e));
 }
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>

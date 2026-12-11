@@ -1,0 +1,90 @@
+// Validation panel for the concept registry: identifiers, links, references, equations, dimensions, translations.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { COMPUTE, evaluate, dimsOf, sameDims } from '../shared/equations.js';
+import { UI } from '../shared/i18n.js';
+
+const R = JSON.parse(readFileSync(new URL('../concepts/registry.json', import.meta.url)));
+const S = JSON.parse(readFileSync(new URL('../concepts/sources.json', import.meta.url)));
+const ids = new Set(R.concepts.map(c => c.id));
+const eqs = new Map(R.equations.map(e => [e.id, e]));
+const LANGS = R.languages;
+
+test('concept identifiers are unique and URL-safe', () => {
+  assert.equal(ids.size, R.concepts.length, 'duplicate concept id');
+  for (const id of ids) assert.match(id, /^[a-z0-9]+(-[a-z0-9]+)*$/, `bad id ${id}`);
+});
+
+test('every concept has a title and hover definition in every language', () => {
+  for (const c of R.concepts) for (const l of LANGS) {
+    assert.ok(c.title?.[l], `${c.id} title.${l}`); assert.ok(c.hover?.[l], `${c.id} hover.${l}`);
+  }
+});
+
+test('core concepts are complete (levels, investigation, assessment, references)', () => {
+  for (const c of R.concepts.filter(c => c.core)) {
+    for (const lv of ['beginner', 'intermediate', 'advanced']) assert.ok(c.levels?.[lv]?.en, `${c.id} level ${lv}`);
+    const inv = c.investigation; assert.ok(inv, `${c.id} investigation`);
+    for (const step of ['observe', 'predict', 'manipulate', 'measure', 'calculate', 'explain', 'apply', 'recall']) assert.ok(inv[step], `${c.id} step ${step}`);
+    assert.ok(inv.predict.answer < inv.predict.options.en.length, `${c.id} predict answer index`);
+    assert.ok(c.assessment?.length >= 2, `${c.id} needs ≥2 assessment items`);
+    for (const a of c.assessment) { assert.ok(a.answer < a.options.en.length, `${c.id} assessment answer index`); assert.ok(a.why?.en, `${c.id} feedback`); }
+    assert.ok(c.refs?.length, `${c.id} references`);
+  }
+});
+
+test('all edges, simulation links and equation references resolve', () => {
+  for (const c of R.concepts) {
+    for (const e of c.edges || []) { assert.ok(ids.has(e.to), `${c.id} → missing concept ${e.to}`); assert.ok(R.edgeTypes[e.type], `${c.id} edge type ${e.type}`); assert.notEqual(e.to, c.id, `${c.id} self-edge`); }
+    for (const q of c.equations || []) assert.ok(eqs.has(q), `${c.id} → missing equation ${q}`);
+    for (const d of c.disciplines) assert.ok(R.disciplines[d], `${c.id} discipline ${d}`);
+    for (const a of c.applications || []) if (a.concept) assert.ok(ids.has(a.concept), `${c.id} application → ${a.concept}`);
+    for (const s of c.simulations || []) if (s.href) {
+      const path = new URL(s.href.split('#')[0] || './', 'file:///site/learn/').pathname.replace('/site/', '');
+      assert.ok(existsSync(new URL('../' + (path.endsWith('/') ? path + 'index.html' : path), import.meta.url)), `${c.id} sim link ${s.href}`);
+    }
+  }
+});
+
+test('every reference resolves to the source registry', () => {
+  for (const c of R.concepts) {
+    for (const r of c.refs || []) assert.ok(S[r], `${c.id} ref ${r}`);
+    for (const h of c.history || []) assert.ok(S[h.source], `${c.id} history source ${h.source}`);
+  }
+  for (const [k, s] of Object.entries(S)) { assert.ok(s.citation && s.url && s.licence, `source ${k} incomplete`); }
+});
+
+test('every concept is reachable from the core seven within the graph', () => {
+  const adj = new Map([...ids].map(i => [i, new Set()]));
+  for (const c of R.concepts) for (const e of c.edges || []) { adj.get(c.id).add(e.to); adj.get(e.to).add(c.id); }
+  const seen = new Set(['gravity']), q = ['gravity'];
+  while (q.length) for (const n of adj.get(q.shift())) if (!seen.has(n)) { seen.add(n); q.push(n); }
+  assert.deepEqual([...ids].filter(i => !seen.has(i)), [], 'orphan concepts');
+});
+
+test('equations: compute exists, worked example reproduces, dimensions are consistent', () => {
+  for (const e of R.equations) {
+    assert.ok(COMPUTE[e.id], `no compute for ${e.id}`);
+    const got = evaluate(e, e.example.inputs);
+    assert.ok(Math.abs(got - e.example.expect) <= Math.abs(e.example.expect) * e.example.tol, `${e.id}: got ${got}, expected ${e.example.expect}`);
+    if (e.dimForm) assert.ok(sameDims(dimsOf(e.dimForm, e.symbols), e.output.dims), `${e.id}: dimension mismatch`);
+    for (const g of e.groups || []) assert.ok(sameDims(dimsOf(g, e.symbols), {}), `${e.id}: group not dimensionless`);
+    assert.ok(e.dimForm || e.groups, `${e.id}: no dimensional check declared`);
+    for (const [k, s] of Object.entries(e.symbols)) { assert.ok(s.name?.en && s.dims && s.value !== undefined, `${e.id}.${k} incomplete`); if (!s.const) assert.ok(s.min < s.max && s.value >= s.min && s.value <= s.max, `${e.id}.${k} range`); if (s.concept) assert.ok(ids.has(s.concept), `${e.id}.${k} concept`); }
+    assert.ok(e.assumptions?.en?.length && e.derivation?.en?.length, `${e.id}: assumptions and derivation required`);
+  }
+});
+
+test('investigation calculations agree with the equation engine', () => {
+  for (const c of R.concepts.filter(c => c.core)) {
+    const k = c.investigation.calculate, e = eqs.get(k.eq); assert.ok(e, `${c.id} calc eq`);
+    const val = evaluate(e, e.example.inputs) * (k.unitScale || 1);
+    assert.ok(Math.abs(val - k.answer) <= Math.abs(k.answer) * k.tol, `${c.id}: calc answer ${k.answer} vs engine ${val}`);
+  }
+});
+
+test('UI translation keys exist in every language', () => {
+  const base = Object.keys(UI.en);
+  for (const l of LANGS) for (const k of base) assert.ok(UI[l]?.[k], `UI.${l}.${k} missing`);
+});

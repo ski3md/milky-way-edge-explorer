@@ -1,0 +1,57 @@
+# Integrated Universe Learning Environment — Roadmap
+
+Owner directives: 2026-12-11 "APPROVE_DIRECTION_WITH_EXPANDED_SCOPE" (integrated learning environment) and 2026-12-11 "HyperPhysics-inspired knowledge architecture" (concept registry and hypermedia navigation first, proven on a vertical demo before expansion).
+This file is the durable plan. Progress and evidence live in `LEDGER.md`.
+
+## Principles (apply to every phase)
+
+- Preserve working functionality; every phase re-runs the full validation panel.
+- Every claim on screen carries an evidence class:
+  **Observed** (measured), **Reconstructed** (derived from observations by a published analysis),
+  **Model** (our numerical model), **Illustration** (artistic, not to scale or not physical).
+- Every source is registered in `shared/sources.js` with citation, link and licence.
+- Learning sequence for investigations: Observe → Predict → Manipulate → Measure → Calculate → Explain → Apply → Recall,
+  with Beginner / Intermediate / Advanced depth.
+- Epistemic labels kept distinct: scientific evidence, historical record, mythology/sky story, theology, philosophy.
+- Cultural content is published only with published sources and attribution; community-restricted or thinly sourced material stays in `docs/HOLD.md` until reviewed.
+- No paid services, no build step, no new runtime dependencies beyond three.js (already used) and MathJax (already used).
+- Accessibility, responsive layout, Safari (WebKit) and multilingual support are built in each phase, not deferred.
+
+## Architecture
+
+| Piece | Role |
+|---|---|
+| `shared/physics.js` | One tested source of truth for formulas used by all pages |
+| `concepts/registry.json` | Concept registry: ids, titles/aliases (EN/ES), hover text, B/I/A explanations, edges, equations (symbols, units, dimensions, examples, derivations, assumptions), simulations, applications, history, assessment |
+| `concepts/sources.json` | Source registry: citation, URL, licence, verification status |
+| `shared/kn.js`, `shared/kn.css` | Knowledge components: autolinked terms, tooltip/inspector help, concept cards, maps, search, equation widget, investigation runner, history/bookmarks |
+| `shared/sims.js` | Concept simulations: orbit sandbox, light clock, spectrum |
+| `shared/shell.js` | Navigation shell injected into each app (concept drawer + inspector drawer + term linking) |
+| `learn/` | Concept hub: left navigation, centre content, right inspector; routes `#/c/<id>`, `#/map/<discipline>`, `#/eq/<id>` |
+| `shared/i18n.js` | Interface strings (EN, ES; HT pending review); keys validated automatically |
+| `tests/physics.test.mjs` | Validation panel (test suite) for every formula and numeric claim |
+| `tests/registry.test.mjs` | Registry validation: ids, links, references, equation outputs, dimensions, translation keys |
+| `tests/ui.py` | Interface validation in Chromium and WebKit: tooltips (WCAG 1.4.13), touch, inspector, search, deep links, back/forward, bookmarks, equations, investigations, apps, axe WCAG 2.2 AA |
+
+## Phases
+
+| # | Phase | Status |
+|---|---|---|
+| 0 | Reconcile three apps; shared physics module, source registry, evidence classes, i18n, validation panel | Done (see ledger E1) |
+| 0a | Knowledge architecture: concept registry, hyperlinked terms, contextual help (hover/focus/touch), concept cards (levels 0–4), concept maps (master, discipline, local), search, breadcrumbs, back/forward, history, bookmarks, deep links, interactive equations with dimensional analysis, navigation shell in all apps | Done (E2) |
+| 0b | Vertical demo: gravity, mass, force, orbital mechanics, energy, time dilation, light — each with simulation, investigation sequence, equations, applications, history, assessment | Done (E2); independent review E3 |
+| 1 | Milky Way: dust and molecular gas, star-formation life cycle, Local Group galaxies, sky-from-Earth view with dark constellations, investigation "Weigh the galaxy"; concepts added to registry | Next after E3 fixes |
+| 2 | Black Hole Lab: force, momentum and energy overlays; speed vs gravity time slowing split; GPS clock investigation; redshift colouring | Planned |
+| 3 | Star stuff: element origins, molecules (inorganic and organic), molecular clouds; scale navigator cosmic → planetary → molecular → cellular → human | Planned |
+| 4 | Solar system: Kepler's laws from the same gravity engine, tides, seasons | Planned |
+| 5 | Medicine bridges: signal averaging (evoked potentials), limit of detection, PET and MRI physics, radiation dose | Planned |
+| 6 | Mathematics lens: logarithms, scientific notation, vectors, numerical integration, folding/Fourier, statistics; global history of each | Planned |
+| 7 | History, culture and sky stories layer across all pages (Africa, Asia, Indigenous Americas, Oceania, Middle East), with epistemic labels | Planned |
+| 8 | Optional, separate Faith, Hope and Love reflection experience, multiple traditions, opt-in | Planned |
+| 9 | Hardening: full ES/HT translations with native review, offline support, teacher mode, progress saving | Planned |
+
+## Open items needing human review (non-blocking)
+
+- Haitian Creole text: native-speaker review.
+- Cultural astronomy content: community or specialist review recommended even where published sources exist.
+- Real-device testing on iPhone/iPad (WebKit engine is tested automatically; physical devices are not).
