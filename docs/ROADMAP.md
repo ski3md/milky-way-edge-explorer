@@ -42,8 +42,8 @@ This file is the durable plan. Progress and evidence live in `LEDGER.md`.
 | 0b | Vertical demo: gravity, mass, force, orbital mechanics, energy, time dilation, light — each with simulation, investigation sequence, equations, applications, history, assessment | Done (E2); independent review E3 |
 | 1 | Milky Way: dust and molecular gas, star-formation life cycle, Local Group galaxies, sky-from-Earth view with dark constellations, investigation "Weigh the galaxy"; concepts added to registry | Done (E4) |
 | 2 | Black Hole Lab: force, momentum and energy overlays; speed vs gravity time slowing split; GPS clock investigation; redshift colouring | Done (E5) |
-| 3 | **Next.** Star stuff: element origins, molecules (inorganic and organic), molecular clouds; scale navigator cosmic → planetary → molecular → cellular → human | Planned |
-| 4 | Solar system: Kepler's laws from the same gravity engine, tides, seasons | Planned |
+| 3 | Star stuff: element origins, molecules (inorganic and organic), molecular clouds; scale navigator cosmic → planetary → molecular → cellular → human | Done (E6) |
+| 4 | **Next.** Solar system: Kepler's laws from the same gravity engine, tides, seasons | Planned |
 | 5 | Medicine bridges: signal averaging (evoked potentials), limit of detection, PET and MRI physics, radiation dose | Planned |
 | 6 | Mathematics lens: logarithms, scientific notation, vectors, numerical integration, folding/Fourier, statistics; global history of each | Planned |
 | 7 | History, culture and sky stories layer across all pages (Africa, Asia, Indigenous Americas, Oceania, Middle East), with epistemic labels | Planned |

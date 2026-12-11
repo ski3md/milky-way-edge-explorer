@@ -119,4 +119,5 @@ test('element origins table: 92 elements, unique symbols and grid cells, known o
   assert.deepEqual([by.Fe.row, by.Fe.col], [4, 8]); assert.deepEqual([by.Au.row, by.Au.col], [6, 11]); assert.deepEqual([by.U.row, by.U.col], [9, 6]); assert.deepEqual([by.Hf.row, by.Hf.col], [6, 4]);
   const sum = BODY.reduce((a, [, p]) => a + p, 0); assert.ok(Math.abs(sum - 100) < 0.5, `body total ${sum}`);
   for (const s of Object.keys(IN_YOU)) assert.ok(by[s], s);
+  for (const s of ['Po', 'At', 'Rn', 'Fr', 'Ra', 'Ac', 'Pa']) assert.deepEqual(by[s].origins, ['decay'], s);
 });

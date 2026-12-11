@@ -2940,10 +2940,10 @@
    },
    "levels": {
     "beginner": {
-     "en": "Everything around you is made of atoms, far too small to see: about ten million of them side by side would span a millimetre. There are 92 kinds found in nature, called elements. Carbon, oxygen and iron are elements."
+     "en": "Everything around you is made of atoms, far too small to see: about ten million of them side by side would span a millimetre. About 92 kinds occur in nature, called elements (a few only in tiny traces). Carbon, oxygen and iron are elements."
     },
     "intermediate": {
-     "en": "An atom has a nucleus of protons and neutrons, surrounded by electrons. The number of protons (the atomic number) decides which element it is: 1 for hydrogen, 6 for carbon, 26 for iron. Almost all the mass sits in the nucleus, which is about 100,000 times smaller across than the atom. Chemistry is mostly about the outer electrons, which atoms share or swap to form bonds."
+     "en": "An atom has a nucleus of protons and neutrons, surrounded by electrons. The number of protons (the atomic number) decides which element it is: 1 for hydrogen, 6 for carbon, 26 for iron. Almost all the mass sits in the nucleus, which is 10,000 to 100,000 times smaller across than the atom. Chemistry is mostly about the outer electrons, which atoms share or swap to form bonds."
     },
     "advanced": {
      "en": "Atoms of the same element can have different numbers of neutrons (isotopes). Some are stable; others decay, which medicine uses: iodine-131 in thyroid treatment and fluorine-18 in PET scans. The periodic table groups elements by how their outer electrons are arranged, which is why elements in the same column behave alike."
@@ -3037,7 +3037,7 @@
      "en": "The first atoms were almost all hydrogen and helium. Stars squeeze them together (fusion) to make carbon, oxygen and more. When stars die, they throw these atoms back into space, where they become part of new stars, planets and people. You are made of star stuff."
     },
     "intermediate": {
-     "en": "Different events make different elements. Sun-like stars, late in life, make carbon, nitrogen and many heavier elements such as strontium and barium, and puff them out. Massive stars make oxygen, magnesium, silicon and calcium and throw them out when they explode as supernovae. Exploding white dwarfs make much of the iron, nickel and manganese. Colliding neutron stars make gold, platinum, uranium and probably much of the iodine. Fusion stops at iron, because making heavier nuclei costs energy instead of releasing it."
+     "en": "Different events make different elements. Sun-like stars, late in life, make carbon, nitrogen and many heavier elements such as strontium and barium, and puff them out. Massive stars make oxygen, magnesium, silicon and calcium and throw them out when they explode as supernovae. Exploding white dwarfs make much of the iron, nickel and manganese. Colliding neutron stars make gold, platinum, uranium and probably much of the iodine. Fusion in stars stops around iron, because making heavier nuclei costs energy instead of releasing it."
     },
     "advanced": {
      "en": "Elements heavier than iron are mostly built by neutron capture: slowly in dying low-mass stars (the s-process) or rapidly in neutron-rich explosions and mergers (the r-process). The 2017 neutron-star merger seen in gravitational waves (GW170817) glowed in the way expected from freshly made heavy elements. The table on this site shows only the main source of each element; most have several, and some shares are still debated."
@@ -3087,7 +3087,7 @@
       "en": "Iodine and the thyroid"
      },
      "text": {
-      "en": "The iodine in thyroid hormone was most likely made in colliding neutron stars. Radioactive iodine-131, made in reactors, is used to image and treat thyroid disease because the gland concentrates iodine."
+      "en": "The iodine in thyroid hormone was most likely made in colliding neutron stars. Radioactive iodine-131, made in reactors, is used mainly to treat an overactive thyroid and thyroid cancer, because the gland concentrates iodine."
      },
      "concept": "atom"
     }
@@ -3145,7 +3145,7 @@
      "en": "In a covalent bond atoms share electrons (water, methane). In an ionic bond one atom gives electrons to another and the charged ions attract (table salt). Molecules have definite shapes: water bends at 104.5°, carbon dioxide is straight, methane points to the corners of a tetrahedron. Shape and charge decide how molecules stick to each other, dissolve and react."
     },
     "advanced": {
-     "en": "Bond lengths are about 0.1 nanometres. In space, over two hundred kinds of molecules have been found, from hydrogen and carbon monoxide to methanol and larger organic molecules, many formed on icy dust grains. In the body, the shapes of molecules decide which enzyme or receptor they fit, the basis of drug design."
+     "en": "Bond lengths are about 0.1 nanometres. In space, about three hundred kinds of molecules have been found, from hydrogen and carbon monoxide to methanol and larger organic molecules, many formed on icy dust grains. In the body, the shapes of molecules decide which enzyme or receptor they fit, the basis of drug design."
     }
    },
    "mechanism": {
@@ -3228,7 +3228,7 @@
      "en": "Carbon can make four bonds and form chains and rings, so it builds an almost endless variety of molecules. By convention, carbon dioxide, carbonates and cyanides are counted as inorganic even though they contain carbon. \"Organic\" in chemistry does not mean \"from living things\": organic molecules such as methanol form in space with no life involved."
     },
     "advanced": {
-     "en": "In 1828 Friedrich Wöhler made urea, a compound from the body, from inorganic starting materials, a step in giving up the idea that living things contain a special \"vital force\". In pathology the split appears every day: tissue is fixed by cross-linking its organic proteins, while inorganic calcium deposits are what the von Kossa stain picks out."
+     "en": "In 1828 Friedrich Wöhler made urea, a compound from the body, from inorganic starting materials, a step in giving up the idea that living things contain a special \"vital force\". In pathology the split appears every day: tissue is fixed by cross-linking its organic proteins, while inorganic calcium salts are what the von Kossa stain blackens, by reacting with their phosphate and carbonate."
     }
    },
    "mechanism": {
@@ -3469,7 +3469,7 @@
     ]
    },
    "hover": {
-    "en": "Each power of ten is ten times bigger or smaller. The universe spans about 36 powers of ten, from a proton to the galaxy.",
+    "en": "Each power of ten is ten times bigger or smaller. This site's zoom spans about 36 powers of ten, from a proton to the galaxy.",
     "es": "Cada potencia de diez es diez veces mayor o menor."
    },
    "levels": {

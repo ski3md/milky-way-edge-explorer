@@ -10,7 +10,8 @@ export const ORIGINS = {
   massive: { en: 'Exploding massive stars', es: 'Estrellas masivas que explotan', col: '#4ff0d2', text: 'Made by fusion inside stars more than about 8 times the Sun\'s mass and thrown out when they explode as supernovae.' },
   wd: { en: 'Exploding white dwarfs', es: 'Enanas blancas que explotan', col: '#b794ff', text: 'Made when a white dwarf (the dense leftover core of a Sun-like star) is pushed over its mass limit and explodes.' },
   ns: { en: 'Merging neutron stars', es: 'Fusión de estrellas de neutrones', col: '#ff8a5c', text: 'Made by rapid neutron capture when neutron stars collide (and possibly in some rare exploding stars).' },
-  none: { en: 'Not found in nature (made by people)', es: 'No natural (hecho por personas)', col: '#4b4e70', text: 'No stable form; what we have was made in reactors or accelerators.' },
+  none: { en: 'No stable form (only traces in nature)', es: 'Sin forma estable (solo trazas naturales)', col: '#4b4e70', text: 'Every form is radioactive. Tiny traces occur in uranium ores from fission; almost all we use is made in reactors.' },
+  decay: { en: 'Radioactive decay of uranium and thorium', es: 'Desintegración del uranio y el torio', col: '#d9a47e', text: 'Short-lived; on Earth it exists only because uranium and thorium keep decaying into it.' },
   mixed: { en: 'Mixed sources (not summarised here)', es: 'Fuentes mixtas', col: '#3a3d5c', text: 'Several sources contribute; see the cited table for details.' },
 };
 const N = `H Hydrogen|He Helium|Li Lithium|Be Beryllium|B Boron|C Carbon|N Nitrogen|O Oxygen|F Fluorine|Ne Neon|Na Sodium|Mg Magnesium|Al Aluminium|Si Silicon|P Phosphorus|S Sulfur|Cl Chlorine|Ar Argon|K Potassium|Ca Calcium|Sc Scandium|Ti Titanium|V Vanadium|Cr Chromium|Mn Manganese|Fe Iron|Co Cobalt|Ni Nickel|Cu Copper|Zn Zinc|Ga Gallium|Ge Germanium|As Arsenic|Se Selenium|Br Bromine|Kr Krypton|Rb Rubidium|Sr Strontium|Y Yttrium|Zr Zirconium|Nb Niobium|Mo Molybdenum|Tc Technetium|Ru Ruthenium|Rh Rhodium|Pd Palladium|Ag Silver|Cd Cadmium|In Indium|Sn Tin|Sb Antimony|Te Tellurium|I Iodine|Xe Xenon|Cs Caesium|Ba Barium|La Lanthanum|Ce Cerium|Pr Praseodymium|Nd Neodymium|Pm Promethium|Sm Samarium|Eu Europium|Gd Gadolinium|Tb Terbium|Dy Dysprosium|Ho Holmium|Er Erbium|Tm Thulium|Yb Ytterbium|Lu Lutetium|Hf Hafnium|Ta Tantalum|W Tungsten|Re Rhenium|Os Osmium|Ir Iridium|Pt Platinum|Au Gold|Hg Mercury|Tl Thallium|Pb Lead|Bi Bismuth|Po Polonium|At Astatine|Rn Radon|Fr Francium|Ra Radium|Ac Actinium|Th Thorium|Pa Protactinium|U Uranium`.split('|').map(s => s.split(' '));
@@ -21,9 +22,14 @@ const O = {
   Ti: ['massive', 'wd'], Cr: ['wd', 'massive'], Mn: ['wd', 'massive'], Fe: ['wd', 'massive'], Co: ['massive', 'wd'], Ni: ['wd', 'massive'], Cu: ['massive'], Zn: ['massive'],
   Sr: ['lowmass'], Y: ['lowmass'], Zr: ['lowmass'], Ba: ['lowmass'], Pb: ['lowmass'],
   Eu: ['ns'], Os: ['ns'], Ir: ['ns'], Pt: ['ns'], Au: ['ns'], Th: ['ns'], U: ['ns'], I: ['ns'], Xe: ['ns', 'lowmass'],
-  Tc: ['none'], Pm: ['none'],
+  Tc: ['none'], Pm: ['none'], Po: ['decay'], At: ['decay'], Rn: ['decay'], Fr: ['decay'], Ra: ['decay'], Ac: ['decay'], Pa: ['decay'],
 };
 // Where some of these atoms are in your body (well-established physiology; no doses or medical advice).
+// Extra notes for a few elements.
+export const NOTE = {
+  Tc: 'In 1952 Paul Merrill found technetium in the light of red giant stars. Because every form of it decays within a few million years, it must have been made inside those stars: the first direct proof that stars make new elements.',
+  Fe: 'Fusion in stars stops around iron: building heavier nuclei costs energy instead of releasing it.',
+};
 export const IN_YOU = {
   H: 'In water and almost every molecule in you.', C: 'The backbone of proteins, fats, sugars and DNA.', N: 'In every amino acid and in DNA and RNA bases.',
   O: 'About two-thirds of your mass, mostly in water.', Na: 'Carries the electrical signals of nerves, with potassium.', Mg: 'Helps hundreds of enzymes work, including those that use ATP.',
