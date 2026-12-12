@@ -3,6 +3,7 @@
 import { t, pick } from './i18n.js';
 import { evaluate, inputsFor, dimsOf, sameDims, fmtDims } from './equations.js';
 import { ILLUSTRATIONS } from './illustrations.js';
+const NOLINK = /velocidad de sedimentación|vitès sedimantasyon|fuerza vital|fòs vital|vital force/giu;
 
 export const BASE = new URL('../', import.meta.url);
 export const hubURL = (hash = '') => new URL('learn/' + (hash ? '#' + hash : ''), BASE).href;
@@ -36,7 +37,9 @@ export class Knowledge {
   }
   // Escape text and wrap the first mention of each registered term in an inspectable button.
   autolink(text, lang, exclude = null) {
-    const s = String(text ?? ''); const taken = []; const used = new Set([exclude]);
+    const s = String(text ?? ''); const used = new Set([exclude]);
+    // Phrases where a word only looks like a concept name (ESR is a settling rate, not a vector velocity; "vital force" is not a force) are never linked.
+    const taken = [...s.matchAll(NOLINK)].map(m => [m.index, m.index + m[0].length, null]);
     for (const term of this.terms(lang)) {
       if (used.has(term.id)) continue;
       const m = term.re.exec(s); if (!m) continue;
@@ -44,6 +47,7 @@ export class Knowledge {
       if (taken.some(([x, y]) => a < y && b > x)) continue;
       taken.push([a, b, term.id]); used.add(term.id);
     }
+    taken.splice(0, taken.length, ...taken.filter(x => x[2]));
     taken.sort((p, q) => p[0] - q[0]);
     let out = '', i = 0;
     for (const [a, b, id] of taken) { out += esc(s.slice(i, a)) + `<button type="button" class="kterm" data-c="${id}">${esc(s.slice(a, b))}</button>`; i = b; }

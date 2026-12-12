@@ -114,3 +114,11 @@ Validation commands: `node --test tests/*.test.mjs` and `python3 tests/ui.py` (s
 - **Test fix:** the number check now treats a hyphen after a letter (base-10, iodine-131) as part of a name, not a minus sign.
 - **Validated:** registry panel 33 of 33 groups pass; interface panel 287 of 287 checks pass (Chromium and WebKit).
 - **Held:** two further batches are drafted in `tools/pending/` (matter and laboratory, 40 passages; galaxy, sky and maths, 78 passages) and pass the number check in a scratch copy; they ship only after their own reviews.
+
+## E16 — Translation batch: matter and the laboratory (2026-12-12)
+- **Built:** draft Spanish and Haitian Creole for 40 passages across 10 concepts (hydrostatic pressure, sedimentation, centrifugation, mass spectrometry, microscope resolution, atom, nucleosynthesis, molecule, organic matter, mass and energy); 35 of 47 concepts now fully translated.
+- **Independent review** (not a native speaker): no errors in the science or laboratory medicine; quiz answer keys hold in both languages. Fixed: neutron-star "mergers" no longer read as nuclear fusion ("colisión", "kolizyon"); Kreyòl "mare" (to bind) replaced by "lye" in six places, because "Mare" is the Kreyòl title of Tides and the words were being linked to it; Spanish formalin fixation now "entrecruzamiento"; Kreyòl atom description no longer reads as electrons inside the nucleus; three smaller wording fixes.
+- **English correction:** centrifugation said radius matters "as much as" rpm; relative centrifugal force rises with radius but with the square of rpm, so it now says "as well as".
+- **Link fix:** "velocidad de sedimentación" (a settling rate) and "vital force" phrases no longer link to the Velocity and Force concepts. Two interface checks guard these.
+- **Validated:** registry panel 33 of 33 groups pass; interface panel 293 of 293 checks pass (Chromium and WebKit).
+- **Known, site-wide, not this batch:** equation panels, Kreyòl simulation link labels, and history and applications entries are still English; some equation panels group 4-digit numbers in Spanish.

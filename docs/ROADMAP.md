@@ -52,7 +52,7 @@ This file is the durable plan. Progress and evidence live in `LEDGER.md`.
 | 10 | Spanish and Haitian Creole drafts for the full demonstration path (lessons, investigations, quizzes, simulation controls) | Done (E13); native-speaker review outstanding |
 | 11 | Spanish and Haitian Creole drafts for the Solar system and Clinic topics (9 concepts) | Done (E14); native-speaker review outstanding |
 | 12 | Translation batch: motion, light and relativity (9 concepts) | Done (E15); native-speaker review outstanding |
-| 13 | Translation batch: matter and the laboratory (10 concepts) | Drafted, awaiting review |
+| 13 | Translation batch: matter and the laboratory (10 concepts) | Done (E16); native-speaker review outstanding |
 | 14 | Translation batch: galaxy, sky and maths (12 concepts) | Drafted, awaiting review |
 
 ## Open items needing human review (non-blocking)
