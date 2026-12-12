@@ -189,6 +189,9 @@ setTimeout(()=>{if(!window.__bhReady){const m=document.getElementById('loadmsg')
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
+import { localize } from '../shared/pagei18n.js';
+import ROWS from '../shared/pages/blackhole.js';
+localize(ROWS);
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -388,7 +391,7 @@ function lessonCtl(k) {
   else c.innerHTML = '';
 }
 function showLesson(i) { li = Math.max(0, Math.min(L.length - 1, i)); const l = L[li]; S.mission = null;
-  $('lessonBody').innerHTML = `<h3>${l.t}</h3><p>${l.p}</p><p class="try">${l.try}</p>`;
+  $('lessonBody').innerHTML = `<h3>${l.t}</h3><p>${l.p}</p>${l.try ? `<p class="try">${l.try}</p>` : ''}`; // the last lesson has no exercise
   opt.arrows = false; opt.z = false; l.set(); applyOpt(); lessonCtl(l.ctl);
   $('lessonDots').innerHTML = L.map((_, k) => `<i class="${k === li ? 'on' : ''}"></i>`).join('');
   $('lPrev').disabled = li === 0; $('lNext').textContent = li === L.length - 1 ? 'Start over' : 'Next'; }

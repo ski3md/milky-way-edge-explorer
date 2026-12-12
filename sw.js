@@ -2,9 +2,9 @@
 // Pages and data: network first (4 s limit), so updates appear at once; the saved copy is used when offline or very slow.
 // Versioned libraries from CDNs: pre-saved at install, then served from the saved copy.
 // Fonts from Google are not intercepted (Safari blocks re-serving them); offline pages use system fonts.
-const PREFIX = 'ule-', VERSION = PREFIX + 'v2';
+const PREFIX = 'ule-', VERSION = PREFIX + 'v3';
 const CORE = ['./', 'index.html', 'learn/', 'dark-matter/', 'black-hole/', 'stuff/', 'solar/', 'medicine/', 'math/', 'history/', 'reflect/',
-  'shared/physics.js', 'shared/equations.js', 'shared/kn.js', 'shared/kn.css', 'shared/shell.js', 'shared/i18n.js', 'shared/sims.js', 'shared/illustrations.js', 'shared/sky.js', 'shared/elements.js', 'shared/solar.js',
+  'shared/physics.js', 'shared/equations.js', 'shared/kn.js', 'shared/kn.css', 'shared/shell.js', 'shared/i18n.js', 'shared/sims.js', 'shared/illustrations.js', 'shared/sky.js', 'shared/elements.js', 'shared/solar.js', 'shared/pagei18n.js', 'shared/pages/common.js', 'shared/pages/milkyway.js', 'shared/pages/solar.js', 'shared/pages/medicine.js', 'shared/pages/math.js', 'shared/pages/history.js', 'shared/pages/reflect.js', 'shared/pages/stuff.js', 'shared/pages/blackhole.js',
   'concepts/registry.json', 'concepts/sources.json', 'concepts/reflection.json'];
 const T = 'https://cdn.jsdelivr.net/npm/three@0.160.0/', MJ = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/';
 const LIBS = [T + 'build/three.module.js', ...['controls/OrbitControls', 'postprocessing/EffectComposer', 'postprocessing/RenderPass', 'postprocessing/ShaderPass', 'postprocessing/UnrealBloomPass', 'postprocessing/OutputPass',

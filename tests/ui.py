@@ -33,6 +33,12 @@ async def _cdn(route):
 async def newctx(b, **kw):
     c = await b.new_context(**kw); await c.route('https://cdn.jsdelivr.net/**', _cdn); await c.route('https://cdnjs.cloudflare.com/**', _cdn); return c
 
+TRANSLATED_PAGES = [
+    ('solar/', {'es': 'Laboratorio del sistema solar', 'ht': 'Laboratwa sistèm solè'}),
+    ('medicine/', {'es': 'Solo para aprender. Nada de lo que hay en esta página es consejo médico', 'ht': 'Pou aprann sèlman. Anyen sou paj sa a pa konsèy medikal'}),
+    ('math/', {'es': 'La lente de las matemáticas', 'ht': 'Lantiy matematik la'}),
+    ('black-hole/', {'es': 'Conoce un agujero negro', 'ht': 'Fè konesans ak yon twou nwa'}),
+]
 def check(engine, name, ok, detail=''):
     results.append((engine, name, bool(ok), detail)); print(f"{'PASS' if ok else 'FAIL'} [{engine}] {name} {detail}")
 
@@ -450,6 +456,24 @@ async def run_apps(p, engine):
     check(engine, 'dark matter: inspector opens', await pg.evaluate("document.getElementById('kdrawer').classList.contains('open')"))
     await pg.keyboard.press('Escape'); await axe(pg, engine, 'Dark Matter Clock Lab')
     check(engine, 'apps: no uncaught script errors', not errs, '; '.join(errs)[:300])
+    # Translated lab pages: in Spanish and Haitian Creole every text unit is translated (window.__i18nMissing empty after use),
+    # the AI-translation notice shows, the page language is set, and switching back to English restores English.
+    for page, probe in TRANSLATED_PAGES:
+        for lang in ('es', 'ht'):
+            await pg.evaluate(f"localStorage.setItem('ule.lang', '{lang}')"); await pg.goto(B + page); await pg.wait_for_timeout(2500)
+            for btn in (await pg.locator('main button:visible, .card button:visible, section button:visible').all())[:40]:
+                try: await btn.click(timeout=400); await pg.wait_for_timeout(40)
+                except Exception: pass
+            for r in await pg.locator('input[type=range]').all():
+                try: await r.evaluate('e=>{for(const f of [0,.5,1]){e.value=+e.min+(e.max-e.min)*f;e.dispatchEvent(new Event("input",{bubbles:true}));}}')
+                except Exception: pass
+            await pg.wait_for_timeout(800)
+            miss = await pg.evaluate('[...(window.__i18nMissing || [])]')
+            ok = await pg.evaluate(f"document.documentElement.lang === '{lang}' && !!document.querySelector('#tdraft') && document.body.innerText.includes({json.dumps(probe[lang])})")
+            check(engine, f'{page} in {lang}: every text translated, notice shown, sample phrase present', ok and not miss, '; '.join(miss)[:300])
+        await axe(pg, engine, f'{page} in Haitian Creole')
+    await pg.evaluate("localStorage.setItem('ule.lang', 'en')"); await pg.goto(B + TRANSLATED_PAGES[0][0]); await pg.wait_for_timeout(1500)
+    check(engine, 'translated pages: English is restored when English is chosen', await pg.evaluate("document.documentElement.lang === 'en' && !document.querySelector('#tdraft')"))
     await b.close()
 
 async def main():

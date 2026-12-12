@@ -118,6 +118,9 @@ canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
 </div>
 
 <script type="module">
+import { localize } from '../shared/pagei18n.js';
+import ROWS from '../shared/pages/solar.js';
+localize(ROWS);
 import { PLANETS, GM_SUN_AU, startAtPerihelion, verlet, MOON, SUN, tidalAccel, TILT, declination, noonAltitude, dayLengthHours, AU_KM, YEAR_D } from '../shared/solar.js';
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

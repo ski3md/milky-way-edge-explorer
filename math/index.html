@@ -107,6 +107,9 @@ canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
 </div>
 
 <script type="module">
+import { localize } from '../shared/pagei18n.js';
+import ROWS from '../shared/pages/math.js';
+localize(ROWS);
 const $ = id => document.getElementById(id);
 function fit(cv, ar) { const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = Math.round(w * ar); cv.style.height = h + 'px'; if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } const x = cv.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); return [x, w, h]; }
 

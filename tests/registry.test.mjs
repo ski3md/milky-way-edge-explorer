@@ -165,7 +165,10 @@ test('offline: the service worker pre-saves every page, shared module and data f
   const root = new URL('../', import.meta.url);
   const pages = readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory() && existsSync(new URL(d.name + '/index.html', root))).map(d => d.name + '/');
   for (const p of pages) assert.ok(core.includes(p), `page ${p} not pre-saved`);
-  for (const f of readdirSync(new URL('shared/', root))) assert.ok(core.includes('shared/' + f), `shared/${f} not pre-saved`);
+  for (const d of readdirSync(new URL('shared/', root), { withFileTypes: true })) {
+    if (d.isDirectory()) { for (const f of readdirSync(new URL(`shared/${d.name}/`, root))) assert.ok(core.includes(`shared/${d.name}/${f}`), `shared/${d.name}/${f} not pre-saved`); }
+    else assert.ok(core.includes('shared/' + d.name), `shared/${d.name} not pre-saved`);
+  }
   for (const f of readdirSync(new URL('concepts/', root))) assert.ok(core.includes('concepts/' + f), `concepts/${f} not pre-saved`);
 });
 
@@ -233,4 +236,30 @@ test('answers in Spanish and Haitian Creole read the comma as the decimal mark',
   // Exponents typed with superscript digits, the way the site itself prints them.
   for (const [txt, l, want] of [['1.4 × 10¹¹', 'en', 1.4e11], ['1,4 × 10¹¹', 'es', 1.4e11], ['1,4 × 10¹¹', 'ht', 1.4e11], ['6 × 10⁻³', 'es', 0.006], ['2.30 × 10⁵', 'en', 2.3e5]])
     assert.equal(parseFloat(parseAnswer(txt, l)), want, `${l}: ${txt}`);
+});
+
+test('page phrase lists: every row has Spanish and Haitian Creole with the same tags, live slots, placeholders and numbers as the English', async () => {
+  const dir = new URL('../shared/pages/', import.meta.url);
+  const struct = s => (s.match(/<\/?[a-z]+>|<br>|\{[\w#*-]+\}/g) || []).join('');
+  const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
+  const roman = r => { const v = { I: 1, V: 5, X: 10, L: 50 }; let t = 0; for (let i = 0; i < r.length; i++) t += v[r[i]] < (v[r[i + 1]] || 0) ? -v[r[i]] : v[r[i]]; return t; };
+  const num = (s, l) => { s = s.replace(/\b(siglos?) ([IVXL]+)(?:–([IVXL]+))?/g, (m, w, a, b) => `${w} ${roman(a)}${b ? '–' + roman(b) : ''}`).replace(/\{[\w#*-]+\}|<[^>]+>/g, ' ').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + [...m].map(c => SUP[c]).join('')).replace(/−/g, '-').replace(/(\p{L})-(?=\d)/gu, '$1 ');
+    s = l === 'en' ? s.replace(/(\d),(?=\d{3}\b)/g, '$1') : s.replace(/(\d)[\s  ](?=\d{3}\b)/g, '$1').replace(/(\d),(\d)/g, '$1.$2');
+    return (s.match(/\d+(?:\.\d+)?/g) || []).join(' '); };
+  let rows = 0;
+  for (const f of readdirSync(dir)) {
+    const list = (await import(new URL(f, dir))).default;
+    assert.ok(Array.isArray(list), f);
+    const seen = new Set();
+    for (const r of list) {
+      assert.equal(r.length, 3, `${f}: ${r[0]}`); assert.ok(r.every(x => typeof x === 'string' && x.length), `${f}: empty cell in ${r[0]}`);
+      assert.ok(!seen.has(r[0]), `${f}: duplicate row ${r[0]}`); seen.add(r[0]);
+      for (const [i, l] of [[1, 'es'], [2, 'ht']]) {
+        assert.equal(struct(r[i]), struct(r[0]), `${f} ${l}: tags or slots differ: ${r[0].slice(0, 80)}`);
+        assert.equal(num(r[i], l), num(r[0], 'en'), `${f} ${l}: numbers differ: ${r[0].slice(0, 80)}`);
+      }
+      rows++;
+    }
+  }
+  assert.ok(rows > 0);
 });
