@@ -56,6 +56,11 @@ This file is the durable plan. Progress and evidence live in `LEDGER.md`.
 | 14 | Translation batch: galaxy, sky and maths (12 concepts) | Done (E17) |
 | 15 | Concept hub fully translated: history, applications, equation panels, labels | Done (E18) |
 | 16 | Stand-alone lab pages translated (Milky Way, Solar system, Clinic, Maths, Black holes, Star stuff, Many hands, Reflection) | Done (E19) |
+| 17 | Pale Blue Dot module (owner directive): real NASA pictures, four steps, depth levels, calm view, read aloud, sonification, three languages | Done (E20) |
+| 18 | Independent benchmark: links, colour, commercial-grade accessibility, learning design (E21) | Audit done; fixes in progress |
+| 19 | Milky Way explorer: Sun, solar system and neighbour galaxies findable (audit C1) | Done (E21) |
+| 20 | Audit fixes I1–I5: two-way concept–lab links at every level, main landmark and skip link on every page, phone tap targets, keyboard-reachable scroll areas, reduced motion on animated pages | Next |
+| 21 | Audit items I6–I9 and optional items: simpler opt-in first screen on the explorer, self-test questions on every lab, link wording, consistent top menu, shared colour set | Planned |
 
 ## Open items needing human review (non-blocking)
 

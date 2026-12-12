@@ -40,6 +40,7 @@ button,input{font:inherit;color:inherit}
 #labels{position:fixed;inset:0;pointer-events:none;z-index:2}
 #labels button.lab{pointer-events:auto;cursor:pointer;color:inherit;font:inherit;font-size:12px;min-height:24px}
 #scaleNote{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:6;max-width:440px;width:calc(100% - 24px);padding:14px 16px}
+@media (max-width:1100px) and (min-width:761px){#scaleNote{left:380px;right:14px;transform:none;width:auto}}
 #scaleNote h3{font-size:16px;margin:0 0 6px}#scaleNote p{margin:0 0 8px;font-size:14px}#scaleNote .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .lab{position:absolute;transform:translate(-50%,-120%);font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(3,6,18,.72);border:1px solid var(--line);white-space:nowrap;backdrop-filter:blur(4px)}
 .lab.sun{color:var(--sun);border-color:rgba(255,224,102,.5)}.lab.edge{color:var(--edge);border-color:rgba(79,240,210,.45)}.lab.dm{color:var(--dm)}.lab.old{color:var(--old)}
@@ -185,12 +186,13 @@ input[type=range]{width:100%;accent-color:var(--edge);height:28px}
   <button data-v="free" aria-pressed="true">Free</button>
   <button id="chartBtn" style="display:none">Chart</button>
 </nav>
-<button id="menuBtn" class="btn pri">Controls</button>
-<section id="scaleNote" class="card" hidden aria-labelledby="hScale">
-  <h3 id="hScale">The solar system is here, too small to see</h3>
+<section id="scaleNote" class="card" role="region" hidden aria-labelledby="hScale">
+  <h3 id="hScale" tabindex="-1">The solar system is here, too small to see</h3>
   <p>The yellow dot marks the Sun. It is drawn about 900 light-years wide so you can find it. The real solar system, out to Neptune's orbit, is about 8 light-hours across: roughly 100 million times smaller than the galaxy on this map.</p>
   <div class="row"><a href="solar/">Open the Solar system lab →</a><a href="pale-blue-dot/">See Earth from Voyager 1 →</a><button class="btn" id="scaleClose">Close</button></div>
 </section>
+<button id="menuBtn" class="btn pri">Controls</button>
+
 
 <script>
 // Show a clear message if the 3D engine cannot load (e.g. offline).
@@ -240,12 +242,12 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 stage.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x03050d);
-const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 12000);
+const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 20000);
 // Opening view: same height and distance as before, turned 210° so the Sun sits in open sky, clear of the chart and
 // control panels at every tested window size (390 to 1920 px wide).
 camera.position.set(82 * Math.sin(3.665), 58, 82 * Math.cos(3.665));
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true; controls.dampingFactor = 0.07; controls.minDistance = 6; controls.maxDistance = 7000; controls.rotateSpeed = 0.5;
+controls.enableDamping = true; controls.dampingFactor = 0.07; controls.minDistance = 6; controls.maxDistance = 11000; controls.rotateSpeed = 0.5;
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.85, 0.45, 0.0);
@@ -407,7 +409,7 @@ const LAYERS = [
   ['sun', 'Sun marker', 'About 26,000 light-years out', '#ffe066'],
   ['halo', 'Stellar halo', 'Sparse ancient stars around the disk', '#c7d2ff'],
   ['gc', 'Globular clusters', 'Tight balls of very old stars', '#fff1c8'],
-  ['lg', 'Neighbour galaxies', 'Magellanic Clouds, Andromeda and others', '#ffe7b0'],
+  ['lg', 'Neighbour galaxies', 'Magellanic Clouds, Andromeda and others; shown by themselves when you zoom far out', '#ffe7b0'],
   ['dmc', 'Reveal dark matter', 'Invisible in reality: shown as a violet haze', '#b794ff'],
   ['labels', 'Labels', 'Names on the scene', '#e9edff'],
   ['glow', 'Glow effect', 'Turn off if the page feels slow', '#e9edff']];
@@ -444,15 +446,26 @@ $('chartBtn').onclick = () => { document.body.classList.toggle('chart'); drawCha
 $('menuBtn').onclick = () => { $('panel').classList.toggle('open'); document.body.classList.toggle('menu', $('panel').classList.contains('open')); $('menuBtn').textContent = $('panel').classList.contains('open') ? 'Close' : 'Controls'; };
 
 // ---------- Camera views ----------
-let tween = null, follow = false;
+let tween = null, follow = false, noteOpener = null;
+// The scale note: opened by the Sun's label or the "Ride with the Sun" view; focus goes to its heading and comes back on close.
+function showNote(on) {
+  const n = $('scaleNote'), was = !n.hidden; n.hidden = !on; labels[1].el.setAttribute('aria-expanded', on);
+  if (on && !was) { noteOpener = noteOpener || document.activeElement; setTimeout(() => $('hScale').focus(), 0); }
+  if (!on) noteOpener = null;
+}
+function closeNote() {
+  const back = noteOpener && noteOpener.isConnected && noteOpener.offsetParent !== null && noteOpener.style.display !== 'none' ? noteOpener : document.querySelector('#views [data-v=sun]');
+  showNote(false); back.focus();
+}
 const sunPos = new THREE.Vector3();
 function goView(v) {
   document.querySelectorAll('#views button[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
-  follow = v === 'sun'; $('scaleNote').hidden = v !== 'sun';
+  follow = v === 'sun'; showNote(v === 'sun');
   const presets = { top: [0, 150, 0.01], edge: [0, 7, 150], halo: [0, 260, 460] };
   if (v === 'free') { tween = null; return; }
   let to = presets[v] ? new THREE.Vector3(...presets[v]) : sunCam(), toT = new THREE.Vector3();
-  if (v === 'local') { const m31 = LG.list.find(g => g.id === 'm31').pos; toT = m31.clone().multiplyScalar(0.5); const side = new THREE.Vector3().crossVectors(m31, new THREE.Vector3(0, 1, 0)).normalize(); to = toT.clone().addScaledVector(side, 2600).add(new THREE.Vector3(0, 1400, 0)); S.layers.lg = true; applyLayers(); }
+  if (v === 'local') { const m31 = LG.list.find(g => g.id === 'm31').pos; toT = m31.clone().multiplyScalar(0.5); const side = new THREE.Vector3().crossVectors(m31, new THREE.Vector3(0, 1, 0)).normalize(); const k = Math.min(3.4, Math.max(1, 1.56 / camera.aspect)); // narrow screens: step back so the Milky Way and Andromeda both fit
+    to = toT.clone().addScaledVector(side, 2600 * k).add(new THREE.Vector3(0, 1400 * k, 0)); S.layers.lg = true; applyLayers(); }
   tween = { from: camera.position.clone(), to, fromT: controls.target.clone(), toT, t: 0 };
 }
 function sunCam() { const d = sunPos.clone().normalize(); return sunPos.clone().add(d.multiplyScalar(9)).add(new THREE.Vector3(0, 3.2, 0)); }
@@ -471,8 +484,11 @@ const labels = [
   ...LG.list.map(g => ({ lg: true, t: `${g.name} · ${g.dKly >= 1000 ? (g.dKly / 1000).toFixed(1) + ' million' : Math.round(g.dKly).toLocaleString('en') + ',000'} ly`, cls: '', p: () => g.pos, on: () => S.layers.lg || far() }))];
 labels.forEach(l => { l.el = document.createElement(l.cls === 'sun' ? 'button' : 'div'); l.el.className = 'lab ' + l.cls; l.el.textContent = l.t; $('labels').appendChild(l.el); });
 // The Sun's label opens the scale note: where the solar system is, and the way to the Solar system lab.
-labels[1].el.type = 'button'; labels[1].el.setAttribute('aria-controls', 'scaleNote'); labels[1].el.onclick = () => goView('sun');
-$('scaleClose').onclick = () => { $('scaleNote').hidden = true; labels[1].el.focus(); };
+labels[1].el.type = 'button'; labels[1].el.setAttribute('aria-controls', 'scaleNote'); labels[1].el.setAttribute('aria-expanded', 'false');
+labels[1].el.setAttribute('aria-label', 'Sun, 26,000 light-years from the centre: where is the solar system?');
+labels[1].el.onclick = () => { noteOpener = labels[1].el; goView('sun'); };
+$('scaleClose').onclick = () => closeNote();
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('scaleNote').hidden) { e.preventDefault(); closeNote(); } });
 const far = () => camera.position.length() > 900; // zoomed out past the halo: neighbour galaxies are the subject
 const tmp = new THREE.Vector3();
 function placeLabels() {
@@ -484,15 +500,17 @@ function placeLabels() {
     l.el.style.display = 'block'; l.el.style.left = ((tmp.x + 1) / 2 * w) + 'px'; l.el.style.top = ((1 - tmp.y) / 2 * h) + 'px';
   }
   // Labels that would overlap are moved down, one line at a time, so every name stays readable.
-  const placed = [];
-  for (const l of labels) {
-    if (l.el.style.display === 'none') continue;
-    let r = l.el.getBoundingClientRect(), dy = 0, dx = r.right > w - 6 ? w - 6 - r.right : r.left < 6 ? 6 - r.left : 0;
-    if (dx) { l.el.style.left = (parseFloat(l.el.style.left) + dx) + 'px'; r = l.el.getBoundingClientRect(); }
+  // All positions are written above; here they are measured once (one layout), adjusted arithmetically, then written back.
+  const shown = labels.filter(l => l.el.style.display !== 'none'), rects = shown.map(l => l.el.getBoundingClientRect()), placed = [];
+  shown.forEach((l, i) => {
+    const r0 = rects[i], dx = r0.right > w - 6 ? w - 6 - r0.right : r0.left < 6 ? 6 - r0.left : 0;
+    let dy = r0.bottom > h - 6 ? h - 6 - r0.bottom : r0.top < 6 ? 6 - r0.top : 0;
+    const r = { left: r0.left + dx, right: r0.right + dx, top: r0.top, bottom: r0.bottom, height: r0.height };
     for (let k = 0; k < 8 && placed.some(q => r.left < q.right && r.right > q.left && r.top + dy < q.bottom && r.bottom + dy > q.top); k++) dy += r.height + 2;
+    if (dx) l.el.style.left = (parseFloat(l.el.style.left) + dx) + 'px';
     if (dy) l.el.style.top = (parseFloat(l.el.style.top) + dy) + 'px';
     placed.push({ left: r.left, right: r.right, top: r.top + dy, bottom: r.bottom + dy });
-  }
+  });
 }
 
 // ---------- Chart ----------

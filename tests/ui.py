@@ -289,14 +289,27 @@ async def run_find(p, engine):
         await ctx.close()
     ctx = await newctx(b, viewport={'width': 1400, 'height': 900}); pg = await ctx.new_page()
     await pg.goto(U); await pg.wait_for_function('window.__gxReady', timeout=60000)
-    await pg.click('#labels .lab.sun', force=True); await pg.wait_for_timeout(600)
+    await pg.focus('#labels .lab.sun'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(600)
+    focus_ok = await pg.evaluate("document.activeElement && document.activeElement.id === 'hScale'")
+    await pg.keyboard.press('Escape'); await pg.wait_for_timeout(200)
+    esc_ok = await pg.evaluate("document.getElementById('scaleNote').hidden && document.activeElement && document.activeElement.tagName === 'BUTTON'")
+    check(engine, 'Milky Way: the Sun label works from the keyboard; focus moves into the note; Escape closes it and returns focus to a button', focus_ok and esc_ok, f'{focus_ok} {esc_ok}')
+    await pg.click('[data-v=sun]'); await pg.wait_for_timeout(600)
     note = await pg.evaluate("(() => { const n = document.getElementById('scaleNote'); return !n.hidden && !!n.querySelector('a[href=\"solar/\"]') && !!n.querySelector('a[href=\"pale-blue-dot/\"]'); })()")
     check(engine, 'Milky Way: clicking the Sun explains why the solar system is too small to draw and links to the Solar system lab and Pale Blue Dot', note)
-    await pg.evaluate("document.getElementById('scaleClose').click()"); await pg.click('[data-v=local]'); await pg.wait_for_timeout(4500)
-    labs = await pg.evaluate("""[...document.querySelectorAll('#labels .lab')].filter(e => e.style.display === 'block').map(e => { const r = e.getBoundingClientRect(); return [e.textContent, r.left, r.top, r.right, r.bottom]; })""")
-    ov = [(a[0], c[0]) for i, a in enumerate(labs) for c in labs[i + 1:] if a[1] < c[3] and a[3] > c[1] and a[2] < c[4] and a[4] > c[2]]
-    offs = [a[0] for a in labs if a[1] < 0 or a[3] > 1400]
-    check(engine, 'Milky Way: the "Neighbour galaxies" view names our galaxy and at least 4 neighbours, with no overlapping or cut-off labels', len(labs) >= 5 and any('Milky Way' in a[0] for a in labs) and not ov and not offs, json.dumps([a[0] for a in labs]) + f' overlaps={ov} offscreen={offs}')
+    await ctx.close()
+    LABS = """[...document.querySelectorAll('#labels .lab')].filter(e => e.style.display === 'block').map(e => { const r = e.getBoundingClientRect(); return [e.textContent, r.left, r.top, r.right, r.bottom]; })"""
+    for vw, vh in ((1400, 900), (390, 844)):
+        ctx = await newctx(b, viewport={'width': vw, 'height': vh}); pg = await ctx.new_page()
+        await pg.goto(U); await pg.wait_for_function('window.__gxReady', timeout=60000); await pg.wait_for_timeout(1500)
+        await pg.evaluate("document.querySelector('#views [data-v=local]').click()")
+        try: await pg.wait_for_function(f"(({LABS}).filter(l => /Milky Way|Andromeda|Triangulum/.test(l[0])).length >= 3)", timeout=45000)
+        except Exception: pass
+        await pg.wait_for_timeout(500); labs = await pg.evaluate(LABS)
+        ov = [(a[0], c[0]) for i, a in enumerate(labs) for c in labs[i + 1:] if a[1] < c[3] and a[3] > c[1] and a[2] < c[4] and a[4] > c[2]]
+        offs = [a[0] for a in labs if a[1] < 0 or a[3] > vw or a[2] < 0 or a[4] > vh]
+        check(engine, f'Milky Way {vw}px: the "Neighbour galaxies" view names our galaxy and at least 4 neighbours, with no overlapping or cut-off labels', len(labs) >= 5 and any('Milky Way' in a[0] for a in labs) and not ov and not offs, json.dumps([a[0] for a in labs]) + f' overlaps={ov} offscreen={offs}')
+        await ctx.close()
     await b.close()
 
 async def run_pbd(p, engine):
