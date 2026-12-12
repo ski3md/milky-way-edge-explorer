@@ -171,7 +171,7 @@ function drawOrbits() {
   }
   const b = bodies.find(b => b.p.id === S.follow), r = Math.hypot(b.s.x, b.s.y), v = Math.hypot(b.s.vx, b.s.vy) * AU_KM / (YEAR_D * 86400);
   $('rDist').textContent = `${(r * AU_KM / 1e6).toFixed(1)} million km`; $('rSpd').textContent = `${v.toFixed(1)} km/s`;
-  $('rLap').textContent = b.lapMeasured ? `${(b.lapMeasured * YEAR_D).toFixed(b.p.T < 2 ? 1 : 0)} days` : 'measuring…'; $('rT').textContent = `${Math.round(b.p.Td).toLocaleString()} days`; $('rNote').textContent = S.set === 'inner' && b.p.a > 2 ? `${b.p.name} is off this view: choose All eight.` : '';
+  $('rLap').textContent = b.lapMeasured ? `${(b.lapMeasured * YEAR_D).toFixed(b.p.T < 2 ? 1 : 0)} days` : 'measuring…'; $('rT').textContent = `${Math.round(b.p.Td).toLocaleString('en')} days`; $('rNote').textContent = S.set === 'inner' && b.p.a > 2 ? `${b.p.name} is off this view: choose All eight.` : '';
   const full = b.slices.filter(sl => sl && sl.length > 3).slice(0, -1).map(sl => area([[0, 0], ...sl, [0, 0]]));
   $('areaNote').textContent = full.length >= 2 ? `Kepler's second law: each coloured slice is ${b.p.name}'s path in one-twelfth of its year. Areas of the finished slices (in AU², from the model): ${full.map(a => a.toPrecision(3)).join(', ')}. Near the Sun it moves faster, far away slower, but the slices keep the same area.` : 'Kepler\'s second law: watch the coloured slices build up; each covers one-twelfth of the planet\'s year.';
   if (now() - (S.lblT || 0) > 1000) { S.lblT = now(); $('orbCv').setAttribute('aria-label', `${b.p.name} ${(r * AU_KM / 1e6).toFixed(0)} million km from the Sun, moving at ${v.toFixed(1)} km per second.`); }

@@ -183,6 +183,24 @@ const LICENCE = {"es": {"Cited": "Citado", "Cited, not reproduced": "Citado, no 
 const UNITS_L = { es: { 'µs/day': 'µs/día', Suns: 'soles', 'rev/min': 'rev/min' }, ht: { 'µs/day': 'µs/jou', Suns: 'solèy', 'rev/min': 'tou/min' } };
 const unitL = (u, lang) => (u && UNITS_L[lang]?.[u]) ?? u;
 const dimsL = (d, lang) => { const x = fmtDims(d); return x === 'dimensionless' ? t(lang, 'dimensionless') : x; };
+// Labels inside the small concept drawings, by language (the drawings themselves are the same).
+const ILL_L = {
+  es: { 'Two masses pulling on each other with equal and opposite forces': 'Dos masas que se atraen con fuerzas iguales y opuestas', 'each pulls the other': 'cada una atrae a la otra',
+    'The same push accelerates a small mass more than a large mass': 'El mismo empuje acelera más una masa pequeña que una grande', 'same push → small mass speeds up more': 'mismo empuje → la masa pequeña acelera más',
+    'Two forces adding as arrows to give a net force': 'Dos fuerzas que se suman como flechas para dar una fuerza neta', 'net': 'neta',
+    'A satellite with sideways velocity and inward gravity tracing an orbit': 'Un satélite con velocidad lateral y gravedad hacia dentro que traza una órbita',
+    'A ball rolling down a curve converting potential energy into kinetic energy': 'Una bola que rueda por una curva y convierte energía potencial en energía cinética', 'height ⇄ motion': 'altura ⇄ movimiento',
+    'A light clock at rest and a moving light clock whose light travels a longer diagonal path': 'Un reloj de luz en reposo y otro en movimiento cuya luz recorre un camino diagonal más largo', 'at rest': 'en reposo', 'longer path': 'camino más largo',
+    'A light wave whose colour depends on wavelength': 'Una onda de luz cuyo color depende de la longitud de onda', 'wavelength λ sets colour and photon energy E = hc/λ': 'la longitud de onda λ fija el color y la energía del fotón E = hc/λ' },
+  ht: { 'Two masses pulling on each other with equal and opposite forces': 'De mas k ap rale youn lòt ak fòs ki egal e opoze', 'each pulls the other': 'chak rale lòt la',
+    'The same push accelerates a small mass more than a large mass': 'Menm pouse a akselere yon ti mas plis pase yon gwo mas', 'same push → small mass speeds up more': 'menm pouse → ti mas la akselere plis',
+    'Two forces adding as arrows to give a net force': 'De fòs k ap adisyone kòm flèch pou bay yon fòs total', 'net': 'total',
+    'A satellite with sideways velocity and inward gravity tracing an orbit': 'Yon satelit ki gen velosite sou kote ak gravite ki rale anndan k ap trase yon òbit',
+    'A ball rolling down a curve converting potential energy into kinetic energy': 'Yon boul k ap woule desann yon koub e k ap tounen enèji potansyèl an enèji sinetik', 'height ⇄ motion': 'wotè ⇄ mouvman',
+    'A light clock at rest and a moving light clock whose light travels a longer diagonal path': 'Yon revèy limyè an repo ak yon revèy limyè k ap deplase, kote limyè a fè yon chemen dyagonal ki pi long', 'at rest': 'an repo', 'longer path': 'chemen pi long',
+    'A light wave whose colour depends on wavelength': 'Yon vag limyè ki gen koulè ki depann de longè vag li', 'wavelength λ sets colour and photon energy E = hc/λ': 'longè vag λ fikse koulè ak enèji foton E = hc/λ' },
+};
+const illus = (svg, lang) => { const m = ILL_L[lang]; return m ? svg.replace(/(aria-label=")([^"]*)(")|(>)([^<>]*[a-z]{2,}[^<>]*)(<)/g, (all, a1, a2, a3, b1, b2, b3) => a1 ? a1 + (m[a2] ?? a2) + a3 : b1 + (m[b2] ?? b2) + b3) : svg; };
 // ---------------- Concept card (depth 2–4) ----------------
 const ev = (k, kn, lang) => `<span class="kev ${k}" title="${esc(pick(kn.reg.evidenceClasses[k]?.desc, lang))}">${esc(pick(kn.reg.evidenceClasses[k], lang))}</span>`;
 export function cite(kn, sid, lang) {
@@ -196,7 +214,7 @@ export function conceptCard(kn, id, { lang, depth = 2, level = 'beginner', full 
   const disc = c.disciplines.map(d => `<a href="${esc(hubHref('').replace(/\/c\/$/, '/map/' + d))}">${esc(pick(kn.reg.disciplines[d], lang))}</a>`).join(' · ');
   let h = `<article class="kcard" data-card="${id}"><nav class="kcrumb" aria-label="${L('breadcrumb')}"><a href="${esc(hubURL('/'))}">${L('concepts')}</a> › ${disc} › <span aria-current="page">${esc(pick(c.title, lang))}</span></nav>`;
   h += `<div class="krow" style="justify-content:space-between"><h3 id="kc-${id}">${esc(pick(c.title, lang))}</h3><button type="button" class="kbtn" data-bm="${id}" aria-pressed="${Bookmarks.has(id)}">${Bookmarks.has(id) ? L('bookmarked') : L('bookmark')}</button></div>`;
-  if (c.illustration && ILLUSTRATIONS[c.illustration]) h += ev('illustration', kn, lang) + ILLUSTRATIONS[c.illustration];
+  if (c.illustration && ILLUSTRATIONS[c.illustration]) h += ev('illustration', kn, lang) + illus(ILLUSTRATIONS[c.illustration], lang);
   h += `<p class="kdef">${kn.autolink(pick(c.hover, lang), lang, id)}</p>`;
   const levels = ['beginner', 'intermediate', 'advanced'].filter(k => c.levels?.[k]);
   if (levels.length > 1) h += `<div class="kseg" role="group" aria-label="${L('learner')}">${levels.map(k => `<button type="button" data-lv="${k}" aria-pressed="${k === lv}">${L(k)}</button>`).join('')}</div>`;

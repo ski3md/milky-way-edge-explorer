@@ -39,7 +39,7 @@ export default [
 ["{#} AU", "{#} UA", "{#} UA"], ["{#} astronomical units", "{#} unidades astronómicas", "{#} inite astwonomik"],
 ["Kepler's law predicts its year: {*}, moving at an average of {#} km/s.", "La ley de Kepler predice su año: {*}, a una velocidad media de {#} km/s.", "Lwa Kepler prevwa ane li: {*}, ak yon vitès mwayèn {#} km/s."],
 ["{*}: {#} AU, {#} years", "{*}: {#} UA, {#} años", "{*}: {#} UA, {#} ane"],
-["{#} yr", "{#} a", "{#} ane"],
+["{#} yr", "{#} años", "{#} ane"],
 // Tides
 ["Tides: gravity that is stronger on the near side", "Mareas: una gravedad más fuerte en el lado cercano", "Mare: gravite ki pi fò sou bò ki pre a"],
 ["<span>Model</span> arrows show the Moon's tide-raising pull: the difference between its pull at each point and its pull at Earth's centre. <span>Illustration</span> bulges hugely exaggerated; the real open-ocean bulge is under a metre.",
@@ -63,7 +63,7 @@ export default [
 ["Seasons: tilt, not distance", "Estaciones: inclinación, no distancia", "Sezon: se panche a, pa distans lan"],
 ["<span>Observed</span> Earth's tilt {#}°, closest to the Sun in early January ({#} million km) and farthest in early July ({#} million km). <span>Model</span> noon height of the Sun and day length from a simple formula: no atmospheric bending, sunrise when the Sun's centre crosses the horizon (real days are about {#} minutes longer at mid-latitudes, more near the poles). Sunlight per m² is geometry only: it ignores the air and the Earth–Sun distance.",
  "<span>Observado</span> inclinación de la Tierra {#}°, más cerca del Sol a principios de enero ({#} millones de km) y más lejos a principios de julio ({#} millones de km). <span>Modelo</span> altura del Sol al mediodía y duración del día con una fórmula sencilla: sin desviación atmosférica, con la salida del sol cuando el centro del Sol cruza el horizonte (los días reales duran unos {#} minutos más en latitudes medias, y más cerca de los polos). La luz solar por m² es solo geometría: no tiene en cuenta el aire ni la distancia Tierra–Sol.",
- "<span>Obsève</span> Latè panche {#}°, li pi pre Solèy la kòmansman janvye ({#} milyon km) e pi lwen kòmansman jiyè ({#} milyon km). <span>Modèl</span> wotè Solèy la a midi ak longè lajounen soti nan yon fòmil senp: atmosfè a pa koube limyè, solèy leve lè sant Solèy la travèse orizon an (vrè jou yo dire anviwon {#} minit plis nan latitid mwayèn, plis toupre poto yo). Limyè solèy pou chak m² se jeyometri sèlman: li pa konte lè a ni distans Latè–Solèy."],
+ "<span>Obsève</span> Latè panche {#}°, li pi pre Solèy la kòmansman janvye ({#} milyon km) e pi lwen kòmansman jiyè ({#} milyon km). <span>Modèl</span> wotè Solèy la a midi ak longè lajounen soti nan yon fòmil senp: san konte jan atmosfè a koube limyè, solèy leve lè sant Solèy la travèse orizon an (vrè jou yo dire anviwon {#} minit plis nan latitid mwayèn, plis toupre poto yo). Limyè solèy pou chak m² se jeyometri sèlman: li pa konte atmosfè a ni distans Latè–Solèy."],
 ["Places", "Lugares", "Kote"],
 ["Latitude", "Latitud", "Latitid"], ["Day of year", "Día del año", "Jou nan ane a"],
 ["Sun at noon", "Sol al mediodía", "Solèy a midi"], ["Daylight", "Horas de luz", "Lajounen"],

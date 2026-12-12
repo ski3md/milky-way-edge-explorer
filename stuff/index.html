@@ -104,6 +104,9 @@ header p{color:var(--mute);max-width:760px;margin:0}
 </div>
 
 <script type="module">
+import { localize } from '../shared/pagei18n.js';
+import ROWS from '../shared/pages/stuff.js';
+localize(ROWS);
 import { ELEMENTS, ORIGINS, IN_YOU, BODY, NOTE } from '../shared/elements.js';
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -132,7 +135,7 @@ const THINGS = [
 const sc = $('scaleCv'), sx = sc.getContext('2d');
 function fmtLen(m) {
   const U = [[9.461e15, 'light-years'], [1e3, 'km'], [1, 'm'], [1e-3, 'mm'], [1e-6, 'µm'], [1e-9, 'nm'], [1e-12, 'pm'], [1e-15, 'fm']];
-  for (const [u, n] of U) if (m >= u * 0.999) { const v = m / u; return `${Number(v.toPrecision(v >= 100 ? 3 : 2)).toLocaleString()} ${n}`; }
+  for (const [u, n] of U) if (m >= u * 0.999) { const v = m / u; return `${Number(v.toPrecision(v >= 100 ? 3 : 2)).toLocaleString('en')} ${n}`; }
   return m.toExponential(1) + ' m';
 }
 function fitScale() { const d = Math.min(devicePixelRatio || 1, 2), w = sc.clientWidth, h = sc.clientHeight; if (!w) return; if (sc.width !== Math.round(w * d) || sc.height !== Math.round(h * d)) { sc.width = Math.round(w * d); sc.height = Math.round(h * d); } sx.setTransform(d, 0, 0, d, 0, 0); }

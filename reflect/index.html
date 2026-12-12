@@ -60,29 +60,34 @@ header p{color:var(--mute);max-width:760px;margin:0}
   <p><button class="btn pri" id="open" aria-expanded="false" aria-controls="body">Open the reflection</button> <button class="btn" id="close" hidden>Close it again</button></p>
 </section>
 
-<div id="body" hidden></div>
+<div id="body" hidden data-noi18n></div>
 <p class="note" id="err" role="alert"></p>
 </main>
 </div>
 
 <script type="module">
+import { localize, tr } from '../shared/pagei18n.js';
+import ROWS from '../shared/pages/reflect.js';
+const lang = localize(ROWS);
+// Translated passages come from concepts/reflection.json (i18n); the page's own labels go through the phrase list (tr).
+const T = (o, k) => (lang !== 'en' && o.i18n?.[lang]?.[k]) || o[k];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const LAB = { theology: 'Faith tradition', philosophy: 'Philosophy' };
+const LAB = { theology: tr('Faith tradition'), philosophy: tr('Philosophy') };
 let data, src;
 const store = { get() { try { return localStorage.getItem('reflect-open') === '1'; } catch { return false; } }, set(v) { try { v ? localStorage.setItem('reflect-open', '1') : localStorage.removeItem('reflect-open'); } catch {} } };
 async function render() {
   if (!data) [data, src] = await Promise.all(['../concepts/reflection.json', '../concepts/sources.json'].map(p => fetch(p).then(r => r.json())));
-  $('body').innerHTML = data.movements.map(m => `<section class="mv" id="${m.id}" aria-labelledby="h-${m.id}"><h2 id="h-${m.id}" tabindex="-1">${esc(m.title)}</h2><p class="note">${esc(m.intro)}</p>` +
+  $('body').innerHTML = data.movements.map(m => `<section class="mv" id="${m.id}" aria-labelledby="h-${m.id}"><h2 id="h-${m.id}" tabindex="-1">${esc(T(m, 'title'))}</h2><p class="note">${esc(T(m, 'intro'))}</p>` +
     m.passages.map(p => { const s = src[p.source] || {};
-      return `<article class="ps"><div class="meta"><span class="lab ${p.kind}">${LAB[p.kind]}</span></div><h3 style="font-size:16px;margin:4px 0">${esc(p.tradition)}</h3>` +
-        (p.mode === 'quote' ? `<blockquote>${esc(p.text.replaceAll(' / ', '\n'))}</blockquote>` : `<p class="sum">${esc(p.text)}</p>`) +
-        `<p class="note">${esc(p.ref)}. <a href="${esc(s.url)}" target="_blank" rel="noopener">Read the full text or source<span class="k-sr" style="position:absolute;left:-9999px"> for ${esc(p.tradition)} (opens in a new tab)</span></a></p>` +
-        `<p class="pause"><b>Pause:</b> ${esc(p.pause)}${p.link ? ` <a href="${esc(p.link[0])}">${esc(p.link[1])}</a>` : ''}</p></article>`; }).join('') + '</section>').join('') +
-    `<p class="note">${esc(data.closing || '')}</p>` + '<p class="note">If a passage from your own tradition is missing or could be better represented, suggestions with a published source are welcome.</p>';
+      return `<article class="ps"><div class="meta"><span class="lab ${p.kind}">${LAB[p.kind]}</span></div><h3 style="font-size:16px;margin:4px 0">${esc(T(p, 'tradition'))}</h3>` +
+        (p.mode === 'quote' ? `<blockquote>${esc(T(p, 'text').replaceAll(' / ', '\n'))}</blockquote>` + (lang !== 'en' ? `<details class="note"><summary>${tr('The English text quoted')}</summary><blockquote lang="en">${esc(p.text.replaceAll(' / ', '\n'))}</blockquote></details>` : '') : `<p class="sum">${esc(T(p, 'text'))}</p>`) +
+        `<p class="note">${esc(T(p, 'ref'))}. <a href="${esc(s.url)}" target="_blank" rel="noopener">${tr('Read the full text or source')}<span class="k-sr" style="position:absolute;left:-9999px"> ${esc(tr('(for {*}, opens in a new tab)').replace('{*}', T(p, 'tradition')))}</span></a></p>` +
+        `<p class="pause"><b>${tr('Pause:')}</b> ${esc(T(p, 'pause'))}${p.link ? ` <a href="${esc(p.link[0])}">${esc((lang !== 'en' && p.i18n?.[lang]?.linkText) || p.link[1])}</a>` : ''}</p></article>`; }).join('') + '</section>').join('') +
+    `<p class="note">${esc((lang !== 'en' && data.closingI18n?.[lang]) || data.closing || '')}</p>` + `<p class="note">${tr('If a passage from your own tradition is missing or could be better represented, suggestions with a published source are welcome.')}</p>`;
 }
 async function setOpen(v, focus, remember = true) {
-  if (v) { try { await render(); $('err').textContent = ''; } catch (e) { $('err').textContent = 'The reflection could not be loaded. Check your connection and try again.'; return; } }
+  if (v) { try { await render(); $('err').textContent = ''; } catch (e) { $('err').textContent = tr('The reflection could not be loaded. Check your connection and try again.'); return; } }
   $('body').hidden = !v; $('open').hidden = v; $('close').hidden = !v; $('open').setAttribute('aria-expanded', v); if (remember) store.set(v);
   if (focus) (v ? $('h-wonder') : $('open')).focus?.();
 }

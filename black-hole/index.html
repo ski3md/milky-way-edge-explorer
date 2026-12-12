@@ -187,11 +187,14 @@ input[type=range]{width:100%;accent-color:var(--gold);height:28px}
 window.__bhReady=false;
 setTimeout(()=>{if(!window.__bhReady){const m=document.getElementById('loadmsg');if(m)m.textContent='The 3D engine did not load. This page needs internet access to cdn.jsdelivr.net. Try reloading.';}},15000);
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
+// Translation runs in its own module, before the 3D library: if the CDN fails, the page is still translated.
 import { localize } from '../shared/pagei18n.js';
 import ROWS from '../shared/pages/blackhole.js';
 localize(ROWS);
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -436,7 +439,7 @@ $('msRetry').onclick = () => startMission(S.mission?.def.id || MIS[0].id); $('ms
 // ================= Flight report (computed locally from your flight) =================
 $('mkReport').onclick = () => { const r = Math.hypot(S.x, S.z);
   const out = S.crossed != null ? `Crossed the event horizon. To a distant watcher my image froze and faded at about ${fmtT(S.crossed)} on their clock.` : S.dead ? 'Lost to tidal stretching.' : `Still flying at ${r.toFixed(1)} M (${fmtL(r)}).`;
-  const txt = `FLIGHT REPORT\nBlack hole: ${S.mass >= 1e6 ? (S.mass / 1e6).toLocaleString() + ' million' : S.mass} Suns, spin ${S.a.toFixed(2)}\nMy clock: ${fmtT(S.tau)}   Outside clock: ${fmtT(S.t)}   Ratio: ${(S.t / Math.max(S.tau, 1e-9)).toFixed(2)}\nClosest approach: ${S.minR.toFixed(2)} M (${fmtL(S.minR)}); horizon at ${S.K.rH.toFixed(2)} M\nLast stable orbit: ${S.K.rI.toFixed(2)} M   Photon sphere: ${S.K.rP.toFixed(2)} M\nPeak stretching on body: ${fmtG(S.maxTid)}\nFuel used: ${((1 - S.fuel) * 100).toFixed(0)}%\nOutcome: ${out}\n(Teaching model: simplified physics, not a full general-relativity calculation.)`;
+  const txt = `FLIGHT REPORT\nBlack hole: ${S.mass >= 1e6 ? (S.mass / 1e6).toLocaleString('en') + ' million' : S.mass} Suns, spin ${S.a.toFixed(2)}\nMy clock: ${fmtT(S.tau)}   Outside clock: ${fmtT(S.t)}   Ratio: ${(S.t / Math.max(S.tau, 1e-9)).toFixed(2)}\nClosest approach: ${S.minR.toFixed(2)} M (${fmtL(S.minR)}); horizon at ${S.K.rH.toFixed(2)} M\nLast stable orbit: ${S.K.rI.toFixed(2)} M   Photon sphere: ${S.K.rP.toFixed(2)} M\nPeak stretching on body: ${fmtG(S.maxTid)}\nFuel used: ${((1 - S.fuel) * 100).toFixed(0)}%\nOutcome: ${out}\n(Teaching model: simplified physics, not a full general-relativity calculation.)`;
   $('report').hidden = false; $('report').textContent = txt; $('cpReport').hidden = false; };
 $('cpReport').onclick = async () => { try { await navigator.clipboard.writeText($('report').textContent); $('cpReport').textContent = 'Copied'; } catch (e) { $('cpReport').textContent = 'Select the text to copy'; } };
 
@@ -480,7 +483,7 @@ function instruments(dt) {
   const dE = S.E0 ? (S.Ethr || 0) / Math.abs(S.E0) : 0;
   $('iEtxt').textContent = S.inside ? 'Inside the horizon the model stops.' : S.hover ? 'Hovering: your engines, not gravity, set your energy.' : `Total ${E.total < 0 ? 'below zero: you are bound to the hole' : 'above zero: you can escape'}. Thrusters have ${dE >= 0 ? 'added' : 'removed'} ${Math.abs(dE * 100).toFixed(1)}% of the starting total.`;
   const rate = S.inside ? 0 : sp.total, nm = stretchedNm(530, rate), rgb = wavelengthRGB(nm);
-  $('iNm').textContent = !isFinite(nm) ? 'never arrives' : nm > 750 ? `${nm < 1e5 ? Math.round(nm).toLocaleString() : sci(nm)} nm (infrared${nm > 1e6 ? ' or radio' : ''})` : `${Math.round(nm)} nm`;
+  $('iNm').textContent = !isFinite(nm) ? 'never arrives' : nm > 750 ? `${nm < 1e5 ? Math.round(nm).toLocaleString('en') : sci(nm)} nm (infrared${nm > 1e6 ? ' or radio' : ''})` : `${Math.round(nm)} nm`;
   $('iSw0').style.background = 'rgb(' + wavelengthRGB(530) + ')'; $('iSw1').style.background = rgb ? `rgb(${rgb})` : '#1a1030';
 }
 function arrows() {

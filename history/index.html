@@ -69,25 +69,31 @@ header p{color:var(--mute);max-width:760px;margin:0}
   <div class="chips" role="group" aria-label="Filter by region" id="regF"></div>
   <div class="chips" role="group" aria-label="Filter by kind of evidence" id="kindF"></div>
   <p><a href="#cards" class="note">Skip the timeline and go to the entries</a></p>
-  <div class="tlwrap"><svg id="tl" viewBox="0 0 1000 250" role="group" aria-label="Timeline of entries"></svg></div>
-  <div class="key" id="key"></div>
-  <p class="note" id="count" aria-live="polite"></p>
+  <div class="tlwrap"><svg id="tl" viewBox="0 0 1000 250" role="group" aria-label="Timeline of entries" data-noi18n></svg></div>
+  <div class="key" id="key" data-noi18n></div>
+  <p class="note" id="count" aria-live="polite" data-noi18n></p>
 </section>
 
 <section aria-labelledby="hCards">
   <h2 id="hCards" class="k-sr" style="position:absolute;left:-9999px">Entries</h2>
-  <div class="cards" id="cards" tabindex="-1"></div>
+  <div class="cards" id="cards" tabindex="-1" data-noi18n></div>
 </section>
 <p class="note">Each entry is placed by where the work or event happened. Entries are drawn from the site's concept registry, so each one also appears on the matching concept page. Corrections and better sources are welcome.</p>
 </main>
 </div>
 
 <script type="module">
+import { localize, tr } from '../shared/pagei18n.js';
+import ROWS from '../shared/pages/history.js';
+const lang = localize(ROWS);
+// Entries come translated from the registry (pick); the page's own labels go through the phrase list (tr). Citations stay in their own language.
+const pk = o => (o && (o[lang] ?? o.en)) ?? '';
+const cit = t => lang === 'en' ? t : `<span lang="en">${t}</span>`;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const NOW = 2026;
 const COL = { africa: '#ffb347', 'west-asia': '#4ff0d2', 'south-asia': '#ff9db8', 'east-asia': '#ff6b7d', americas: '#9be7a6', oceania: '#7cc4ff', europe: '#b794ff' };
-const KIND = { history: 'Historical record', archaeology: 'Archaeological interpretation', culture: 'Cultural knowledge' };
+const KIND = { history: tr('Historical record'), archaeology: tr('Archaeological interpretation'), culture: tr('Cultural knowledge') };
 const [R, S] = await Promise.all(['../concepts/registry.json', '../concepts/sources.json'].map(p => fetch(p).then(r => r.json())));
 const items = [];
 for (const c of R.concepts) (c.history || []).forEach((h, i) => { if (h.timeline === false || !h.region) return; items.push({ ...h, id: `${c.id}-${i}`, concept: c }); });
@@ -99,37 +105,37 @@ if (has(R.regions, p.get('region') ?? '')) st.region = p.get('region'); if (has(
 const shown = () => items.filter(x => (st.region === 'all' || x.region === st.region) && (st.kind === 'all' || x.kind === st.kind));
 
 function chips() {
-  $('regF').innerHTML = [['all', 'All regions'], ...Object.entries(R.regions).map(([k, v]) => [k, v.en])].map(([k, v]) => `<button class="btn" data-r="${k}" aria-pressed="${st.region === k}">${esc(v)}</button>`).join('');
-  $('kindF').innerHTML = [['all', 'All kinds'], ...Object.entries(KIND)].map(([k, v]) => `<button class="btn" data-k="${k}" aria-pressed="${st.kind === k}">${esc(v)}</button>`).join('');
+  $('regF').innerHTML = '<span data-noi18n>' + [['all', tr('All regions')], ...Object.entries(R.regions).map(([k, v]) => [k, pk(v)])].map(([k, v]) => `<button class="btn" data-r="${k}" aria-pressed="${st.region === k}">${esc(v)}</button>`).join('') + '</span>';
+  $('kindF').innerHTML = '<span data-noi18n>' + [['all', tr('All kinds')], ...Object.entries(KIND)].map(([k, v]) => `<button class="btn" data-k="${k}" aria-pressed="${st.kind === k}">${esc(v)}</button>`).join('') + '</span>';
   $('regF').querySelectorAll('button').forEach(b => b.onclick = () => { st.region = b.dataset.r; update(); });
   $('kindF').querySelectorAll('button').forEach(b => b.onclick = () => { st.kind = b.dataset.k; update(); });
-  $('key').innerHTML = Object.entries(R.regions).map(([k, v]) => `<span><i style="background:${COL[k]}"></i>${esc(v.en)}</span>`).join('') + '<span>● record &nbsp;◆ archaeology &nbsp;■ cultural knowledge</span>';
+  $('key').innerHTML = Object.entries(R.regions).map(([k, v]) => `<span><i style="background:${COL[k]}"></i>${esc(pk(v))}</span>`).join('') + `<span>${tr('● record ◆ archaeology ■ cultural knowledge')}</span>`;
 }
 // log time axis: x from years-before-now
 const X0 = 60, X1 = 860, LIVE = 940, yb = y => Math.log10(NOW - y + 10), XMAX = yb(-5000), XMIN = yb(NOW);
 const xOf = y => y == null ? LIVE : X1 - (yb(y) - XMIN) / (XMAX - XMIN) * (X1 - X0);
 function drawTl(list) {
   let o = `<line x1="${X0}" x2="${X1}" y1="200" y2="200" stroke="#a7a5c9"/>`;
-  for (const [y, lab] of [[-5000, '5000 BCE'], [-2000, '2000 BCE'], [1, '1 CE'], [1000, '1000'], [1500, '1500'], [1800, '1800'], [1950, '1950'], [NOW, 'now']]) { const x = xOf(y); o += `<line x1="${x}" x2="${x}" y1="194" y2="206" stroke="#a7a5c9"/><text x="${x}" y="226" text-anchor="middle" fill="#a7a5c9" font-size="13">${lab}</text>`; }
-  o += `<line x1="${LIVE - 40}" x2="${LIVE + 40}" y1="200" y2="200" stroke="#ff9db8" stroke-dasharray="4 4"/><text x="${LIVE}" y="226" text-anchor="middle" fill="#ffc6d6" font-size="13">living, undated</text>`;
+  for (const [y, lab] of [[-5000, tr('5000 BCE')], [-2000, tr('2000 BCE')], [1, tr('1 CE')], [1000, '1000'], [1500, '1500'], [1800, '1800'], [1950, '1950'], [NOW, tr('now')]]) { const x = xOf(y); o += `<line x1="${x}" x2="${x}" y1="194" y2="206" stroke="#a7a5c9"/><text x="${x}" y="226" text-anchor="middle" fill="#a7a5c9" font-size="13">${lab}</text>`; }
+  o += `<line x1="${LIVE - 40}" x2="${LIVE + 40}" y1="200" y2="200" stroke="#ff9db8" stroke-dasharray="4 4"/><text x="${LIVE}" y="226" text-anchor="middle" fill="#ffc6d6" font-size="13">${tr('living, undated')}</text>`;
   // stack dots that collide
   const used = [];
-  list.forEach(e => { const x = xOf(e.year); let lvl = 0; while (used.some(u => Math.abs(u.x - x) < 15 && u.l === lvl)) lvl++; used.push({ x, l: lvl }); const y = 182 - lvl * 19, c = COL[e.region], lab = `${e.title.en}, ${R.regions[e.region].en}, ${e.date.en}. ${KIND[e.kind]}.`;
+  list.forEach(e => { const x = xOf(e.year); let lvl = 0; while (used.some(u => Math.abs(u.x - x) < 15 && u.l === lvl)) lvl++; used.push({ x, l: lvl }); const y = 182 - lvl * 19, c = COL[e.region], lab = `${pk(e.title)}, ${pk(R.regions[e.region])}, ${pk(e.date)}. ${KIND[e.kind]}.`;
     const shape = e.kind === 'culture' ? `<rect x="${x - 7}" y="${y - 7}" width="14" height="14" fill="${c}"/>` : e.kind === 'archaeology' ? `<rect x="${x - 7}" y="${y - 7}" width="14" height="14" fill="${c}" transform="rotate(45 ${x} ${y})"/>` : `<circle cx="${x}" cy="${y}" r="7" fill="${c}"/>`;
     o += `<a class="dot" href="#e-${e.id}" data-id="${e.id}" aria-label="${esc(lab)}"><title>${esc(lab)}</title><circle cx="${x}" cy="${y}" r="12" fill="transparent"/>${shape}</a>`; });
-  $('tl').innerHTML = o;
+  $('tl').innerHTML = o; $('tl').setAttribute('aria-label', tr('Timeline of entries'));
   $('tl').querySelectorAll('a.dot').forEach(a => a.onclick = ev => { ev.preventDefault(); const el = $('e-' + a.dataset.id); el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); el.classList.add('flash'); el.focus({ preventScroll: true }); setTimeout(() => el.classList.remove('flash'), 1600); });
 }
 function card(e) {
-  const s = S[e.source] || {}, link = e.link ? `<a href="${esc(e.link.href)}">${esc(e.link.label.en)}</a>` : e.concept ? `<a href="../learn/#/c/${e.concept.id}?depth=3">Concept: ${esc(e.concept.title.en)}</a>` : '';
-  return `<article class="hc" id="e-${e.id}" tabindex="-1" style="--rc:${COL[e.region]}"><div class="meta"><span class="lab ${e.kind}">${KIND[e.kind]}</span>${esc(R.regions[e.region].en)} · ${esc(e.date.en)}</div>
-    <h3>${esc(e.title.en)}</h3><p>${esc(e.text.en)}</p><p class="meta">${link}</p>
-    <p class="src">Source: ${s.url ? `<a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.citation)}</a>` : esc(s.citation || e.source)}${e.dateSource && S[e.dateSource] ? `. Date: <a href="${esc(S[e.dateSource].url)}" rel="noopener" target="_blank">${esc(S[e.dateSource].short || S[e.dateSource].citation)}</a>` : ''}</p></article>`;
+  const s = S[e.source] || {}, link = e.link ? `<a href="${esc(e.link.href)}">${esc(pk(e.link.label))}</a>` : e.concept ? `<a href="../learn/#/c/${e.concept.id}?depth=3">${esc(tr('Concept:'))} ${esc(pk(e.concept.title))}</a>` : '';
+  return `<article class="hc" id="e-${e.id}" tabindex="-1" style="--rc:${COL[e.region]}"><div class="meta"><span class="lab ${e.kind}">${KIND[e.kind]}</span>${esc(pk(R.regions[e.region]))} · ${esc(pk(e.date))}</div>
+    <h3>${esc(pk(e.title))}</h3><p>${esc(pk(e.text))}</p><p class="meta">${link}</p>
+    <p class="src">${tr('Source:')} ${s.url ? `<a href="${esc(s.url)}" rel="noopener" target="_blank">${cit(esc(s.citation))}</a>` : cit(esc(s.citation || e.source))}${e.dateSource && S[e.dateSource] ? `. ${tr('Date:')} <a href="${esc(S[e.dateSource].url)}" rel="noopener" target="_blank">${cit(esc(S[e.dateSource].short || S[e.dateSource].citation))}</a>` : ''}</p></article>`;
 }
 function update() {
-  chips(); const list = shown(); drawTl(list); $('cards').innerHTML = list.map(card).join('') || '<p>No entries match both filters yet. Try another region or kind of evidence.</p>';
+  chips(); const list = shown(); drawTl(list); $('cards').innerHTML = list.map(card).join('') || `<p>${tr('No entries match both filters yet. Try another region or kind of evidence.')}</p>`;
   const n = r => list.filter(x => x.region === r).length;
-  $('count').textContent = `Showing ${list.length} of ${items.length} entries` + (st.region === 'all' ? ` from ${Object.keys(R.regions).filter(n).length} regions.` : '.');
+  $('count').textContent = tr(`Showing ${list.length} of ${items.length} entries` + (st.region === 'all' ? ` from ${Object.keys(R.regions).filter(n).length} regions.` : '.'));
   history.replaceState(null, '', (st.region !== 'all' || st.kind !== 'all') ? '#' + new URLSearchParams({ ...(st.region !== 'all' && { region: st.region }), ...(st.kind !== 'all' && { kind: st.kind }) }) : location.pathname);
 }
 update();

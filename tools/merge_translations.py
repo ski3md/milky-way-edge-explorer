@@ -4,7 +4,8 @@ Run from the repository root: python3 tools/merge_translations.py"""
 import json, re, glob, importlib.util
 R = json.load(open('concepts/registry.json')); C = {c['id']: c for c in R['concepts']}
 def get(path):
-    cid, rest = path.split('.', 1); o = C[cid]
+    if path.startswith('timeline['): o = R; rest = path
+    else: cid, rest = path.split('.', 1); o = C[cid]
     for part in re.findall(r'[^.\[\]]+|\[\d+\]', rest): o = o[int(part[1:-1])] if part.startswith('[') else o[part]
     return o
 nb = lambda s: re.sub(r'(\d) (\d{3})\b', '\\1\u202f\\2', s) if isinstance(s, str) else [nb(x) for x in s]
@@ -12,12 +13,12 @@ nb4 = lambda s: re.sub(r'(?<![\d\u202f])(\d)\u202f(\d{3})(?![\d\u202f])', '\\1\\
 _nb = nb
 nb = lambda s: nb4(_nb(s))
 done, concepts = 0, set()
-for f in sorted(x for x in glob.glob('tools/*_es_ht.py') if not x.endswith(('eq_es_ht.py', 'labels_es_ht.py'))):
+for f in sorted(x for x in glob.glob('tools/*_es_ht.py') if not x.endswith(('eq_es_ht.py', 'labels_es_ht.py', 'reflect_es_ht.py'))):
     spec = importlib.util.spec_from_file_location('t', f); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     for path, (es, ht) in m.T.items():
         o = get(path); assert 'en' in o, path
         if isinstance(o['en'], list): assert len(es) == len(ht) == len(o['en']), path
-        o['es'], o['ht'] = nb(es), nb(ht); done += 1; concepts.add(path.split('.')[0])
+        o['es'], o['ht'] = nb(es), nb(ht); done += 1; concepts.add(path.split('.')[0]) if not path.startswith('timeline[') else None
 # Equation panels (tools/eq_es_ht.py): symbol names, result name, worked example, assumptions, derivation; Kreyol titles.
 spec = importlib.util.spec_from_file_location('eq', 'tools/eq_es_ht.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 E = {e['id']: e for e in R['equations']}; assert set(m.EQ) == set(E), set(E) ^ set(m.EQ)

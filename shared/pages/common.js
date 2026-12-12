@@ -20,7 +20,7 @@ export default [
 ["Historical record", "Registro histórico", "Dosye istorik"],
 ["Cultural knowledge", "Saber cultural", "Konesans kiltirèl"],
 ["Pause", "Pausa", "Poz"],
-["Play", "Reproducir", "Jwe"],
+["Play", "Iniciar", "Kòmanse"],
 ["Resume", "Reanudar", "Kontinye"],
 ["Reset", "Reiniciar", "Rekòmanse"],
 ["Speed", "Velocidad", "Vitès"],

@@ -189,6 +189,12 @@ input[type=range]{width:100%;accent-color:var(--edge);height:28px}
 window.__gxReady=false;
 setTimeout(()=>{if(!window.__gxReady){const m=document.getElementById('loadmsg');if(m)m.textContent='The 3D engine did not load. This page needs internet access to cdn.jsdelivr.net. Try reloading.';}},15000);
 </script>
+<script type="module">
+// Translation runs in its own module, before the 3D library: if the CDN fails, the page is still translated.
+import { localize } from './shared/pagei18n.js';
+import ROWS from './shared/pages/milkyway.js';
+localize(ROWS);
+</script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
@@ -412,7 +418,7 @@ $('warp').oninput = e => { S.warp = +e.target.value; $('warpV').textContent = S.
 $('warp').oninput({ target: $('warp') });
 $('pause').onclick = () => { S.paused = !S.paused; $('pause').textContent = S.paused ? 'Play' : 'Pause'; };
 $('rewind').onclick = () => { S.tF = S.tK = S.sim = S.sunAngle = 0; };
-$('edge').oninput = e => { S.edge = +e.target.value; $('edgeV').textContent = (S.edge * 1000).toLocaleString() + ' ly'; };
+$('edge').oninput = e => { S.edge = +e.target.value; $('edgeV').textContent = (S.edge * 1000).toLocaleString('en') + ' ly'; };
 $('edge').onchange = () => { scene.remove(ring); ring = ringLine(S.edge, 0x4ff0d2, 0.9); scene.add(ring); rebuildYoung(); applyLayers(); drawChart(); };
 $('edge').oninput({ target: $('edge') });
 $('bright').oninput = e => { S.bright = +e.target.value; uniforms.uB.value = S.bright; $('brV').textContent = S.bright.toFixed(2) + '×'; };
@@ -449,7 +455,7 @@ const labels = [
   { t: 'Migrated old stars', cls: 'old', p: () => new THREE.Vector3(56 * Math.cos(2.5), -1, 56 * Math.sin(2.5)), on: () => S.layers.old },
   { t: 'Stellar halo', cls: '', p: () => new THREE.Vector3(-60, 70, 40), on: () => S.layers.halo },
   { t: 'Dark matter halo', cls: 'dm', p: () => new THREE.Vector3(0, 230, 0), on: () => S.layers.dmc },
-  ...LG.list.map(g => ({ lg: true, t: `${g.name} · ${g.dKly >= 1000 ? (g.dKly / 1000).toFixed(1) + ' million' : Math.round(g.dKly).toLocaleString() + ',000'} ly`, cls: '', p: () => g.pos, on: () => S.layers.lg }))];
+  ...LG.list.map(g => ({ lg: true, t: `${g.name} · ${g.dKly >= 1000 ? (g.dKly / 1000).toFixed(1) + ' million' : Math.round(g.dKly).toLocaleString('en') + ',000'} ly`, cls: '', p: () => g.pos, on: () => S.layers.lg }))];
 labels.forEach(l => { l.el = document.createElement('div'); l.el.className = 'lab ' + l.cls; l.el.textContent = l.t; $('labels').appendChild(l.el); });
 const tmp = new THREE.Vector3();
 function placeLabels() {

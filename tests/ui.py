@@ -38,6 +38,10 @@ TRANSLATED_PAGES = [
     ('medicine/', {'es': 'Solo para aprender. Nada de lo que hay en esta página es consejo médico', 'ht': 'Pou aprann sèlman. Anyen sou paj sa a pa konsèy medikal'}),
     ('math/', {'es': 'La lente de las matemáticas', 'ht': 'Lantiy matematik la'}),
     ('black-hole/', {'es': 'Conoce un agujero negro', 'ht': 'Fè konesans ak yon twou nwa'}),
+    ('', {'es': 'Explorador del borde de la Vía Láctea', 'ht': 'Eksploratè rebò Lavwa Lakte'}),
+    ('stuff/', {'es': 'Dónde se formaron tus átomos', 'ht': 'Ki kote atòm ou yo te fèt'}),
+    ('reflect/', {'es': 'Antes de abrirla', 'ht': 'Anvan ou louvri l'}),
+    ('history/', {'es': 'Cómo leer las etiquetas', 'ht': 'Kijan pou li etikèt yo'}),
 ]
 def check(engine, name, ok, detail=''):
     results.append((engine, name, bool(ok), detail)); print(f"{'PASS' if ok else 'FAIL'} [{engine}] {name} {detail}")
@@ -472,6 +476,25 @@ async def run_apps(p, engine):
             ok = await pg.evaluate(f"document.documentElement.lang === '{lang}' && !!document.querySelector('#tdraft') && document.body.innerText.includes({json.dumps(probe[lang])})")
             check(engine, f'{page} in {lang}: every text translated, notice shown, sample phrase present', ok and not miss, '; '.join(miss)[:300])
         await axe(pg, engine, f'{page} in Haitian Creole')
+    # History: entries come translated from the registry, citations stay in their own language and are marked as English.
+    await pg.evaluate("localStorage.setItem('ule.lang', 'ht')"); await pg.goto(B + 'history/'); await pg.wait_for_timeout(1500)
+    check(engine, 'history in Kreyòl: entries translated from the registry; citations marked as English',
+          await pg.evaluate("document.querySelector('#cards').innerText.includes('Onezim pote konesans inokilasyon an Boston') && document.querySelectorAll('#cards .src span[lang=en]').length > 30 && !document.querySelector('#cards').innerText.includes('Onesimus brings')"))
+    # Reflection: quotations are our translation, with the cited English text kept and marked as English.
+    await pg.evaluate("localStorage.setItem('ule.lang', 'es')"); await pg.goto(B + 'reflect/'); await pg.wait_for_timeout(800)
+    await pg.locator('#open').click(); await pg.wait_for_timeout(600)
+    check(engine, 'reflection in Spanish: passages translated; each quotation says it is our translation and keeps the English it translates, marked as English',
+          await pg.evaluate("document.querySelectorAll('blockquote[lang=en]').length === 6 && document.body.innerText.includes('traducción nuestra del texto inglés de la versión JPS de 1917') && document.body.innerText.includes('Corán 3:190 (con nuestras palabras)')") and not await pg.evaluate('[...window.__i18nMissing]'))
+    await pg.locator('#close').click()
+    # The browser's own locale must not change how numbers read (a Spanish locale formats 60,189 as 60.189).
+    for loc in ('es-ES', 'fr-HT'):
+        lctx = await newctx(b, locale=loc); lp = await lctx.new_page(); await lp.add_init_script("localStorage.setItem('ule.lang', 'es')")
+        await lp.goto(B + 'math/'); await lp.wait_for_timeout(1200); await lp.fill('#pvN', '1234567'); await lp.dispatch_event('#pvN', 'input'); await lp.wait_for_timeout(300)
+        t1 = await lp.locator('#pvOut').inner_text()
+        await lp.goto(B + 'solar/'); await lp.wait_for_timeout(1500); await lp.select_option('#follow', 'neptune'); await lp.wait_for_timeout(500)
+        t2 = await lp.locator('#rT').inner_text()
+        check(engine, f'browser locale {loc}: Spanish pages still show 1 234 567 and 60 189 días', '1\u202f234\u202f567' in t1 and t2 == '60\u202f189 días', f'{t1[:80]!r} {t2!r}')
+        await lctx.close()
     await pg.evaluate("localStorage.setItem('ule.lang', 'en')"); await pg.goto(B + TRANSLATED_PAGES[0][0]); await pg.wait_for_timeout(1500)
     check(engine, 'translated pages: English is restored when English is chosen', await pg.evaluate("document.documentElement.lang === 'en' && !document.querySelector('#tdraft')"))
     await b.close()

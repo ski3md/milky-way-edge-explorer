@@ -16,14 +16,17 @@ const NOI = '[data-noi18n],[translate=no],.kterm,#knav,#kdrawer,#ktip,mjx-contai
 const ATTRS = ['aria-label', 'title', 'placeholder', 'alt', 'aria-roledescription', 'aria-valuetext'];
 const NUM = '[-−+]?\\d[\\d,.]*(?:[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+|\\s?×\\s?10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)?';
 // Strings with no words in them (numbers, symbols, unit abbreviations) need no translation.
-const UNITS = /(?<!\p{L})(?:km|cm|nm|mm|µm|m|s|ms|µs|kg|g|AU|au|UA|ly|pc|kpc|K|°C|°F|Hz|kHz|MHz|GHz|keV|MeV|eV|J|W|N|T|Gy|mGy|mSv|Sv|MBq|Bq|dB|rpm|mmHg|Pa|kPa|L|mL|ng|µV|mV|V|M☉|h|min|yr|Myr|Gyr|x|e|π|SNR|RCF|NA|TR|TE|T1|T2|PET|MRI|GPS|ID|PDF|CT)(?!\p{L})/gu;
-export const neutral = s => /^\s*\\[[(]/.test(s) || !/\p{L}{2,}/u.test(s.replace(UNITS, '').replace(/\d/g, ''));
+const UNITS = /(?<!\p{L})(?:km|cm|nm|mm|µm|pm|fm|Å|m|s|ms|µs|kg|g|AU|au|UA|ly|pc|kpc|K|°C|°F|Hz|kHz|MHz|GHz|keV|MeV|eV|J|W|N|T|Gy|mGy|mSv|Sv|MBq|Bq|dB|rpm|mmHg|Pa|kPa|L|mL|ng|µV|mV|V|M☉|h|min|yr|Myr|Gyr|x|e|π|SNR|RCF|NA|TR|TE|T1|T2|PET|MRI|GPS|ID|PDF|CT)(?!\p{L})/gu;
+export const neutral = s => /^\s*\\[[(]/.test(s) || /^\s*[A-Z][a-z]?\s*$/.test(s) || !/\p{L}{2,}/u.test(s.replace(UNITS, '').replace(/\d/g, ''));
 
 const sup = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 // English-style number → Spanish/Kreyòl style. Only for text that page scripts produce in English style.
 export function localNum(s) {
+  if (/\d\u202f\d/.test(s)) return s; // already in Spanish/Kreyòl style
+  // A list of numbers ("0.262, 0.262" or "37%, 2.5%") gets "; " between items, so a decimal comma cannot be misread.
+  s = s.replace(/([\d%]), (?=[-−]?\d)/g, '$1; ');
   return s.replace(/\d[\d,]*(?:\.\d+)?/g, m => {
-    if (/,\d{1,2}(?!\d)/.test(m) || /,\d{4,}/.test(m)) return m; // not an English thousands pattern; leave alone
+    if (/,\d{1,2}(?!\d)/.test(m) || /,\d{4,}/.test(m) || /^0,/.test(m) || (m.match(/\./g) || []).length > 1) return m; // not an English number; leave alone
     let [int, dec] = m.split('.'); int = int.replace(/,/g, '');
     if (int.length > 4) int = int.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
     return dec !== undefined ? int + ',' + dec : int;
@@ -101,8 +104,10 @@ function lookup(key, depth = 0) {
   for (const p of patterns) {
     const m = key.match(p.re); if (!m) continue;
     // Captured pieces are translated too ("3.2 days" inside a longer message), one level deep at a time.
-    const caps = m.slice(1); let k = 0;
-    return p.to.replace(/\{[#*]\}/g, ph => { const v = caps[k++] ?? ''; return ph === '{#}' ? localNum(v) : depth < 3 ? (lookup(norm(v), depth + 1) ?? localNum(v)) : v; });
+    // A captured piece with words in it must itself be translatable, or the whole entry counts as untranslated.
+    const caps = m.slice(1); let k = 0, ok = true;
+    const out = p.to.replace(/\{[#*]\}/g, ph => { const v = caps[k++] ?? ''; if (ph === '{#}') return localNum(v); const w = depth < 8 ? lookup(norm(v), depth + 1) : undefined; if (w !== undefined) return w; if (!neutral(v)) ok = false; return localNum(v); });
+    if (ok) return out;
   }
   return undefined;
 }
@@ -135,6 +140,7 @@ function attrs(el) {
     const w = lookup(norm(v));
     if (w !== undefined) { mine[a] = w; wroteAttr.set(el, mine); if (w !== v) el.setAttribute(a, w); }
     else if (!neutral(v)) missing.add(`@${a}: ${norm(v)}`);
+    else { const l = localNum(v); if (l !== v) { mine[a] = l; wroteAttr.set(el, mine); el.setAttribute(a, l); } }
   }
 }
 // Charts drawn as SVG: translate each text label, title (hover text) and tspan on its own.

@@ -46,7 +46,8 @@ export async function initShell({ autolink = [], lang: langFn = () => (document.
   const close = el => { setOpen(el, false); if (opener?.isConnected) opener.focus(); };
   nav.querySelector('[data-kclose]').onclick = () => close(nav); dr.querySelector('[data-kclose]').onclick = () => close(dr);
   addEventListener('keydown', e => { if (e.key !== 'Escape' || e.defaultPrevented) return; if (dr.classList.contains('open')) close(dr); else if (nav.classList.contains('open')) close(nav); });
-  const item = id => `<li><button type="button" class="kterm" data-c="${id}">${esc(pick(kn.concept(id).title, L()))}</button></li>`;
+  // Unknown ids (e.g. an old bookmark, or a link with ?depth= attached) are skipped rather than crashing the drawer.
+  const item = id => kn.concept(id) ? `<li><button type="button" class="kterm" data-c="${id}">${esc(pick(kn.concept(id).title, L()))}</button></li>` : '';
   function paintNav() {
     const lang = L(); nav.setAttribute('aria-label', t(lang, 'concepts')); dr.setAttribute('aria-label', t(lang, 'inspector')); document.querySelectorAll('#knav [data-kclose], #kdrawer [data-kclose]').forEach(b => b.setAttribute('aria-label', t(lang, 'close'))); nav.querySelectorAll('[data-kt]').forEach(e => e.textContent = t(lang, e.dataset.kt)); dr.querySelector('[data-kt]').textContent = t(lang, 'inspector');
     nav.querySelector('#kq').placeholder = t(lang, 'searchPh'); nav.querySelector('#khub').href = hubURL('/'); nav.querySelector('#khub').textContent = t(lang, 'masterMap') + ' ↗';
@@ -58,6 +59,7 @@ export async function initShell({ autolink = [], lang: langFn = () => (document.
   }
   nav.querySelector('#kq').addEventListener('input', paintNav);
   function open(id, trigger) {
+    id = String(id).split(/[?#]/)[0]; if (!kn.concept(id)) return;
     if (!dr.contains(trigger)) opener = trigger || document.activeElement; History.add(id);
     const render = () => { body.innerHTML = conceptCard(kn, id, { lang: L(), depth: Math.max(2, Prefs.depth()), level: Prefs.level(), mapHref: x => hubURL('/c/' + x) }); wireCard(body, render); paintNav(); };
     render(); setOpen(dr, true); const h = body.querySelector('h3'); h.tabIndex = -1; h.focus();

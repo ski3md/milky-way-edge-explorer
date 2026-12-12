@@ -117,13 +117,13 @@ function fit(cv, ar) { const d = Math.min(devicePixelRatio || 1, 2), w = cv.clie
 const digits = (n, b) => { if (n === 0) return [0]; const out = []; while (n > 0) { out.unshift(n % b); n = Math.floor(n / b); } return out; };
 function drawPlace() {
   const raw = $('pvN').value; let n = Math.max(0, Math.min(10000000, Math.floor(+raw || 0)));
-  $('pvNote').textContent = String(n) !== raw.trim() ? `Showing ${n.toLocaleString()}: this works with whole numbers from 0 to 10,000,000.` : '';
+  $('pvNote').textContent = String(n) !== raw.trim() ? `Showing ${n.toLocaleString('en')}: this works with whole numbers from 0 to 10,000,000.` : '';
   const d10 = digits(n, 10), d20 = digits(n, 20), d60 = digits(n, 60);
   const SUP = n => String(n).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('');
   const expl = (ds, b) => ds.map((d, i) => { const e = ds.length - 1 - i; return `${d}×${b}${e === 1 ? '' : SUP(e)}`; }).join(' + ');
-  $('pvOut').innerHTML = `<div class="read"><div><span>Base 10 (Indian numerals, spread via the Arabic world)</span><b>${n.toLocaleString()}</b><span>${expl(d10, 10)}</span></div>
+  $('pvOut').innerHTML = `<div class="read"><div><span>Base 10 (Indian numerals, spread via the Arabic world)</span><b>${n.toLocaleString('en')}</b><span>${expl(d10, 10)}</span></div>
     <div><span>Base 20 (Maya-style signs)</span><b>${d20.join(' | ')}</b><span>${expl(d20, 20)}</span></div>
-    <div><span>Base 60 (Babylonian)</span><b>${d60.join(',')}</b><span>${expl(d60, 60)}</span></div></div>`;
+    <div><span>Base 60 (Babylonian)</span><b>${d60.join(document.documentElement.lang === 'en' ? ',' : ' ; ')}</b><span>${expl(d60, 60)}</span></div></div>`;
   // Maya numerals: digits stacked top (highest place) to bottom; dot = 1, bar = 5, shell = 0
   let o = '', y = 10; const h = Math.min(70, 280 / d20.length);
   d20.forEach(d => { const bars = Math.floor(d / 5), dots = d % 5, cy = y + h / 2;

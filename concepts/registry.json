@@ -10301,21 +10301,29 @@
    "kind": "history",
    "year": -1600,
    "date": {
-    "en": "about 1600 BCE"
+    "en": "about 1600 BCE",
+    "es": "hacia 1600 a. e. c.",
+    "ht": "anviwon 1600 anvan epòk nou"
    },
    "region": "africa",
    "title": {
-    "en": "The Edwin Smith surgical papyrus, Egypt"
+    "en": "The Edwin Smith surgical papyrus, Egypt",
+    "es": "El papiro quirúrgico Edwin Smith, Egipto",
+    "ht": "Papiris chirijikal Edwin Smith, Lejip"
    },
    "source": "nlm-smith-papyrus",
    "link": {
     "href": "../medicine/",
     "label": {
-     "en": "Physics in the clinic"
+     "en": "Physics in the clinic",
+     "es": "La física en la clínica",
+     "ht": "Fizik nan klinik la"
     }
    },
    "text": {
-    "en": "Written in Egypt in hieratic script around 1600 BCE, probably copied from a text a thousand years older, this is the oldest known surgical document. It works through injuries case by case: examine, judge the outlook, then treat."
+    "en": "Written in Egypt in hieratic script around 1600 BCE, probably copied from a text a thousand years older, this is the oldest known surgical document. It works through injuries case by case: examine, judge the outlook, then treat.",
+    "es": "Escrito en Egipto en escritura hierática hacia 1600 a. e. c., probablemente copiado de un texto mil años más antiguo, es el documento quirúrgico más antiguo que se conoce. Recorre las lesiones caso por caso: examinar, juzgar el pronóstico y luego tratar.",
+    "ht": "Yo te ekri l an Lejip an ekriti yeratik anviwon 1600 anvan epòk nou, li gen chans kopye sou yon tèks mil ane pi ansyen, e se pi ansyen dokiman chiriji nou konnen. Li travay sou blesi yo youn apre lòt: egzamine, jije pwonostik la, apre trete."
    }
   },
   {
@@ -10323,21 +10331,29 @@
    "kind": "history",
    "year": 1242,
    "date": {
-    "en": "13th century"
+    "en": "13th century",
+    "es": "siglo XIII",
+    "ht": "13yèm syèk"
    },
    "region": "west-asia",
    "title": {
-    "en": "Ibn al-Nafīs: blood passes through the lungs"
+    "en": "Ibn al-Nafīs: blood passes through the lungs",
+    "es": "Ibn al-Nafīs: la sangre pasa por los pulmones",
+    "ht": "Ibn al-Nafīs: san pase nan poumon yo"
    },
    "source": "west-2008",
    "link": {
     "href": "../medicine/",
     "label": {
-     "en": "Physics in the clinic"
+     "en": "Physics in the clinic",
+     "es": "La física en la clínica",
+     "ht": "Fizik nan klinik la"
     }
    },
    "text": {
-    "en": "Working in Damascus and Cairo, Ibn al-Nafīs argued that blood cannot seep through the wall between the heart's two sides, as Galen taught; it must travel from the right side through the lungs to the left. He was the first known to challenge Galen on this point, about 300 years before the idea appeared in European texts."
+    "en": "Working in Damascus and Cairo, Ibn al-Nafīs argued that blood cannot seep through the wall between the heart's two sides, as Galen taught; it must travel from the right side through the lungs to the left. He was the first known to challenge Galen on this point, about 300 years before the idea appeared in European texts.",
+    "es": "Trabajando en Damasco y El Cairo, Ibn al-Nafīs sostuvo que la sangre no puede filtrarse a través de la pared que separa los dos lados del corazón, como enseñaba Galeno; debe viajar desde el lado derecho a través de los pulmones hasta el izquierdo. Fue el primero que se conoce en contradecir a Galeno en este punto, unos 300 años antes de que la idea apareciera en textos europeos.",
+    "ht": "Pandan li t ap travay nan Damas ak Kè (Lejip), Ibn al-Nafīs te soutni ke san pa ka travèse mi ki separe de bò kè a, jan Galyen te anseye a; li dwe vwayaje soti bò dwat la, atravè poumon yo, rive bò goch la. Se li menm premye moun nou konnen ki te kontredi Galyen sou pwen sa a, anviwon 300 ane anvan lide a te parèt nan tèks ewopeyen."
    }
   },
   {
@@ -10345,21 +10361,29 @@
    "kind": "history",
    "year": 1088,
    "date": {
-    "en": "1088 CE"
+    "en": "1088 CE",
+    "es": "1088 e. c.",
+    "ht": "1088 epòk nou"
    },
    "region": "east-asia",
    "title": {
-    "en": "Shen Kuo describes the magnetic needle compass"
+    "en": "Shen Kuo describes the magnetic needle compass",
+    "es": "Shen Kuo describe la brújula de aguja magnética",
+    "ht": "Shen Kuo dekri bousòl egwi mayetik la"
    },
    "source": "aaas-shenkuo",
    "link": {
     "href": "../math/#vec",
     "label": {
-     "en": "Vectors: arrows with direction"
+     "en": "Vectors: arrows with direction",
+     "es": "Vectores: flechas con dirección",
+     "ht": "Vektè: flèch ki gen direksyon"
     }
    },
    "text": {
-    "en": "In his Dream Pool Essays, the Song scholar Shen Kuo described a magnetised needle compass and noted that it points not exactly north but slightly off: one of the earliest known records of magnetic declination."
+    "en": "In his Dream Pool Essays, the Song scholar Shen Kuo described a magnetised needle compass and noted that it points not exactly north but slightly off: one of the earliest known records of magnetic declination.",
+    "es": "En sus Ensayos del Estanque de los Sueños, el erudito de la dinastía Song Shen Kuo describió una brújula de aguja magnetizada y señaló que no apunta exactamente al norte, sino un poco desviada: uno de los registros más antiguos que se conocen de la declinación magnética.",
+    "ht": "Nan Disètasyon Letan Rèv li yo, save dinasti Song nan, Shen Kuo, te dekri yon bousòl ak yon egwi mayetize e li te remake li pa pwente egzakteman nan nò, men yon ti jan sou kote: youn nan pi ansyen dosye nou konnen sou deklinezon mayetik."
    }
   },
   {
@@ -10367,21 +10391,29 @@
    "kind": "history",
    "year": 1550,
    "date": {
-    "en": "mainly 16th–19th centuries"
+    "en": "mainly 16th–19th centuries",
+    "es": "sobre todo siglos XVI–XIX",
+    "ht": "sitou 16yèm–19yèm syèk"
    },
    "region": "africa",
    "title": {
-    "en": "The manuscript libraries of Timbuktu"
+    "en": "The manuscript libraries of Timbuktu",
+    "es": "Las bibliotecas de manuscritos de Tombuctú",
+    "ht": "Bibliyotèk maniskri Tonbouktou yo"
    },
    "source": "loc-timbuktu",
    "link": {
     "href": "../solar/",
     "label": {
-     "en": "Solar system lab"
+     "en": "Solar system lab",
+     "es": "Laboratorio del sistema solar",
+     "ht": "Laboratwa sistèm solè"
     }
    },
    "text": {
-    "en": "Private libraries in Timbuktu, Mali, such as the Mamma Haidara Commemorative Library, preserved manuscripts on astronomy, mathematics, medicine and law, written and copied by West African scholars."
+    "en": "Private libraries in Timbuktu, Mali, such as the Mamma Haidara Commemorative Library, preserved manuscripts on astronomy, mathematics, medicine and law, written and copied by West African scholars.",
+    "es": "Bibliotecas privadas de Tombuctú, en Malí, como la Biblioteca Conmemorativa Mamma Haidara, conservaron manuscritos de astronomía, matemáticas, medicina y derecho, escritos y copiados por estudiosos de África occidental.",
+    "ht": "Bibliyotèk prive nan Tonbouktou, nan Mali, tankou Bibliyotèk Komemoratif Mamma Haidara, te konsève maniskri sou astwonomi, matematik, medsin ak dwa, save nan Afrik Lwès te ekri e kopye."
    }
   },
   {
@@ -10389,21 +10421,29 @@
    "kind": "history",
    "year": 1721,
    "date": {
-    "en": "1721"
+    "en": "1721",
+    "es": "1721",
+    "ht": "1721"
    },
    "region": "americas",
    "title": {
-    "en": "Onesimus brings inoculation knowledge to Boston"
+    "en": "Onesimus brings inoculation knowledge to Boston",
+    "es": "Onésimo lleva a Boston el conocimiento de la inoculación",
+    "ht": "Onezim pote konesans inokilasyon an Boston"
    },
    "source": "houghton-1721",
    "link": {
     "href": "../math/#stats",
     "label": {
-     "en": "Statistics of measurement"
+     "en": "Statistics of measurement",
+     "es": "Estadística de la medición",
+     "ht": "Estatistik mezi"
     }
    },
    "text": {
-    "en": "Onesimus, an enslaved West African man in Boston, described how he had been protected from smallpox by deliberate inoculation in Africa. His account persuaded Cotton Mather to push for inoculation during the 1721 epidemic. The doctor Zabdiel Boylston inoculated 242 people; 6 of them died (about 1 in 40), compared with about 1 in 7 of those who caught smallpox in the city."
+    "en": "Onesimus, an enslaved West African man in Boston, described how he had been protected from smallpox by deliberate inoculation in Africa. His account persuaded Cotton Mather to push for inoculation during the 1721 epidemic. The doctor Zabdiel Boylston inoculated 242 people; 6 of them died (about 1 in 40), compared with about 1 in 7 of those who caught smallpox in the city.",
+    "es": "Onésimo, un hombre de África occidental esclavizado en Boston, contó cómo lo habían protegido de la viruela con una inoculación deliberada en África. Su relato convenció a Cotton Mather de impulsar la inoculación durante la epidemia de 1721. El médico Zabdiel Boylston inoculó a 242 personas; 6 de ellas murieron (alrededor de 1 de cada 40), frente a alrededor de 1 de cada 7 de quienes contrajeron la viruela en la ciudad.",
+    "ht": "Onezim, yon gason Afrik Lwès yo te mete an esklavaj nan Boston, te rakonte kijan yo te pwoteje l kont varyòl ak yon inokilasyon fèt espre an Afrik. Istwa li te konvenk Cotton Mather pou l pouse inokilasyon pandan epidemi 1721 la. Doktè Zabdiel Boylston te inokile 242 moun; 6 ladan yo te mouri (anviwon 1 sou 40), konpare ak anviwon 1 sou 7 nan moun ki te pran varyòl nan vil la."
    }
   },
   {
@@ -10411,21 +10451,29 @@
    "kind": "culture",
    "year": 1873,
    "date": {
-    "en": "told by ||kabbo, who learned it from his mother; recorded 1873"
+    "en": "told by ||kabbo, who learned it from his mother; recorded 1873",
+    "es": "contado por ||kabbo, que lo aprendió de su madre; registrado en 1873",
+    "ht": "||kabbo te rakonte l, li te aprann li nan men manman l; anrejistre an 1873"
    },
    "region": "africa",
    "title": {
-    "en": "The girl who made the Milky Way (|xam)"
+    "en": "The girl who made the Milky Way (|xam)",
+    "es": "La muchacha que hizo la Vía Láctea (|xam)",
+    "ht": "Tifi ki te fè Lavwa Lakte a (|xam)"
    },
    "source": "bleek-lloyd-milkyway",
    "link": {
     "href": "../",
     "label": {
-     "en": "Milky Way explorer"
+     "en": "Milky Way explorer",
+     "es": "Explorador de la Vía Láctea",
+     "ht": "Eksploratè Lavwa Lakte"
     }
    },
    "text": {
-    "en": "In a story the |xam storyteller ||kabbo told to Lucy Lloyd in Cape Town in 1873, learned from his mother, a girl of the early people threw wood ashes into the sky so that people walking home at night would have a little light. The ashes became the Milky Way."
+    "en": "In a story the |xam storyteller ||kabbo told to Lucy Lloyd in Cape Town in 1873, learned from his mother, a girl of the early people threw wood ashes into the sky so that people walking home at night would have a little light. The ashes became the Milky Way.",
+    "es": "En un relato que el narrador |xam ||kabbo contó a Lucy Lloyd en Ciudad del Cabo en 1873, aprendido de su madre, una muchacha de la gente de los primeros tiempos lanzó cenizas de leña al cielo para que quienes volvían a casa de noche tuvieran un poco de luz. Las cenizas se convirtieron en la Vía Láctea.",
+    "ht": "Nan yon istwa rakontè |xam nan, ||kabbo, te rakonte Lucy Lloyd nan Kap (Cape Town) an 1873, li te aprann li nan men manman l, yon tifi nan pèp tan lontan an te voye sann bwa nan syèl la pou moun k ap mache retounen lakay lannwit te gen yon ti limyè. Sann yo te tounen Lavwa Lakte."
    }
   }
  ],
