@@ -248,6 +248,7 @@ export function equationWidget(el, kn, eqId, lang, { onChange } = {}) {
 
 // Read a typed number: accepts 687.4, 687,4 (decimal comma), 1,234,567 or 1 234 567 (thousands), 6.87e2 and 6.87×10^2.
 export function parseAnswer(txt, lang = 'en') {
+  txt = String(txt).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(d)); // exponents typed as superscripts, as the site writes them
   if (lang === 'es' || lang === 'ht') { // decimal comma; dots or spaces group thousands
     let t = String(txt).trim().replace(/[\s\u00a0\u202f]/g, '').replace(/[×x]10\^?/i, 'e').replace(/[⁻−]/g, '-');
     if (/^-?\d{1,3}(\.\d{3})+(,\d+)?(e-?\d+)?$/i.test(t)) t = t.replace(/\./g, '');

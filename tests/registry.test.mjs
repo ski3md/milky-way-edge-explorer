@@ -218,4 +218,7 @@ test('answers in Spanish and Haitian Creole read the comma as the decimal mark',
   for (const l of ['es', 'ht']) for (const [txt, want] of [['1,250', 1.25], ['1,25', 1.25], ['5.544', 5544], ['5 544', 5544], ['6,371 × 10^6', 6.371e6], ['687,4', 687.4], ['687.4', 687.4], ['1.234,5', 1234.5]])
     assert.equal(parseFloat(parseAnswer(txt, l)), want, `${l}: ${txt}`);
   assert.equal(parseFloat(parseAnswer('1,250', 'en')), 1250);
+  // Exponents typed with superscript digits, the way the site itself prints them.
+  for (const [txt, l, want] of [['1.4 × 10¹¹', 'en', 1.4e11], ['1,4 × 10¹¹', 'es', 1.4e11], ['1,4 × 10¹¹', 'ht', 1.4e11], ['6 × 10⁻³', 'es', 0.006], ['2.30 × 10⁵', 'en', 2.3e5]])
+    assert.equal(parseFloat(parseAnswer(txt, l)), want, `${l}: ${txt}`);
 });

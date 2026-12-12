@@ -130,6 +130,8 @@ async def run(p, engine):
     await pg.goto(U + '#/c/galaxy-rotation?depth=4'); await pg.wait_for_timeout(1200)
     tx = await pg.locator('#main').inner_text()
     check(engine, 'Spanish: galaxy topic (galaxy rotation) lesson and investigation shown in Spanish', 'La velocidad orbital mide la atracción' in tx and 'Pesa la galaxia dentro de la órbita del Sol' in tx and 'Texto en inglés' not in tx)
+    inv = pg.locator('#main [data-inv]'); await inv.locator('[data-ans]').fill('9,8 × 10¹⁰'); await inv.locator('[data-chk]').click(); await pg.wait_for_timeout(300)
+    check(engine, 'Spanish: galaxy-weighing answer typed with a decimal comma and a superscript exponent is accepted', await pg.evaluate("JSON.parse(localStorage.getItem('ule.progress')||'{}')['galaxy-rotation']?.calc === true"))
     await pg.goto(U + '#/c/sedimentation'); await pg.wait_for_timeout(1200)
     links = await pg.locator('#main .kterm').evaluate_all('els => els.map(e => e.dataset.c)')
     check(engine, 'Spanish: "velocidad de sedimentación" (a settling rate) is not linked to the Velocity concept', 'velocidad de sedimentación' in await pg.locator('#main').inner_text() and 'velocity' not in links)
