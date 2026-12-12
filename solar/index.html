@@ -61,7 +61,7 @@ canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
 <body>
 <div class="wrap">
 <header>
-  <nav class="site" aria-label="Site"><a href="../learn/">Concepts</a><a href="../">Milky Way</a><a href="../dark-matter/">Dark matter</a><a href="../black-hole/">Black holes</a><a href="../stuff/">Star stuff</a><a href="./" aria-current="page">Solar system</a><button type="button" data-shell="concepts">Concept help</button></nav>
+  <nav class="site" aria-label="Site"><a href="../learn/">Concepts</a><a href="../">Milky Way</a><a href="../dark-matter/">Dark matter</a><a href="../black-hole/">Black holes</a><a href="../stuff/">Star stuff</a><a href="./" aria-current="page">Solar system</a><a href="../medicine/">Clinic</a><button type="button" data-shell="concepts">Concept help</button></nav>
   <h1>Solar system lab</h1>
   <p id="intro">One rule of gravity, pulling more weakly with distance, explains why planets move in ellipses, why the far ones are so slow, why the Moon raises two tides a day, and, together with Earth's tilt, why we have seasons.</p>
 </header>
@@ -81,6 +81,7 @@ canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
     <div><span>Distance from the Sun</span><b id="rDist"></b></div><div><span>Speed</span><b id="rSpd"></b></div>
     <div><span>Lap time, measured in the model</span><b id="rLap"></b></div><div><span>Lap time, NASA</span><b id="rT"></b></div>
   </div>
+  <p class="note" id="rNote"></p>
   <p class="note" id="areaNote"></p>
 </section>
 
@@ -104,12 +105,12 @@ canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
 
 <section class="card" aria-labelledby="hSea">
   <h2 id="hSea">Seasons: tilt, not distance</h2>
-  <p class="note"><span class="ev obs">Observed</span> Earth's tilt 23.44°, closest to the Sun in early January (147.1 million km) and farthest in early July (152.1 million km). <span class="ev model">Model</span> noon height of the Sun and day length from a simple formula: no atmospheric bending, sunrise when the Sun's centre crosses the horizon.</p>
+  <p class="note"><span class="ev obs">Observed</span> Earth's tilt 23.44°, closest to the Sun in early January (147.1 million km) and farthest in early July (152.1 million km). <span class="ev model">Model</span> noon height of the Sun and day length from a simple formula: no atmospheric bending, sunrise when the Sun's centre crosses the horizon (real days are about 10 minutes longer at mid-latitudes, more near the poles). Sunlight per m² is geometry only: it ignores the air and the Earth–Sun distance.</p>
   <div class="scrow" role="group" aria-label="Places" id="places"></div>
   <div class="scrow"><label for="lat">Latitude</label><input type="range" id="lat" min="-90" max="90" step="0.1" value="36.2"><b id="latV"></b></div>
   <div class="scrow"><label for="doy">Day of year</label><input type="range" id="doy" min="1" max="365" step="1" value="172"><b id="doyV"></b></div>
   <div class="grid2"><canvas class="inst" id="seaCv" width="560" height="360" role="img" aria-describedby="seaTxt"></canvas>
-    <div><div class="read"><div><span>Sun at noon</span><b id="sAlt"></b></div><div><span>Daylight</span><b id="sDay"></b></div><div><span>Sunlight per m² at noon, vs Sun overhead</span><b id="sInt"></b></div><div><span>Earth–Sun distance</span><b id="sDist"></b></div></div>
+    <div><div class="read"><div><span>Sun at noon</span><b id="sAlt"></b></div><div><span>Daylight</span><b id="sDay"></b></div><div><span>Sunlight per m² at noon, vs Sun overhead (geometry only)</span><b id="sInt"></b></div><div><span>Earth–Sun distance</span><b id="sDist"></b></div></div>
       <svg id="dayChart" viewBox="0 0 520 200" role="img" aria-label="Day length through the year" style="width:100%;background:#020309;border-radius:12px"></svg>
       <p id="seaTxt" class="note"></p></div></div>
 </section>
@@ -117,7 +118,7 @@ canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
 </div>
 
 <script type="module">
-import { PLANETS, GM_SUN_AU, startAtPerihelion, verlet, MOON, SUN, tidalAccel, TILT, declination, noonAltitude, dayLengthHours, AU_KM } from '../shared/solar.js';
+import { PLANETS, GM_SUN_AU, startAtPerihelion, verlet, MOON, SUN, tidalAccel, TILT, declination, noonAltitude, dayLengthHours, AU_KM, YEAR_D } from '../shared/solar.js';
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function fit(cv) { const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = Math.round(w * cv.dataset.ar); cv.style.height = h + 'px'; if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } const x = cv.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); return [x, w, h]; }
@@ -126,22 +127,26 @@ for (const [id, ar] of [['orbCv', 0.6], ['tideCv', 0.75], ['seaCv', 0.64]]) $(id
 // ================= Orbits =================
 const S = { set: 'inner', follow: 'earth', speed: 10 ** -0.6, paused: reduce, t: 0 };
 const bodies = PLANETS.map(p => ({ p, s: startAtPerihelion(p), trail: [], laps: 0, lastAng: null, lapStart: 0, lapMeasured: null, slices: [], sliceT0: 0 }));
+for (const b of bodies) b.slices = [[[b.s.x, b.s.y]]];
 $('follow').innerHTML = PLANETS.map(p => `<option value="${p.id}" ${p.id === 'earth' ? 'selected' : ''}>${p.name}</option>`).join('');
-$('follow').onchange = e => { S.follow = e.target.value; const b = bodies.find(b => b.p.id === S.follow); b.slices = []; b.sliceT0 = S.t; if (PLANETS.findIndex(p => p.id === S.follow) > 3) setSet('outer'); };
-function setSet(v) { S.set = v; document.querySelectorAll('#zoomSet button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === v)); }
+$('follow').onchange = e => { S.follow = e.target.value; S.dirty = true; const b = bodies.find(b => b.p.id === S.follow); b.slices = [[[b.s.x, b.s.y]]]; b.sliceT0 = S.t; if (PLANETS.findIndex(p => p.id === S.follow) > 3) setSet('outer'); };
+function setSet(v) { S.set = v; S.dirty = true; document.querySelectorAll('#zoomSet button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === v)); }
 document.querySelectorAll('#zoomSet button').forEach(b => b.onclick = () => setSet(b.dataset.set));
-$('speed').oninput = e => { S.speed = 10 ** +e.target.value; $('speedV').textContent = `${S.speed < 1 ? Math.round(S.speed * 365) + ' days' : S.speed.toFixed(1) + ' years'} per second`; }; $('speed').oninput({ target: $('speed') });
+$('speed').oninput = e => { S.speed = 10 ** +e.target.value; $('speedV').textContent = `${S.speed < 1 ? Math.round(S.speed * 365) + ' days' : S.speed.toFixed(1) + ' years'} per second`; e.target.setAttribute('aria-valuetext', $('speedV').textContent); }; $('speed').oninput({ target: $('speed') });
 $('pause').onclick = () => { S.paused = !S.paused; $('pause').textContent = S.paused ? 'Play' : 'Pause'; }; $('pause').textContent = S.paused ? 'Play' : 'Pause';
 function advance(dtYears) {
   const N = 12; // equal-time slices per lap for the followed planet
   for (const b of bodies) {
     const h = Math.min(b.p.T / 2000, 0.002); let left = dtYears;
-    while (left > 1e-12) { const d = Math.min(h, left); verlet(b.s, d); left -= d;
+    while (left > 1e-12) { let d = Math.min(h, left);
+      if (b.p.id === S.follow) { const tNow0 = S.t + (dtYears - left), dT = b.p.T / N, toB = dT - ((tNow0 - b.sliceT0) % dT); if (toB > 1e-12 && toB < d) d = toB; } // land exactly on slice boundaries
+      verlet(b.s, d); left -= d;
       const ang = Math.atan2(b.s.y, b.s.x), w = b.p.w * Math.PI / 180, rel = ((ang - w) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
       if (b.lastAng != null && rel < b.lastAng - Math.PI) { const tNow = S.t + (dtYears - left); b.lapMeasured = tNow - b.lapStart; b.lapStart = tNow; b.laps++; } // every start is at perihelion, so the first wrap is a full lap
       b.lastAng = rel;
-      if (b.p.id === S.follow) { const tNow = S.t + (dtYears - left); let k = Math.floor((tNow - b.sliceT0) / (b.p.T / N)); if (k >= N) { b.sliceT0 += Math.floor((tNow - b.sliceT0) / b.p.T) * b.p.T; b.slices = []; k = Math.floor((tNow - b.sliceT0) / (b.p.T / N)); } (b.slices[k] ||= []).push([b.s.x, b.s.y]); } }
+      if (b.p.id === S.follow) { const tNow = S.t + (dtYears - left); let k = Math.floor((tNow - b.sliceT0) / (b.p.T / N) + 1e-9); if (k >= N) { b.sliceT0 += Math.floor((tNow - b.sliceT0) / b.p.T) * b.p.T; b.slices = []; k = Math.floor((tNow - b.sliceT0) / (b.p.T / N)); } if (!b.slices[k]) { const prev = b.slices[k - 1]; if (prev) prev.push([b.s.x, b.s.y]); b.slices[k] = []; } b.slices[k].push([b.s.x, b.s.y]); } } // the boundary point closes one slice and opens the next
     b.trail.push([b.s.x, b.s.y]); if (b.trail.length > 600) b.trail.shift();
+    if (b.p.id === S.follow) for (const sl of b.slices) if (sl && sl.length > 400) { const keep = sl.filter((_, i) => i % 2 === 0 || i === sl.length - 1); sl.length = 0; sl.push(...keep); }
   }
   S.t += dtYears;
 }
@@ -161,13 +166,14 @@ function drawOrbits() {
     const X = cx + b.s.x * k, Y = cy - b.s.y * k; x.fillStyle = p.col; x.beginPath(); x.arc(X, Y, p.id === S.follow ? p.r + 2 : p.r, 0, 7); x.fill();
     x.font = '13px Inter, sans-serif'; x.fillStyle = p.id === S.follow ? '#fff' : 'rgba(236,235,255,.75)'; x.fillText(p.name, X + 8, Y - 6);
   }
-  const b = bodies.find(b => b.p.id === S.follow), r = Math.hypot(b.s.x, b.s.y), v = Math.hypot(b.s.vx, b.s.vy) * AU_KM / (365.25 * 86400);
+  const b = bodies.find(b => b.p.id === S.follow), r = Math.hypot(b.s.x, b.s.y), v = Math.hypot(b.s.vx, b.s.vy) * AU_KM / (YEAR_D * 86400);
   $('rDist').textContent = `${(r * AU_KM / 1e6).toFixed(1)} million km`; $('rSpd').textContent = `${v.toFixed(1)} km/s`;
-  $('rLap').textContent = b.lapMeasured ? `${(b.lapMeasured * 365.25).toFixed(b.p.T < 2 ? 1 : 0)} days` : 'measuring…'; $('rT').textContent = `${b.p.Td.toLocaleString()} days`;
+  $('rLap').textContent = b.lapMeasured ? `${(b.lapMeasured * YEAR_D).toFixed(b.p.T < 2 ? 1 : 0)} days` : 'measuring…'; $('rT').textContent = `${Math.round(b.p.Td).toLocaleString()} days`; $('rNote').textContent = S.set === 'inner' && b.p.a > 2 ? `${b.p.name} is off this view: choose All eight.` : '';
   const full = b.slices.filter(sl => sl && sl.length > 3).slice(0, -1).map(sl => area([[0, 0], ...sl, [0, 0]]));
-  $('areaNote').textContent = full.length >= 2 ? `Kepler's second law: each coloured slice is ${b.p.name}'s path in one-twelfth of its year. Areas of the finished slices (in AU², from the model): ${full.map(a => a.toFixed(4)).join(', ')}. Near the Sun it moves faster, far away slower, but the slices keep the same area.` : 'Kepler\'s second law: watch the coloured slices build up; each covers one-twelfth of the planet\'s year.';
-  $('orbCv').setAttribute('aria-label', `${b.p.name} ${(r * AU_KM / 1e6).toFixed(0)} million km from the Sun, moving at ${v.toFixed(1)} km per second.`);
+  $('areaNote').textContent = full.length >= 2 ? `Kepler's second law: each coloured slice is ${b.p.name}'s path in one-twelfth of its year. Areas of the finished slices (in AU², from the model): ${full.map(a => a.toPrecision(3)).join(', ')}. Near the Sun it moves faster, far away slower, but the slices keep the same area.` : 'Kepler\'s second law: watch the coloured slices build up; each covers one-twelfth of the planet\'s year.';
+  if (now() - (S.lblT || 0) > 1000) { S.lblT = now(); $('orbCv').setAttribute('aria-label', `${b.p.name} ${(r * AU_KM / 1e6).toFixed(0)} million km from the Sun, moving at ${v.toFixed(1)} km per second.`); }
 }
+const now = () => performance.now();
 
 // ================= Kepler 3 =================
 const k3 = $('k3'), L = { x0: 60, x1: 500, y0: 320, y1: 20, a0: -0.6, a1: 1.7, t0: -0.9, t1: 2.6 };
@@ -179,14 +185,14 @@ function drawK3() {
   for (const d of [0.3, 1, 3, 10, 30]) o += `<text x="${px(Math.log10(d))}" y="${L.y0 + 22}" text-anchor="middle" fill="#a7a5c9" font-size="12">${d} AU</text>`;
   for (const p of PLANETS) o += `<circle cx="${px(Math.log10(p.a))}" cy="${py(Math.log10(p.T))}" r="6" fill="${p.col}"><title>${p.name}: ${p.a.toFixed(2)} AU, ${p.T.toFixed(2)} years</title></circle><text x="${px(Math.log10(p.a)) + 9}" y="${py(Math.log10(p.T)) + 4}" fill="#ecebff" font-size="12">${p.name}</text>`;
   o += `<circle cx="${px(la)}" cy="${py(Math.log10(T))}" r="7" fill="none" stroke="#fff" stroke-width="2"/>`;
-  k3.innerHTML = o; $('newAV').textContent = `${a.toFixed(2)} AU`;
-  $('newOut').textContent = `Kepler's law predicts its year: ${T < 2 ? (T * 365.25).toFixed(0) + ' days' : T.toFixed(1) + ' years'}, moving at an average of ${(2 * Math.PI * a * AU_KM / (T * 365.25 * 86400)).toFixed(1)} km/s.`;
+  k3.innerHTML = o; $('newAV').textContent = `${a.toFixed(2)} AU`; $('newA').setAttribute('aria-valuetext', `${a.toFixed(2)} astronomical units`);
+  $('newOut').textContent = `Kepler's law predicts its year: ${T < 2 ? (T * YEAR_D).toFixed(0) + ' days' : T.toFixed(1) + ' years'}, moving at an average of ${(2 * Math.PI * a * AU_KM / (T * YEAR_D * 86400)).toFixed(1)} km/s.`;
 }
 $('newA').oninput = drawK3; drawK3();
 
 // ================= Tides =================
 const aM = tidalAccel(MOON.M, MOON.d), aS = tidalAccel(SUN.M, SUN.d);
-$('tM').textContent = `${(aM * 1e7).toFixed(2)} × 10⁻⁷ m/s²`; $('tS').textContent = `${(aS * 1e7).toFixed(2)} × 10⁻⁷ m/s² (${(aS / aM * 100).toFixed(0)}% of the Moon's)`;
+$('tM').textContent = `${(aM * 1e6).toFixed(2)} × 10⁻⁶ m/s²`; $('tS').textContent = `${(aS * 1e7).toFixed(2)} × 10⁻⁷ m/s² (${(aS / aM * 100).toFixed(0)}% of the Moon's)`;
 function drawTide() {
   const [x, W, H] = fit($('tideCv')), cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.2, days = +$('phase').value, th = days / 29.53 * 2 * Math.PI; // Moon angle from the Sun direction
   $('phaseV').textContent = `${days.toFixed(1)} days`;
@@ -208,7 +214,7 @@ function drawTide() {
   x.fillStyle = '#c9cbe0'; x.beginPath(); x.arc(mx, my, R * 0.27, 0, 7); x.fill(); x.fillStyle = '#ecebff'; x.fillText('Moon', mx + R * 0.32, my + 4);
   const comb = Math.sqrt(1 + r * r + 2 * r * Math.cos(2 * th)); $('tC').textContent = `${(comb * 100).toFixed(0)}% of the Moon alone`;
   const kind = Math.abs(Math.cos(2 * th)) > 0.85 ? (Math.cos(2 * th) > 0 ? 'Spring tide: Sun and Moon line up (new or full Moon), so their tides add. Highest highs and lowest lows.' : '') : '';
-  $('tideTxt').textContent = (kind || (Math.cos(2 * th) < -0.85 ? 'Neap tide: Sun and Moon at right angles (quarter Moon), so their tides partly cancel. The smallest range.' : 'Between spring and neap.')) + ' Two bulges: the near side is pulled toward the Moon more than Earth\'s centre, the far side less, so each place passes through two high tides a day (about every 12 hours 25 minutes).';
+  $('tideTxt').textContent = (kind || (Math.cos(2 * th) < -0.85 ? 'Neap tide: Sun and Moon at right angles (quarter Moon), so their tides partly cancel. The smallest range.' : 'Between spring and neap.')) + ' Two bulges: the near side is pulled toward the Moon more than Earth\'s centre, the far side less, so each place passes through two high tides every 24 hours 50 minutes (one about every 12 hours 25 minutes). This is the idealised tide; real coasts add delays and resonances, and spring tides often arrive a day or two after new or full Moon.';
   $('tideCv').setAttribute('aria-label', `Earth with tidal bulges; Moon ${days.toFixed(1)} days after new Moon; combined tide ${(comb * 100).toFixed(0)}% of the Moon's alone.`);
 }
 $('phase').oninput = drawTide; drawTide();
@@ -221,7 +227,7 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const dateOf = d => { let m = 11; while (mStart[m] > d) m--; return `${d - mStart[m] + 1} ${MONTHS[m]}`; };
 function drawSea() {
   const lat = +$('lat').value, d = +$('doy').value, dec = declination(d), alt = noonAltitude(lat, dec), len = dayLengthHours(lat, dec);
-  $('latV').textContent = `${Math.abs(lat).toFixed(1)}° ${lat >= 0 ? 'N' : 'S'}`; $('doyV').textContent = dateOf(d);
+  $('latV').textContent = `${Math.abs(lat).toFixed(1)}° ${lat >= 0 ? 'N' : 'S'}`; $('doyV').textContent = dateOf(d); $('doy').setAttribute('aria-valuetext', dateOf(d));
   $('sAlt').textContent = alt > 0 ? `${alt.toFixed(1)}° above the horizon` : 'below the horizon all day';
   $('sDay').textContent = len >= 24 ? '24 h (midnight Sun)' : len <= 0 ? '0 h (polar night)' : `${Math.floor(len)} h ${Math.round(len % 1 * 60)} min`;
   $('sInt').textContent = alt > 0 ? `${Math.round(Math.sin(alt * Math.PI / 180) * 100)}%` : '0%';
@@ -230,9 +236,10 @@ function drawSea() {
   const [x, W, H] = fit($('seaCv')), cx = W * 0.6, cy = H / 2, R = H * 0.36;
   x.clearRect(0, 0, W, H);
   for (let i = -5; i <= 5; i++) { x.strokeStyle = 'rgba(255,200,97,.45)'; x.beginPath(); x.moveTo(0, cy + i * R / 4.5); x.lineTo(cx - Math.sqrt(Math.max(0, R * R - (i * R / 4.5) ** 2)), cy + i * R / 4.5); x.stroke(); }
-  x.save(); x.translate(cx, cy); x.rotate(-dec * Math.PI / 180); // tilt the planet so the subsolar latitude faces the Sun
+  x.save(); x.translate(cx, cy);
   x.fillStyle = '#1f4f8f'; x.beginPath(); x.arc(0, 0, R, 0, 7); x.fill();
-  x.fillStyle = 'rgba(0,0,0,.45)'; x.beginPath(); x.arc(0, 0, R, -Math.PI / 2, Math.PI / 2); x.fill();
+  x.fillStyle = 'rgba(0,0,0,.5)'; x.beginPath(); x.arc(0, 0, R, -Math.PI / 2, Math.PI / 2); x.fill(); // night half: always the side away from the Sun
+  x.rotate(-dec * Math.PI / 180); // then tilt the axis, equator and your place so the subsolar latitude faces the Sun
   x.strokeStyle = 'rgba(255,255,255,.35)'; x.beginPath(); x.moveTo(0, -R * 1.2); x.lineTo(0, R * 1.2); x.stroke(); x.fillStyle = '#ecebff'; x.font = '12px Inter'; x.fillText('N', 4, -R * 1.12);
   x.strokeStyle = 'rgba(255,255,255,.25)'; x.beginPath(); x.moveTo(-R, 0); x.lineTo(R, 0); x.stroke();
   const la = lat * Math.PI / 180, PX = -R * Math.cos(la), PY = -R * Math.sin(la); x.fillStyle = '#ff9db8'; x.beginPath(); x.arc(PX, PY, 6, 0, 7); x.fill(); x.restore();
@@ -244,19 +251,19 @@ function drawSea() {
   MONTHS.forEach((m, i) => o += `<text x="${30 + mStart[i] / 365 * 480 + 4}" y="196" fill="#a7a5c9" font-size="10">${m}</text>`);
   o += `<path d="${path}" fill="none" stroke="#ffc861" stroke-width="2"/><circle cx="${30 + d / 365 * 480}" cy="${180 - len / 24 * 160}" r="5" fill="#ff9db8"/>`;
   $('dayChart').innerHTML = o;
-  $('seaTxt').textContent = `${lat >= 0 ? 'Northern' : 'Southern'} hemisphere. ${Math.abs(lat) < 23.44 ? 'In the tropics the Sun passes straight overhead twice a year, and day length hardly changes.' : Math.abs(lat) > 66.56 ? 'Above the polar circle there are days without sunset and days without sunrise.' : 'Summer comes when your hemisphere leans toward the Sun: the Sun climbs higher (light hits each square metre more directly) and stays up longer.'} Earth is actually closest to the Sun in early January, during northern winter: distance is not what makes the seasons.`;
+  $('seaTxt').textContent = `${Math.abs(lat) < 0.5 ? 'On the equator.' : lat > 0 ? 'Northern hemisphere.' : 'Southern hemisphere.'} ${Math.abs(lat) < 23.44 ? 'In the tropics the Sun passes straight overhead twice a year, and day length hardly changes.' : Math.abs(lat) > 66.56 ? 'Above the polar circle there are days without sunset and days without sunrise.' : 'Summer comes when your hemisphere leans toward the Sun: the Sun climbs higher (light hits each square metre more directly) and stays up longer.'} Earth is actually closest to the Sun in early January, during northern winter: distance is not what makes the seasons.`;
 }
 $('lat').oninput = drawSea; $('doy').oninput = drawSea;
 
 // ================= Loop and deep links =================
 let last = performance.now();
-function frame(now) { const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now; if (!S.paused && !document.hidden) advance(dt * S.speed); drawOrbits(); requestAnimationFrame(frame); }
+function frame(now) { const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now; if (!document.hidden && (!S.paused || S.dirty)) { if (!S.paused) advance(dt * S.speed); drawOrbits(); S.dirty = false; } requestAnimationFrame(frame); }
 function applyHash() { const q = new URLSearchParams(location.hash.slice(1));
   if (q.has('follow') && PLANETS.some(p => p.id === q.get('follow'))) { $('follow').value = q.get('follow'); $('follow').onchange({ target: $('follow') }); }
   const la = parseFloat(q.get('lat')), dy = parseFloat(q.get('day')); if (Number.isFinite(la)) $('lat').value = la; if (Number.isFinite(dy)) $('doy').value = dy; if (Number.isFinite(la) || Number.isFinite(dy)) { drawSea(); $('hSea').scrollIntoView(); }
   const ph = parseFloat(q.get('moon')); if (Number.isFinite(ph)) { $('phase').value = ph; drawTide(); $('hTide').scrollIntoView(); }
-  if (q.get('run')) { advance(+q.get('run')); } }
-addEventListener('hashchange', applyHash); addEventListener('resize', () => { drawTide(); drawSea(); });
+  const run = parseFloat(q.get('run')); if (Number.isFinite(run) && run > 0) advance(Math.min(run, 200)); }
+addEventListener('hashchange', applyHash); addEventListener('resize', () => { S.dirty = true; drawTide(); drawSea(); });
 drawSea(); applyHash(); requestAnimationFrame(frame);
 window.__solar = { S, bodies, advance, area, PLANETS };
 import('../shared/shell.js').then(m => m.initShell({ autolink: ['#intro', '#areaNote', '#tideTxt', '#seaTxt', '#newOut'] })).catch(e => console.warn('concept shell unavailable', e));

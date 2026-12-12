@@ -278,7 +278,7 @@
   "verified": true
  },
  "nasa-factsheet": {
-  "citation": "NASA Space Science Data Coordinated Archive. Planetary Fact Sheet (metric).",
+  "citation": "NASA Space Science Data Coordinated Archive. Planetary Fact Sheet and per-planet fact sheets (metric).",
   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
   "licence": "Public domain (US government)",
   "type": "agency",
@@ -292,7 +292,7 @@
   "verified": true
  },
  "datta-2006": {
-  "citation": "Datta, A. K. (2006). Āryabhaṭa and axial rotation of Earth. Resonance 11, 58–72.",
+  "citation": "Dutta, A. K. (2006). Āryabhaṭa and axial rotation of Earth. Resonance 11, 58–72 (part of a three-part series).",
   "url": "https://doi.org/10.1007/BF02839373",
   "licence": "Cited",
   "type": "paper",
@@ -310,6 +310,34 @@
   "url": "https://islamsci.mcgill.ca/RASI/BEA/Ibn_al-Shatir_BEA.htm",
   "licence": "Cited",
   "type": "encyclopedia",
+  "verified": true
+ },
+ "armbruster-2008": {
+  "citation": "Armbruster, D. A., & Pry, T. (2008). Limit of blank, limit of detection and limit of quantitation. Clinical Biochemist Reviews 29(Suppl 1), S49–S52.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2556583/",
+  "licence": "Cited (open access)",
+  "type": "paper",
+  "verified": true
+ },
+ "radiologyinfo-dose": {
+  "citation": "RadiologyInfo.org (RSNA and ACR). Radiation dose in X-ray and CT exams.",
+  "url": "https://www.radiologyinfo.org/en/info/safety-xray",
+  "licence": "Cited (values reproduced as facts with attribution)",
+  "type": "professional",
+  "verified": true
+ },
+ "asha-1987": {
+  "citation": "American Speech-Language-Hearing Association (1987). Short latency auditory evoked potentials (relevant paper).",
+  "url": "https://www.asha.org/policy/rp1987-00024/",
+  "licence": "Cited",
+  "type": "professional",
+  "verified": true
+ },
+ "stapells-2005": {
+  "citation": "Stapells, D. R., et al. (2005). Frequency-specific ABR threshold estimation: stimulus and recording parameters (Trends in Amplification 9(4), table 4: 2000 sweeps per average).",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4111495/table/table4-108471380500900404",
+  "licence": "Cited",
+  "type": "paper",
   "verified": true
  }
 }

@@ -8,6 +8,10 @@ export const COMPUTE = {
   'mass-energy': ({ dm, c }) => dm * c * c,
   'tidal-acceleration': ({ G, M, R, d }) => 2 * G * M * R / d ** 3,
   'day-length': ({ P, phi, delta }) => { const x = -Math.tan(phi * Math.PI / 180) * Math.tan(delta * Math.PI / 180); return x >= 1 ? 0 : x <= -1 ? P : P / Math.PI * Math.acos(x); },
+  'snr-averaging': ({ snr1, N }) => snr1 * Math.sqrt(N),
+  'limit-of-detection': ({ mb, sdb, sdl }) => mb + 1.645 * sdb + 1.645 * sdl,
+  'larmor': ({ gam, B }) => gam * B,
+  'radioactive-decay': ({ A0, t, Th }) => A0 * 2 ** (-t / Th),
   'enclosed-mass': ({ v, r, G, Msun }) => v * v * r / (G * Msun),
   'kepler-third': ({ G, M, r }) => 2 * Math.PI * Math.sqrt(r ** 3 / (G * M)),
   'kinetic-energy': ({ m, v }) => 0.5 * m * v * v,
@@ -41,6 +45,6 @@ export function dimsOf(form, symbols) {
 }
 export const sameDims = (a, b) => ['L', 'M', 'T'].every(d => Math.abs((a[d] || 0) - (b[d] || 0)) < 1e-12);
 export function fmtDims(d) {
-  const parts = []; for (const [k, s] of [['M', 'kg'], ['L', 'm'], ['T', 's']]) { const p = d[k] || 0; if (p) parts.push(p === 1 ? s : `${s}^${p}`); }
+  const parts = []; for (const [k, s] of [['M', 'kg'], ['L', 'm'], ['T', 's'], ['B', 'T']]) { const p = d[k] || 0; if (p) parts.push(p === 1 ? s : `${s}^${p}`); }
   return parts.length ? parts.join('·') : 'dimensionless';
 }

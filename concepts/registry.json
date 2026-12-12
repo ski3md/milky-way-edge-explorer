@@ -2189,7 +2189,11 @@
    "aliases": {
     "en": [
      "gray",
-     "Gy"
+     "Gy",
+     "sievert",
+     "millisievert",
+     "mSv",
+     "effective dose"
     ],
     "es": [
      "Gy"
@@ -2202,6 +2206,12 @@
    "levels": {
     "beginner": {
      "en": "Dose measures energy deposited, not the number of particles. The biological effect also depends on the type of radiation and the tissue, which is why protection uses equivalent and effective dose, in sieverts."
+    },
+    "intermediate": {
+     "en": "Effective dose, in millisieverts (mSv), lets very different exposures be compared. People in the US receive about 3 mSv a year from natural background (radon, cosmic rays, rocks, the body's own potassium). A chest X-ray gives about 0.1 mSv, about 10 days of background; a CT of the abdomen and pelvis about 7.7 mSv, about 2.6 years of background. These are typical figures for an average adult and vary with body size and technique."
+    },
+    "advanced": {
+     "en": "Gray measures energy absorbed (joules per kilogram). Equivalent dose weights it by the kind of radiation; effective dose also weights each organ by its sensitivity and adds them up, giving one number in sieverts meant for comparing risks across a population, not for predicting an individual's risk. Imaging is justified when its expected benefit outweighs that small risk, a judgement made by the clinician with the patient."
     }
    },
    "edges": [
@@ -2212,7 +2222,17 @@
    ],
    "equations": [],
    "refs": [
-    "openstax-up3"
+    "openstax-up3",
+    "radiologyinfo-dose"
+   ],
+   "simulations": [
+    {
+     "href": "../medicine/#dose",
+     "label": {
+      "en": "Doses side by side",
+      "es": "Dosis lado a lado"
+     }
+    }
    ]
   },
   {
@@ -3565,7 +3585,7 @@
      "en": "Three rules describe every planet. 1: the path is an ellipse with the Sun at one focus. 2: a line from the Sun to the planet sweeps out equal areas in equal times, so it moves fastest at its closest point (perihelion). 3: the square of the year equals the cube of the average distance, when years and astronomical units are used. Newton showed all three follow from one gravity rule that weakens with the square of distance."
     },
     "advanced": {
-     "en": "The second law is conservation of angular momentum. The third law in full is T² = 4π² a³ / G(M + m); for planets the planet's own mass hardly matters. This site's orbit lab integrates the planets step by step from gravity alone and recovers NASA's measured years to within about 0.1%. Small departures in real orbits, such as Mercury's slowly turning ellipse, come from the other planets' pulls and from general relativity."
+     "en": "The second law is conservation of angular momentum. The third law in full is T² = 4π² a³ / G(M + m); for planets the planet's own mass hardly matters. This site's orbit lab integrates the planets step by step from gravity alone and recovers NASA's measured years to within about 0.1% for the inner planets and under 1% for all eight (the outer planets' years are stretched by Jupiter's and Saturn's pulls, which the model leaves out). Small departures in real orbits, such as Mercury's slowly turning ellipse, come from the other planets' pulls and from general relativity."
     }
    },
    "mechanism": {
@@ -3727,14 +3747,7 @@
     "en": [
      "solar system",
      "planets",
-     "planet",
-     "Mercury",
-     "Venus",
-     "Mars",
-     "Jupiter",
-     "Saturn",
-     "Uranus",
-     "Neptune"
+     "planet"
     ],
     "es": [
      "sistema solar",
@@ -3751,7 +3764,7 @@
      "en": "Eight planets go round the Sun. The four inner ones (Mercury, Venus, Earth, Mars) are small and rocky; the four outer ones (Jupiter, Saturn, Uranus, Neptune) are giants of gas and ice. Light from the Sun takes about 8 minutes to reach Earth and about 4 hours to reach Neptune."
     },
     "intermediate": {
-     "en": "Distances: Earth is 149.6 million km from the Sun (1 astronomical unit); Neptune about 30 times farther. Orbits are nearly circular: Earth's distance changes only from 147.1 to 152.1 million km. All the planets orbit in the same direction and nearly in the same plane, a leftover of the spinning disk of gas and dust they formed from about 4.6 billion years ago."
+     "en": "Distances: Earth is on average 149.6 million km from the Sun (1 astronomical unit); Neptune about 30 times farther. Orbits are nearly circular: Earth's distance changes only from 147.1 to 152.1 million km. All the planets orbit in the same direction and nearly in the same plane, a leftover of the spinning disk of gas and dust they formed from about 4.6 billion years ago."
     },
     "advanced": {
      "en": "The planets' pulls on one another slowly change each other's orbits; this lab leaves them out, which is why it can start every planet at its closest point to the Sun rather than at today's positions."
@@ -3802,7 +3815,7 @@
     {
      "kind": "history",
      "text": {
-      "en": "The Maya Venus Table in the Dresden Codex tracked Venus's 584-day cycle (more exactly 583.92 days) and corrected for the fraction, a calendar likely refined at Chich'en Itza in the 10th century."
+      "en": "The Maya Venus Table in the Dresden Codex tracked Venus's 584-day cycle (more exactly 583.92 days) and corrected for the fraction; historian Gerardo Aldana argues the correction was worked out at Chich'en Itza in the 10th century."
      },
      "source": "aldana-2016"
     }
@@ -3848,7 +3861,7 @@
    },
    "levels": {
     "beginner": {
-     "en": "The Moon's gravity pulls on the whole Earth, but a little harder on the side facing it and a little less on the far side. That stretches the oceans into two bulges. As Earth turns, most coasts pass through both bulges, giving two high tides about every 25 hours."
+     "en": "The Moon's gravity pulls on the whole Earth, but a little harder on the side facing it and a little less on the far side. That stretches the oceans into two bulges. As Earth turns, most coasts pass through both bulges, giving two high tides every 24 hours 50 minutes (one about every 12 hours 25 minutes)."
     },
     "intermediate": {
      "en": "What matters is the difference in pull across Earth, which falls off with the cube of distance. The Sun pulls Earth far harder than the Moon does, but it is so far away that its tidal effect is only about 46% of the Moon's. At new and full Moon the two line up and tides are biggest (spring tides); at quarter Moon they partly cancel (neap tides)."
@@ -3947,10 +3960,10 @@
      "en": "Earth's spin axis is tilted. For half the year the north leans toward the Sun: the Sun climbs higher and days are longer, so it is summer there and winter in the south. Six months later it is the other way round. Earth is actually closest to the Sun in January."
     },
     "intermediate": {
-     "en": "When the Sun is high, its light hits each square metre head-on; when it is low, the same light is spread over more ground. Longer days add more hours of sunshine. At Nashville (36° N) the noon Sun reaches about 77° in June but only about 30° in December, and daylight runs from about 14½ hours to about 9½. Near the equator, day length barely changes all year."
+     "en": "When the Sun is high, its light hits each square metre head-on; when it is low, the same light is spread over more ground. Longer days add more hours of sunshine. At Nashville (36° N) the noon Sun reaches about 77° in June but only about 30° in December, and daylight runs from about 14½ hours to about 9¾ (counting the few extra minutes the atmosphere adds). Near the equator, day length barely changes all year."
     },
     "advanced": {
-     "en": "The tilt slowly wobbles over tens of thousands of years, changing how strong the seasons are; these cycles help pace the ice ages. In medicine, the low winter Sun at higher latitudes lets less ultraviolet B through the atmosphere, so the skin makes little vitamin D in winter; daylight length also sets the body clock."
+     "en": "Over tens of thousands of years the tilt nods between about 22.1° and 24.5° (a 41,000-year cycle) and the axis slowly swings round (precession, about 26,000 years); with changes in the orbit's shape these cycles change how strong the seasons are and help pace the ice ages. In medicine, the low winter Sun at higher latitudes lets less ultraviolet B through the atmosphere, so the skin makes little vitamin D in winter; daylight length also sets the body clock."
     }
    },
    "mechanism": {
@@ -3999,6 +4012,391 @@
    "refs": [
     "openstax-astro",
     "nasa-factsheet"
+   ],
+   "core": false
+  },
+  {
+   "id": "signal-averaging",
+   "disciplines": [
+    "medicine",
+    "physics",
+    "mathematics"
+   ],
+   "title": {
+    "en": "Signal averaging",
+    "es": "Promediado de señales"
+   },
+   "aliases": {
+    "en": [
+     "signal averaging",
+     "averaging",
+     "evoked potential",
+     "evoked potentials",
+     "auditory brainstem response",
+     "signal-to-noise ratio",
+     "SNR"
+    ],
+    "es": [
+     "promediado",
+     "potenciales evocados",
+     "relación señal-ruido"
+    ]
+   },
+   "hover": {
+    "en": "Repeating a measurement and averaging cancels random noise but keeps the repeating signal: the noise shrinks as one over the square root of the number of repeats.",
+    "es": "Promediar muchas repeticiones cancela el ruido y conserva la señal."
+   },
+   "levels": {
+    "beginner": {
+     "en": "Some signals are much smaller than the background noise, like a whisper in a crowded room. If the whisper is repeated the same way many times and you average the recordings, the random noise cancels out and the whisper stays."
+    },
+    "intermediate": {
+     "en": "Noise that is random goes up as often as down, so averaging N recordings shrinks it by √N while the repeating signal stays the same size. A hearing test for babies, the auditory brainstem response, records the brain's response to clicks, well under a microvolt, buried in much larger background activity; clinics typically average a thousand or more sweeps. Four times the sweeps halves the noise."
+    },
+    "advanced": {
+     "en": "Averaging only helps with noise that is random and unrelated to the stimulus; noise locked to the stimulus (such as electrical interference at a fixed timing) survives averaging. The dark-matter clock lab on this site uses the same principle, folding readings by phase; so do lock-in amplifiers and many telescopes."
+    }
+   },
+   "mechanism": {
+    "en": "Signal adds up N times; random noise adds up only √N times."
+   },
+   "edges": [
+    {
+     "to": "limit-of-detection",
+     "type": "related"
+    },
+    {
+     "to": "scale",
+     "type": "related"
+    }
+   ],
+   "equations": [
+    "snr-averaging"
+   ],
+   "simulations": [
+    {
+     "href": "../medicine/#avg",
+     "label": {
+      "en": "Average away the noise",
+      "es": "Promediar el ruido"
+     }
+    },
+    {
+     "href": "../dark-matter/",
+     "label": {
+      "en": "The same trick in the dark-matter clock lab",
+      "es": "El mismo truco en el reloj de materia oscura"
+     }
+    }
+   ],
+   "investigation": {
+    "observe": {
+     "en": "In the averaging lab, one sweep is pure-looking noise; after a few thousand, the waves of the hearing response appear."
+    },
+    "predict": {
+     "q": {
+      "en": "If 500 sweeps leave noise of 0.4 µV, how many sweeps leave 0.2 µV?"
+     },
+     "options": {
+      "en": [
+       "1,000",
+       "2,000",
+       "250,000"
+      ]
+     },
+     "answer": 1,
+     "feedback": {
+      "en": "2,000: halving the noise takes four times the sweeps."
+     }
+    },
+    "manipulate": {
+     "en": "Start averaging; then raise the noise in one sweep and watch how much longer the waves take to appear."
+    },
+    "measure": {
+     "en": "Compare the measured noise left with the expected σ/√N at several points."
+    },
+    "calculate": {
+     "eq": "snr-averaging",
+     "prompt": {
+      "en": "One sweep has a signal-to-noise ratio of 0.055 (a 0.55 µV wave in 10 µV noise). What is the ratio after averaging 2,000 sweeps?"
+     },
+     "answer": 2.46,
+     "tol": 0.02
+    },
+    "explain": {
+     "en": "The response is time-locked to the click; the background is not, so it averages toward zero."
+    },
+    "apply": {
+     "en": "The same reasoning sets how long a PET scan must collect counts, and how many readings a dark-matter clock search needs."
+    },
+    "recall": "assessment"
+   },
+   "assessment": [
+    {
+     "q": {
+      "en": "Averaging 100 sweeps instead of 1 improves the signal-to-noise ratio by…"
+     },
+     "options": {
+      "en": [
+       "10 times",
+       "50 times",
+       "100 times"
+      ]
+     },
+     "answer": 0,
+     "why": {
+      "en": "√100 = 10."
+     }
+    },
+    {
+     "q": {
+      "en": "Which noise does averaging NOT remove?"
+     },
+     "options": {
+      "en": [
+       "Random background activity",
+       "Interference that occurs at the same moment after every click",
+       "Small random electrode noise"
+      ]
+     },
+     "answer": 1,
+     "why": {
+      "en": "Noise locked to the stimulus adds up just like the signal."
+     }
+    }
+   ],
+   "refs": [
+    "asha-1987",
+    "stapells-2005"
+   ],
+   "core": false
+  },
+  {
+   "id": "limit-of-detection",
+   "disciplines": [
+    "medicine",
+    "mathematics"
+   ],
+   "title": {
+    "en": "Limit of detection",
+    "es": "Límite de detección"
+   },
+   "aliases": {
+    "en": [
+     "limit of detection",
+     "limit of blank",
+     "LoD",
+     "LoB",
+     "detection limit",
+     "analytical sensitivity",
+     "false positive",
+     "false positives"
+    ],
+    "es": [
+     "límite de detección",
+     "límite del blanco"
+    ]
+   },
+   "hover": {
+    "en": "The smallest amount a test can reliably tell apart from zero. It depends on how much results scatter, not just on the instrument's readout.",
+    "es": "La cantidad más pequeña que una prueba distingue de cero con fiabilidad."
+   },
+   "levels": {
+    "beginner": {
+     "en": "Even a sample with nothing in it gives small, random readings. A test can only say \"something is there\" when the reading is clearly bigger than what empty samples give. That threshold is the limit of detection."
+    },
+    "intermediate": {
+     "en": "Laboratories measure many blanks (samples known to contain none of the substance). The limit of blank is their average plus 1.645 standard deviations: only about 5% of blanks read higher. The limit of detection is the limit of blank plus 1.645 standard deviations of a low sample: a sample at that level reads above the limit of blank about 95% of the time. Less scatter means smaller amounts can be detected."
+    },
+    "advanced": {
+     "en": "The limit of quantitation is higher still: the lowest level measured with acceptable bias and imprecision, set by the laboratory's goals. The 5% error rates are choices, made explicit in the CLSI EP17 protocol, not laws of nature; stricter rates raise the limits."
+    }
+   },
+   "mechanism": {
+    "en": "Random scatter of blank and low results sets the line above which a result is unlikely to be noise."
+   },
+   "edges": [
+    {
+     "to": "signal-averaging",
+     "type": "related"
+    },
+    {
+     "to": "mass-spectrometry",
+     "type": "related"
+    }
+   ],
+   "equations": [
+    "limit-of-detection"
+   ],
+   "simulations": [
+    {
+     "href": "../medicine/#lod",
+     "label": {
+      "en": "Measure blanks and low samples",
+      "es": "Medir blancos y muestras bajas"
+     }
+    }
+   ],
+   "refs": [
+    "armbruster-2008"
+   ],
+   "core": false
+  },
+  {
+   "id": "pet-imaging",
+   "disciplines": [
+    "medicine",
+    "physics"
+   ],
+   "title": {
+    "en": "PET scans",
+    "es": "Tomografía por emisión de positrones (PET)"
+   },
+   "aliases": {
+    "en": [
+     "PET",
+     "PET scan",
+     "PET scans",
+     "positron emission tomography",
+     "positron",
+     "positrons",
+     "fluorine-18",
+     "FDG"
+    ],
+    "es": [
+     "PET",
+     "tomografía por emisión de positrones",
+     "positrón"
+    ]
+   },
+   "hover": {
+    "en": "A tracer emits positrons; each meets an electron and both turn into two gamma rays flying apart. Detectors record the pairs, and a computer works out where the tracer collected.",
+    "es": "Un trazador emite positrones; cada uno se aniquila con un electrón y produce dos rayos gamma opuestos."
+   },
+   "levels": {
+    "beginner": {
+     "en": "A PET scan uses a slightly radioactive tracer, often a sugar labelled with fluorine-18. Cells that use a lot of sugar collect more of it. The tracer sends out tiny flashes that a ring of detectors catches, building a picture of where it went."
+    },
+    "intermediate": {
+     "en": "Fluorine-18 emits a positron, the electron's antimatter twin. Within about a millimetre it meets an electron; both vanish and their mass becomes two gamma rays of 511 keV each, flying in opposite directions. When two detectors on opposite sides fire together, the tracer lay somewhere on the line between them. Many such lines cross where the tracer collected."
+    },
+    "advanced": {
+     "en": "Fluorine-18's half-life is 109.8 minutes, so it is made in a cyclotron close to the scanner. Real reconstruction filters the data or iterates, and corrects for gamma rays absorbed or scattered in the body; simple back-projection, as in this site's model, gives a blurred picture."
+    }
+   },
+   "mechanism": {
+    "en": "Annihilation turns electron–positron mass into two back-to-back photons; coincident detection fixes a line."
+   },
+   "edges": [
+    {
+     "to": "mass-energy",
+     "type": "prerequisite"
+    },
+    {
+     "to": "atom",
+     "type": "related"
+    },
+    {
+     "to": "radiation-dose",
+     "type": "related"
+    },
+    {
+     "to": "signal-averaging",
+     "type": "related"
+    }
+   ],
+   "equations": [
+    "radioactive-decay"
+   ],
+   "simulations": [
+    {
+     "href": "../medicine/#pet",
+     "label": {
+      "en": "Build a PET image",
+      "es": "Construir una imagen PET"
+     }
+    }
+   ],
+   "refs": [
+    "openstax-up3",
+    "radiologyinfo-dose"
+   ],
+   "core": false
+  },
+  {
+   "id": "mri-physics",
+   "disciplines": [
+    "medicine",
+    "physics"
+   ],
+   "title": {
+    "en": "How MRI works",
+    "es": "Cómo funciona la resonancia magnética"
+   },
+   "aliases": {
+    "en": [
+     "MRI",
+     "magnetic resonance imaging",
+     "Larmor frequency",
+     "precession",
+     "T1",
+     "T2",
+     "T1-weighted",
+     "T2-weighted"
+    ],
+    "es": [
+     "resonancia magnética",
+     "RM",
+     "frecuencia de Larmor"
+    ]
+   },
+   "hover": {
+    "en": "In a strong magnet, hydrogen nuclei wobble at a radio frequency. A radio pulse tips them; how fast each tissue recovers (T1) and loses its echo (T2) sets its brightness.",
+    "es": "En un imán, los núcleos de hidrógeno giran a una radiofrecuencia; T1 y T2 dan el contraste."
+   },
+   "levels": {
+    "beginner": {
+     "en": "Your body is full of water, and each water molecule has hydrogen. In a very strong magnet, hydrogen nuclei line up and wobble like spinning tops. A radio pulse knocks them over; as they settle back they send out a faint radio signal that the scanner turns into a picture. No X-rays are used."
+    },
+    "intermediate": {
+     "en": "The wobble rate is 42.58 MHz per tesla: about 64 MHz in a 1.5 T scanner, 128 MHz at 3 T. Different tissues recover at different speeds after the pulse (T1) and lose their echo at different speeds (T2). Choosing the repeat time (TR) and echo time (TE) decides which difference shows: short TR and TE make fat bright and fluid dark (T1-weighted); long TR and TE make fluid bright (T2-weighted)."
+    },
+    "advanced": {
+     "en": "Magnetic field gradients make the frequency vary with position, which is how the signal is located in space. Relaxation times lengthen or shorten with field strength and depend on the tissue's water environment, which is why disease changes the picture. Gadolinium contrast agents work by shortening T1 nearby."
+    }
+   },
+   "mechanism": {
+    "en": "Precessing hydrogen emits radio waves; tissue-specific relaxation (T1, T2) sets contrast."
+   },
+   "edges": [
+    {
+     "to": "atom",
+     "type": "prerequisite"
+    },
+    {
+     "to": "energy",
+     "type": "related"
+    },
+    {
+     "to": "light",
+     "type": "related"
+    }
+   ],
+   "equations": [
+    "larmor"
+   ],
+   "simulations": [
+    {
+     "href": "../medicine/#mri",
+     "label": {
+      "en": "Change TR and TE",
+      "es": "Cambiar TR y TE"
+     }
+    }
+   ],
+   "refs": [
+    "openstax-up3",
+    "codata-2018"
    ],
    "core": false
   }
@@ -6087,6 +6485,334 @@
      "At sunrise the Sun is on the horizon: sin φ sin δ + cos φ cos δ cos H = 0, where H is the hour angle.",
      "So cos H = −tan φ tan δ.",
      "The Sun is up for 2H out of 2π of rotation: t = (P / 2π) · 2H = (P / π) arccos(−tan φ tan δ)."
+    ]
+   }
+  },
+  {
+   "id": "snr-averaging",
+   "title": {
+    "en": "Signal averaging",
+    "es": "Promediado de señales"
+   },
+   "latex": "\\text{SNR}_N = \\text{SNR}_1\\,\\sqrt{N}",
+   "symbols": {
+    "snr1": {
+     "tex": "\\text{SNR}_1",
+     "name": {
+      "en": "signal-to-noise ratio of one sweep"
+     },
+     "unit": "",
+     "dims": {},
+     "value": 0.055,
+     "min": 0.001,
+     "max": 10,
+     "scale": "log"
+    },
+    "N": {
+     "tex": "N",
+     "name": {
+      "en": "number of sweeps averaged"
+     },
+     "unit": "",
+     "dims": {},
+     "value": 2000,
+     "min": 1,
+     "max": 1000000,
+     "scale": "log"
+    }
+   },
+   "output": {
+    "sym": "SNR",
+    "tex": "\\text{SNR}_N",
+    "name": {
+     "en": "signal-to-noise ratio of the average"
+    },
+    "unit": "",
+    "dims": {}
+   },
+   "dimForm": {},
+   "groups": [
+    {
+     "snr1": 1
+    },
+    {
+     "N": 1
+    }
+   ],
+   "assumptions": {
+    "en": [
+     "The response is identical in every sweep",
+     "Noise is random, independent between sweeps, with zero average"
+    ]
+   },
+   "example": {
+    "label": {
+     "en": "A 0.55 µV response in 10 µV noise, 2000 sweeps"
+    },
+    "inputs": {
+     "snr1": 0.055,
+     "N": 2000
+    },
+    "expect": 2.4597,
+    "tol": 0.005
+   },
+   "derivation": {
+    "en": [
+     "Adding N sweeps adds the signal N times: N·s.",
+     "Independent noise adds like a random walk: its size grows only as √N·σ.",
+     "Dividing by N: signal s, noise σ/√N, so the ratio improves by √N."
+    ]
+   }
+  },
+  {
+   "id": "limit-of-detection",
+   "title": {
+    "en": "Limit of blank and limit of detection",
+    "es": "Límite del blanco y límite de detección"
+   },
+   "latex": "\\text{LoD} = \\bar{x}_{\\text{blank}} + 1.645\\,\\text{SD}_{\\text{blank}} + 1.645\\,\\text{SD}_{\\text{low}}",
+   "symbols": {
+    "mb": {
+     "tex": "\\bar{x}_{\\text{blank}}",
+     "name": {
+      "en": "average result of blank samples"
+     },
+     "unit": "ng/L",
+     "dims": {},
+     "value": 0.5,
+     "min": 0,
+     "max": 10
+    },
+    "sdb": {
+     "tex": "\\text{SD}_{\\text{blank}}",
+     "name": {
+      "en": "scatter of blank results"
+     },
+     "unit": "ng/L",
+     "dims": {},
+     "value": 0.8,
+     "min": 0.01,
+     "max": 10
+    },
+    "sdl": {
+     "tex": "\\text{SD}_{\\text{low}}",
+     "name": {
+      "en": "scatter of a low sample"
+     },
+     "unit": "ng/L",
+     "dims": {},
+     "value": 1.0,
+     "min": 0.01,
+     "max": 10
+    }
+   },
+   "output": {
+    "sym": "LoD",
+    "tex": "\\text{LoD}",
+    "name": {
+     "en": "limit of detection"
+    },
+    "unit": "ng/L",
+    "dims": {}
+   },
+   "dimForm": {},
+   "groups": [
+    {
+     "mb": 1
+    },
+    {
+     "sdb": 1
+    },
+    {
+     "sdl": 1
+    }
+   ],
+   "assumptions": {
+    "en": [
+     "Results scatter in a bell-shaped (normal) way",
+     "1.645 cuts off the top 5% of a normal distribution: about 5% false alarms on blanks and about 5% misses at the limit of detection",
+     "Units are illustrative; all three inputs share one unit"
+    ]
+   },
+   "example": {
+    "label": {
+     "en": "Blank average 0.5, blank SD 0.8, low-sample SD 1.0"
+    },
+    "inputs": {
+     "mb": 0.5,
+     "sdb": 0.8,
+     "sdl": 1.0
+    },
+    "expect": 3.461,
+    "tol": 0.005
+   },
+   "derivation": {
+    "en": [
+     "Limit of blank: the highest result blanks give 95% of the time, mean + 1.645 SD.",
+     "A sample at the limit of detection must exceed the limit of blank 95% of the time, so it sits 1.645 of its own SDs above it.",
+     "Add the two steps."
+    ]
+   }
+  },
+  {
+   "id": "larmor",
+   "title": {
+    "en": "Larmor frequency (MRI)",
+    "es": "Frecuencia de Larmor (RM)"
+   },
+   "latex": "f = \\bar{\\gamma}\\,B",
+   "symbols": {
+    "gam": {
+     "tex": "\\bar{\\gamma}",
+     "name": {
+      "en": "hydrogen's gyromagnetic ratio ÷ 2π"
+     },
+     "unit": "Hz/T",
+     "dims": {
+      "T": -1,
+      "B": -1
+     },
+     "value": 42577000.0,
+     "const": true
+    },
+    "B": {
+     "tex": "B",
+     "name": {
+      "en": "magnetic field"
+     },
+     "unit": "T",
+     "dims": {
+      "B": 1
+     },
+     "value": 1.5,
+     "min": 0.05,
+     "max": 11.7
+    }
+   },
+   "output": {
+    "sym": "f",
+    "tex": "f",
+    "name": {
+     "en": "precession frequency"
+    },
+    "unit": "Hz",
+    "dims": {
+     "T": -1
+    }
+   },
+   "dimForm": {
+    "gam": 1,
+    "B": 1
+   },
+   "assumptions": {
+    "en": [
+     "Hydrogen nuclei (protons) in water; small chemical shifts ignored"
+    ]
+   },
+   "example": {
+    "label": {
+     "en": "A 1.5 T scanner"
+    },
+    "inputs": {
+     "B": 1.5
+    },
+    "expect": 63870000.0,
+    "tol": 0.002
+   },
+   "derivation": {
+    "en": [
+     "A spinning, magnetic nucleus in a field wobbles (precesses) like a tilted top in gravity.",
+     "The rate is proportional to the field; for hydrogen the constant is 42.577 MHz per tesla."
+    ]
+   }
+  },
+  {
+   "id": "radioactive-decay",
+   "title": {
+    "en": "Radioactive decay",
+    "es": "Desintegración radiactiva"
+   },
+   "latex": "A = A_0\\,2^{-t/T_{1/2}}",
+   "symbols": {
+    "A0": {
+     "tex": "A_0",
+     "name": {
+      "en": "starting activity"
+     },
+     "unit": "MBq",
+     "dims": {},
+     "value": 370,
+     "min": 1,
+     "max": 1000,
+     "scale": "log"
+    },
+    "t": {
+     "tex": "t",
+     "name": {
+      "en": "time elapsed"
+     },
+     "unit": "min",
+     "dims": {
+      "T": 1
+     },
+     "value": 120,
+     "min": 0,
+     "max": 1440
+    },
+    "Th": {
+     "tex": "T_{1/2}",
+     "name": {
+      "en": "half-life"
+     },
+     "unit": "min",
+     "dims": {
+      "T": 1
+     },
+     "value": 109.77,
+     "min": 1,
+     "max": 10000,
+     "scale": "log"
+    }
+   },
+   "output": {
+    "sym": "A",
+    "tex": "A",
+    "name": {
+     "en": "activity left"
+    },
+    "unit": "MBq",
+    "dims": {}
+   },
+   "dimForm": {
+    "A0": 1
+   },
+   "groups": [
+    {
+     "t": 1,
+     "Th": -1
+    }
+   ],
+   "assumptions": {
+    "en": [
+     "A single radioactive species; activity units illustrative"
+    ]
+   },
+   "example": {
+    "label": {
+     "en": "Fluorine-18 two hours later"
+    },
+    "inputs": {
+     "A0": 370,
+     "t": 120,
+     "Th": 109.77
+    },
+    "expect": 173.5,
+    "tol": 0.005
+   },
+   "derivation": {
+    "en": [
+     "Each nucleus has the same chance of decaying per minute, independent of the others.",
+     "So the number left halves every half-life: A = A₀ × 2^(−t/T½)."
     ]
    }
   }

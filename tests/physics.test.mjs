@@ -120,9 +120,9 @@ test('GPS satellite clock gain matches Ashby (2003): about 38 µs/day', async ()
 
 test('solar system: integrated orbits reproduce NASA years; tides and seasons formulas', async () => {
   const S = await import('../shared/solar.js');
-  for (const p of S.PLANETS.slice(0, 4)) { const s = S.startAtPerihelion(p), w = p.w * Math.PI / 180, h = Math.min(p.T / 2000, 0.002); let t = 0, last = 0;
+  for (const p of S.PLANETS) { const s = S.startAtPerihelion(p), w = p.w * Math.PI / 180, h = Math.min(p.T / 2000, 0.002); let t = 0, last = 0; const tol = p.a < 2 ? 0.002 : 0.01;
     for (;;) { S.verlet(s, h); t += h; const rel = ((Math.atan2(s.y, s.x) - w) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI); if (rel < last - Math.PI) break; last = rel; }
-    assert.ok(Math.abs(t * 365.25 / p.Td - 1) < 0.002, `${p.id}: model ${t * 365.25} d vs NASA ${p.Td} d`); }
+    assert.ok(Math.abs(t * S.YEAR_D / p.Td - 1) < tol, `${p.id}: model ${t * S.YEAR_D} d vs NASA ${p.Td} d`); }
   near(S.tidalAccel(S.MOON.M, S.MOON.d), 1.099e-6, 0.002, 'Moon tidal acceleration'); near(S.tidalAccel(S.SUN.M, S.SUN.d) / S.tidalAccel(S.MOON.M, S.MOON.d), 0.46, 0.01, 'Sun/Moon tide ratio');
   close(S.dayLengthHours(0, 23.44), 12, 1e-9, 'equator 12 h'); near(S.dayLengthHours(36.2, 23.44), 14.467, 0.001, 'Nashville June'); assert.equal(S.dayLengthHours(70, 23.44), 24); assert.equal(S.dayLengthHours(70, -23.44), 0);
   close(S.noonAltitude(36.2, 23.44), 77.24, 1e-9, 'noon altitude'); close(S.declination(80), 0, 1e-9, 'equinox');
