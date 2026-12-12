@@ -737,13 +737,11 @@
     "en": [
      "orbit",
      "orbits",
-     "Kepler's laws",
      "orbital motion"
     ],
     "es": [
      "órbita",
-     "órbitas",
-     "leyes de Kepler"
+     "órbitas"
     ]
    },
    "hover": {
@@ -791,6 +789,10 @@
     },
     {
      "to": "event-horizon",
+     "type": "related"
+    },
+    {
+     "to": "kepler-laws",
      "type": "related"
     }
    ],
@@ -3520,6 +3522,485 @@
     "openstax-up1"
    ],
    "core": false
+  },
+  {
+   "id": "kepler-laws",
+   "disciplines": [
+    "astronomy",
+    "physics",
+    "mathematics"
+   ],
+   "title": {
+    "en": "Kepler's laws of planetary motion",
+    "es": "Leyes de Kepler"
+   },
+   "aliases": {
+    "en": [
+     "Kepler's laws",
+     "Kepler's law",
+     "Kepler",
+     "ellipse",
+     "ellipses",
+     "equal areas",
+     "planetary orbits",
+     "perihelion",
+     "aphelion"
+    ],
+    "es": [
+     "leyes de Kepler",
+     "elipse",
+     "perihelio",
+     "afelio"
+    ]
+   },
+   "hover": {
+    "en": "Planets move on ellipses with the Sun at one focus, sweep equal areas in equal times, and take longer the farther out they are (T² ∝ a³).",
+    "es": "Los planetas recorren elipses, barren áreas iguales en tiempos iguales y T² ∝ a³."
+   },
+   "levels": {
+    "beginner": {
+     "en": "Planets go around the Sun on slightly squashed circles called ellipses. They speed up when they are closer to the Sun and slow down when they are farther away. Far planets are much slower: Neptune takes 165 years to go round once."
+    },
+    "intermediate": {
+     "en": "Three rules describe every planet. 1: the path is an ellipse with the Sun at one focus. 2: a line from the Sun to the planet sweeps out equal areas in equal times, so it moves fastest at its closest point (perihelion). 3: the square of the year equals the cube of the average distance, when years and astronomical units are used. Newton showed all three follow from one gravity rule that weakens with the square of distance."
+    },
+    "advanced": {
+     "en": "The second law is conservation of angular momentum. The third law in full is T² = 4π² a³ / G(M + m); for planets the planet's own mass hardly matters. This site's orbit lab integrates the planets step by step from gravity alone and recovers NASA's measured years to within about 0.1%. Small departures in real orbits, such as Mercury's slowly turning ellipse, come from the other planets' pulls and from general relativity."
+    }
+   },
+   "mechanism": {
+    "en": "An inverse-square pull toward the Sun gives ellipses, equal areas, and T² ∝ a³."
+   },
+   "edges": [
+    {
+     "to": "gravity",
+     "type": "prerequisite"
+    },
+    {
+     "to": "orbit",
+     "type": "prerequisite"
+    },
+    {
+     "to": "solar-system",
+     "type": "application"
+    },
+    {
+     "to": "galaxy-rotation",
+     "type": "related"
+    },
+    {
+     "to": "momentum",
+     "type": "related"
+    }
+   ],
+   "equations": [
+    "kepler-third"
+   ],
+   "simulations": [
+    {
+     "href": "../solar/#follow=mercury",
+     "label": {
+      "en": "Watch equal areas on Mercury's orbit",
+      "es": "Áreas iguales en la órbita de Mercurio"
+     }
+    },
+    {
+     "sim": "orbit2d",
+     "state": {
+      "M": 1,
+      "r": 15000,
+      "v": 1.2
+     },
+     "label": {
+      "en": "An elliptical orbit around Earth",
+      "es": "Una órbita elíptica alrededor de la Tierra"
+     }
+    }
+   ],
+   "history": [
+    {
+     "kind": "history",
+     "text": {
+      "en": "In 14th-century Damascus, Ibn al-Shāṭir, timekeeper of the Umayyad Mosque, built Earth-centred planetary models whose mathematics is essentially identical to models Copernicus used later; whether Copernicus knew of them is debated."
+     },
+     "source": "king-ibn-shatir"
+    }
+   ],
+   "investigation": {
+    "observe": {
+     "en": "In the orbit lab, the far planets crawl while Mercury races round: Neptune takes about 165 years, Mercury 88 days."
+    },
+    "predict": {
+     "q": {
+      "en": "Mars is about 1.5 times farther from the Sun than Earth. How long is its year?"
+     },
+     "options": {
+      "en": [
+       "About 1.5 Earth years",
+       "About 1.9 Earth years",
+       "About 3.4 Earth years"
+      ]
+     },
+     "answer": 1,
+     "feedback": {
+      "en": "About 1.9 years: 1.524 cubed is 3.54, and the square root of that is 1.88."
+     }
+    },
+    "manipulate": {
+     "en": "In the solar system lab, follow Mars and speed up time. In the Kepler plot, invent planets at different distances."
+    },
+    "measure": {
+     "en": "Read the lap time the model measures for Mars and compare it with NASA's 687 days."
+    },
+    "calculate": {
+     "eq": "kepler-third",
+     "prompt": {
+      "en": "Use the Sun's mass, M = 1.989 × 10³⁰ kg, and Mars's distance, r = 2.28 × 10¹¹ m. Find its year in seconds."
+     },
+     "answer": 59370000.0,
+     "tol": 0.02,
+     "inputs": {
+      "M": 1.989e+30,
+      "r": 228000000000.0
+     }
+    },
+    "explain": {
+     "en": "Farther out, the Sun's pull is weaker, so the planet moves more slowly and also has farther to go; the two together give T² ∝ a³."
+    },
+    "apply": {
+     "en": "The same law weighs the Sun from Earth's year, weighs Jupiter from its moons, and weighs the black hole at our galaxy's centre from stars orbiting it."
+    },
+    "recall": "assessment"
+   },
+   "assessment": [
+    {
+     "q": {
+      "en": "Where in its orbit does a planet move fastest?"
+     },
+     "options": {
+      "en": [
+       "Farthest from the Sun",
+       "Closest to the Sun",
+       "It moves at constant speed"
+      ]
+     },
+     "answer": 1,
+     "why": {
+      "en": "Equal areas in equal times: near the Sun the slice is short and wide, so the planet must cover more path."
+     }
+    },
+    {
+     "q": {
+      "en": "A planet 4 times farther out than Earth has a year of…"
+     },
+     "options": {
+      "en": [
+       "4 years",
+       "8 years",
+       "16 years"
+      ]
+     },
+     "answer": 1,
+     "why": {
+      "en": "T² = a³ = 64, so T = 8 years."
+     }
+    }
+   ],
+   "refs": [
+    "openstax-up1",
+    "nasa-factsheet",
+    "king-ibn-shatir"
+   ],
+   "core": false
+  },
+  {
+   "id": "solar-system",
+   "disciplines": [
+    "astronomy",
+    "history"
+   ],
+   "title": {
+    "en": "The solar system",
+    "es": "El sistema solar"
+   },
+   "aliases": {
+    "en": [
+     "solar system",
+     "planets",
+     "planet",
+     "Mercury",
+     "Venus",
+     "Mars",
+     "Jupiter",
+     "Saturn",
+     "Uranus",
+     "Neptune"
+    ],
+    "es": [
+     "sistema solar",
+     "planetas",
+     "planeta"
+    ]
+   },
+   "hover": {
+    "en": "The Sun and everything held by its gravity: eight planets, their moons, dwarf planets, asteroids and comets.",
+    "es": "El Sol y todo lo que retiene su gravedad: ocho planetas, lunas, asteroides y cometas."
+   },
+   "levels": {
+    "beginner": {
+     "en": "Eight planets go round the Sun. The four inner ones (Mercury, Venus, Earth, Mars) are small and rocky; the four outer ones (Jupiter, Saturn, Uranus, Neptune) are giants of gas and ice. Light from the Sun takes about 8 minutes to reach Earth and about 4 hours to reach Neptune."
+    },
+    "intermediate": {
+     "en": "Distances: Earth is 149.6 million km from the Sun (1 astronomical unit); Neptune about 30 times farther. Orbits are nearly circular: Earth's distance changes only from 147.1 to 152.1 million km. All the planets orbit in the same direction and nearly in the same plane, a leftover of the spinning disk of gas and dust they formed from about 4.6 billion years ago."
+    },
+    "advanced": {
+     "en": "The planets' pulls on one another slowly change each other's orbits; this lab leaves them out, which is why it can start every planet at its closest point to the Sun rather than at today's positions."
+    }
+   },
+   "mechanism": {
+    "en": "The Sun's gravity holds everything; leftover spin from its birth disk sets the shared direction and plane."
+   },
+   "edges": [
+    {
+     "to": "kepler-laws",
+     "type": "related"
+    },
+    {
+     "to": "gravity",
+     "type": "prerequisite"
+    },
+    {
+     "to": "star-formation",
+     "type": "related"
+    },
+    {
+     "to": "tides",
+     "type": "related"
+    },
+    {
+     "to": "seasons",
+     "type": "related"
+    }
+   ],
+   "simulations": [
+    {
+     "href": "../solar/",
+     "label": {
+      "en": "Solar system lab",
+      "es": "Laboratorio del sistema solar"
+     }
+    }
+   ],
+   "history": [
+    {
+     "kind": "history",
+     "text": {
+      "en": "In his Āryabhaṭīya (499 CE), the Indian astronomer Āryabhaṭa held that Earth rotates on its axis, explaining the daily turning of the sky, and gave a sidereal day close to the modern value."
+     },
+     "source": "datta-2006"
+    },
+    {
+     "kind": "history",
+     "text": {
+      "en": "The Maya Venus Table in the Dresden Codex tracked Venus's 584-day cycle (more exactly 583.92 days) and corrected for the fraction, a calendar likely refined at Chich'en Itza in the 10th century."
+     },
+     "source": "aldana-2016"
+    }
+   ],
+   "refs": [
+    "nasa-factsheet",
+    "openstax-astro",
+    "mactutor-aryabhata",
+    "aldana-2016"
+   ],
+   "core": false
+  },
+  {
+   "id": "tides",
+   "disciplines": [
+    "physics",
+    "astronomy"
+   ],
+   "title": {
+    "en": "Tides",
+    "es": "Mareas"
+   },
+   "aliases": {
+    "en": [
+     "tide",
+     "tides",
+     "tidal",
+     "spring tide",
+     "neap tide",
+     "tidal bulge",
+     "tidal force"
+    ],
+    "es": [
+     "marea",
+     "mareas",
+     "marea viva",
+     "marea muerta"
+    ]
+   },
+   "hover": {
+    "en": "The Moon pulls the near side of Earth more strongly than the far side, stretching the oceans into two bulges, so most coasts get two high tides a day.",
+    "es": "La Luna tira más del lado cercano que del lejano: dos abultamientos, dos mareas altas al día."
+   },
+   "levels": {
+    "beginner": {
+     "en": "The Moon's gravity pulls on the whole Earth, but a little harder on the side facing it and a little less on the far side. That stretches the oceans into two bulges. As Earth turns, most coasts pass through both bulges, giving two high tides about every 25 hours."
+    },
+    "intermediate": {
+     "en": "What matters is the difference in pull across Earth, which falls off with the cube of distance. The Sun pulls Earth far harder than the Moon does, but it is so far away that its tidal effect is only about 46% of the Moon's. At new and full Moon the two line up and tides are biggest (spring tides); at quarter Moon they partly cancel (neap tides)."
+    },
+    "advanced": {
+     "en": "Real tides are shaped by coastlines, ocean basins and resonance, so tide heights range from almost nothing to over 15 m in the Bay of Fundy. Tidal friction slowly lengthens Earth's day and pushes the Moon away by about 3.8 cm a year. The same stretching, far stronger, is what pulls apart objects falling toward a black hole."
+    }
+   },
+   "mechanism": {
+    "en": "Gravity that weakens with distance pulls the near side more than the far side, stretching Earth along the line to the Moon."
+   },
+   "edges": [
+    {
+     "to": "gravity",
+     "type": "prerequisite"
+    },
+    {
+     "to": "event-horizon",
+     "type": "related"
+    },
+    {
+     "to": "solar-system",
+     "type": "related"
+    },
+    {
+     "to": "acceleration",
+     "type": "related"
+    }
+   ],
+   "equations": [
+    "tidal-acceleration"
+   ],
+   "simulations": [
+    {
+     "href": "../solar/#moon=0",
+     "label": {
+      "en": "Spring tide at new Moon",
+      "es": "Marea viva en luna nueva"
+     }
+    },
+    {
+     "href": "../solar/#moon=7.4",
+     "label": {
+      "en": "Neap tide at quarter Moon",
+      "es": "Marea muerta en cuarto"
+     }
+    },
+    {
+     "href": "../black-hole/#lesson=7",
+     "label": {
+      "en": "Tidal stretching near a black hole",
+      "es": "Estiramiento de marea cerca de un agujero negro"
+     }
+    }
+   ],
+   "refs": [
+    "openstax-up1"
+   ],
+   "core": false
+  },
+  {
+   "id": "seasons",
+   "disciplines": [
+    "astronomy",
+    "physics",
+    "medicine"
+   ],
+   "title": {
+    "en": "Seasons",
+    "es": "Estaciones"
+   },
+   "aliases": {
+    "en": [
+     "season",
+     "seasons",
+     "solstice",
+     "equinox",
+     "axial tilt",
+     "day length",
+     "daylight"
+    ],
+    "es": [
+     "estación",
+     "estaciones",
+     "solsticio",
+     "equinoccio",
+     "inclinación axial"
+    ]
+   },
+   "hover": {
+    "en": "Seasons come from Earth's 23.4° tilt: the hemisphere leaning toward the Sun gets higher sunshine and longer days. Distance from the Sun barely matters.",
+    "es": "Las estaciones se deben a la inclinación de 23,4°, no a la distancia."
+   },
+   "levels": {
+    "beginner": {
+     "en": "Earth's spin axis is tilted. For half the year the north leans toward the Sun: the Sun climbs higher and days are longer, so it is summer there and winter in the south. Six months later it is the other way round. Earth is actually closest to the Sun in January."
+    },
+    "intermediate": {
+     "en": "When the Sun is high, its light hits each square metre head-on; when it is low, the same light is spread over more ground. Longer days add more hours of sunshine. At Nashville (36° N) the noon Sun reaches about 77° in June but only about 30° in December, and daylight runs from about 14½ hours to about 9½. Near the equator, day length barely changes all year."
+    },
+    "advanced": {
+     "en": "The tilt slowly wobbles over tens of thousands of years, changing how strong the seasons are; these cycles help pace the ice ages. In medicine, the low winter Sun at higher latitudes lets less ultraviolet B through the atmosphere, so the skin makes little vitamin D in winter; daylight length also sets the body clock."
+    }
+   },
+   "mechanism": {
+    "en": "Tilt changes the Sun's height and the hours of daylight; both change the energy each square metre receives."
+   },
+   "edges": [
+    {
+     "to": "light",
+     "type": "related"
+    },
+    {
+     "to": "solar-system",
+     "type": "related"
+    },
+    {
+     "to": "energy",
+     "type": "related"
+    }
+   ],
+   "equations": [
+    "day-length"
+   ],
+   "simulations": [
+    {
+     "href": "../solar/#lat=36.2&day=172",
+     "label": {
+      "en": "June solstice at Nashville",
+      "es": "Solsticio de junio en Nashville"
+     }
+    },
+    {
+     "href": "../solar/#lat=-33.9&day=172",
+     "label": {
+      "en": "The same day in Sydney",
+      "es": "El mismo día en Sídney"
+     }
+    },
+    {
+     "href": "../solar/#lat=69.6&day=355",
+     "label": {
+      "en": "Polar night in Tromsø",
+      "es": "Noche polar en Tromsø"
+     }
+    }
+   ],
+   "refs": [
+    "openstax-astro",
+    "nasa-factsheet"
+   ],
+   "core": false
   }
  ],
  "equations": [
@@ -5407,6 +5888,205 @@
      "Four hydrogen-1 atoms weigh 4 × 1.007825 = 4.031300 atomic mass units; one helium-4 atom weighs 4.002603.",
      "The difference, 0.028697 units, is 0.712% of the starting mass.",
      "That mass leaves as energy: multiply by c²."
+    ]
+   }
+  },
+  {
+   "id": "tidal-acceleration",
+   "title": {
+    "en": "Tide-raising acceleration",
+    "es": "Aceleración de marea"
+   },
+   "latex": "\\Delta a = \\frac{2 G M R}{d^3}",
+   "symbols": {
+    "G": {
+     "tex": "G",
+     "name": {
+      "en": "gravitational constant"
+     },
+     "unit": "N·m²/kg²",
+     "dims": {
+      "L": 3,
+      "M": -1,
+      "T": -2
+     },
+     "value": 6.674e-11,
+     "const": true
+    },
+    "M": {
+     "tex": "M",
+     "name": {
+      "en": "mass of the Moon or Sun"
+     },
+     "unit": "kg",
+     "dims": {
+      "M": 1
+     },
+     "value": 7.342e+22,
+     "min": 1e+20,
+     "max": 3e+30,
+     "scale": "log",
+     "concept": "mass"
+    },
+    "R": {
+     "tex": "R",
+     "name": {
+      "en": "radius of Earth"
+     },
+     "unit": "m",
+     "dims": {
+      "L": 1
+     },
+     "value": 6371000.0,
+     "const": true
+    },
+    "d": {
+     "tex": "d",
+     "name": {
+      "en": "distance to the Moon or Sun"
+     },
+     "unit": "m",
+     "dims": {
+      "L": 1
+     },
+     "value": 384400000.0,
+     "min": 100000000.0,
+     "max": 300000000000.0,
+     "scale": "log"
+    }
+   },
+   "output": {
+    "sym": "Δa",
+    "tex": "\\Delta a",
+    "name": {
+     "en": "difference in pull between Earth's surface and centre"
+    },
+    "unit": "m/s²",
+    "dims": {
+     "L": 1,
+     "T": -2
+    },
+    "concept": "acceleration"
+   },
+   "dimForm": {
+    "G": 1,
+    "M": 1,
+    "R": 1,
+    "d": -3
+   },
+   "assumptions": {
+    "en": [
+     "Distance much larger than Earth's radius",
+     "Point on the line toward the Moon or Sun (the largest value)"
+    ]
+   },
+   "example": {
+    "label": {
+     "en": "The Moon at its average distance"
+    },
+    "inputs": {
+     "M": 7.342e+22,
+     "d": 384400000.0
+    },
+    "expect": 1.099e-06,
+    "tol": 0.005
+   },
+   "derivation": {
+    "en": [
+     "Pull at distance d: G M / d². At distance d − R it is G M / (d − R)².",
+     "The difference, for R much smaller than d, is about G M · 2R / d³.",
+     "So tides depend on the cube of distance: the nearby Moon beats the far heavier Sun."
+    ]
+   }
+  },
+  {
+   "id": "day-length",
+   "title": {
+    "en": "Length of daylight",
+    "es": "Duración del día"
+   },
+   "latex": "t_{\\text{day}} = \\frac{P}{\\pi}\\arccos\\left(-\\tan\\varphi\\,\\tan\\delta\\right)",
+   "symbols": {
+    "P": {
+     "tex": "P",
+     "name": {
+      "en": "one day"
+     },
+     "unit": "h",
+     "dims": {
+      "T": 1
+     },
+     "value": 24,
+     "const": true
+    },
+    "phi": {
+     "tex": "\\varphi",
+     "name": {
+      "en": "latitude"
+     },
+     "unit": "°",
+     "dims": {},
+     "value": 36.2,
+     "min": -66,
+     "max": 66
+    },
+    "delta": {
+     "tex": "\\delta",
+     "name": {
+      "en": "Sun's declination (latitude where it is overhead)"
+     },
+     "unit": "°",
+     "dims": {},
+     "value": 23.44,
+     "min": -23.44,
+     "max": 23.44
+    }
+   },
+   "output": {
+    "sym": "t",
+    "tex": "t_{\\text{day}}",
+    "name": {
+     "en": "hours of daylight"
+    },
+    "unit": "h",
+    "dims": {
+     "T": 1
+    }
+   },
+   "dimForm": {
+    "P": 1
+   },
+   "groups": [
+    {
+     "phi": 1
+    },
+    {
+     "delta": 1
+    }
+   ],
+   "assumptions": {
+    "en": [
+     "Sunrise and sunset when the Sun's centre crosses a flat horizon",
+     "No bending of light by the atmosphere (real days are a few minutes longer)",
+     "Latitude inside the polar circles"
+    ]
+   },
+   "example": {
+    "label": {
+     "en": "Nashville (36.2° N) at the June solstice"
+    },
+    "inputs": {
+     "phi": 36.2,
+     "delta": 23.44
+    },
+    "expect": 14.467,
+    "tol": 0.005
+   },
+   "derivation": {
+    "en": [
+     "At sunrise the Sun is on the horizon: sin φ sin δ + cos φ cos δ cos H = 0, where H is the hour angle.",
+     "So cos H = −tan φ tan δ.",
+     "The Sun is up for 2H out of 2π of rotation: t = (P / 2π) · 2H = (P / π) arccos(−tan φ tan δ)."
     ]
    }
   }

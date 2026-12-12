@@ -276,5 +276,40 @@
   "licence": "Cited",
   "type": "encyclopedia",
   "verified": true
+ },
+ "nasa-factsheet": {
+  "citation": "NASA Space Science Data Coordinated Archive. Planetary Fact Sheet (metric).",
+  "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+  "licence": "Public domain (US government)",
+  "type": "agency",
+  "verified": true
+ },
+ "mactutor-aryabhata": {
+  "citation": "O'Connor, J. J., & Robertson, E. F. Aryabhata the Elder. MacTutor History of Mathematics, University of St Andrews.",
+  "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Aryabhata_I/",
+  "licence": "Cited",
+  "type": "encyclopedia",
+  "verified": true
+ },
+ "datta-2006": {
+  "citation": "Datta, A. K. (2006). Āryabhaṭa and axial rotation of Earth. Resonance 11, 58–72.",
+  "url": "https://doi.org/10.1007/BF02839373",
+  "licence": "Cited",
+  "type": "paper",
+  "verified": true
+ },
+ "aldana-2016": {
+  "citation": "Aldana y V., G. (2016). Discovering discovery: Chich'en Itza, the Dresden Codex Venus Table and 10th century Mayan astronomical innovation. Journal of Astronomy in Culture 1(1), 57–76.",
+  "url": "https://escholarship.org/uc/item/6cr1s6jd",
+  "licence": "Cited (open access)",
+  "type": "paper",
+  "verified": true
+ },
+ "king-ibn-shatir": {
+  "citation": "King, D. A. Ibn al-Shāṭir. Biographical Encyclopedia of Astronomers.",
+  "url": "https://islamsci.mcgill.ca/RASI/BEA/Ibn_al-Shatir_BEA.htm",
+  "licence": "Cited",
+  "type": "encyclopedia",
+  "verified": true
  }
 }

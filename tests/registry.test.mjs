@@ -79,7 +79,7 @@ test('equations: compute exists, worked example reproduces, dimensions are consi
 test('investigation calculations agree with the equation engine', () => {
   for (const c of R.concepts.filter(c => c.investigation)) {
     const k = c.investigation.calculate, e = eqs.get(k.eq); assert.ok(e, `${c.id} calc eq`);
-    const val = evaluate(e, e.example.inputs) * (c.id === 'light' ? 1e9 : 1); // light's calculation asks for nanometres
+    const val = evaluate(e, { ...e.example.inputs, ...(k.inputs || {}) }) * (c.id === 'light' ? 1e9 : 1); // light's calculation asks for nanometres
     assert.ok(Math.abs(val - k.answer) <= Math.abs(k.answer) * k.tol, `${c.id}: calc answer ${k.answer} vs engine ${val}`);
   }
 });
@@ -120,4 +120,9 @@ test('element origins table: 92 elements, unique symbols and grid cells, known o
   const sum = BODY.reduce((a, [, p]) => a + p, 0); assert.ok(Math.abs(sum - 100) < 0.5, `body total ${sum}`);
   for (const s of Object.keys(IN_YOU)) assert.ok(by[s], s);
   for (const s of ['Po', 'At', 'Rn', 'Fr', 'Ra', 'Ac', 'Pa']) assert.deepEqual(by[s].origins, ['decay'], s);
+});
+
+test('no alias is shared by two concepts (autolinking stays unambiguous)', () => {
+  for (const l of ['en', 'es']) { const seen = new Map();
+    for (const c of R.concepts) for (const a of [c.title[l], ...(c.aliases?.[l] || [])].filter(Boolean)) { const k = a.toLowerCase(); assert.ok(!seen.has(k) || seen.get(k) === c.id, `${l} "${a}" in ${seen.get(k)} and ${c.id}`); seen.set(k, c.id); } }
 });

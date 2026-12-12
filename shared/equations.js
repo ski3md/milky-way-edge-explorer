@@ -6,6 +6,8 @@ export const COMPUTE = {
   'orbital-speed': ({ G, M, r }) => Math.sqrt(G * M / r),
   'gravitational-redshift': ({ G, M, r, c }) => { const k = 2 * G * M / (r * c * c); return k >= 1 ? NaN : 1 / Math.sqrt(1 - k); }, // NaN inside the horizon: no light escapes
   'mass-energy': ({ dm, c }) => dm * c * c,
+  'tidal-acceleration': ({ G, M, R, d }) => 2 * G * M * R / d ** 3,
+  'day-length': ({ P, phi, delta }) => { const x = -Math.tan(phi * Math.PI / 180) * Math.tan(delta * Math.PI / 180); return x >= 1 ? 0 : x <= -1 ? P : P / Math.PI * Math.acos(x); },
   'enclosed-mass': ({ v, r, G, Msun }) => v * v * r / (G * Msun),
   'kepler-third': ({ G, M, r }) => 2 * Math.PI * Math.sqrt(r ** 3 / (G * M)),
   'kinetic-energy': ({ m, v }) => 0.5 * m * v * v,
