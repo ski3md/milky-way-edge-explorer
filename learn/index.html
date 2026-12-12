@@ -85,7 +85,7 @@ try { kn = await loadKnowledge(); } catch (e) { $('#main').innerHTML = `<p>Could
 function fillDepth() { $('#depth').innerHTML = [0, 1, 2, 3, 4].map(d => `<option value="${d}">${t(lang, 'depth')}: ${d} · ${t(lang, 'l' + d)}</option>`).join(''); $('#depth').value = Prefs.depth(); document.body.classList.toggle('k-depth-0', Prefs.depth() === 0); }
 $('#depth').onchange = e => { Prefs.setDepth(+e.target.value); fillDepth(); route(); };
 $('#lang').onchange = e => { lang = e.target.value; setLang(lang); document.documentElement.lang = lang; help.lang = lang; staticText(); renderNav(); route(); };
-function staticText() { document.querySelectorAll('[data-i]').forEach(el => el.textContent = t(lang, el.dataset.i)); $('#q').placeholder = t(lang, 'searchPh'); $('#insp').dataset.empty = lang === 'es' ? 'Selecciona cualquier término subrayado para examinarlo aquí sin salir de la página.' : 'Select any underlined term to inspect it here without leaving the page.'; fillDepth(); }
+function staticText() { document.querySelectorAll('[data-i]').forEach(el => el.textContent = t(lang, el.dataset.i)); $('#q').placeholder = t(lang, 'searchPh'); $('#insp').dataset.empty = t(lang, 'inspEmpty'); fillDepth(); }
 
 // ---------- Inspector (keeps the main view and its simulation untouched) ----------
 const help = new Help(kn, { lang, depth: () => Prefs.depth(), onOpen: (id, el) => inspect(id, el) });
@@ -140,8 +140,8 @@ function wireBar() { $('#main [data-back]').onclick = () => history.back(); $('#
 function home() {
   const core = kn.reg.concepts.filter(c => c.core);
   document.title = 'Concepts · Universe Learning Environment';
-  $('#main').innerHTML = `<div class="page">${bar()}<h1 tabindex="-1">${lang === 'es' ? 'Un mapa conectado de ideas' : 'A connected map of ideas'}</h1>
-   <p style="max-width:70ch">${kn.autolink(lang === 'es' ? 'Cada término subrayado muestra una definición al pasar el cursor o enfocarlo, y abre una tarjeta al activarlo. Empieza con la demostración: gravedad, masa, fuerza, mecánica orbital, energía, dilatación del tiempo y luz.' : 'Every underlined term shows a definition on hover or focus, and opens a card when activated. Start with the demonstration path: gravity, mass, force, orbital mechanics, energy, time dilation and light.', lang)}</p>
+  $('#main').innerHTML = `<div class="page">${bar()}<h1 tabindex="-1">${t(lang, 'homeTitle')}</h1>
+   <p style="max-width:70ch">${kn.autolink(t(lang, 'homeIntro'), lang)}</p>
    <div class="tiles">${core.map(c => `<a class="tile" href="#/c/${c.id}"><b>${esc(pick(c.title, lang))}</b><span>${esc(pick(c.hover, lang))}</span></a>`).join('')}</div>
    <section class="section"><h2>${t(lang, 'masterMap')}</h2>${masterMap(kn, lang)}</section></div>`;
 }
@@ -157,7 +157,7 @@ function conceptPage(id, q) {
   const simDef = c.simulations?.find(s => s.sim);
   $('#main').innerHTML = `<div class="page">${bar()}${seg}<div data-card></div>
     ${depth >= 4 && simDef ? `<section class="section"><h2>${t(lang, 'simulations')}: ${esc(pick(simDef.label, lang))}</h2><div data-sim></div><div class="krow" style="margin-top:6px"><button class="kbtn" data-copy>${t(lang, 'copy')}</button><span class="kref" data-copied aria-live="polite"></span></div></section>` : ''}
-    ${depth >= 4 && c.investigation ? `<section class="section"><h2>${lang === 'es' ? 'Investigación guiada' : 'Guided investigation'}</h2><div data-inv></div></section>` : ''}
+    ${depth >= 4 && c.investigation ? `<section class="section"><h2>${t(lang, 'guided')}</h2><div data-inv></div></section>` : ''}
     ${depth >= 4 ? `<section class="section"><h2>${t(lang, 'equations')}</h2>${(c.equations || []).map(e => `<div data-eqw="${e}"></div>`).join('')}</section>` : ''}</div>`;
   const cardEl = $('#main [data-card]');
   const renderCard = () => { cardEl.innerHTML = conceptCard(kn, id, { lang, depth: Math.min(depth, 3), level: Prefs.level(), full: true, hubHref: x => '#/c/' + x, mapHref: x => '#/c/' + x }).replace('<h3 ', '<h1 tabindex="-1" ').replace('</h3>', '</h1>'); wireCard(cardEl, renderCard); renderNav(); };

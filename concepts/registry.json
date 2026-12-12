@@ -4690,7 +4690,6 @@
     ],
     "es": [
      "valor posicional",
-     "cero",
      "sistema decimal"
     ]
    },
@@ -4703,10 +4702,10 @@
      "en": "In 2026 the 2 on the left means two thousand and the 2 near the end means twenty: position gives value. The 0 says \"no hundreds here\". Without a sign for an empty place, 2026 and 226 would look alike."
     },
     "intermediate": {
-     "en": "Several peoples built place-value systems. Babylonian scribes used base 60 from about 4,000 years ago, which is why an hour has 60 minutes and a circle 360 degrees; later texts used a placeholder for empty places. The Maya counted in base 20 with a shell sign for zero. The base-10 system we use grew in India, where Brahmagupta in 628 CE wrote rules for calculating with zero and negative numbers, and reached Europe through scholars of the Arabic-speaking world."
+     "en": "Several peoples built place-value systems. Babylonian scribes wrote numbers in base 60 with just two signs, and later texts added a sign for an empty place; base 60 later passed, through astronomers, into our minutes, seconds and degrees. Maya numbers that survive, written with a dot, a bar and a shell for zero, come from calendar counts. The base-10 system we use grew in India, where Brahmagupta in 628 CE wrote rules for calculating with zero and negative numbers, and reached Europe through scholars of the Arabic-speaking world."
     },
     "advanced": {
-     "en": "Brahmagupta treated zero as a number with its own arithmetic (a number minus itself), though his rule that 0 ÷ 0 = 0 is not accepted today. Maya calendar counts used 18 × 20 = 360 for the third place, so zero there did not simply multiply by 20. Place value is what makes scientific notation and computers' binary (base 2) possible."
+     "en": "Brahmagupta treated zero as a number with its own arithmetic (a number minus itself), though his rule that 0 ÷ 0 = 0 is not accepted today. Maya calendar counts used 18 × 20 = 360 for the third place, so they were not purely positional in base 20; whether a pure base-20 system was used in everyday counting is a historians' reconstruction. Place value is what makes scientific notation and computers' binary (base 2) possible."
     }
    },
    "mechanism": {
@@ -4750,7 +4749,7 @@
     {
      "kind": "history",
      "text": {
-      "en": "The Maya wrote numbers with three signs (dot, bar and shell for zero) in a place-value system based on 20."
+      "en": "Surviving Maya numbers, mostly calendar counts, use three signs: a dot for one, a bar for five and a shell for zero."
      },
      "source": "mactutor-maya",
      "year": 300,
@@ -4759,13 +4758,13 @@
      },
      "region": "americas",
      "title": {
-      "en": "Maya numerals with a zero shell"
+      "en": "Maya numerals with a shell for zero"
      }
     },
     {
      "kind": "history",
      "text": {
-      "en": "Babylonian base-60 place value, inherited from Sumerian and Akkadian counting, survives in our minutes, seconds and degrees."
+      "en": "Babylonian scribes wrote numbers in base 60 with two signs, a system inherited from Sumerian and Akkadian counting; later texts added a sign for an empty place."
      },
      "source": "mactutor-babylonian",
      "year": -1800,
@@ -4974,8 +4973,7 @@
     ],
     "es": [
      "vector",
-     "vectores",
-     "componentes"
+     "vectores"
     ]
    },
    "hover": {
@@ -5053,8 +5051,7 @@
     ],
     "es": [
      "integración numérica",
-     "paso de tiempo",
-     "simulación"
+     "paso de tiempo"
     ]
    },
    "hover": {
@@ -5066,10 +5063,10 @@
      "en": "A computer cannot follow motion smoothly. It takes tiny steps: work out the pull, nudge the speed, then nudge the position, again and again. Smaller steps are more accurate but slower."
     },
     "intermediate": {
-     "en": "The simplest recipe (Euler's method) makes an orbit spiral outwards because it keeps adding a little energy. Updating the speed first (semi-implicit Euler) keeps the orbit closed. Splitting each speed update into two half-steps around the position update (velocity-Verlet) is far more accurate for the same work; it runs every orbit on this site."
+     "en": "The simplest recipe (Euler's method) makes an orbit spiral outwards because it keeps adding a little energy. Updating the speed first (semi-implicit Euler) keeps the energy from drifting away, though the orbit slowly turns; the Black Hole Lab uses this method with small steps. Splitting each speed update into two half-steps around the position update (velocity-Verlet) is far more accurate for the same work; the Solar system page and the orbit lessons use it."
     },
     "advanced": {
-     "en": "Verlet-type methods are \"symplectic\": they preserve the geometry of the motion, so energy errors stay bounded over millions of steps instead of growing. Molecular simulations of proteins and drugs use the same method."
+     "en": "Both semi-implicit Euler and velocity-Verlet are \"symplectic\": they preserve the geometry of the motion, so energy errors stay bounded over millions of steps instead of growing. Verlet's errors are much smaller for the same step size. Molecular simulations of proteins and drugs use the same method."
     }
    },
    "mechanism": {
@@ -5165,7 +5162,7 @@
      "en": "Fourier analysis runs this backwards: it splits any signal into its frequencies. MRI scanners use it to turn radio signals into pictures, and the dark-matter clock lab looks for one frequency hidden in noise. Power series build functions from powers: sin x = x − x³/3! + x⁵/5! − …"
     },
     "advanced": {
-     "en": "Mādhava of Sangamagrama in Kerala (about 1350–1425) found the power series for sine, cosine and arctangent about 250 years before Newton and Gregory; later Kerala school texts, such as the Yuktibhāṣā, give the derivations. Near jumps, Fourier sums overshoot by about 9% of the jump however many terms are used (the Gibbs effect)."
+     "en": "Later scholars of the Kerala school in India attributed power series for sine, cosine and arctangent to Mādhava of Sangamagrama (about 1350–1425), over two hundred years before Newton and Gregory published them. Mādhava's own writings are lost; later Kerala texts, such as the Yuktibhāṣā, give the derivations. Near jumps, Fourier sums overshoot by about 9% of the jump however many terms are used (the Gibbs effect)."
     }
    },
    "mechanism": {
@@ -5198,7 +5195,7 @@
     {
      "kind": "history",
      "text": {
-      "en": "Mādhava of Sangamagrama, founder of the Kerala school, found infinite series for sine, cosine and arctangent in the 14th–15th centuries; his followers recorded them with proofs."
+      "en": "Later scholars of the Kerala school attributed infinite series for sine, cosine and arctangent to Mādhava of Sangamagrama (14th–15th centuries); his own writings are lost, but his followers recorded the series with proofs."
      },
      "source": "mactutor-madhava",
      "year": 1400,
@@ -5241,7 +5238,6 @@
      "estadística",
      "desviación estándar",
      "error estándar",
-     "media",
      "curva normal"
     ]
    },

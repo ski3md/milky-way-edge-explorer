@@ -118,7 +118,7 @@ export class Help {
     if (this.depth() === 0) return; const c = this.kn.concept(el.dataset.c); if (!c) return;
     if (this.cur && this.cur !== el) this.cur.removeAttribute('aria-describedby');
     this.cur = el; el.setAttribute('aria-describedby', 'ktip');
-    const more = this.depth() >= 2 ? `<small>${touch ? (this.lang === 'es' ? 'Toca otra vez para más detalle' : 'Tap again for details') : (this.lang === 'es' ? 'Clic o Intro para más · Esc para cerrar' : 'Click or Enter for more · Esc to close')}</small>` : '';
+    const more = this.depth() >= 2 ? `<small>${touch ? t(this.lang, 'tapMore') : t(this.lang, 'clickMore')}</small>` : '';
     this.tip.innerHTML = `<b>${esc(pick(c.title, this.lang))}</b>${esc(pick(c.hover, this.lang))}${more}`;
     this.tip.style.display = 'block';
     const r = el.getBoundingClientRect(), tw = this.tip.offsetWidth, th = this.tip.offsetHeight;
@@ -138,7 +138,7 @@ export function localMap(kn, id, lang, { w = 380, h = 260, href = x => '#/c/' + 
     const fs = title.length > 16 ? 10 : 12;
     return `<a href="${esc(href(cid))}" data-c="${cid}"><circle cx="${x}" cy="${y}" r="${big ? 30 : 7}" fill="${big ? '#ffc861' : c.core ? '#4ff0d2' : '#8f95bf'}" stroke="#0b0d1c" stroke-width="2"/><text x="${x}" y="${big ? y + 4 : y + 20}" text-anchor="middle" style="font-size:${fs}px;${big ? 'fill:#241800;font-weight:700' : ''}">${esc(title)}</text></a>`; };
   const edges = pts.map(p => `<line x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" stroke="${EDGE_COLORS[p.type]}" stroke-width="1.6" ${p.incoming ? 'stroke-dasharray="4 3"' : ''}/>`).join('');
-  return `<svg class="kmap" viewBox="0 0 ${w} ${h}" role="group" aria-label="${esc((lang === 'es' ? 'Mapa local de ' : 'Local concept map for ') + pick(kn.concept(id).title, lang))}">${edges}${pts.map(p => node(p.x, p.y, p.to)).join('')}${node(cx, cy, id, true)}</svg>` + legend(kn, lang);
+  return `<svg class="kmap" viewBox="0 0 ${w} ${h}" role="group" aria-label="${esc((t(lang, 'localMap') + ' ') + pick(kn.concept(id).title, lang))}">${edges}${pts.map(p => node(p.x, p.y, p.to)).join('')}${node(cx, cy, id, true)}</svg>` + legend(kn, lang);
 }
 export function legend(kn, lang) { return `<div class="klegend">${Object.entries(kn.reg.edgeTypes).map(([k, v]) => `<span><i style="background:${EDGE_COLORS[k]}"></i>${esc(pick(v, lang))}</span>`).join('')}</div>`; }
 export function masterMap(kn, lang, { discipline = null, href = x => '#/c/' + x } = {}) {
@@ -152,7 +152,7 @@ export function masterMap(kn, lang, { discipline = null, href = x => '#/c/' + x 
   const heads = ds.map((d, i) => `<text x="${colW * i + colW / 2}" y="24" text-anchor="middle" style="font-weight:700;fill:#ffc861">${esc(pick(kn.reg.disciplines[d], lang))}</text>`).join('');
   const nodes = [...pos].map(([id, p]) => { const c = kn.concept(id), title = pick(c.title, lang);
     return `<a href="${esc(href(id))}" data-c="${id}"><rect x="${p.x - 80}" y="${p.y - 15}" width="160" height="30" rx="15" fill="${c.core ? '#2a2550' : '#151935'}" stroke="${c.core ? '#ffc861' : '#3a4070'}"/><text x="${p.x}" y="${p.y + 4}" text-anchor="middle" style="font-size:${title.length > 22 ? 9.5 : 12}px">${esc(title)}</text></a>`; }).join('');
-  return `<div style="overflow-x:auto"><svg class="kmap" viewBox="0 0 ${W} ${H}" style="min-width:${Math.min(W, 900)}px" role="group" aria-label="${esc(discipline ? pick(kn.reg.disciplines[discipline], lang) : (lang === 'es' ? 'Mapa general de conceptos' : 'Master concept map'))}">${heads}${edges}${nodes}</svg></div>${legend(kn, lang)}`;
+  return `<div style="overflow-x:auto"><svg class="kmap" viewBox="0 0 ${W} ${H}" style="min-width:${Math.min(W, 900)}px" role="group" aria-label="${esc(discipline ? pick(kn.reg.disciplines[discipline], lang) : t(lang, 'masterMapLong'))}">${heads}${edges}${nodes}</svg></div>${legend(kn, lang)}`;
 }
 
 // ---------------- Concept card (depth 2–4) ----------------
@@ -214,7 +214,7 @@ export function equationWidget(el, kn, eqId, lang, { onChange } = {}) {
     <details class="kmore"><summary>${L('assumptions')}</summary><ul>${eq.assumptions.en.map(a => `<li>${esc(a)}</li>`).join('')}</ul></details>
     <details class="kmore"><summary>${L('derivation')}</summary><ol>${eq.derivation.en.map(a => `<li>${esc(a)}</li>`).join('')}</ol></details></section>`;
   const out = el.querySelector(`#${uid}-out`);
-  const fmtOut = v => { if (!isFinite(v)) return lang === 'es' ? '— (fuera del rango de esta fórmula)' : '— (outside this formula\'s range)'; let s = `${fmt(v, 6)} ${eq.output.unit}`; if (eq.output.alt) s += ` (${fmt(v * eq.output.alt.factor)} ${eq.output.alt.unit})`; if (eq.output.display === 'deficit') s += ` — ${fmt((1 - v) * 86400 * 1e6)} µs/day ${lang === 'es' ? 'más lento que lejos' : 'slower than far away'}`; return s; };
+  const fmtOut = v => { if (!isFinite(v)) return '— (' + t(lang, 'outOfRange') + ')'; let s = `${fmt(v, 6)} ${eq.output.unit}`; if (eq.output.alt) s += ` (${fmt(v * eq.output.alt.factor)} ${eq.output.alt.unit})`; if (eq.output.display === 'deficit') s += ` — ${fmt((1 - v) * 86400 * 1e6)} µs/day ${t(lang, 'slowerFar')}`; return s; };
   const update = () => { const v = evaluate(eq, vars); out.textContent = fmtOut(v); onChange?.(v, { ...vars }); return v; };
   el.querySelectorAll('input[data-k]').forEach(inp => inp.addEventListener('input', () => { const k = inp.dataset.k, s = eq.symbols[k]; vars[k] = fromSlider(s, +inp.value); const txt = fmt(vars[k]) + ' ' + s.unit; el.querySelector(`#${uid}-${k}-v`).textContent = txt; inp.setAttribute('aria-valuetext', txt); el.querySelector(`#${uid}-steps`).textContent = ''; update(); }));
   const setAll = vals => { Object.assign(vars, inputsFor(eq), vals); for (const [k, s] of Object.entries(eq.symbols)) if (!s.const) { const inp = el.querySelector(`#${uid}-${k}`); inp.value = toSlider(s, vars[k]); el.querySelector(`#${uid}-${k}-v`).textContent = fmt(vars[k]) + ' ' + s.unit; } return update(); };
@@ -233,7 +233,7 @@ export function investigation(el, kn, id, lang, { sim } = {}) {
    <section class="kstep"><h5>${L('observe')}</h5><p>${P(inv.observe)}</p></section>
    <section class="kstep"><h5>${L('predict')}</h5>${mcq(inv.predict.q, inv.predict.options, inv.predict.answer, inv.predict.feedback, 'pred-' + id)}</section>
    <section class="kstep"><h5>${L('manipulate')}</h5><p>${P(inv.manipulate)}</p></section>
-   <section class="kstep"><h5>${L('measure')}</h5><p>${P(inv.measure)}</p>${sim ? `<button type="button" class="kbtn" data-rec>${lang === 'es' ? 'Registrar lectura' : 'Record a reading'}</button><table class="kref" style="margin-top:6px"><tbody data-tab></tbody></table>` : ''}</section>
+   <section class="kstep"><h5>${L('measure')}</h5><p>${P(inv.measure)}</p>${sim ? `<button type="button" class="kbtn" data-rec>${L('recordReading')}</button><table class="kref" style="margin-top:6px"><tbody data-tab></tbody></table>` : ''}</section>
    <section class="kstep"><h5>${L('calculate')}</h5><p>${esc(pick(inv.calculate.prompt, lang))}</p><div data-eq></div><label class="krow">${L('yourAnswer')} <input class="knum" type="text" inputmode="decimal" data-ans aria-describedby="calc-${id}-fb"></label> <button type="button" class="kbtn pri" data-chk>${L('check')}</button><p class="kfb" id="calc-${id}-fb" aria-live="polite"></p></section>
    <section class="kstep"><h5>${L('explain')}</h5><p>${P(inv.explain)}</p></section>
    <section class="kstep"><h5>${L('apply')}</h5><p>${P(inv.apply)}</p></section>
@@ -249,9 +249,9 @@ export function investigation(el, kn, id, lang, { sim } = {}) {
   el.querySelector('[data-chk]').onclick = () => {
     const raw = el.querySelector('[data-ans]').value.replace(/,/g, '').replace(/\s/g, '').replace(/[×x]10\^?/i, 'e');
     const v = parseFloat(raw), fb = el.querySelector(`#calc-${id}-fb`), want = inv.calculate.answer;
-    if (!isFinite(v)) { fb.textContent = lang === 'es' ? 'Escribe un número, p. ej. 687 o 6.87e2.' : 'Enter a number, e.g. 687 or 6.87e2.'; return; }
+    if (!isFinite(v)) { fb.textContent = L('enterNumber'); return; }
     const ok = Math.abs(v - want) <= Math.abs(want) * inv.calculate.tol;
-    fb.innerHTML = ok ? `${L('correct')} ${fmt(want)}.` : `${L('notQuite')} ${lang === 'es' ? 'Usa el ejemplo resuelto de arriba para ver la sustitución paso a paso.' : 'Use the worked example above to see the step-by-step substitution.'}`;
+    fb.innerHTML = ok ? `${L('correct')} ${fmt(want)}.` : `${L('notQuite')} ${L('useWorked')}`;
   };
   if (sim) el.querySelector('[data-rec]').onclick = () => { const r = sim.readings(); el.querySelector('[data-tab]').insertAdjacentHTML('beforeend', `<tr>${Object.entries(r).map(([k, v]) => `<td style="padding:2px 8px">${esc(k)}: <b>${esc(v)}</b></td>`).join('')}</tr>`); };
   typeset(el);
