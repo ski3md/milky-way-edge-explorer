@@ -83,7 +83,7 @@ async function render() {
       return `<article class="ps"><div class="meta"><span class="lab ${p.kind}">${LAB[p.kind]}</span></div><h3 style="font-size:16px;margin:4px 0">${esc(T(p, 'tradition'))}</h3>` +
         (p.mode === 'quote' ? `<blockquote>${esc(T(p, 'text').replaceAll(' / ', '\n'))}</blockquote>` + (lang !== 'en' ? `<details class="note"><summary>${tr('The English text quoted')}</summary><blockquote lang="en">${esc(p.text.replaceAll(' / ', '\n'))}</blockquote></details>` : '') : `<p class="sum">${esc(T(p, 'text'))}</p>`) +
         `<p class="note">${esc(T(p, 'ref'))}. <a href="${esc(s.url)}" target="_blank" rel="noopener">${tr('Read the full text or source')}<span class="k-sr" style="position:absolute;left:-9999px"> ${esc(tr('for {*} (opens in a new tab)').replace('{*}', T(p, 'tradition')))}</span></a></p>` +
-        `<p class="pause"><b>${tr('Pause:')}</b> ${esc(T(p, 'pause'))}${p.link ? ` <a href="${esc(p.link[0])}">${esc((lang !== 'en' && p.i18n?.[lang]?.linkText) || p.link[1])}</a>` : ''}</p></article>`; }).join('') + '</section>').join('') +
+        `<p class="pause"><b>${tr('Pause:')}</b> ${esc(T(p, 'pause'))}${p.link ? ` <a href="${esc(p.link[0])}">${esc((lang !== 'en' && p.i18n?.[lang]?.linkText) || p.link[1])}</a>` : ''}${p.link2 ? ` · <a href="${esc(p.link2[0])}">${esc((lang !== 'en' && p.i18n?.[lang]?.linkText2) || p.link2[1])}</a>` : ''}</p></article>`; }).join('') + '</section>').join('') +
     `<p class="note">${esc((lang !== 'en' && data.closingI18n?.[lang]) || data.closing || '')}</p>` + `<p class="note">${tr('If a passage from your own tradition is missing or could be better represented, suggestions with a published source are welcome.')}</p>`;
 }
 async function setOpen(v, focus, remember = true) {

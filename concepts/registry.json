@@ -2516,6 +2516,16 @@
    ],
    "refs": [
     "codata-2018"
+   ],
+   "simulations": [
+    {
+     "href": "../pale-blue-dot/#step-1",
+     "label": {
+      "en": "Light from Earth to Voyager 1: 5 h 36 min",
+      "es": "La luz de la Tierra a la Voyager 1: 5 h 36 min",
+      "ht": "Limyè soti sou Latè rive kot Voyager 1: 5 h 36 min"
+     }
+    }
    ]
   },
   {
@@ -4830,6 +4840,14 @@
       "es": "Alejarse hasta la galaxia",
       "ht": "Rekile jiska galaksi a"
      }
+    },
+    {
+     "href": "../pale-blue-dot/#step-1",
+     "label": {
+      "en": "Earth as 0.12 of a pixel",
+      "es": "La Tierra como 0,12 de un píxel",
+      "ht": "Latè tankou 0,12 nan yon piksèl"
+     }
     }
    ],
    "refs": [
@@ -5219,6 +5237,14 @@
       "en": "Solar system lab",
       "es": "Laboratorio del sistema solar",
       "ht": "Laboratwa sistèm solè a"
+     }
+    },
+    {
+     "href": "../pale-blue-dot/#step-3",
+     "label": {
+      "en": "Voyager 1's family portrait of the planets",
+      "es": "El retrato de familia de los planetas de la Voyager 1",
+      "ht": "Pòtre fanmi planèt yo Voyager 1 te pran"
      }
     }
    ],

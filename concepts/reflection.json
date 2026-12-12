@@ -310,16 +310,22 @@
        "text": "En 1990, a instancias de Carl Sagan, la sonda Voyager 1 miró atrás desde unos 6000 millones de kilómetros y fotografió la Tierra como un punto más pequeño que un píxel. Sagan escribió que la imagen muestra nuestro deber de tratarnos unos a otros con más bondad y de cuidar el único planeta en el que vivimos.",
        "ref": "Carl Sagan, Pale Blue Dot (1994), con nuestras palabras",
        "pause": "Visto desde lo bastante lejos, toda frontera desaparece. ¿Qué querrías proteger?",
-       "linkText": "Visita el laboratorio del sistema solar"
+       "linkText": "Visita el laboratorio del sistema solar",
+       "linkText2": "Explora la fotografía del Pálido punto azul"
       },
       "ht": {
        "tradition": "Imanis syantifik",
        "text": "An 1990, sou demann Carl Sagan, sonn Voyager 1 te gade dèyè depi anviwon 6 milya kilomèt lwen e li te foto Latè kòm yon pwen ki pi piti pase yon piksèl. Sagan te ekri ke foto a montre devwa nou genyen pou nou trete youn lòt ak plis bonte e pou nou pran swen sèl planèt kote nou rete a.",
        "ref": "Carl Sagan, Pale Blue Dot (1994), ak pwòp mo pa nou",
        "pause": "Lè ou gade depi ase lwen, tout fwontyè disparèt. Kisa ou ta vle pwoteje?",
-       "linkText": "Vizite laboratwa sistèm solè a"
+       "linkText": "Vizite laboratwa sistèm solè a",
+       "linkText2": "Eksplore foto Ti pwen ble pal la"
       }
-     }
+     },
+     "link2": [
+      "../pale-blue-dot/",
+      "Explore the Pale Blue Dot photograph"
+     ]
     }
    ],
    "i18n": {

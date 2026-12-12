@@ -42,6 +42,7 @@ TRANSLATED_PAGES = [
     ('stuff/', {'es': 'Dónde se formaron tus átomos', 'ht': 'Ki kote atòm ou yo te fèt'}),
     ('reflect/', {'es': 'Antes de abrirla', 'ht': 'Anvan ou louvri l'}),
     ('history/', {'es': 'Cómo leer las etiquetas', 'ht': 'Kijan pou li etikèt yo'}),
+    ('pale-blue-dot/', {'es': 'Mira de cerca las imágenes reales', 'ht': 'Gade foto reyèl yo de pre'}),
 ]
 def check(engine, name, ok, detail=''):
     results.append((engine, name, bool(ok), detail)); print(f"{'PASS' if ok else 'FAIL'} [{engine}] {name} {detail}")
@@ -272,6 +273,51 @@ async def run(p, engine):
     check(engine, 'reduced motion: simulation starts paused', (await rp.locator('[data-play]').inner_text()) == 'Play')
     await rctx.close(); await b.close()
 
+
+async def run_pbd(p, engine):
+    """Pale Blue Dot module: real NASA pictures load with credits; depth levels; keyboard-only use; calm view; sound clean-up; touch targets; AAA contrast."""
+    proxy = os.environ.get('HTTPS_PROXY'); kw = dict(proxy={'server': proxy, 'bypass': '127.0.0.1,localhost'} if proxy else None)
+    b = await (p.chromium.launch(executable_path='/usr/bin/google-chrome', **kw) if engine == 'chromium' else p.webkit.launch(**kw))
+    ctx = await newctx(b, viewport={'width': 1280, 'height': 900}); pg = await ctx.new_page(); errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    U = f'http://127.0.0.1:{PORT}/pale-blue-dot/'
+    await pg.goto(U); await pg.wait_for_function('window.__pbdReady'); await pg.evaluate("document.getElementById('showAll').click(); document.querySelector('[data-stage=\"2\"]').click()"); await pg.locator('#s2 figure img').scroll_into_view_if_needed(); await pg.wait_for_timeout(1500)
+    imgs = await pg.evaluate("[...document.images].map(i => ({ok: i.complete && i.naturalWidth > 0, alt: i.alt}))")
+    check(engine, 'Pale Blue Dot: all 4 NASA pictures load; each description names its PIA catalogue number and NASA/JPL-Caltech', len(imgs) == 4 and all(i['ok'] and 'PIA' in i['alt'] and 'NASA/JPL-Caltech' in i['alt'] for i in imgs), json.dumps(imgs)[:300])
+    t = {}
+    for d in ('explorer', 'standard', 'deep'):
+        await pg.click(f'[data-depth={d}]'); t[d] = await pg.locator('#c1').inner_text()
+    check(engine, 'Pale Blue Dot: the three depth levels change the explanation (Explorer game, Deep dive numbers)', 'Tap where you think it is' in t['explorer'] and '9.3 microradians' in t['deep'] and len({*t.values()}) == 3)
+    await pg.goto(U + '?k=1#step-1'); await pg.wait_for_function('window.__pbdReady'); await pg.wait_for_timeout(300)
+    await pg.focus('#viewer'); await pg.keyboard.press('e'); await pg.wait_for_timeout(200)
+    kb1 = 'Centred on Earth' in await pg.locator('#live').inner_text()
+    await pg.focus('#next'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(100)
+    kb2 = await pg.locator('#stepTxt').inner_text() == 'Step 2 of 4'
+    await pg.focus('[data-stage="3"]'); await pg.keyboard.press('Space'); await pg.focus('[data-f="0"]'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(100)
+    kb3 = 'violet and blue' in await pg.locator('#rgbOut').inner_text()
+    check(engine, 'Pale Blue Dot: keyboard only — E centres the magnifier on Earth and announces it; Enter moves to step 2; Space and Enter work the filter buttons', kb1 and kb2 and kb3, f'{kb1} {kb2} {kb3}')
+    await pg.goto(U + '?c=1#step-1'); await pg.wait_for_function('window.__pbdReady'); await pg.click('#calm'); await pg.locator('#viewer').scroll_into_view_if_needed(); bb = await pg.locator('#viewer').bounding_box()
+    await pg.mouse.move(bb['x'] + 100, bb['y'] + 100); await pg.mouse.move(bb['x'] + 200, bb['y'] + 150); await pg.wait_for_timeout(100)
+    calm_still = await pg.evaluate("getComputedStyle(document.getElementById('loupe')).display === 'none'")
+    await pg.mouse.click(bb['x'] + 200, bb['y'] + 150); await pg.wait_for_timeout(100)
+    calm_pin = await pg.evaluate("getComputedStyle(document.getElementById('loupe')).display === 'block'")
+    await pg.click('#calm')
+    check(engine, 'Pale Blue Dot: calm view — hovering does not move the magnifier; a click places it', calm_still and calm_pin, f'{calm_still} {calm_pin}')
+    await pg.click('#sonify'); await pg.wait_for_timeout(300); await pg.keyboard.press('ArrowRight'); await pg.keyboard.press('e'); await pg.wait_for_timeout(300)
+    on_state = await pg.evaluate('window.__pbdAudio && window.__pbdAudio.state'); await pg.click('#sonify'); await pg.wait_for_timeout(300)
+    off_state = await pg.evaluate('window.__pbdAudio && window.__pbdAudio.state')
+    check(engine, 'Pale Blue Dot: sound starts only when asked and its audio engine is closed when switched off', off_state == 'closed' and on_state in ('running', 'suspended') and not errs, f'{on_state} → {off_state} {errs[:2]}')
+    await ctx.close()
+    m = await newctx(b, viewport={'width': 375, 'height': 800}); mp = await m.new_page(); await mp.goto(U); await mp.wait_for_function('window.__pbdReady')
+    await mp.evaluate("document.getElementById('showAll').click(); document.querySelector('[data-depth=explorer]').click()"); await mp.wait_for_timeout(300)
+    small = await mp.evaluate("""[...document.querySelectorAll('#bar button, main button, main input, main summary, .links a')].filter(e => e.offsetParent).map(e => [e.id || e.textContent.trim().slice(0, 20), Math.round(e.getBoundingClientRect().width), Math.round(e.getBoundingClientRect().height)]).filter(([, w, h]) => w < 48 || h < 48)""")
+    over = await mp.evaluate('document.documentElement.scrollWidth > innerWidth + 1')
+    check(engine, 'Pale Blue Dot at 375 px: every control is at least 48 × 48 px and nothing overflows sideways', not small and not over, json.dumps(small)[:300])
+    await mp.add_script_tag(path=AXE)
+    aaa = await mp.evaluate("""async () => { const r = await axe.run(document, {runOnly: {type: 'rule', values: ['color-contrast-enhanced']}}); return r.violations.flatMap(v => v.nodes.map(n => n.target.join(' '))); }""")
+    check(engine, 'Pale Blue Dot: all text reaches 7:1 contrast (WCAG AAA)', not aaa, json.dumps(aaa)[:300])
+    await axe(mp, engine, 'Pale Blue Dot at 375 px')
+    await b.close()
 
 async def run_apps(p, engine):
     proxy = os.environ.get('HTTPS_PROXY'); kw = dict(proxy={'server': proxy, 'bypass': '127.0.0.1,localhost'} if proxy else None)
@@ -514,7 +560,7 @@ async def main():
     while PORT is None: await asyncio.sleep(0.05)
     async with async_playwright() as p:
         for engine in (sys.argv[1:] or ['chromium', 'webkit']):
-            await run(p, engine); await run_apps(p, engine)
+            await run(p, engine); await run_apps(p, engine); await run_pbd(p, engine)
     fails = [r for r in results if not r[2]]
     print(f"\n{len(results) - len(fails)} of {len(results)} checks passed")
     sys.exit(len(fails))

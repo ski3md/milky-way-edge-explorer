@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pale Blue Dot: how Voyager 1 photographed Earth from 6 billion km</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Explore Voyager 1's 1990 Pale Blue Dot photograph: compare the 1990 and 2020 versions, magnify Earth's 0.12-pixel crescent, see how the shot was made, explore the family portrait, and reflect.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient guide at a telescope. IDEA: one real photograph, looked at closely, then thought about.
+   COLOUR: the site's night palette (every text colour ≥ 7:1 on its background). LAYOUT: one column, four steps, one at a time. */
+:root{color-scheme:dark;--bg:#05060f;--panel:#0d0f20;--line:rgba(200,190,255,.15);--ink:#ecebff;--mute:#a7a5c9;--gold:#ffc861;--teal:#4ff0d2;--vio:#b794ff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.2;margin:0 0 10px}
+h1{font-size:34px}h2{font-size:24px}h3{font-size:19px}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:820px;margin:0 auto;padding:18px}
+nav.site{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:15px;align-items:center;margin-bottom:14px}
+nav.site a{color:var(--mute);text-decoration:none;padding:4px 0}
+header p{color:var(--mute);max-width:62ch;margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+.prose{max-width:62ch;text-align:left}
+.btn{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:48px;min-width:48px}
+.btn[aria-pressed=true],.btn.pri{background:var(--gold);color:#221700;border-color:transparent}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}
+.note{color:var(--mute);font-size:16px}
+.ev{display:inline-block;font-size:14px;border:1px solid currentColor;border-radius:999px;padding:0 10px;margin:0 6px 8px 0}
+.ev.obs{color:#9be7a6}.ev.model{color:#d7c2ff}.ev.phil{color:#b6dcff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* control bar */
+#bar{background:rgba(5,6,15,.96);border-bottom:1px solid var(--line);padding:10px 0;margin:0 0 6px}
+#bar .grp{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#bar .lbl{color:var(--mute);font-size:15px}
+#progress{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
+#stepTxt{font-family:Sora;font-size:18px}
+/* step 1 viewer */
+#viewer{position:relative;max-width:480px;margin:10px 0;touch-action:none;user-select:none;border-radius:10px;overflow:hidden;background:#000}
+#viewer img{display:block;width:100%;height:auto}
+#v2020{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+#wipeLine{position:absolute;top:0;bottom:0;width:2px;background:var(--gold);left:50%;pointer-events:none}
+#ann{position:absolute;inset:0;pointer-events:none}
+#ann svg{position:absolute;inset:0;width:100%;height:100%}
+#ann .tag{position:absolute;font-size:14px;line-height:1.3;background:rgba(5,6,15,.85);border:1px solid var(--line);border-radius:8px;padding:2px 7px;max-width:58%}
+#loupe{position:absolute;width:180px;height:180px;border-radius:50%;border:3px solid var(--gold);pointer-events:none;display:none;box-shadow:0 0 0 2px #000}
+#probe{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border:2px solid var(--teal);border-radius:50%;pointer-events:none;display:none}
+.side{display:flex;justify-content:space-between;font-size:15px;color:var(--mute);max-width:480px}
+.slider{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.slider input[type=range]{flex:1 1 200px;min-height:48px}
+.slider label{flex:1 0 100%;font-size:16px}
+#hunt{min-height:3.3em}
+#beam{height:14px;background:#1c1f3a;border-radius:7px;overflow:hidden;max-width:480px}#beam i{display:block;height:100%;width:0;background:var(--teal)}
+/* step 2 */
+#stages{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}
+.stage[hidden]{display:none}
+.tl{list-style:none;padding:0;margin:10px 0;border-left:3px solid var(--line)}
+.tl li{padding:4px 0 4px 14px}.tl b{color:var(--gold)}
+canvas.pic{display:block;width:100%;max-width:452px;height:auto;background:#000;border-radius:10px}
+#filters .btn svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+figure{margin:10px 0}figcaption{font-size:15px;color:var(--mute)}
+figure img{max-width:100%;height:auto;border-radius:10px;display:block}
+/* step 3 */
+#mosaic{position:relative;margin:10px 0}
+#mosaic img{display:block;width:100%;height:auto;border-radius:8px}
+#mosaic svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#planets{display:flex;flex-wrap:wrap;gap:12px}
+#tele dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:8px 0}
+#tele dt{color:var(--mute)}#tele dd{margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+.tscroll{overflow-x:auto}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center}
+/* step 4: same look as the reflection page */
+.ps{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.ps blockquote{margin:6px 0 8px;padding-left:12px;border-left:3px solid var(--teal);font-style:normal;font-size:19px}
+.pause{color:var(--mute)}.pause i{font-style:italic}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.links a{display:inline-flex;align-items:center;min-height:48px}
+/* calm view and reduced motion */
+body.calm .secondary{display:none}
+body.calm *{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+[hidden]{display:none!important}
+/* Pinned only where there is room, so it never hides the focused control on a phone. */
+@media (min-width:900px) and (min-height:700px){#bar{position:sticky;top:0;z-index:5}html{scroll-padding-top:150px}}
+@media (max-width:520px){h1{font-size:28px}.card{padding:14px}#loupe{width:140px;height:140px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <nav class="site" aria-label="Site"><a href="../learn/">Concepts</a><a href="../">Milky Way</a><a href="../dark-matter/">Dark matter</a><a href="../black-hole/">Black holes</a><a href="../stuff/">Star stuff</a><a href="../solar/">Solar system</a><a href="../medicine/">Clinic</a><a href="../math/">Maths</a><a href="../history/">Many hands</a><a href="../reflect/">Reflection (optional)</a></nav>
+  <h1>Pale Blue Dot</h1>
+  <p>On 14 February 1990 Voyager 1 looked back from about 6 billion kilometres and photographed Earth as a speck in a sunbeam. Look closely at the real pictures, see how the shot was made, then think about what it shows.</p>
+</header>
+
+<div id="bar" role="region" aria-label="Page settings">
+  <div class="grp" role="group" aria-label="Depth">
+    <span class="lbl" aria-hidden="true">Depth:</span>
+    <button class="btn" data-depth="explorer" aria-pressed="false">Explorer</button>
+    <button class="btn" data-depth="standard" aria-pressed="true">Standard</button>
+    <button class="btn" data-depth="deep" aria-pressed="false">Deep dive</button>
+  </div>
+  <div class="grp" style="margin-top:12px">
+    <button class="btn" id="calm" aria-pressed="false" title="Stops motion; the magnifier moves only when you click, tap or use the arrow keys">Calm view</button>
+    <button class="btn" id="listen">Listen (read aloud)</button>
+    <button class="btn" id="sonify" aria-pressed="false" title="Plays the picture as sound: left–right as stereo position, brightness as pitch">Sonify image</button>
+    <button class="btn" id="showAll" aria-pressed="false">Show all steps</button>
+  </div>
+</div>
+
+<main id="main">
+<div id="progress">
+  <button class="btn" id="prev">← Previous</button>
+  <span id="stepTxt" aria-live="polite">Step 1 of 4</span>
+  <button class="btn" id="next">Next →</button>
+</div>
+<p id="live" class="sr" aria-live="polite"></p>
+
+<!-- STEP 1 -->
+<section class="card step" id="s1" aria-labelledby="h1s">
+  <span class="ev obs">Observed</span><span class="ev model">Model</span>
+  <h2 id="h1s">1. Find Earth in the picture</h2>
+  <div class="prose copy" id="c1"></div>
+  <div id="viewer" tabindex="0" role="group" aria-label="Voyager 1 picture of Earth (PIA00452 and PIA23645). Arrow keys move the magnifier; E jumps to Earth." aria-describedby="viewHelp">
+    <img id="v1990" src="../assets/pale-blue-dot/pia00452-aligned.jpg" width="452" height="611" alt="PIA00452, the 1990 release: grainy brownish-grey frame with pale streaks of scattered sunlight; Earth is a faint dot in the brightest streak, right of centre. Credit: NASA/JPL-Caltech.">
+    <img id="v2020" src="../assets/pale-blue-dot/pia23645-aligned.jpg" width="1356" height="1833" alt="PIA23645, the 2020 reprocessing of the same frame: smoother blue-grey sky, white sunbeam, Earth a small pale-blue dot in the beam. Credit: NASA/JPL-Caltech.">
+    <div id="wipeLine"></div>
+    <div id="ann" hidden>
+      <svg viewBox="0 0 452 611" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="400" y1="0" x2="310" y2="611" stroke="#ffc861" stroke-width="2" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/>
+        <circle cx="344" cy="342" r="11" fill="none" stroke="#4ff0d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        <rect x="16" y="470" width="150" height="120" fill="none" stroke="#d7c2ff" stroke-width="2" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <span class="tag" style="left:30%;top:3%">Scattered sunlight: light bouncing inside the camera, because Earth was only about 1.4° from the Sun</span>
+      <span class="tag" style="left:28%;top:47%">Earth (0.12 pixel) · 6.06 billion km · light took 5 h 36 min</span>
+      <span class="tag" style="left:4%;top:68%">Grain from the vidicon, a vacuum-tube camera read out line by line</span>
+    </div>
+    <canvas id="loupe" width="180" height="180" aria-hidden="true"></canvas>
+    <div id="probe" aria-hidden="true"></div>
+  </div>
+  <div class="side" aria-hidden="true"><span>← 1990 release</span><span>2020 reprocessing →</span></div>
+  <p id="viewHelp" class="note">Click or tap the picture to place the magnifier. With the picture selected, arrow keys move it (hold Shift to move faster), E jumps to Earth, and in Explorer mode Enter makes your guess.</p>
+  <div class="slider">
+    <label for="wipe">Compare: drag left to see more of the 2020 version, right for more of the 1990 version</label>
+    <button class="btn" data-step-for="wipe" data-delta="-5" aria-label="Show more of the 2020 version">−</button>
+    <input type="range" id="wipe" min="0" max="100" value="50" step="1" aria-valuetext="Divider at 50%">
+    <button class="btn" data-step-for="wipe" data-delta="5" aria-label="Show more of the 1990 version">+</button>
+  </div>
+  <div class="slider">
+    <label for="zoom">Magnifier strength</label>
+    <button class="btn" data-step-for="zoom" data-delta="-1" aria-label="Weaker magnifier">−</button>
+    <input type="range" id="zoom" min="4" max="12" value="8" step="1" aria-valuetext="8 times">
+    <button class="btn" data-step-for="zoom" data-delta="1" aria-label="Stronger magnifier">+</button>
+  </div>
+  <div class="row">
+    <button class="btn" id="annBtn" aria-pressed="false">Labels: off</button>
+    <button class="btn" id="toEarth">Put the magnifier on Earth</button>
+  </div>
+  <div id="beamBox" class="d-explorer">
+    <h3>Send a light beam</h3>
+    <p class="prose">Sunlight bounced off Earth and travelled to Voyager. How long did that take?</p>
+    <div class="row"><button class="btn" id="beamGo">Send a light beam from Earth</button> <span id="beamClock" aria-live="polite">0 h 00 min</span></div>
+    <div id="beam" aria-hidden="true"><i></i></div>
+  </div>
+  <p class="note">Pictures: <a href="https://science.nasa.gov/photojournal/solar-system-portrait-earth-as-pale-blue-dot" rel="noopener">PIA00452</a> (1990) and <a href="https://science.nasa.gov/photojournal/pale-blue-dot-revisited" rel="noopener">PIA23645</a> (2020, processed by Kevin M. Gill with two of the original planners, Candy Hansen and William Kosmann), cropped to the same area around Earth. Credit: NASA/JPL-Caltech. Distance and angles: JPL Horizons, our calculation.</p>
+</section>
+
+<!-- STEP 2 -->
+<section class="card step" id="s2" aria-labelledby="h2s">
+  <span class="ev obs">Observed</span><span class="ev model">Model</span>
+  <h2 id="h2s">2. How the turnaround was made</h2>
+  <div id="stages" role="group" aria-label="Stages">
+    <button class="btn" data-stage="0" aria-pressed="true">1. Eight years of asking</button>
+    <button class="btn" data-stage="1" aria-pressed="false">2. Protecting the cameras</button>
+    <button class="btn" data-stage="2" aria-pressed="false">3. Waking the cameras</button>
+    <button class="btn" data-stage="3" aria-pressed="false">4. Colour, then the long trip home</button>
+  </div>
+  <div class="stage" data-st="0">
+    <div class="prose copy" id="c2a"></div>
+    <ol class="tl">
+      <li><b>1977</b> Voyager 1 launched (5 September).</li>
+      <li><b>1981</b> Carl Sagan, a member of the imaging team, proposes photographing Earth.</li>
+      <li><b>1981–1989</b> Six requests in all; turned down several times.</li>
+      <li><b>13 Feb 1990</b> The cameras are warmed up for three hours.</li>
+      <li><b>14 Feb 1990</b> 60 pictures taken; Earth's at 04:48 GMT; cameras off for good at 05:22 GMT.</li>
+      <li><b>1 May 1990</b> The last picture data reaches Earth.</li>
+    </ol>
+  </div>
+  <div class="stage" data-st="1" hidden>
+    <div class="prose copy" id="c2b"></div>
+    <div class="d-deep">
+      <h3>Exposure and saturation <span class="ev model">Model</span></h3>
+      <p class="prose note">A drawing, not Voyager data: we brighten the 1990 frame in proportion to exposure time and let anything brighter than the camera's top value (255) spill into its neighbours. NASA has not published the exposure for the Earth frame, so the reference point (1 second = the picture as released) is our choice.</p>
+      <canvas class="pic" id="expCv" width="452" height="611" role="img" aria-label="Model of the 1990 frame at the chosen exposure"></canvas>
+      <div class="slider">
+        <label for="exp">Exposure time</label>
+        <button class="btn" data-step-for="exp" data-delta="-0.1" aria-label="Shorter exposure">−</button>
+        <input type="range" id="exp" min="-2.301" max="1.186" value="0" step="0.01" aria-valuetext="1 s">
+        <button class="btn" data-step-for="exp" data-delta="0.1" aria-label="Longer exposure">+</button>
+      </div>
+      <p id="expOut" aria-live="polite">1 s · 0% of pixels saturated</p>
+    </div>
+  </div>
+  <div class="stage" data-st="2" hidden>
+    <div class="prose copy" id="c2c"></div>
+    <figure>
+      <img src="../assets/pale-blue-dot/pia21734.jpg" width="900" height="1129" loading="lazy" alt="PIA21734: black-and-white photo of the Voyager proof test model in JPL's 25-foot space simulator, with the scan platform, which carries the cameras, deployed. Credit: NASA/JPL-Caltech.">
+      <figcaption><a href="https://science.nasa.gov/photojournal/voyager-test-model-configuration" rel="noopener">PIA21734</a>: a Voyager test model with its scan platform (the movable arm that carries the two cameras) deployed. Credit: NASA/JPL-Caltech.</figcaption>
+    </figure>
+  </div>
+  <div class="stage" data-st="3" hidden>
+    <div class="prose copy" id="c2d"></div>
+    <div id="filters" class="row" role="group" aria-label="Filter frames">
+      <button class="btn" data-f="2" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Violet 400 nm</button>
+      <button class="btn" data-f="1" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 18H2Z" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Blue 480 nm</button>
+      <button class="btn" data-f="0" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Green 585 nm</button>
+    </div>
+    <canvas class="pic" id="rgbCv" width="452" height="611" role="img" aria-label="The 1990 frame built from the chosen filter frames"></canvas>
+    <p id="rgbOut" aria-live="polite">All three filter frames combined: the colour picture.</p>
+    <h3>The trip home</h3>
+    <div class="slider">
+      <label for="day">Date</label>
+      <button class="btn" data-step-for="day" data-delta="-1" aria-label="One day earlier">−</button>
+      <input type="range" id="day" min="0" max="76" value="0" step="1" aria-valuetext="14 February 1990">
+      <button class="btn" data-step-for="day" data-delta="1" aria-label="One day later">+</button>
+    </div>
+    <div id="beam2" style="height:14px;background:#1c1f3a;border-radius:7px;overflow:hidden" aria-hidden="true"><i style="display:block;height:100%;width:0;background:var(--gold)"></i></div>
+    <p id="dayOut" aria-live="polite"></p>
+  </div>
+  <p class="note">Sources: NASA, <a href="https://science.nasa.gov/solar-system/10-things-you-might-not-know-about-voyagers-famous-pale-blue-dot-photo/" rel="noopener">10 things you might not know about the Pale Blue Dot</a>; <a href="https://science.nasa.gov/photojournal/solar-system-portrait-60-frame-mosaic/" rel="noopener">PIA00451 caption</a>; camera details: <a href="https://pds-rings.seti.org/voyager/iss/inst_cat_na1.html" rel="noopener">PDS Rings Node, Voyager 1 narrow-angle camera</a>.</p>
+</section>
+
+<!-- STEP 3 -->
+<section class="card step" id="s3" aria-labelledby="h3s">
+  <span class="ev obs">Observed</span>
+  <h2 id="h3s">3. The family portrait</h2>
+  <div class="prose copy" id="c3"></div>
+  <div id="mosaic">
+    <img src="../assets/pale-blue-dot/pia00451.jpg" width="4000" height="1200" alt="PIA00451: mosaic of 39 grey wide-angle frames curving across black space, with the Sun as a bright point near the left; small colour insets show Jupiter, Earth, Venus, Saturn, Uranus and Neptune, and letters mark where each lies. Credit: NASA/JPL-Caltech.">
+    <svg viewBox="0 0 4000 1200" aria-hidden="true"><g id="hl"></g></svg>
+  </div>
+  <div id="planets" role="group" aria-label="Choose a body"></div>
+  <div id="tele" aria-live="polite"></div>
+  <details>
+    <summary>Show all bodies as a table</summary>
+    <div class="tscroll"><table id="ptab"><caption class="sr">Bodies in the family portrait</caption><thead><tr><th scope="col">Body</th><th scope="col">Distance from Voyager 1</th><th scope="col">Angle from the Sun</th><th scope="col">Filters</th><th scope="col">Exposure</th><th scope="col">Note</th></tr></thead><tbody></tbody></table></div>
+  </details>
+  <p class="note">Not in the portrait: Mercury (too close to the Sun), Mars (lost in scattered sunlight) and Pluto (too small, far and dark). Picture: <a href="https://science.nasa.gov/photojournal/solar-system-portrait-60-frame-mosaic/" rel="noopener">PIA00451</a>, credit NASA/JPL-Caltech. Distances and angles at 04:48 GMT, 14 February 1990: <a href="https://ssd.jpl.nasa.gov/horizons/" rel="noopener">JPL Horizons</a>.</p>
+</section>
+
+<!-- STEP 4 -->
+<section class="card step" id="s4" aria-labelledby="h4s">
+  <span class="ev phil">Philosophy</span>
+  <h2 id="h4s">4. Seen from far away</h2>
+  <p class="note prose">This step is reflection, not science. It is kept separate from the measurements above, as on the <a href="../reflect/">reflection page</a>.</p>
+  <div class="row" role="group" aria-label="Choose a version">
+    <button class="btn" id="vSum" aria-pressed="true">Plain-language summary</button>
+    <button class="btn" id="vQuote" aria-pressed="false">Carl Sagan's words</button>
+  </div>
+  <div class="ps">
+    <div id="sum"><p class="prose">In 1990, at Carl Sagan's urging, the Voyager 1 spacecraft looked back from about 6 billion kilometres away and photographed Earth as a dot smaller than a pixel. Sagan wrote that the picture shows our duty to treat one another more kindly and to take care of the one planet we live on.</p><p class="note">Carl Sagan, Pale Blue Dot (1994), in our words.</p></div>
+    <div id="quote" hidden><blockquote lang="en" data-noi18n>Look again at that dot. That's here. That's home. That's us.</blockquote><p class="note prose">Carl Sagan, Pale Blue Dot (1994). The book is still under copyright, so we quote only these few words, as NASA does; the full passage is in the book.</p></div>
+    <p class="pause prose"><b>Pause:</b> <i>Seen from far enough away, every border disappears. What would you want to protect?</i></p>
+  </div>
+  <div class="links">
+    <a href="../solar/">Visit the solar system lab →</a>
+    <a href="../reflect/">Back to Faith, hope and love →</a>
+    <a href="../learn/">Concept hub →</a>
+  </div>
+</section>
+</main>
+</div>
+
+<script type="module">
+import { localize } from '../shared/pagei18n.js';
+import ROWS from '../shared/pages/palebluedot.js';
+const lang = localize(ROWS);
+// The script writes English only; the shared page translator (pagei18n) translates text and labels as they appear.
+const $ = id => document.getElementById(id);
+const live = msg => { $('live').textContent = ''; setTimeout(() => $('live').textContent = msg, 30); };
+const reduce = () => document.body.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+// ---- Facts used on this page (sources in the page). Native camera frame: 452 × 611 pixels, Earth at (344, 342).
+const W = 452, H = 611, EARTH = { x: 344, y: 342 };
+
+// ---- Text for each depth level. Explorer: ages 8–12; Standard: general; Deep dive: numbers and method.
+const COPY = {
+  c1: {
+    explorer: `<p>Earth is in this picture. Can you find it? Tap where you think it is.</p><p>Hint: it is smaller than one dot on your screen. From where Voyager was, Earth looked even smaller than a grain of sand seen from the far end of a football field.</p><p id="hunt" aria-live="polite"></p>`,
+    standard: `<p>Voyager 1's narrow-angle camera took this frame through three colour filters. Earth covers only 0.12 of one pixel: NASA's measure of its sunlit crescent.</p><p>The pale streaks are sunlight scattered inside the camera. From Voyager, Earth was only about 1.4° from the Sun, so some glare was unavoidable. One streak happens to cross Earth: a coincidence.</p>`,
+    deep: `<p>Narrow-angle camera: 1500 mm focal length, f/8.5, a vidicon read out as 800 × 800 pixels of 14 µm, 8 bits each. One pixel spans about 9.3 microradians (1.9 arcseconds).</p><p>At 04:48 GMT Earth was 40.48 AU (6.06 billion km) from Voyager and 1.39° from the Sun. Its whole disc was 0.43 arcseconds across, about 0.23 pixel; only the sunlit crescent showed, which NASA gives as 0.12 pixel. Light from Earth took 5 h 36 min to arrive.</p><p>Sunlight at Voyager was about 1/1629 as strong as at Earth (1 ÷ 40.36²).</p>`
+  },
+  c2a: {
+    explorer: `<p>Taking this picture was not in the plan. Scientists asked six times over eight years before they were allowed to do it.</p>`,
+    standard: `<p>Neither the family portrait nor the Pale Blue Dot was in Voyager's original plan. Carl Sagan, a member of the imaging team, proposed photographing Earth in 1981. The request was turned down several times: engineering resources were limited, and pointing the cameras near the Sun risked damaging them. Approval took eight years and six requests.</p>`,
+    deep: `<p>Neither the family portrait nor the Pale Blue Dot was in Voyager's original plan. Carl Sagan, a member of the imaging team, proposed photographing Earth in 1981. The request was turned down several times: engineering resources were limited, and pointing the cameras near the Sun risked damaging them. Approval took eight years and six requests.</p><p>Only three spacecraft have ever been able to take such a picture from so far: Voyager 1, Voyager 2 and New Horizons. Voyager 1 is the only one that has tried.</p>`
+  },
+  c2b: {
+    explorer: `<p>Looking toward the Sun can hurt eyes, and it can hurt cameras too. To photograph the Sun itself, Voyager used its darkest filter and the shortest possible exposure.</p>`,
+    standard: `<p>Voyager's cameras were vidicons: vacuum tubes that turn light into an electric image. Until 1990 the Sun was still close and bright enough that its glare could damage them, which is why these pictures could not be taken earlier.</p><p>For the picture of the Sun itself, the wide-angle camera used its darkest filter (a methane absorption band) and its shortest exposure, 5 thousandths of a second, so the tube would not be flooded with scattered light.</p>`,
+    deep: `<p>Voyager's cameras were vidicons: vacuum tubes that turn light into an electric image. Until 1990 the Sun was still close and bright enough that its glare could damage them, which is why these pictures could not be taken earlier.</p><p>For the picture of the Sun itself, the wide-angle camera used its darkest filter (a methane absorption band) and its shortest exposure, 5 thousandths of a second, so the tube would not be flooded with scattered light. The other wide-angle frames used the clear filter for 1 second; Uranus and Neptune needed 15-second narrow-angle exposures. The longest standard exposure was 15.36 s.</p>`
+  },
+  c2c: {
+    explorer: `<p>The cameras had to be warmed up before they could work. On 13 February 1990 they were warmed for three hours. The next day they took 60 pictures, then were switched off forever to save power.</p>`,
+    standard: `<p>On 13 February 1990 the cameras were warmed up for three hours. The scan platform, the movable arm that carries them, pointed them at each target in turn. On 14 February Voyager took 60 pictures; Earth's was at 04:48 GMT. At 05:22 GMT, 34 minutes later, the cameras were switched off for good to save energy for the long journey ahead.</p>`,
+    deep: `<p>On 13 February 1990 the cameras were warmed up for three hours. The scan platform, the movable arm that carries them, pointed them at each target in turn. On 14 February Voyager took 60 pictures; Earth's was at 04:48 GMT. At 05:22 GMT, 34 minutes later, the cameras were switched off for good to save energy for the long journey ahead.</p><p>Each picture took 48 seconds to read out of the tube. The pictures were stored on the onboard tape recorder.</p>`
+  },
+  c2d: {
+    explorer: `<p>Voyager's camera saw only in black and white. It took three pictures through coloured glass (violet, blue and green), and people on Earth combined them into one colour picture. Turn each one on and off below.</p>`,
+    standard: `<p>Each filter frame is black and white. NASA made the colour picture by putting the green-filter frame in the red channel, the blue-filter frame in green, and the violet-filter frame in blue. So the colours are "false colour": close to what we would see, but not exact. Turn the frames on and off below; each has its own shape so colour is not the only clue.</p>`,
+    deep: `<p>Each filter frame is black and white. NASA made the colour picture by putting the green-filter frame in the red channel, the blue-filter frame in green, and the violet-filter frame in blue, so the colours are "false colour". Filter centres: violet 400 nm, blue 480 nm, green 585 nm (narrow-angle camera). Here the three channels of NASA's 1990 colour release stand in for the three frames.</p>`
+  },
+  c3: {
+    explorer: `<p>On the same day Voyager photographed six planets and the Sun. Choose one to learn about it.</p>`,
+    standard: `<p>The 60 pictures form the first portrait of our solar system from outside: 39 wide-angle frames link six planets, with the Sun near the middle. The small colour squares are narrow-angle close-ups, magnified many times. Choose a body.</p>`,
+    deep: `<p>The 60 pictures form the first portrait of our solar system from outside: 39 wide-angle frames link six planets, with the Sun near the middle. The colour insets are narrow-angle frames through violet, blue and green filters, magnified many times. Voyager was about 32° above the plane in which the planets orbit, which let it see them spread out. Distances and angles below are from JPL Horizons for 04:48 GMT.</p>`
+  }
+};
+
+// ---- Bodies in the family portrait. Distances and angles: JPL Horizons (observer Voyager 1, 1990-02-14 04:48 UT).
+const AU = 149597870.7;
+const BODIES = [
+  { id: 'sun', name: 'Sun', au: 40.36, ang: null, filt: 'Darkest filter (methane band), wide-angle camera', exp: '0.005 s', note: 'About one-fortieth as wide as seen from Earth, yet still nearly 8 million times brighter than Sirius.', mark: [952, 662], box: null },
+  { id: 'venus', name: 'Venus', au: 40.25, ang: 1.01, filt: 'Violet, blue, green', exp: 'Not stated by NASA', note: '0.11 pixel across.', mark: [912, 705], box: [400, 944, 565, 1109] },
+  { id: 'earth', name: 'Earth', au: 40.48, ang: 1.39, filt: 'Violet, blue, green', exp: 'Not stated by NASA', note: 'A crescent only 0.12 pixel across, inside a ray of scattered sunlight.', mark: [880, 697], box: [260, 664, 425, 829] },
+  { id: 'jupiter', name: 'Jupiter', au: 43.97, ang: 5.03, filt: 'Violet, blue, green', exp: 'Not stated by NASA', note: 'Larger than one narrow-angle pixel, so its disc shows.', mark: [645, 607], box: [120, 384, 285, 549] },
+  { id: 'saturn', name: 'Saturn', au: 35.33, ang: 13.19, filt: 'Violet, blue, green', exp: 'Not stated by NASA', note: 'Its disc and rings show.', mark: [1782, 655], box: [1728, 928, 1893, 1093] },
+  { id: 'uranus', name: 'Uranus', au: 30.27, ang: 27.40, filt: 'Violet, blue, green', exp: '15 s', note: 'Looks stretched: Voyager moved during the long exposure.', mark: [2542, 1000], box: [2544, 608, 2709, 773] },
+  { id: 'neptune', name: 'Neptune', au: 30.89, ang: 47.94, filt: 'Violet, blue, green', exp: '15 s', note: 'Looks stretched: Voyager moved during the long exposure.', mark: [3645, 697], box: [3608, 936, 3773, 1101] }
+];
+const bkm = b => (b.au * AU / 1e9).toFixed(2);
+const fmtAU = b => `${b.au.toFixed(2)} AU (${bkm(b)} billion km)`;
+
+// ---- Depth, steps, calm view
+let depth = store.get('pbd.depth') || 'standard', step = 0, showAll = false;
+function paintDepth() {
+  document.querySelectorAll('[data-depth]').forEach(b => b.setAttribute('aria-pressed', b.dataset.depth === depth));
+  for (const [id, txt] of Object.entries(COPY)) $(id).innerHTML = txt[depth];
+  document.querySelectorAll('.d-explorer').forEach(e => e.hidden = depth !== 'explorer');
+  document.querySelectorAll('.d-deep').forEach(e => e.hidden = depth !== 'deep');
+  paintTele();
+}
+document.querySelectorAll('[data-depth]').forEach(b => b.onclick = () => { depth = b.dataset.depth; store.set('pbd.depth', depth); paintDepth(); live('Depth: ' + { explorer: 'Explorer', standard: 'Standard', deep: 'Deep dive' }[depth]); });
+const steps = [...document.querySelectorAll('.step')];
+function paintStep() {
+  steps.forEach((s, i) => s.hidden = !showAll && i !== step);
+  $('stepTxt').textContent = showAll ? 'All 4 steps' : `Step ${step + 1} of 4`;
+  $('prev').disabled = showAll || step === 0; $('next').disabled = showAll || step === 3;
+  $('showAll').setAttribute('aria-pressed', showAll);
+  if (location.hash !== '#step-' + (step + 1) && !showAll) history.replaceState(null, '', '#step-' + (step + 1));
+}
+$('prev').onclick = () => { step = Math.max(0, step - 1); paintStep(); steps[step].querySelector('h2').focus?.(); };
+$('next').onclick = () => { step = Math.min(3, step + 1); paintStep(); };
+$('showAll').onclick = () => { showAll = !showAll; paintStep(); };
+const hs = /^#step-([1-4])$/.exec(location.hash); if (hs) step = +hs[1] - 1;
+steps.forEach(s => s.querySelector('h2').tabIndex = -1);
+const calm = store.get('pbd.calm') === '1';
+function setCalm(on) { document.body.classList.toggle('calm', on); $('calm').setAttribute('aria-pressed', on); store.set('pbd.calm', on ? '1' : '0'); if (on) stopBeam(true); }
+$('calm').onclick = () => setCalm(!document.body.classList.contains('calm'));
+setCalm(calm);
+
+// ---- Read aloud (never starts by itself)
+const synth = window.speechSynthesis;
+if (!synth) { $('listen').disabled = true; $('listen').title = 'Your browser cannot read aloud.'; }
+let speaking = false;
+$('listen').onclick = () => {
+  if (speaking) { synth.cancel(); return; }
+  const text = steps.filter(s => !s.hidden).map(s => [...s.querySelectorAll('h2, .copy, .stage:not([hidden]) .copy, .ps p:not([hidden]), #sum:not([hidden]) p, #quote:not([hidden]) blockquote')].filter(e => !e.closest('[hidden]')).map(e => e.innerText).join('. ')).join('. ');
+  const u = new SpeechSynthesisUtterance(text); u.lang = { es: 'es-419', ht: 'ht' }[lang] || 'en';
+  u.onend = u.onerror = () => { speaking = false; $('listen').textContent = 'Listen (read aloud)'; };
+  speaking = true; $('listen').textContent = 'Stop reading'; synth.speak(u);
+};
+
+// ---- Step 1: comparison, magnifier, labels, sound
+const viewer = $('viewer'), loupe = $('loupe'), lctx = loupe.getContext('2d');
+const img90 = $('v1990'), img20 = $('v2020');
+let pos = { ...EARTH }, wipe = 50, zoom = 8, loupeOn = false;
+const rect = () => viewer.getBoundingClientRect();
+function setWipe(v) { wipe = Math.max(0, Math.min(100, v)); $('wipe').value = wipe; img20.style.clipPath = `inset(0 0 0 ${wipe}%)`; $('wipeLine').style.left = wipe + '%'; $('wipe').setAttribute('aria-valuetext', `Divider at ${wipe}%`); if (loupeOn) drawLoupe(); }
+function setZoom(v) { zoom = Math.max(4, Math.min(12, Math.round(v))); $('zoom').value = zoom; $('zoom').setAttribute('aria-valuetext', `${zoom} times`); if (loupeOn) drawLoupe(); }
+$('wipe').oninput = e => setWipe(+e.target.value); $('zoom').oninput = e => setZoom(+e.target.value);
+function drawLoupe() {
+  const r = rect(), D = loupe.width, s = zoom * r.width / W; // screen px per camera pixel inside the loupe
+  const left = pos.x / W * 100 < wipe; const im = left ? img90 : img20, k = left ? 1 : 3;
+  const half = D / 2 / s; lctx.imageSmoothingEnabled = false; lctx.fillStyle = '#000'; lctx.fillRect(0, 0, D, D);
+  lctx.drawImage(im, (pos.x - half) * k, (pos.y - half) * k, 2 * half * k, 2 * half * k, 0, 0, D, D);
+  // one camera pixel, outlined, at the centre; and Earth's 0.12-pixel crescent to scale where it falls
+  lctx.strokeStyle = 'rgba(255,200,97,.9)'; lctx.lineWidth = 1.5; const px0 = D / 2 - s / 2;
+  lctx.strokeRect(Math.floor(pos.x) - pos.x + D / 2 / s * 0 + px0 + (Math.floor(pos.x) + .5 - pos.x) * s, px0 + (Math.floor(pos.y) + .5 - pos.y) * s, s, s);
+  const ex = D / 2 + (EARTH.x + .5 - pos.x) * s, ey = D / 2 + (EARTH.y + .5 - pos.y) * s;
+  if (ex > 0 && ex < D && ey > 0 && ey < D) { lctx.strokeStyle = '#4ff0d2'; lctx.beginPath(); lctx.arc(ex, ey, Math.max(.12 * s / 2, 1), 0, 7); lctx.stroke(); lctx.beginPath(); lctx.arc(ex, ey, 0.6 * s, 0, 7); lctx.setLineDash([3, 3]); lctx.stroke(); lctx.setLineDash([]); }
+  const L = Math.min(Math.max(pos.x / W * r.width - D / 2, 0), r.width - D), T = Math.min(Math.max(pos.y / H * r.height - D / 2, 0), r.height - D);
+  loupe.style.left = L + 'px'; loupe.style.top = T + 'px'; loupe.style.width = loupe.style.height = D + 'px'; loupe.style.display = 'block';
+}
+function place(x, y, announce) {
+  pos = { x: Math.max(0, Math.min(W - 1, x)), y: Math.max(0, Math.min(H - 1, y)) }; loupeOn = true; drawLoupe();
+  const r = rect(); $('probe').style.left = pos.x / W * r.width + 'px'; $('probe').style.top = pos.y / H * r.height + 'px';
+  const d = Math.hypot(pos.x - EARTH.x, pos.y - EARTH.y);
+  if (sound) playAt(d);
+  if (announce) live(d < 2 ? 'Centred on Earth: 0.12 pixel wide, inside the scattered sunlight band.' : `Magnifier at ${Math.round(pos.x)}, ${Math.round(pos.y)} of 452 × 611 camera pixels.`);
+  if (depth === 'explorer' && announce === 'tap') { const h = $('hunt'); if (h) h.textContent = d < 14 ? 'You found Earth! That tiny dot is our whole planet.' : 'Not there. Look along the brightest streak, a little right of centre.'; }
+}
+const toCam = e => { const r = rect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
+viewer.addEventListener('pointerdown', e => { viewer.setPointerCapture(e.pointerId); place(...toCam(e), 'tap'); });
+viewer.addEventListener('pointermove', e => { if (e.buttons || (!document.body.classList.contains('calm') && e.pointerType === 'mouse' && !reduce())) place(...toCam(e)); });
+viewer.addEventListener('keydown', e => {
+  const st = e.shiftKey ? 20 : 2, m = { ArrowLeft: [-st, 0], ArrowRight: [st, 0], ArrowUp: [0, -st], ArrowDown: [0, st] }[e.key];
+  if (m) { e.preventDefault(); place(pos.x + m[0], pos.y + m[1], true); }
+  else if (e.key === 'e' || e.key === 'E') { e.preventDefault(); place(EARTH.x, EARTH.y, true); }
+  else if ((e.key === 'Enter' || e.key === ' ') && depth === 'explorer') { e.preventDefault(); place(pos.x, pos.y, 'tap'); } // keyboard guess in the find-Earth game
+});
+$('toEarth').onclick = () => place(EARTH.x, EARTH.y, true);
+$('annBtn').onclick = () => { const on = $('ann').hidden; $('ann').hidden = !on; $('annBtn').setAttribute('aria-pressed', on); $('annBtn').textContent = on ? 'Labels: on' : 'Labels: off'; };
+addEventListener('resize', () => loupeOn && place(pos.x, pos.y));
+document.querySelectorAll('[data-step-for]').forEach(b => b.onclick = () => { const i = $(b.dataset.stepFor); i.value = +i.value + +b.dataset.delta; i.dispatchEvent(new Event('input', { bubbles: true })); });
+
+// Light beam (Explorer): 5 h 36 min, compressed into 8 seconds unless motion is off.
+let beamT = 0, beamRaf = 0; const LT = 5 * 60 + 36;
+const clock = m => `${Math.floor(m / 60)} h ${String(Math.round(m % 60)).padStart(2, '0')} min`;
+function stopBeam(finish) { cancelAnimationFrame(beamRaf); if (finish && beamT) { $('beam').firstElementChild.style.width = '100%'; $('beamClock').textContent = clock(LT) + ': the light has arrived.'; } }
+$('beamGo').onclick = () => {
+  if (reduce()) { beamT = 1; stopBeam(true); return; }
+  const t0 = performance.now(); beamT = 1;
+  const tick = t => { const f = Math.min(1, (t - t0) / 8000); $('beam').firstElementChild.style.width = f * 100 + '%'; $('beamClock').textContent = f < 1 ? clock(f * LT) : clock(LT) + ': the light has arrived.'; if (f < 1) beamRaf = requestAnimationFrame(tick); };
+  beamRaf = requestAnimationFrame(tick);
+};
+
+// Sound: x → stereo position, local brightness → pitch and loudness; a soft chord when the probe reaches Earth.
+let sound = null, lum = null;
+function lumAt(x, y) {
+  if (!lum) { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.drawImage(img20, 0, 0, W, H); lum = g.getImageData(0, 0, W, H).data; }
+  let s = 0, n = 0; for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const X = Math.round(x) + i, Y = Math.round(y) + j; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const o = (Y * W + X) * 4; s += .2126 * lum[o] + .7152 * lum[o + 1] + .0722 * lum[o + 2]; n++; }
+  return s / n / 255;
+}
+let chimed = false;
+function playAt(d) {
+  const b = lumAt(pos.x, pos.y), t = sound.ctx.currentTime;
+  sound.osc.frequency.setTargetAtTime(220 + 220 * b, t, .03); sound.gain.gain.setTargetAtTime(.02 + .1 * b, t, .05); sound.pan.pan.setTargetAtTime(pos.x / W * 2 - 1, t, .03);
+  if (d < 2 && !chimed) { chimed = true; for (const [f, k] of [[523.25, 0], [659.25, .06], [783.99, .12]]) { const o = sound.ctx.createOscillator(), g = sound.ctx.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, t + k); g.gain.linearRampToValueAtTime(.08, t + k + .02); g.gain.exponentialRampToValueAtTime(.0001, t + k + 1.2); o.connect(g).connect(sound.pan); o.start(t + k); o.stop(t + k + 1.3); } live('Centred on Earth: 0.12 pixel wide, inside the scattered sunlight band.'); }
+  if (d >= 4) chimed = false;
+}
+$('sonify').onclick = async () => {
+  if (sound) { sound.osc.stop(); await sound.ctx.close(); sound = null; $('sonify').setAttribute('aria-pressed', 'false'); $('probe').style.display = 'none'; live('Sound off.'); return; }
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) { live('Your browser cannot play generated sound.'); return; }
+  const ctx = new AC(), osc = ctx.createOscillator(), gain = ctx.createGain(), pan = ctx.createStereoPanner();
+  osc.type = 'sine'; gain.gain.value = 0; osc.connect(gain).connect(pan).connect(ctx.destination); osc.start();
+  sound = { ctx, osc, gain, pan }; window.__pbdAudio = ctx; $('sonify').setAttribute('aria-pressed', 'true'); $('probe').style.display = 'block';
+  step = 0; showAll || paintStep(); viewer.focus(); place(pos.x, pos.y);
+  live('Sound on. Use the arrow keys on the picture: left and right move the sound between your ears, brighter places sound higher. A chord plays at Earth.');
+};
+
+// ---- Step 2 stages
+document.querySelectorAll('[data-stage]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-stage]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('.stage').forEach(s => s.hidden = s.dataset.st !== b.dataset.stage);
+  if (b.dataset.stage === '1') drawExp(); if (b.dataset.stage === '3') { drawRGB(); paintDay(); }
+});
+// Exposure model
+let src90 = null;
+function px90() { if (!src90) { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.drawImage(img90, 0, 0); src90 = g.getImageData(0, 0, W, H); } return src90; }
+function drawExp() {
+  if (!img90.complete) return img90.addEventListener('load', drawExp, { once: true });
+  const lg = +$('exp').value, t = 10 ** lg, cv = $('expCv'), g = cv.getContext('2d'), src = px90(), out = g.createImageData(W, H), m = document.createElement('canvas');
+  m.width = W; m.height = H; const mg = m.getContext('2d'), mask = mg.createImageData(W, H); let sat = 0;
+  for (let i = 0; i < src.data.length; i += 4) { let over = 0; for (let c = 0; c < 3; c++) { const v = src.data[i + c] * t; out.data[i + c] = Math.min(255, v); if (v > 255) over = 1; } out.data[i + 3] = 255; if (over) { sat++; mask.data[i] = mask.data[i + 1] = mask.data[i + 2] = 255; mask.data[i + 3] = 255; } }
+  g.putImageData(out, 0, 0); mg.putImageData(mask, 0, 0); g.save(); g.globalCompositeOperation = 'lighter'; g.filter = 'blur(6px)'; g.globalAlpha = .6; g.drawImage(m, 0, 0); g.restore();
+  const ts = t < 0.1 ? t.toFixed(3) : t < 10 ? t.toFixed(2) : t.toFixed(1), pct = Math.round(sat / (W * H) * 100);
+  $('exp').setAttribute('aria-valuetext', ts + ' s'); $('expOut').textContent = `${ts} s · ${pct}% of pixels saturated`;
+}
+$('exp').oninput = drawExp;
+// Filter frames: NASA mapped green → red, blue → green, violet → blue.
+const NAMES = { 0: 'green', 1: 'blue', 2: 'violet' };
+function drawRGB() {
+  if (!img90.complete) return img90.addEventListener('load', drawRGB, { once: true });
+  const on = [...document.querySelectorAll('[data-f]')].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => +b.dataset.f);
+  const src = px90(), g = $('rgbCv').getContext('2d'), out = g.createImageData(W, H);
+  for (let i = 0; i < src.data.length; i += 4) {
+    if (on.length === 1) { const v = src.data[i + on[0]]; out.data[i] = out.data[i + 1] = out.data[i + 2] = v; }
+    else for (let c = 0; c < 3; c++) out.data[i + c] = on.includes(c) ? src.data[i + c] : 0;
+    out.data[i + 3] = 255;
+  }
+  g.putImageData(out, 0, 0);
+  $('rgbOut').textContent = on.length === 3 ? 'All three filter frames combined: the colour picture.' : on.length === 0 ? 'No filter frames chosen.' : on.length === 1 ? `Only the ${NAMES[on[0]]}-filter frame: one black-and-white picture.` : `Two filter frames combined: ${on.map(c => NAMES[c]).join(' and ')}. Colours are incomplete.`;
+}
+document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); drawRGB(); });
+// Trip home: 14 February → 1 May 1990 (76 days). NASA: four Deep Space Network passes; their dates are not given here.
+const MONTHS = ['January', 'February', 'March', 'April', 'May'];
+function paintDay() {
+  const d = +$('day').value, dt = new Date(Date.UTC(1990, 1, 14 + d)), lab = `${dt.getUTCDate()} ${MONTHS[dt.getUTCMonth()]} 1990`;
+  $('day').setAttribute('aria-valuetext', lab); $('beam2').firstElementChild.style.width = d / 76 * 100 + '%';
+  $('dayOut').textContent = d === 0 ? `${lab}: pictures taken and stored on the tape recorder.` : d < 76 ? `${lab}: pictures travelling home a little at a time, in four Deep Space Network passes over a couple of months.` : `${lab}: the last picture data reaches Earth, 76 days after the pictures were taken.`;
+}
+$('day').oninput = paintDay;
+
+// ---- Step 3: family portrait
+function paintTele() {
+  const sel = document.querySelector('[data-body][aria-pressed=true]')?.dataset.body || 'earth', b = BODIES.find(x => x.id === sel);
+  $('hl').innerHTML = (b.box ? `<rect x="${b.box[0] - 8}" y="${b.box[1] - 8}" width="${b.box[2] - b.box[0] + 16}" height="${b.box[3] - b.box[1] + 16}" fill="none" stroke="#ffc861" stroke-width="10"/>` : '') + `<circle cx="${b.mark[0]}" cy="${b.mark[1]}" r="45" fill="none" stroke="#ffc861" stroke-width="10"/>`;
+  const rows = [['Distance from Voyager 1', fmtAU(b)], ['Angle from the Sun', b.ang == null ? '—' : b.ang.toFixed(2) + '°'], ['Filters', b.filt], ['Exposure', b.exp], ['Note', b.note]];
+  if (depth === 'explorer') rows.splice(1, 3);
+  $('tele').innerHTML = `<h3>${b.name}</h3><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+}
+$('planets').innerHTML = BODIES.map(b => `<button class="btn" data-body="${b.id}" aria-pressed="${b.id === 'earth'}">${b.name}</button>`).join('');
+document.querySelectorAll('[data-body]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-body]').forEach(x => x.setAttribute('aria-pressed', x === b)); paintTele(); });
+$('mosaic').addEventListener('click', e => { const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 4000, y = (e.clientY - r.top) / r.height * 1200;
+  let best = null, bd = 1e9; for (const b of BODIES) for (const p of [b.mark, b.box && [(b.box[0] + b.box[2]) / 2, (b.box[1] + b.box[3]) / 2]]) { if (!p) continue; const d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; best = b; } }
+  if (best && bd < 220) document.querySelector(`[data-body="${best.id}"]`).click(); });
+$('ptab').tBodies[0].innerHTML = BODIES.map(b => `<tr><th scope="row">${b.name}</th><td>${fmtAU(b)}</td><td>${b.ang == null ? '—' : b.ang.toFixed(2) + '°'}</td><td>${b.filt}</td><td>${b.exp}</td><td>${b.note}</td></tr>`).join('');
+
+// ---- Step 4: summary or quotation
+const vq = q => { $('sum').hidden = q; $('quote').hidden = !q; $('vSum').setAttribute('aria-pressed', !q); $('vQuote').setAttribute('aria-pressed', q); };
+$('vSum').onclick = () => vq(false); $('vQuote').onclick = () => vq(true);
+
+paintDepth(); paintStep(); setWipe(50); setZoom(8); paintDay();
+window.__pbdReady = true;
+</script>
+</body>
+</html>
