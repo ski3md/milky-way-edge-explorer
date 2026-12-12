@@ -2104,7 +2104,9 @@
    },
    "levels": {
     "beginner": {
-     "en": "Speeding up, slowing down or turning are all acceleration."
+     "en": "Speeding up, slowing down or turning are all acceleration.",
+     "es": "Acelerar, frenar o girar: todo eso es aceleración.",
+     "ht": "Ale pi vit, ralanti oswa vire: tout sa se akselerasyon."
     }
    },
    "edges": [
@@ -2149,7 +2151,9 @@
    },
    "levels": {
     "beginner": {
-     "en": "Velocity tells you how fast and which way. Turning changes velocity even at the same speed."
+     "en": "Velocity tells you how fast and which way. Turning changes velocity even at the same speed.",
+     "es": "La velocidad dice qué tan rápido y hacia dónde. Girar cambia la velocidad aunque la rapidez sea la misma.",
+     "ht": "Velosite di konbyen vit ak nan ki direksyon. Vire chanje velosite a menm si vitès la pa chanje."
     }
    },
    "edges": [
@@ -2192,7 +2196,9 @@
    },
    "levels": {
     "beginner": {
-     "en": "A heavy truck and a fast baseball are both hard to stop because they have momentum. In a collision the total momentum is conserved."
+     "en": "A heavy truck and a fast baseball are both hard to stop because they have momentum. In a collision the total momentum is conserved.",
+     "es": "Un camión pesado y una pelota de béisbol rápida son difíciles de detener porque tienen momento lineal (cantidad de movimiento). En un choque, el momento total se conserva.",
+     "ht": "Yon gwo kamyon lou ak yon boul bezbòl ki vit difisil pou kanpe paske yo gen kantite mouvman. Nan yon kolizyon, kantite mouvman total la konsève."
     }
    },
    "edges": [
@@ -2246,7 +2252,9 @@
    },
    "levels": {
     "beginner": {
-     "en": "Weight is a force, measured in newtons. A 70 kg person weighs about 687 N on Earth and about 113 N on the Moon."
+     "en": "Weight is a force, measured in newtons. A 70 kg person weighs about 687 N on Earth and about 113 N on the Moon.",
+     "es": "El peso es una fuerza y se mide en newtons. Una persona de 70 kg pesa unos 687 N en la Tierra y unos 113 N en la Luna.",
+     "ht": "Pwa se yon fòs, nou mezire l an newton. Yon moun 70 kg peze anviwon 687 N sou Latè e anviwon 113 N sou Lalin lan."
     }
    },
    "edges": [
@@ -2290,7 +2298,9 @@
    },
    "levels": {
     "beginner": {
-     "en": "From Earth's surface it is about 11.2 km/s. If escape velocity exceeds the speed of light, even light is trapped: a black hole."
+     "en": "From Earth's surface it is about 11.2 km/s. If escape velocity exceeds the speed of light, even light is trapped: a black hole.",
+     "es": "Desde la superficie de la Tierra es de unos 11,2 km/s. Si la velocidad de escape supera la velocidad de la luz, ni siquiera la luz puede salir: es un agujero negro.",
+     "ht": "Apati sifas Latè, li anviwon 11,2 km/s. Si vitès pou chape a depase vitès limyè, menm limyè pa ka sòti: se yon twou nwa."
     }
    },
    "edges": [
@@ -2333,7 +2343,9 @@
    },
    "levels": {
     "beginner": {
-     "en": "Light from the Moon takes about 1.3 seconds to reach us; from the Sun about 8 minutes; from Andromeda about 2.5 million years."
+     "en": "Light from the Moon takes about 1.3 seconds to reach us; from the Sun about 8 minutes; from Andromeda about 2.5 million years.",
+     "es": "La luz de la Luna tarda unos 1,3 segundos en llegarnos; la del Sol, unos 8 minutos; la de Andrómeda, unos 2,5 millones de años.",
+     "ht": "Limyè Lalin lan pran anviwon 1,3 segonn pou rive jwenn nou; limyè Solèy la, anviwon 8 minit; limyè Andwomèd, anviwon 2,5 milyon ane."
     }
    },
    "edges": [
@@ -2379,7 +2391,9 @@
    },
    "levels": {
     "beginner": {
-     "en": "For a non-spinning black hole the horizon radius is 2GM/c²: about 3 km for each Sun's worth of mass."
+     "en": "For a non-spinning black hole the horizon radius is 2GM/c²: about 3 km for each Sun's worth of mass.",
+     "es": "Para un agujero negro sin rotación, el radio del horizonte es 2GM/c²: unos 3 km por cada masa solar.",
+     "ht": "Pou yon twou nwa ki pa vire, reyon orizon an se 2GM/c²: anviwon 3 km pou chak mas Solèy."
     }
    },
    "edges": [
@@ -2440,13 +2454,19 @@
    },
    "levels": {
     "beginner": {
-     "en": "Each GPS satellite carries atomic clocks. Weaker gravity makes them run fast, their speed makes them run slow, and the net is corrected in the system design."
+     "en": "Each GPS satellite carries atomic clocks. Weaker gravity makes them run fast, their speed makes them run slow, and the net is corrected in the system design.",
+     "es": "Cada satélite GPS lleva relojes atómicos. La gravedad más débil los adelanta, su velocidad los atrasa, y el resultado neto se corrige en el diseño del sistema.",
+     "ht": "Chak satelit GPS pote revèy atomik. Gravite ki pi fèb fè yo avanse, vitès yo fè yo reta, e diferans final la korije nan konsepsyon sistèm nan."
     },
     "intermediate": {
-     "en": "Two effects compete. A GPS satellite orbits 20,200 km up, where gravity is weaker, so its clock runs fast by about 45.7 microseconds per day. It also moves at about 3.9 km/s, which slows it by about 7.2 microseconds per day. The net is about 38 microseconds per day fast. Light travels about 11 km in 38 microseconds, so without correction position errors would build up by kilometres every day."
+     "en": "Two effects compete. A GPS satellite orbits 20,200 km up, where gravity is weaker, so its clock runs fast by about 45.7 microseconds per day. It also moves at about 3.9 km/s, which slows it by about 7.2 microseconds per day. The net is about 38 microseconds per day fast. Light travels about 11 km in 38 microseconds, so without correction position errors would build up by kilometres every day.",
+     "es": "Compiten dos efectos. Un satélite GPS orbita a 20 200 km de altura, donde la gravedad es más débil, así que su reloj adelanta unos 45,7 microsegundos al día. También se mueve a unos 3,9 km/s, lo que lo atrasa unos 7,2 microsegundos al día. El resultado neto es que adelanta unos 38 microsegundos al día. La luz recorre unos 11 km en 38 microsegundos, así que sin corrección los errores de posición crecerían varios kilómetros cada día.",
+     "ht": "De efè fè konpetisyon. Yon satelit GPS fè òbit 20 200 km anwo, kote gravite pi fèb, kidonk revèy li avanse anviwon 45,7 mikwosegonn chak jou. Li deplase tou a anviwon 3,9 km/s, sa ki fè l reta anviwon 7,2 mikwosegonn chak jou. Rezilta final la: li avanse anviwon 38 mikwosegonn chak jou. Limyè fè anviwon 11 km nan 38 mikwosegonn, kidonk san koreksyon erè pozisyon yo ta grandi plizyè kilomèt chak jou."
     },
     "advanced": {
-     "en": "The satellite clocks are tuned slightly slow before launch so that in orbit they tick at the right average rate; receivers then correct a small extra term from the orbit's slight ellipticity. Receivers also correct for Earth turning while the signal travels (the Sagnac effect). Very low orbits flip the balance: for a satellite 400 km up, like the International Space Station, speed wins and the clock runs about 25 microseconds per day slow."
+     "en": "The satellite clocks are tuned slightly slow before launch so that in orbit they tick at the right average rate; receivers then correct a small extra term from the orbit's slight ellipticity. Receivers also correct for Earth turning while the signal travels (the Sagnac effect). Very low orbits flip the balance: for a satellite 400 km up, like the International Space Station, speed wins and the clock runs about 25 microseconds per day slow.",
+     "es": "Los relojes de los satélites se ajustan un poco más lentos antes del lanzamiento para que en órbita marquen el ritmo medio correcto; los receptores corrigen después un pequeño término adicional por la ligera excentricidad de la órbita. Los receptores también corrigen el giro de la Tierra mientras viaja la señal (el efecto Sagnac). Las órbitas muy bajas invierten el equilibrio: para un satélite a 400 km de altura, como la Estación Espacial Internacional, gana la velocidad y el reloj atrasa unos 25 microsegundos al día.",
+     "ht": "Yo regle revèy satelit yo yon ti kras pi dousman anvan lansman, konsa nan òbit yo bat nan bon ritm mwayen an; apre sa, resepte yo korije yon ti tèm anplis akoz òbit la yon ti jan elips. Resepte yo korije tou wotasyon Latè pandan siyal la ap vwayaje (efè Sagnac). Òbit ki ba anpil chanje balans lan: pou yon satelit 400 km anwo, tankou Estasyon Espasyal Entènasyonal la, se vitès ki genyen e revèy la reta anviwon 25 mikwosegonn chak jou."
     }
    },
    "edges": [
@@ -2487,81 +2507,137 @@
     }
    ],
    "mechanism": {
-    "en": "Weaker gravity speeds a clock up; orbital speed slows it down; for GPS the gravity effect is larger."
+    "en": "Weaker gravity speeds a clock up; orbital speed slows it down; for GPS the gravity effect is larger.",
+    "es": "La gravedad más débil adelanta un reloj; la velocidad orbital lo atrasa; en el GPS el efecto de la gravedad es mayor.",
+    "ht": "Gravite ki pi fèb fè yon revèy avanse; vitès òbit la fè l reta; pou GPS, efè gravite a pi gwo."
    },
    "investigation": {
     "observe": {
-     "en": "The satellite in the simulation orbits at GPS height, 26,561 km from Earth's center. Its readings include how much its clock gains or loses per day compared with a clock on the ground."
+     "en": "The satellite in the simulation orbits at GPS height, 26,561 km from Earth's center. Its readings include how much its clock gains or loses per day compared with a clock on the ground.",
+     "es": "El satélite de la simulación orbita a la altura del GPS, a 26 561 km del centro de la Tierra. Sus lecturas incluyen cuánto adelanta o atrasa su reloj al día respecto a un reloj en el suelo.",
+     "ht": "Satelit ki nan simulasyon an fè òbit nan wotè GPS, 26 561 km sant Latè. Mezi li yo montre konbyen revèy li avanse oswa reta chak jou konpare ak yon revèy atè."
     },
     "predict": {
      "q": {
-      "en": "A GPS satellite sits high above Earth (weaker gravity) and moves at about 3.9 km/s. Compared with a ground clock, does its clock run fast or slow?"
+      "en": "A GPS satellite sits high above Earth (weaker gravity) and moves at about 3.9 km/s. Compared with a ground clock, does its clock run fast or slow?",
+      "es": "Un satélite GPS está muy por encima de la Tierra (gravedad más débil) y se mueve a unos 3,9 km/s. Comparado con un reloj en el suelo, ¿su reloj adelanta o atrasa?",
+      "ht": "Yon satelit GPS byen wo anwo Latè (gravite pi fèb) e li deplase a anviwon 3,9 km/s. Konpare ak yon revèy atè, èske revèy li avanse oswa reta?"
      },
      "options": {
       "en": [
        "Slow: its speed wins",
        "Fast: weaker gravity wins",
        "The same: the effects cancel"
+      ],
+      "es": [
+       "Atrasa: gana su velocidad",
+       "Adelanta: gana la gravedad más débil",
+       "Igual: los efectos se anulan"
+      ],
+      "ht": [
+       "Li reta: vitès li genyen",
+       "Li avanse: gravite ki pi fèb la genyen",
+       "Menm jan: efè yo anile"
       ]
      },
      "answer": 1,
      "feedback": {
-      "en": "Fast, by about 38 microseconds a day: gravity adds about 45.7, speed takes away about 7.2."
+      "en": "Fast, by about 38 microseconds a day: gravity adds about 45.7, speed takes away about 7.2.",
+      "es": "Adelanta, unos 38 microsegundos al día: la gravedad suma unos 45,7 y la velocidad resta unos 7,2.",
+      "ht": "Li avanse, anviwon 38 mikwosegonn chak jou: gravite ajoute anviwon 45,7, vitès retire anviwon 7,2."
      }
     },
     "manipulate": {
-     "en": "Keep the speed at 1.00 (circular orbit). Set the start distance to 26,561 km, then to 6,771 km (400 km up, like the International Space Station)."
+     "en": "Keep the speed at 1.00 (circular orbit). Set the start distance to 26,561 km, then to 6,771 km (400 km up, like the International Space Station).",
+     "es": "Deja la velocidad en 1,00 (órbita circular). Pon la distancia inicial en 26 561 km y luego en 6771 km (400 km de altura, como la Estación Espacial Internacional).",
+     "ht": "Kite vitès la sou 1,00 (òbit sikilè). Mete distans depa a sou 26 561 km, apre sou 6771 km (400 km anwo, tankou Estasyon Espasyal Entènasyonal la)."
     },
     "measure": {
-     "en": "Record the \"clock vs ground\" reading at both distances."
+     "en": "Record the \"clock vs ground\" reading at both distances.",
+     "es": "Anota la lectura «reloj frente al suelo» en ambas distancias.",
+     "ht": "Ekri mezi «revèy kont atè» a nan de distans yo."
     },
     "calculate": {
      "eq": "gps-drift",
      "prompt": {
-      "en": "Find the daily clock gain for a GPS orbit, r = 26,561 km (2.6561 × 10⁷ m). Answer in microseconds per day."
+      "en": "Find the daily clock gain for a GPS orbit, r = 26,561 km (2.6561 × 10⁷ m). Answer in microseconds per day.",
+      "es": "Calcula cuánto adelanta al día el reloj en una órbita GPS, r = 26 561 km (2,6561 × 10⁷ m). Responde en microsegundos por día.",
+      "ht": "Kalkile konbyen revèy la avanse chak jou nan yon òbit GPS, r = 26 561 km (2,6561 × 10⁷ m). Reponn an mikwosegonn pou chak jou."
      },
      "answer": 38.5,
      "tol": 0.02
     },
     "explain": {
-     "en": "Going up out of Earth's gravity well speeds a clock up; moving fast slows it. High orbits are dominated by the gravity effect, low orbits by the speed effect."
+     "en": "Going up out of Earth's gravity well speeds a clock up; moving fast slows it. High orbits are dominated by the gravity effect, low orbits by the speed effect.",
+     "es": "Subir y salir del pozo de gravedad de la Tierra adelanta un reloj; moverse rápido lo atrasa. En las órbitas altas domina el efecto de la gravedad; en las bajas, el de la velocidad.",
+     "ht": "Monte soti nan twou gravite Latè fè yon revèy avanse; deplase vit fè l reta. Nan òbit ki wo, se efè gravite a ki domine; nan òbit ki ba, se efè vitès la."
     },
     "apply": {
-     "en": "Light covers about 11 km in 38 microseconds, so GPS clocks are tuned slightly slow before launch. Near a black hole the same two effects are vastly stronger."
+     "en": "Light covers about 11 km in 38 microseconds, so GPS clocks are tuned slightly slow before launch. Near a black hole the same two effects are vastly stronger.",
+     "es": "La luz recorre unos 11 km en 38 microsegundos, así que los relojes GPS se ajustan un poco más lentos antes del lanzamiento. Cerca de un agujero negro, los mismos dos efectos son muchísimo más fuertes.",
+     "ht": "Limyè fè anviwon 11 km nan 38 mikwosegonn, kidonk yo regle revèy GPS yo yon ti kras pi dousman anvan lansman. Toupre yon twou nwa, menm de efè sa yo pi fò anpil anpil."
     },
     "recall": "assessment"
    },
    "assessment": [
     {
      "q": {
-      "en": "Why does a GPS clock run fast compared with the ground?"
+      "en": "Why does a GPS clock run fast compared with the ground?",
+      "es": "¿Por qué un reloj GPS adelanta respecto al suelo?",
+      "ht": "Poukisa yon revèy GPS avanse konpare ak atè?"
      },
      "options": {
       "en": [
        "It moves fast",
        "It sits higher, in weaker gravity, and that effect is bigger than the speed effect",
        "The satellite is colder"
+      ],
+      "es": [
+       "Porque se mueve rápido",
+       "Porque está más alto, con gravedad más débil, y ese efecto es mayor que el de la velocidad",
+       "Porque el satélite está más frío"
+      ],
+      "ht": [
+       "Paske li deplase vit",
+       "Paske li pi wo, kote gravite pi fèb, e efè sa a pi gwo pase efè vitès la",
+       "Paske satelit la pi frèt"
       ]
      },
      "answer": 1,
      "why": {
-      "en": "Gravity: about +45.7 µs/day. Speed: about −7.2 µs/day."
+      "en": "Gravity: about +45.7 µs/day. Speed: about −7.2 µs/day.",
+      "es": "Gravedad: unos +45,7 µs/día. Velocidad: unos −7,2 µs/día.",
+      "ht": "Gravite: anviwon +45,7 µs chak jou. Vitès: anviwon −7,2 µs chak jou."
      }
     },
     {
      "q": {
-      "en": "For a satellite 400 km up, which effect wins?"
+      "en": "For a satellite 400 km up, which effect wins?",
+      "es": "Para un satélite a 400 km de altura, ¿qué efecto gana?",
+      "ht": "Pou yon satelit 400 km anwo, ki efè ki genyen?"
      },
      "options": {
       "en": [
        "Gravity: it runs fast",
        "Speed: it runs slow",
        "Neither"
+      ],
+      "es": [
+       "La gravedad: adelanta",
+       "La velocidad: atrasa",
+       "Ninguno"
+      ],
+      "ht": [
+       "Gravite: li avanse",
+       "Vitès: li reta",
+       "Ni youn ni lòt"
       ]
      },
      "answer": 1,
      "why": {
-      "en": "Low and fast: about 25 µs per day slow."
+      "en": "Low and fast: about 25 µs per day slow.",
+      "es": "Bajo y rápido: atrasa unos 25 µs al día.",
+      "ht": "Ba e vit: li reta anviwon 25 µs chak jou."
      }
     }
    ],
@@ -3499,17 +3575,25 @@
    },
    "levels": {
     "beginner": {
-     "en": "Light is a wave. If the source moves away from you, the waves arrive stretched out and the light looks redder. If it moves toward you, the waves bunch up and look bluer. Light climbing out of strong gravity also arrives stretched."
+     "en": "Light is a wave. If the source moves away from you, the waves arrive stretched out and the light looks redder. If it moves toward you, the waves bunch up and look bluer. Light climbing out of strong gravity also arrives stretched.",
+     "es": "La luz es una onda. Si la fuente se aleja de ti, las ondas llegan estiradas y la luz se ve más roja. Si se acerca, las ondas se apiñan y se ven más azules. La luz que sale de una gravedad intensa también llega estirada.",
+     "ht": "Limyè se yon vag. Si sous la ap ale lwen ou, vag yo rive etire e limyè a parèt pi wouj. Si l ap pwoche, vag yo sere youn sou lòt e yo parèt pi ble. Limyè k ap soti nan yon gravite ki fò rive etire tou."
     },
     "intermediate": {
-     "en": "Two causes, often together. Motion (the Doppler effect): sources moving away are redshifted, sources approaching are blueshifted. Gravity: light leaving a deep gravity well arrives with a longer wavelength, by the same factor that a clock there runs slow. In the Black Hole Lab, the disk's approaching side is bluer and brighter, the receding side redder and dimmer, and everything close to the hole is reddened by gravity."
+     "en": "Two causes, often together. Motion (the Doppler effect): sources moving away are redshifted, sources approaching are blueshifted. Gravity: light leaving a deep gravity well arrives with a longer wavelength, by the same factor that a clock there runs slow. In the Black Hole Lab, the disk's approaching side is bluer and brighter, the receding side redder and dimmer, and everything close to the hole is reddened by gravity.",
+     "es": "Dos causas, a menudo juntas. El movimiento (efecto Doppler): las fuentes que se alejan se desplazan al rojo y las que se acercan, al azul. La gravedad: la luz que sale de un pozo de gravedad profundo llega con una longitud de onda mayor, en el mismo factor en que allí un reloj marca más despacio. En el laboratorio del agujero negro, el lado del disco que se acerca se ve más azul y brillante, el que se aleja más rojo y tenue, y todo lo que está cerca del agujero se enrojece por la gravedad.",
+     "ht": "De koz, souvan ansanm. Mouvman (efè Doppler): sous k ap ale lwen yo dekale nan wouj, sous k ap pwoche yo dekale nan ble. Gravite: limyè k ap soti nan yon twou gravite ki fon rive ak yon longè vag ki pi long, nan menm faktè yon revèy la a bat pi dousman. Nan laboratwa twou nwa a, bò disk la k ap pwoche a pi ble e pi klere, bò k ap ale a pi wouj e pi fèb, e tout sa ki toupre twou a vin pi wouj akoz gravite."
     },
     "advanced": {
-     "en": "For a source hovering at radius r from a non-spinning mass, the wavelength stretches by 1/√(1 − 2GM/rc²). At r = 3GM/c² (3 M in the lab's units) that is √3 ≈ 1.73. Galaxies far away are also redshifted because space itself expands while their light travels, a third cause that this site does not model yet."
+     "en": "For a source hovering at radius r from a non-spinning mass, the wavelength stretches by 1/√(1 − 2GM/rc²). At r = 3GM/c² (3 M in the lab's units) that is √3 ≈ 1.73. Galaxies far away are also redshifted because space itself expands while their light travels, a third cause that this site does not model yet.",
+     "es": "Para una fuente suspendida a una distancia r de una masa sin rotación, la longitud de onda se estira en 1/√(1 − 2GM/rc²). En r = 3GM/c² (3 M en las unidades del laboratorio) eso da √3 ≈ 1,73. Las galaxias lejanas también se desplazan al rojo porque el propio espacio se expande mientras viaja su luz, una tercera causa que este sitio todavía no modela.",
+     "ht": "Pou yon sous ki rete kanpe a yon distans r de yon mas ki pa vire, longè vag la etire pa 1/√(1 − 2GM/rc²). Nan r = 3GM/c² (3 M nan inite laboratwa a) sa bay √3 ≈ 1,73. Galaksi ki byen lwen yo dekale nan wouj tou paske espas li menm ap elaji pandan limyè yo ap vwayaje, yon twazyèm koz sit sa a poko modelize."
     }
    },
    "mechanism": {
-    "en": "Wave crests are spread out by motion away from you or by a slower-ticking source deep in gravity."
+    "en": "Wave crests are spread out by motion away from you or by a slower-ticking source deep in gravity.",
+    "es": "Las crestas de las ondas se separan si la fuente se aleja de ti o si es una fuente que marca más despacio, en lo hondo de la gravedad.",
+    "ht": "Tèt vag yo vin pi lwen youn ak lòt lè sous la ap ale lwen ou, oswa lè se yon sous ki bat pi dousman, byen fon nan gravite."
    },
    "edges": [
     {
@@ -8769,7 +8853,7 @@
   "es": {
    "status": "draft",
    "reviewedBy": null,
-   "coverage": "interface; concept titles and definitions; full lessons, investigations and quizzes for 16 concepts",
+   "coverage": "interface; concept titles and definitions; full lessons, investigations and quizzes for 25 concepts",
    "fullConcepts": [
     "gravity",
     "mass",
@@ -8778,7 +8862,16 @@
     "energy",
     "time-dilation",
     "light",
+    "acceleration",
+    "velocity",
+    "momentum",
+    "weight",
+    "escape-velocity",
+    "speed-of-light",
+    "event-horizon",
+    "gps",
     "radiation-dose",
+    "redshift",
     "kepler-laws",
     "solar-system",
     "tides",
@@ -8792,7 +8885,7 @@
   "ht": {
    "status": "draft",
    "reviewedBy": null,
-   "coverage": "interface; concept titles and definitions; full lessons, investigations and quizzes for 16 concepts",
+   "coverage": "interface; concept titles and definitions; full lessons, investigations and quizzes for 25 concepts",
    "fullConcepts": [
     "gravity",
     "mass",
@@ -8801,7 +8894,16 @@
     "energy",
     "time-dilation",
     "light",
+    "acceleration",
+    "velocity",
+    "momentum",
+    "weight",
+    "escape-velocity",
+    "speed-of-light",
+    "event-horizon",
+    "gps",
     "radiation-dose",
+    "redshift",
     "kepler-laws",
     "solar-system",
     "tides",

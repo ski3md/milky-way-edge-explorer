@@ -210,7 +210,7 @@ test('fully translated concepts: every lesson, investigation and quiz text has S
   assert.deepEqual(full, R.translationStatus.ht.fullConcepts);
   for (const c of R.concepts.filter(c => c.core)) assert.ok(full.includes(c.id), `demonstration concept ${c.id} not fully translated`);
   for (const c of R.concepts.filter(c => full.includes(c.id))) for (const f of ['levels', 'mechanism', 'investigation', 'assessment']) if (c[f]) walk(c[f], c.id + '.' + f);
-  assert.equal(n, 198);
+  assert.equal(n, 228);
 });
 
 test('answers in Spanish and Haitian Creole read the comma as the decimal mark', async () => {
