@@ -21,7 +21,7 @@ export default [
 ["Showing {#}: this works with whole numbers from {#} to {#}.", "Se muestra {#}: funciona con números enteros de {#} a {#}.", "N ap montre {#}: sa mache ak nonb antye soti {#} rive {#}."],
 ["Base 10 (Indian numerals, spread via the Arabic world)", "Base 10 (cifras indias, difundidas a través del mundo árabe)", "Baz 10 (chif endyen, ki gaye atravè monn arab la)"],
 ["Base 20 (Maya-style signs)", "Base 20 (signos al estilo maya)", "Baz 20 (siy nan stil maya)"],
-["Base 60 (Babylonian)", "Base 60 (babilonia)", "Baz 60 (babilonyen)"],
+["Base 60 (Babylonian)", "Base 60 (babilónica)", "Baz 60 (babilonyen)"],
 ["The same number in Maya-style signs, highest place at the top: a dot is {#}, a bar is {#}, a shell is zero. This drawing uses a pure base-{#} count, as historians reconstruct it. The Maya numbers that survive are calendar counts, where the third place stands for {#} × {#} = {#} days instead of {#}, so a calendar scribe would have written some numbers differently.",
  "El mismo número con signos al estilo maya, con el lugar más alto arriba: un punto es {#}, una barra es {#}, una concha es cero. Este dibujo usa una cuenta pura en base {#}, tal como la reconstruyen los historiadores. Los números mayas que se conservan son cuentas calendáricas, donde el tercer lugar vale {#} × {#} = {#} días en vez de {#}, así que un escriba del calendario habría escrito algunos números de otra forma.",
  "Menm nonb lan ak siy nan stil maya, plas ki pi wo a anwo: yon pwen se {#}, yon ba se {#}, yon kokiy se zewo. Desen sa a sèvi ak yon kont baz {#} pi, jan istoryen yo rekonstwi l. Nonb maya ki rete yo se kont kalandriye, kote twazyèm plas la vo {#} × {#} = {#} jou olye de {#}, kidonk yon eskrib kalandriye ta ekri kèk nonb yon lòt jan."],

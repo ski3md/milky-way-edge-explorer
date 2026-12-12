@@ -21,16 +21,23 @@ export const neutral = s => /^\s*\\[[(]/.test(s) || /^\s*[A-Z][a-z]?\s*$/.test(s
 
 const sup = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 // English-style number → Spanish/Kreyòl style. Only for text that page scripts produce in English style.
+// Strings this function has already produced. Converting one again would be wrong ("1.234" → "1,234" → "1234"),
+// so they are returned unchanged. Capped so a long session cannot grow it without limit.
+const localised = new Set();
+const markLocal = t => { if (localised.size > 5000) localised.clear(); localised.add(t); return t; };
 export function localNum(s) {
-  if (/\d\u202f\d/.test(s)) return s; // already in Spanish/Kreyòl style
+  if (/\d\u202f\d/.test(s) || localised.has(s)) return s; // already in Spanish/Kreyòl style
+  const orig = s;
   // A list of numbers ("0.262, 0.262" or "37%, 2.5%") gets "; " between items, so a decimal comma cannot be misread.
   s = s.replace(/([\d%]), (?=[-−]?\d)/g, '$1; ');
-  return s.replace(/\d[\d,]*(?:\.\d+)?/g, m => {
+  const out = s.replace(/\d[\d,]*(?:\.\d+)?/g, m => {
     if (/,\d{1,2}(?!\d)/.test(m) || /,\d{4,}/.test(m) || /^0,/.test(m) || (m.match(/\./g) || []).length > 1) return m; // not an English number; leave alone
     let [int, dec] = m.split('.'); int = int.replace(/,/g, '');
     if (int.length > 4) int = int.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
     return dec !== undefined ? int + ',' + dec : int;
   });
+  if (out !== orig) markLocal(out);
+  return out;
 }
 
 let lang = 'en', dict = {}, patterns = [];
@@ -87,7 +94,7 @@ function fill(el, tr) {
   gaps.forEach((nodes, g) => {
     const want = texts[g].join('');
     if (nodes.length) {
-      const lead = /^\s/.test(nodes[0].nodeValue) && g > 0 ? ' ' : '', tail = /\s$/.test(nodes[nodes.length - 1].nodeValue) && g < items.length ? ' ' : '';
+      const lead = /^\s/.test(nodes[0].nodeValue) && g > 0 && !/^[;,.:]/.test(want.trim()) ? ' ' : '', tail = /\s$/.test(nodes[nodes.length - 1].nodeValue) && g < items.length ? ' ' : '';
       nodes[0].nodeValue = want.trim() ? lead + want.trim() + tail : (want ? want : nodes.length && /\s/.test(nodes.map(n => n.nodeValue).join('')) && g > 0 && g < items.length ? ' ' : '');
       for (const n of nodes.slice(1)) n.nodeValue = '';
     } else if (want) {
@@ -113,7 +120,8 @@ function lookup(key, depth = 0) {
 }
 export function tr(en) {
   if (lang === 'en') return en;
-  const v = lookup(norm(en)); if (v !== undefined) return v;
+  // Translated output already has Spanish/Kreyòl numbers; it is remembered so it is never converted a second time.
+  const v = lookup(norm(en)); if (v !== undefined) return markLocal(v);
   if (!neutral(en)) missing.add(norm(en));
   return localNum(en);
 }

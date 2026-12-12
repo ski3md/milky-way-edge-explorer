@@ -1,7 +1,7 @@
 // Spanish and Haitian Creole for the Milky Way explorer (site home page): rows of [English, Spanish, Haitian Creole]. See shared/pagei18n.js.
 // AI translation, independently checked by a second AI; not reviewed by a native speaker.
 // Sky-chart cultural entries are translated from the published, attributed English only; names and credits are kept; nothing is added.
-const HELD = "Outline traced through {#} points. Sources: ";
+const HELD = "Outline traced through {#} points. Sources: ", HELD1 = "Outline traced through 1 point. Sources: ";
 export default [
 ["Milky Way Edge Explorer", "Explorador del borde de la Vía Láctea", "Eksploratè rebò Lavwa Lakte"],
 ["Loading the 3D galaxy…", "Cargando la galaxia en 3D…", "N ap chaje galaksi 3D a…"],
@@ -94,7 +94,7 @@ export default [
  "Desde el hemisferio sur, las franjas de polvo forman figuras que muchos pueblos leen como animales: el Emú del Cielo en las tradiciones aborígenes australianas, la llama Yacana en los Andes. <a>Abrir el mapa del cielo →</a>",
  "Depi Emisfè Sid la, liy pousyè yo fòme fòm anpil pèp li kòm bèt: Emou nan Syèl la nan tradisyon Aborijèn Ostrali yo, lama Yacana nan Andes yo. <a>Louvri kat syèl la →</a>"],
 ["Your turn", "Tu turno", "Se tou pa w"],
-["Flip dark matter on and off, slide the edge, ride with the Sun. Then try the quiz tab.", "Enciende y apaga la materia oscura, desliza el borde, viaja con el Sol. Luego prueba la pestaña de preguntas.", "Limen e etenn matyè nwa a, glise rebò a, vwayaje ak Solèy la. Apre eseye onglè kesyon an."],
+["Flip dark matter on and off, slide the edge, ride with the Sun. Then try the quiz tab.", "Enciende y apaga la materia oscura, desliza el borde, viaja con el Sol. Luego prueba la pestaña Prueba.", "Limen e etenn matyè nwa a, glise rebò a, vwayaje ak Solèy la. Apre eseye onglè kesyon an."],
 // Quiz
 ["{#}. {*}", "{#}. {*}", "{#}. {*}"],
 ["The \"edge\" found in {#} is the edge of…", "El «borde» encontrado en {#} es el borde de…", "«Rebò» yo te jwenn an {#} lan se rebò…"],
@@ -135,10 +135,12 @@ export default [
 ["α Centauri", "α Centauri", "α Centauri"], ["β Centauri", "β Centauri", "β Centauri"], ["Antares (α Scorpii)", "Antares (α Scorpii)", "Antares (α Scorpii)"], ["Shaula (λ Scorpii)", "Shaula (λ Scorpii)", "Shaula (λ Scorpii)"], ["ε Scorpii", "ε Scorpii", "ε Scorpii"],
 ["Kaus Australis (ε Sagittarii)", "Kaus Australis (ε Sagittarii)", "Kaus Australis (ε Sagittarii)"], ["Adhara (ε Canis Majoris)", "Adhara (ε Canis Majoris)", "Adhara (ε Canis Majoris)"],
 ["Sagittarius A* (galactic center)", "Sagitario A* (centro galáctico)", "Sajitè A* (sant galaksi a)"], ["Coalsack (dark nebula)", "Saco de Carbón (nebulosa oscura)", "Sak Chabon (nebiloz nwa)"],
+["<b>{*}</b> — {*}. " + HELD1 + "<a>{*}</a>; <a>{*}</a>; <a>{*}</a>", "<b>{*}</b> — {*}. Contorno trazado por 1 punto. Fuentes: <a>{*}</a>; <a>{*}</a>; <a>{*}</a>", "<b>{*}</b> — {*}. Kontou a trase atravè 1 pwen. Sous: <a>{*}</a>; <a>{*}</a>; <a>{*}</a>"],
 ["<b>{*}</b> — {*}. " + HELD + "<a>{*}</a>; <a>{*}</a>; <a>{*}</a>", "<b>{*}</b> — {*}. Contorno trazado por {#} puntos. Fuentes: <a>{*}</a>; <a>{*}</a>; <a>{*}</a>", "<b>{*}</b> — {*}. Kontou a trase atravè {#} pwen. Sous: <a>{*}</a>; <a>{*}</a>; <a>{*}</a>"],
+["<b>{*}</b> — {*}. " + HELD1 + "<a>{*}</a>; <a>{*}</a>", "<b>{*}</b> — {*}. Contorno trazado por 1 punto. Fuentes: <a>{*}</a>; <a>{*}</a>", "<b>{*}</b> — {*}. Kontou a trase atravè 1 pwen. Sous: <a>{*}</a>; <a>{*}</a>"],
 ["<b>{*}</b> — {*}. " + HELD + "<a>{*}</a>; <a>{*}</a>", "<b>{*}</b> — {*}. Contorno trazado por {#} puntos. Fuentes: <a>{*}</a>; <a>{*}</a>", "<b>{*}</b> — {*}. Kontou a trase atravè {#} pwen. Sous: <a>{*}</a>; <a>{*}</a>"],
 ["Emu in the Sky (Gawarrgay in Kamilaroi and Euahlayi)", "Emú del Cielo (Gawarrgay en kamilaroi y euahlayi)", "Emou nan Syèl la (Gawarrgay an kamilaroi ak euahlayi)"],
-["Aboriginal Australian (many nations; described in detail by Kamilaroi and Euahlayi knowledge holders)", "Aborigen australiano (muchas naciones; descrito en detalle por portadores del conocimiento Kamilaroi y Euahlayi)", "Aborijèn Ostrali (anpil nasyon; moun ki kenbe konesans Kamilaroi ak Euahlayi dekri l an detay)"],
+["Aboriginal Australian (many nations; described in detail by Kamilaroi and Euahlayi knowledge holders)", "aborigen australiano (muchas naciones; descrito en detalle por portadores del conocimiento Kamilaroi y Euahlayi)", "Aborijèn Ostrali (anpil nasyon; moun ki kenbe konesans Kamilaroi ak Euahlayi dekri l an detay)"],
 ["Yacana, the celestial llama", "Yacana, la llama celeste", "Yacana, lama nan syèl la"], ["Yutu, the tinamou", "Yutu, el tinamú", "Yutu, tinamou a"], ["Mach'acuay, the serpent", "Mach'acuay, la serpiente", "Mach'acuay, sèpan an"],
 ["Quechua (Andes)", "Quechua (Andes)", "Kechwa (Andes)"],
 ["Norris {#}", "Norris {#}", "Norris {#}"], ["Fuller {#}", "Fuller {#}", "Fuller {#}"], ["Gullberg {#}", "Gullberg {#}", "Gullberg {#}"], ["Urton {#}", "Urton {#}", "Urton {#}"],

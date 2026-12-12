@@ -5,7 +5,6 @@ export default [
 ["Black Hole Lab", "Laboratorio de agujeros negros", "Laboratwa twou nwa"],
 ["Black Hole Lab: fly, orbit and fall into a black hole", "Laboratorio de agujeros negros: vuela, orbita y cae en un agujero negro", "Laboratwa twou nwa: vole, fè òbit e tonbe nan yon twou nwa"],
 ["Loading the 3D engine…", "Cargando el motor 3D…", "N ap chaje motè 3D a…"],
-["The 3D engine did not load. This page needs internet access to cdn.jsdelivr.net. Try reloading.", "El motor 3D no se cargó. Esta página necesita acceso a internet para cdn.jsdelivr.net. Prueba a recargarla.", "Motè 3D a pa t chaje. Paj sa a bezwen entènèt pou rive sou cdn.jsdelivr.net. Eseye rechaje l."],
 ["Lessons", "Lecciones", "Leson"], ["Free flight", "Vuelo libre", "Vòl lib"], ["Missions", "Misiones", "Misyon"],
 ["Back", "Atrás", "Retounen"], ["Next", "Siguiente", "Pwochen"], ["Start over", "Empezar de nuevo", "Rekòmanse"],
 ["Black hole size", "Tamaño del agujero negro", "Gwosè twou nwa a"],

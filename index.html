@@ -189,14 +189,15 @@ input[type=range]{width:100%;accent-color:var(--edge);height:28px}
 window.__gxReady=false;
 setTimeout(()=>{if(!window.__gxReady){const m=document.getElementById('loadmsg');if(m)m.textContent='The 3D engine did not load. This page needs internet access to cdn.jsdelivr.net. Try reloading.';}},15000);
 </script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
 <script type="module">
+// The import map must come before any module script (older browsers ignore a late one).
 // Translation runs in its own module, before the 3D library: if the CDN fails, the page is still translated.
 import { localize } from './shared/pagei18n.js';
 import ROWS from './shared/pages/milkyway.js';
 localize(ROWS);
-</script>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
 <script type="module">
 import * as THREE from 'three';
@@ -633,7 +634,7 @@ async function fillSkyList() {
   const cite = k => src[k] ? `<a href="${src[k].url}" rel="noopener">${short(src[k].citation)}</a>` : k;
   const fmtLB = o => `l ${o.l.toFixed(1)}°, b ${o.b.toFixed(1)}°`;
   document.getElementById('skyList').innerHTML = `<ul>${STARS.map(s => `<li>${s.name}: ${fmtLB(s)} (catalogue)</li>`).join('')}<li>${COALSACK.name}: ${fmtLB(COALSACK)} (approximate centre)</li>
-    ${DARK_CONSTELLATIONS.map(d => `<li><b>${d.name}</b> — ${d.culture}. Outline traced through ${d.path.length} points. Sources: ${d.sources.map(cite).join('; ')}</li>`).join('')}</ul>`;
+    ${DARK_CONSTELLATIONS.map(d => `<li><b>${d.name}</b> — ${d.culture}. Outline traced through ${d.path.length} point${d.path.length === 1 ? '' : 's'}. Sources: ${d.sources.map(cite).join('; ')}</li>`).join('')}</ul>`;
 }
 function openSky() { drawSky(); if (!skyDlg.open) skyDlg.showModal(); }
 document.getElementById('skyBtn').onclick = openSky;

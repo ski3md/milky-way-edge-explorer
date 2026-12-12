@@ -66,8 +66,8 @@ header p{color:var(--mute);max-width:760px;margin:0}
 <section class="card" aria-labelledby="hTl">
   <h2 id="hTl">Timeline</h2>
   <p class="note">Time runs on a <a href="../math/#log">log scale</a>: each step to the left goes ten times further back, so the last few centuries get room alongside the ancient world. Select a dot to jump to its card.</p>
-  <div class="chips" role="group" aria-label="Filter by region" id="regF"></div>
-  <div class="chips" role="group" aria-label="Filter by kind of evidence" id="kindF"></div>
+  <div class="chips" role="group" aria-label="Filter by region" id="regF" data-noi18n></div>
+  <div class="chips" role="group" aria-label="Filter by kind of evidence" id="kindF" data-noi18n></div>
   <p><a href="#cards" class="note">Skip the timeline and go to the entries</a></p>
   <div class="tlwrap"><svg id="tl" viewBox="0 0 1000 250" role="group" aria-label="Timeline of entries" data-noi18n></svg></div>
   <div class="key" id="key" data-noi18n></div>
@@ -105,11 +105,13 @@ if (has(R.regions, p.get('region') ?? '')) st.region = p.get('region'); if (has(
 const shown = () => items.filter(x => (st.region === 'all' || x.region === st.region) && (st.kind === 'all' || x.kind === st.kind));
 
 function chips() {
-  $('regF').innerHTML = '<span data-noi18n>' + [['all', tr('All regions')], ...Object.entries(R.regions).map(([k, v]) => [k, pk(v)])].map(([k, v]) => `<button class="btn" data-r="${k}" aria-pressed="${st.region === k}">${esc(v)}</button>`).join('') + '</span>';
-  $('kindF').innerHTML = '<span data-noi18n>' + [['all', tr('All kinds')], ...Object.entries(KIND)].map(([k, v]) => `<button class="btn" data-k="${k}" aria-pressed="${st.kind === k}">${esc(v)}</button>`).join('') + '</span>';
+  // The filter groups are excluded from the page translator (their buttons are rebuilt often), so their labels are set here.
+  $('regF').setAttribute('aria-label', tr('Filter by region')); $('kindF').setAttribute('aria-label', tr('Filter by kind of evidence'));
+  $('regF').innerHTML = [['all', tr('All regions')], ...Object.entries(R.regions).map(([k, v]) => [k, pk(v)])].map(([k, v]) => `<button class="btn" data-r="${k}" aria-pressed="${st.region === k}">${esc(v)}</button>`).join('');
+  $('kindF').innerHTML = [['all', tr('All kinds')], ...Object.entries(KIND)].map(([k, v]) => `<button class="btn" data-k="${k}" aria-pressed="${st.kind === k}">${esc(v)}</button>`).join('');
   $('regF').querySelectorAll('button').forEach(b => b.onclick = () => { st.region = b.dataset.r; update(); });
   $('kindF').querySelectorAll('button').forEach(b => b.onclick = () => { st.kind = b.dataset.k; update(); });
-  $('key').innerHTML = Object.entries(R.regions).map(([k, v]) => `<span><i style="background:${COL[k]}"></i>${esc(pk(v))}</span>`).join('') + `<span>${tr('● record ◆ archaeology ■ cultural knowledge')}</span>`;
+  $('key').innerHTML = Object.entries(R.regions).map(([k, v]) => `<span><i style="background:${COL[k]}"></i>${esc(pk(v))}</span>`).join('') + `<span>${esc(tr('● record'))} &nbsp;${esc(tr('◆ archaeology'))} &nbsp;${esc(tr('■ cultural knowledge'))}</span>`;
 }
 // log time axis: x from years-before-now
 const X0 = 60, X1 = 860, LIVE = 940, yb = y => Math.log10(NOW - y + 10), XMAX = yb(-5000), XMIN = yb(NOW);

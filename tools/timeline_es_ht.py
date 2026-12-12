@@ -9,7 +9,7 @@ T = {
 "timeline[1].date": ("siglo XIII", "13yèm syèk"),
 "timeline[1].title": ("Ibn al-Nafīs: la sangre pasa por los pulmones", "Ibn al-Nafīs: san pase nan poumon yo"),
 "timeline[1].text": ("Trabajando en Damasco y El Cairo, Ibn al-Nafīs sostuvo que la sangre no puede filtrarse a través de la pared que separa los dos lados del corazón, como enseñaba Galeno; debe viajar desde el lado derecho a través de los pulmones hasta el izquierdo. Fue el primero que se conoce en contradecir a Galeno en este punto, unos 300 años antes de que la idea apareciera en textos europeos.",
- "Pandan li t ap travay nan Damas ak Kè (Lejip), Ibn al-Nafīs te soutni ke san pa ka travèse mi ki separe de bò kè a, jan Galyen te anseye a; li dwe vwayaje soti bò dwat la, atravè poumon yo, rive bò goch la. Se li menm premye moun nou konnen ki te kontredi Galyen sou pwen sa a, anviwon 300 ane anvan lide a te parèt nan tèks ewopeyen."),
+ "Pandan li t ap travay nan Damas ak Kairo (Lejip), Ibn al-Nafīs te soutni ke san pa ka travèse mi ki separe de bò kè a, jan Galyen te anseye a; li dwe vwayaje soti bò dwat la, atravè poumon yo, rive bò goch la. Se li menm premye moun nou konnen ki te kontredi Galyen sou pwen sa a, anviwon 300 ane anvan lide a te parèt nan tèks ewopeyen."),
 "timeline[1].link.label": ("La física en la clínica", "Fizik nan klinik la"),
 "timeline[2].date": ("1088 e. c.", "1088 epòk nou"),
 "timeline[2].title": ("Shen Kuo describe la brújula de aguja magnética", "Shen Kuo dekri bousòl egwi mayetik la"),

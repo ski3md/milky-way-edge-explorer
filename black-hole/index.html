@@ -187,13 +187,14 @@ input[type=range]{width:100%;accent-color:var(--gold);height:28px}
 window.__bhReady=false;
 setTimeout(()=>{if(!window.__bhReady){const m=document.getElementById('loadmsg');if(m)m.textContent='The 3D engine did not load. This page needs internet access to cdn.jsdelivr.net. Try reloading.';}},15000);
 </script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
+// The import map must come before any module script (older browsers ignore a late one).
 // Translation runs in its own module, before the 3D library: if the CDN fails, the page is still translated.
 import { localize } from '../shared/pagei18n.js';
 import ROWS from '../shared/pages/blackhole.js';
 localize(ROWS);
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';

@@ -55,10 +55,10 @@ This file is the durable plan. Progress and evidence live in `LEDGER.md`.
 | 13 | Translation batch: matter and the laboratory (10 concepts) | Done (E16); AI-checked |
 | 14 | Translation batch: galaxy, sky and maths (12 concepts) | Done (E17) |
 | 15 | Concept hub fully translated: history, applications, equation panels, labels | Done (E18) |
-| 16 | Stand-alone lab pages translated (Milky Way, Solar system, Clinic, Maths, Black holes, Star stuff, Many hands, Reflection) | In progress |
+| 16 | Stand-alone lab pages translated (Milky Way, Solar system, Clinic, Maths, Black holes, Star stuff, Many hands, Reflection) | Done (E19) |
 
 ## Open items needing human review (non-blocking)
 
-- Haitian Creole text: native-speaker review.
+- Spanish and Haitian Creole text: by owner decision (E18) no person reviews it; every batch is made by AI and checked by a second, independent AI, and the site says so on every translated page. A native-speaker review would still improve it and would allow that notice to change.
 - Cultural astronomy content: community or specialist review recommended even where published sources exist.
 - Real-device testing on iPhone/iPad (WebKit engine is tested automatically; physical devices are not).

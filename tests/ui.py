@@ -487,14 +487,24 @@ async def run_apps(p, engine):
           await pg.evaluate("document.querySelectorAll('blockquote[lang=en]').length === 6 && document.body.innerText.includes('traducción nuestra del texto inglés de la versión JPS de 1917') && document.body.innerText.includes('Corán 3:190 (con nuestras palabras)')") and not await pg.evaluate('[...window.__i18nMissing]'))
     await pg.locator('#close').click()
     # The browser's own locale must not change how numbers read (a Spanish locale formats 60,189 as 60.189).
+    # Each page language is checked under each foreign browser locale, English included.
+    WANT = {'es': ('1\u202f234\u202f567', '60\u202f189 días'), 'ht': ('1\u202f234\u202f567', '60\u202f189 jou'), 'en': ('1,234,567', '60,189 days')}
     for loc in ('es-ES', 'fr-HT'):
-        lctx = await newctx(b, locale=loc); lp = await lctx.new_page(); await lp.add_init_script("localStorage.setItem('ule.lang', 'es')")
-        await lp.goto(B + 'math/'); await lp.wait_for_timeout(1200); await lp.fill('#pvN', '1234567'); await lp.dispatch_event('#pvN', 'input'); await lp.wait_for_timeout(300)
-        t1 = await lp.locator('#pvOut').inner_text()
-        await lp.goto(B + 'solar/'); await lp.wait_for_timeout(1500); await lp.select_option('#follow', 'neptune'); await lp.wait_for_timeout(500)
-        t2 = await lp.locator('#rT').inner_text()
-        check(engine, f'browser locale {loc}: Spanish pages still show 1 234 567 and 60 189 días', '1\u202f234\u202f567' in t1 and t2 == '60\u202f189 días', f'{t1[:80]!r} {t2!r}')
+        lctx = await newctx(b, locale=loc); lp = await lctx.new_page()
+        for lang, (w1, w2) in WANT.items():
+            await lp.goto(B + 'math/'); await lp.evaluate(f"localStorage.setItem('ule.lang', '{lang}')"); await lp.reload(); await lp.wait_for_timeout(1200)
+            await lp.fill('#pvN', '1234567'); await lp.dispatch_event('#pvN', 'input'); await lp.wait_for_timeout(300)
+            t1 = await lp.locator('#pvOut').inner_text()
+            await lp.goto(B + 'solar/'); await lp.wait_for_timeout(1500); await lp.select_option('#follow', 'neptune'); await lp.wait_for_timeout(500)
+            t2 = await lp.locator('#rT').inner_text()
+            check(engine, f'browser locale {loc}, page in {lang}: numbers read {w1} and {w2}', w1 in t1 and t2 == w2, f'{t1[:80]!r} {t2!r}')
         await lctx.close()
+    # If the 3D library cannot load, the Milky Way page is still translated, including its "did not load" message.
+    fctx = await b.new_context(); await fctx.route('https://cdn.jsdelivr.net/**', lambda r: r.abort()); fp = await fctx.new_page()
+    await fp.add_init_script("localStorage.setItem('ule.lang', 'es')"); await fp.goto(B); await fp.wait_for_timeout(16000)
+    msg = await fp.locator('#loadmsg').inner_text(); miss = await fp.evaluate('[...(window.__i18nMissing || [])]')
+    check(engine, 'Milky Way page with the 3D library blocked: page and load-failure message in Spanish', msg.startswith('El motor 3D no se cargó') and not miss, f'{msg[:80]!r} {miss[:3]}')
+    await fctx.close()
     await pg.evaluate("localStorage.setItem('ule.lang', 'en')"); await pg.goto(B + TRANSLATED_PAGES[0][0]); await pg.wait_for_timeout(1500)
     check(engine, 'translated pages: English is restored when English is chosen', await pg.evaluate("document.documentElement.lang === 'en' && !document.querySelector('#tdraft')"))
     await b.close()
