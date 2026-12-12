@@ -94,6 +94,22 @@
     "en": "A published reading of physical remains such as stones or carvings; specialists may disagree about what the builders intended.",
     "es": "Una lectura publicada de restos físicos; los especialistas pueden discrepar sobre la intención de los constructores."
    }
+  },
+  "theology": {
+   "en": "Faith tradition",
+   "es": "Tradición de fe",
+   "desc": {
+    "en": "Words from a religious tradition, quoted from a named public-domain translation or summarised in our words. A matter of faith and interpretation, not a scientific claim.",
+    "es": "Palabras de una tradición religiosa; asunto de fe e interpretación, no una afirmación científica."
+   }
+  },
+  "philosophy": {
+   "en": "Philosophy",
+   "es": "Filosofía",
+   "desc": {
+    "en": "An idea about how to live or what matters, from a named thinker or tradition. Argued and reflected on, not tested by experiment.",
+    "es": "Una idea sobre cómo vivir o qué importa; se argumenta, no se prueba con experimentos."
+   }
   }
  },
  "edgeTypes": {

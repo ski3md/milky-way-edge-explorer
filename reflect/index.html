@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faith, hope and love: an optional reflection</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="An optional, separate page of short passages from many faiths and philosophies about wonder, hope and love, with questions to reflect on. Not part of the science, and not a scientific claim.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet, respectful guide; never preaching. IDEA: the sky invites big questions that science alone does not settle.
+   COLOUR: deep night, soft gold. LAYOUT: opt-in gate, then three movements of short passages. */
+:root{color-scheme:dark;--bg:#05060f;--panel:#0d0f20;--line:rgba(200,190,255,.15);--ink:#ecebff;--mute:#a7a5c9;--gold:#ffc861;--teal:#4ff0d2;--vio:#b794ff;--red:#ff6b7d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.15;margin:0 0 8px}
+a{color:var(--teal)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:18px}
+nav.site{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;align-items:center;margin-bottom:14px}
+nav.site a{color:var(--mute);text-decoration:none}nav.site a[aria-current]{color:var(--ink)}
+nav.site button{all:unset;cursor:pointer;color:var(--mute);min-height:24px}nav.site button:focus-visible{outline:2px solid currentColor}
+header p{color:var(--mute);max-width:760px;margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.btn{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:10px;padding:6px 12px;cursor:pointer;min-height:36px}
+.btn[aria-pressed=true],.btn.pri{background:var(--gold);color:#221700;border-color:transparent}
+.note{color:var(--mute);font-size:14px}
+.ev{display:inline-block;font-size:11px;border:1px solid currentColor;border-radius:999px;padding:0 7px;margin-right:4px;vertical-align:1px}
+.ev.obs{color:#9be7a6}.ev.rec{color:#b6dcff}.ev.ill{color:#ffd59a}.ev.model{color:#d7c2ff}
+canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}.read div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.read b{display:block;font-family:Sora;font-size:18px}.read span{font-size:13px;color:var(--mute)}
+/* scale */
+#scaleCv{width:100%;height:420px;display:block;background:#020309;border-radius:12px}@media (max-width:820px){#scaleCv{height:340px}}
+.scrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.scrow input[type=range]{flex:1 1 320px}
+#jump{display:flex;flex-wrap:wrap;gap:6px}
+#fov{font-family:Sora;font-size:18px}
+/* table */
+#ptable{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px}
+#ptable button{aspect-ratio:1;border:0;border-radius:6px;cursor:pointer;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1.05;color:#0a0a14;position:relative;overflow:hidden}
+#ptable button small{font-size:9px}#ptable button.dim{color:#ecebff}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#ptable button[aria-pressed=true]{outline:3px solid #fff;outline-offset:1px}
+#ptable .gap{font-size:10px;color:var(--mute);display:flex;align-items:center;justify-content:center}
+#legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0;font-size:13px}
+#legend span i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#elInfo{min-height:110px}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+#body .bar{display:grid;grid-template-columns:110px 1fr 54px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+#body .bar i{height:12px;border-radius:6px;background:#1c1f3a;overflow:hidden;display:block}#body .bar u{display:block;height:100%}
+/* molecules */
+#molSvg{width:100%;height:360px;display:block;background:#020309;border-radius:12px;touch-action:none}
+#molList{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:12px;border-radius:999px;padding:1px 8px;margin-right:4px;border:1px solid var(--line)}
+.tag.org{color:#9be7a6}.tag.inorg{color:#b6dcff}.tag.bord{color:#ffd59a}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}.ptscroll{overflow-x:auto}#ptable{min-width:640px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips .btn{font-size:14px}
+#tl{width:100%;display:block;background:#020309;border-radius:12px}
+#tl .dot{cursor:pointer}#tl .dot:focus{outline:none}#tl .dot:focus-visible circle,#tl .dot:focus-visible rect{stroke:#fff;stroke-width:3}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.hc{background:rgba(255,255,255,.03);border:1px solid var(--line);border-left:4px solid var(--rc,#888);border-radius:12px;padding:12px 14px;scroll-margin-top:16px}
+.hc h3{font-size:17px;margin:4px 0 6px}.hc p{margin:0 0 8px}
+.hc .meta{font-size:13px;color:var(--mute)}
+.hc .src{font-size:13px;color:var(--mute)}
+.hc:target,.hc.flash{box-shadow:0 0 0 2px var(--gold)}
+.lab{display:inline-block;font-size:11px;border:1px solid currentColor;border-radius:999px;padding:0 7px;margin-right:6px;vertical-align:1px}
+.lab.history{color:#ffdca0}.lab.archaeology{color:#f3cda6}.lab.culture{color:#ffc6d6}
+.key{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin:6px 0}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.respect{border-left:4px solid #ff9db8;padding:8px 12px;background:rgba(255,157,184,.06);border-radius:8px}
+
+.gate{max-width:760px}
+.mv{margin:22px 0}
+.ps{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;max-width:820px}
+.ps blockquote{margin:6px 0 8px;padding-left:12px;border-left:3px solid var(--gold);font-size:17px;white-space:pre-line}
+.ps .sum{margin:6px 0 8px}
+.ps .pause{color:var(--mute);font-size:14px;margin:6px 0 0}
+.lab.theology{color:#ffd59a}.lab.philosophy{color:#b6dcff}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <nav class="site" aria-label="Site"><a href="../learn/">Concepts</a><a href="../">Milky Way</a><a href="../dark-matter/">Dark matter</a><a href="../black-hole/">Black holes</a><a href="../stuff/">Star stuff</a><a href="../solar/">Solar system</a><a href="../medicine/">Clinic</a><a href="../math/">Maths</a><a href="../history/">Many hands</a><a href="./" aria-current="page">Reflection (optional)</a></nav>
+  <h1>Faith, hope and love</h1>
+  <p>An optional reflection, kept separate from the science on this site.</p>
+</header>
+
+<section class="card gate" aria-labelledby="hGate">
+  <h2 id="hGate">Before you open it</h2>
+  <p>This page gathers a few short passages from different faiths and philosophies about wonder at the sky, about hope, and about love, each followed by a question to think about.</p>
+  <p>Nothing here is offered as scientific evidence, and the science pages do not depend on any of it. Each passage is labelled <span class="lab theology">Faith tradition</span> or <span class="lab philosophy">Philosophy</span>. Quotations come from named public-domain translations; where no such translation was suitable, the passage is summarised in our own words and the full text is linked.</p>
+  <p>Traditions answer these questions in different ways, and many people follow none of them. You are welcome to read any of this, or none of it.</p>
+  <p><button class="btn pri" id="open" aria-expanded="false" aria-controls="body">Open the reflection</button> <button class="btn" id="close" hidden>Close it again</button></p>
+</section>
+
+<div id="body" hidden></div>
+</div>
+
+<script type="module">
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const LAB = { theology: 'Faith tradition', philosophy: 'Philosophy' };
+let data, src;
+const store = { get() { try { return localStorage.getItem('reflect-open') === '1'; } catch { return false; } }, set(v) { try { v ? localStorage.setItem('reflect-open', '1') : localStorage.removeItem('reflect-open'); } catch {} } };
+async function render() {
+  if (!data) [data, src] = await Promise.all(['../concepts/reflection.json', '../concepts/sources.json'].map(p => fetch(p).then(r => r.json())));
+  $('body').innerHTML = data.movements.map(m => `<section class="mv" id="${m.id}" aria-labelledby="h-${m.id}"><h2 id="h-${m.id}" tabindex="-1">${esc(m.title)}</h2><p class="note">${esc(m.intro)}</p>` +
+    m.passages.map(p => { const s = src[p.source] || {};
+      return `<article class="ps"><div class="meta"><span class="lab ${p.kind}">${LAB[p.kind]}</span><b>${esc(p.tradition)}</b></div>` +
+        (p.mode === 'quote' ? `<blockquote>${esc(p.text.replaceAll(' / ', '\n'))}</blockquote>` : `<p class="sum">${esc(p.text)}</p>`) +
+        `<p class="note">${esc(p.ref)}. <a href="${esc(s.url)}" target="_blank" rel="noopener">Read the full text or source</a></p>` +
+        `<p class="pause"><b>Pause:</b> ${esc(p.pause)}${p.link ? ` <a href="${esc(p.link[0])}">${esc(p.link[1])}</a>` : ''}</p></article>`; }).join('') + '</section>').join('') +
+    '<p class="note">If a passage from your own tradition is missing or could be better represented, suggestions with a published source are welcome.</p>';
+}
+async function setOpen(v, focus) {
+  if (v) await render();
+  $('body').hidden = !v; $('open').hidden = v; $('close').hidden = !v; $('open').setAttribute('aria-expanded', v); store.set(v);
+  if (focus) (v ? $('h-wonder') : $('open')).focus?.();
+}
+$('open').onclick = () => setOpen(true, true); $('close').onclick = () => setOpen(false, true);
+if (store.get() || location.hash === '#open') await setOpen(true);
+window.__reflect = { setOpen };
+</script>
+</body>
+</html>

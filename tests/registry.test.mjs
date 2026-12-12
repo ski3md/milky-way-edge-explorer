@@ -142,3 +142,19 @@ test('timeline entries are complete: region, date, title, known source and evide
   const eu = all.filter(h => h.region === 'europe').length;
   assert.ok(eu / all.length < 0.2, `Europe is ${eu} of ${all.length} entries`);
 });
+
+test('reflection: opt-in content is labelled, sourced, and quotes only public-domain translations', () => {
+  const F = JSON.parse(readFileSync(new URL('../concepts/reflection.json', import.meta.url)));
+  const ps = F.movements.flatMap(m => m.passages);
+  assert.equal(F.movements.map(m => m.id).join(), 'wonder,hope,love');
+  assert.ok(ps.length >= 9, `${ps.length} passages`);
+  for (const p of ps) {
+    assert.ok(['theology', 'philosophy'].includes(p.kind) && R.evidenceClasses[p.kind], `${p.ref}: kind`);
+    assert.ok(S[p.source]?.url, `${p.ref}: source`);
+    assert.ok(p.pause && p.tradition && p.ref, `${p.ref}: fields`);
+    if (p.mode === 'quote') assert.equal(S[p.source].licence, 'Public domain', `${p.ref}: quoted text must be public domain`);
+    else assert.equal(p.mode, 'summary');
+    if (p.mode === 'quote') assert.ok(p.text.split(/\s+/).length <= 45, `${p.ref}: quote too long`);
+  }
+  assert.ok(new Set(ps.map(p => p.tradition.split(' ')[0])).size >= 7, 'at least seven traditions');
+});

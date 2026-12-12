@@ -479,5 +479,82 @@
   "licence": "Cited",
   "type": "museum",
   "verified": true
+ },
+ "jps-1917-ps8": {
+  "citation": "The Holy Scriptures According to the Masoretic Text (Jewish Publication Society, 1917; public domain). Psalm 8:4–5.",
+  "url": "https://biblehub.com/jps/psalms/8.htm",
+  "licence": "Public domain",
+  "type": "scripture",
+  "verified": true
+ },
+ "jps-1917-ps30": {
+  "citation": "The Holy Scriptures According to the Masoretic Text (Jewish Publication Society, 1917; public domain). Psalm 30:6.",
+  "url": "https://widetorah.com/psalms/30/6/",
+  "licence": "Public domain",
+  "type": "scripture",
+  "verified": true
+ },
+ "web-1cor13": {
+  "citation": "World English Bible (public domain). 1 Corinthians 13:13.",
+  "url": "https://mail.biblehub.com/web/1_corinthians/13.htm",
+  "licence": "Public domain",
+  "type": "scripture",
+  "verified": true
+ },
+ "quran-3-190": {
+  "citation": "The Qur'an, Sūrat Āl ʿImrān 3:190 (summarised; translations at Quran.com).",
+  "url": "https://quran.com/3/190",
+  "licence": "Cited",
+  "type": "scripture",
+  "verified": true
+ },
+ "quran-94-5": {
+  "citation": "The Qur'an, Sūrat ash-Sharḥ 94:5–6 (summarised; translations at Quran.com).",
+  "url": "https://quran.com/94/5",
+  "licence": "Cited",
+  "type": "scripture",
+  "verified": true
+ },
+ "griffith-rv10-129": {
+  "citation": "The Rig Veda, trans. R. T. H. Griffith (1896; public domain). Book 10, hymn 129, verse 6.",
+  "url": "https://sacred-texts.com/hin/rigveda/rv10129.htm",
+  "licence": "Public domain",
+  "type": "scripture",
+  "verified": true
+ },
+ "japji-22": {
+  "citation": "Guru Nanak, Japji Sahib, pauri 22, in the Sri Guru Granth Sahib (summarised; text and translation at iGurbani).",
+  "url": "https://www.igurbani.com/shabad/agyu",
+  "licence": "Cited",
+  "type": "scripture",
+  "verified": true
+ },
+ "metta-sutta": {
+  "citation": "Karaṇīya Mettā Sutta (Sutta Nipāta 1.8), summarised; translations at Access to Insight.",
+  "url": "https://www.accesstoinsight.org/tipitaka/kn/snp/snp.1.08.amar.html",
+  "licence": "Cited",
+  "type": "scripture",
+  "verified": true
+ },
+ "legge-ddj-8": {
+  "citation": "Laozi, Tao Te Ching, trans. James Legge, Sacred Books of the East vol. 39 (1891; public domain). Chapter 8.",
+  "url": "https://sacred-texts.com/tao/taote.htm",
+  "licence": "Public domain",
+  "type": "scripture",
+  "verified": true
+ },
+ "tutu-1999": {
+  "citation": "Tutu, D. (1999). No Future Without Forgiveness. Doubleday (p. 31, on ubuntu).",
+  "url": "https://cep.calvinseminary.edu/reading-for-preaching/no-future-without-forgiveness-2/",
+  "licence": "Cited",
+  "type": "book",
+  "verified": true
+ },
+ "sagan-pbd": {
+  "citation": "The Planetary Society. A Pale Blue Dot (on Voyager 1's 14 February 1990 image and Carl Sagan's 1994 book).",
+  "url": "https://www.planetary.org/worlds/pale-blue-dot",
+  "licence": "Cited",
+  "type": "article",
+  "verified": true
  }
 }

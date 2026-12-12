@@ -283,6 +283,17 @@ async def run_apps(p, engine):
     await pg.locator('#regF [data-r="all"]').click(); await pg.locator('#kindF [data-k="all"]').click(); await pg.locator('#tl a.dot').first.focus(); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(900)
     check(engine, 'many hands: a timeline dot opens its card from the keyboard', await pg.evaluate("document.activeElement.classList.contains('hc')"))
     await axe(pg, engine, 'Many hands')
+    # Reflection (Phase 8): optional and opt-in
+    await pg.goto(B + 'reflect/'); await pg.evaluate("localStorage.removeItem('reflect-open')"); await pg.reload(); await pg.wait_for_timeout(400)
+    check(engine, 'reflection: closed by default, nothing shown until opted in', await pg.locator('#body').is_hidden() and await pg.locator('.ps').count() == 0)
+    await axe(pg, engine, 'Reflection gate')
+    await pg.locator('#open').click(); await pg.wait_for_timeout(400)
+    ps = await pg.locator('.ps').count(); labs = await pg.evaluate('[...document.querySelectorAll(".ps .lab")].map(l => l.textContent)')
+    check(engine, 'reflection: opening shows labelled passages in three movements', ps >= 9 and await pg.locator('.mv').count() == 3 and all(l in ('Faith tradition', 'Philosophy') for l in labs), f'{ps} passages')
+    check(engine, 'reflection: focus moves to the first heading; no science autolinks inside', await pg.evaluate("document.activeElement.id === 'h-wonder' && !document.querySelector('#body .kterm')"))
+    await axe(pg, engine, 'Reflection open')
+    await pg.locator('#close').click(); await pg.wait_for_timeout(200)
+    check(engine, 'reflection: can be closed again and the choice is remembered as closed', await pg.locator('#body').is_hidden() and await pg.evaluate("localStorage.getItem('reflect-open') === null"))
     # Black hole
     await pg.goto(B + 'black-hole/#mode=hover&r=3'); await pg.wait_for_function('window.__shell', timeout=30000); await pg.wait_for_timeout(1500)
     st = await pg.evaluate('({h: window.__bh.hover, x: window.__bh.x})')
