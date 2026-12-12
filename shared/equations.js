@@ -39,11 +39,11 @@ export const evaluate = (eq, overrides) => COMPUTE[eq.id](inputsFor(eq, override
 
 // Dimensional analysis: dims are {L, M, T} exponent maps.
 export function dimsOf(form, symbols) {
-  const out = { L: 0, M: 0, T: 0 };
-  for (const [k, p] of Object.entries(form)) for (const d of ['L', 'M', 'T']) out[d] += (symbols[k].dims[d] || 0) * p;
+  const out = { L: 0, M: 0, T: 0, B: 0 };
+  for (const [k, p] of Object.entries(form)) for (const d of ['L', 'M', 'T', 'B']) out[d] += (symbols[k].dims[d] || 0) * p;
   return out;
 }
-export const sameDims = (a, b) => ['L', 'M', 'T'].every(d => Math.abs((a[d] || 0) - (b[d] || 0)) < 1e-12);
+export const sameDims = (a, b) => ['L', 'M', 'T', 'B'].every(d => Math.abs((a[d] || 0) - (b[d] || 0)) < 1e-12);
 export function fmtDims(d) {
   const parts = []; for (const [k, s] of [['M', 'kg'], ['L', 'm'], ['T', 's'], ['B', 'T']]) { const p = d[k] || 0; if (p) parts.push(p === 1 ? s : `${s}^${p}`); }
   return parts.length ? parts.join('·') : 'dimensionless';

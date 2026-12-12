@@ -243,6 +243,10 @@ async def run_apps(p, engine):
     await pg.locator('[data-w="t2"]').click(); t2 = await pg.locator('#mriTxt').inner_text(); await pg.locator('[data-w="t1"]').click(); t1 = await pg.locator('#mriTxt').inner_text()
     check(engine, 'clinic: T2 weighting makes fluid brightest, T1 makes fat brightest', 'fluid (csf)' in t2 and 'brightest tissue is fat' in t1, f'{t2[:60]} | {t1[:60]}')
     check(engine, 'clinic: 1.5 T scanner shows 63.9 MHz', '63.9 MHz' in await pg.locator('#mriF').inner_text())
+    await pg.locator('#mriTR').fill('6000'); await pg.locator('#mriTE').fill('15'); await pg.locator('#mriTE').dispatch_event('input')
+    check(engine, 'clinic: long TR with short TE is called proton-density, not T2', 'proton-density' in await pg.locator('#mriTxt').inner_text())
+    await pg.goto(B + 'medicine/#pet'); await pg.wait_for_timeout(600)
+    check(engine, 'clinic: #pet deep link scrolls to the PET section', await pg.evaluate("Math.abs(document.getElementById('pet').getBoundingClientRect().top) < 80"))
     await axe(pg, engine, 'Physics in the clinic')
     # Black hole
     await pg.goto(B + 'black-hole/#mode=hover&r=3'); await pg.wait_for_function('window.__shell', timeout=30000); await pg.wait_for_timeout(1500)

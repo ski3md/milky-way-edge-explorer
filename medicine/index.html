@@ -32,29 +32,29 @@ header p{color:var(--mute);max-width:760px;margin:0}
 canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
 .read{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}.read div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.read b{display:block;font-family:Sora;font-size:18px}.read span{font-size:13px;color:var(--mute)}
 /* scale */
-#scaleCv{width:100%;height:420px;display:block;background:#020309;border-radius:12px}@media (max-width:820px){#scaleCv{height:340px}}
+@media (max-width:820px){}
 .scrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
-.scrow input[type=range]{flex:1 1 320px}
-#jump{display:flex;flex-wrap:wrap;gap:6px}
+
+
 #fov{font-family:Sora;font-size:18px}
 /* table */
-#ptable{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px}
-#ptable button{aspect-ratio:1;border:0;border-radius:6px;cursor:pointer;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1.05;color:#0a0a14;position:relative;overflow:hidden}
-#ptable button small{font-size:9px}#ptable button.dim{color:#ecebff}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#ptable button[aria-pressed=true]{outline:3px solid #fff;outline-offset:1px}
-#ptable .gap{font-size:10px;color:var(--mute);display:flex;align-items:center;justify-content:center}
-#legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0;font-size:13px}
-#legend span i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-#elInfo{min-height:110px}
+
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+
+
+
+
 .grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
-#body .bar{display:grid;grid-template-columns:110px 1fr 54px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
-#body .bar i{height:12px;border-radius:6px;background:#1c1f3a;overflow:hidden;display:block}#body .bar u{display:block;height:100%}
+
+
 /* molecules */
-#molSvg{width:100%;height:360px;display:block;background:#020309;border-radius:12px;touch-action:none}
-#molList{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+
+
 .tag{font-size:12px;border-radius:999px;padding:1px 8px;margin-right:4px;border:1px solid var(--line)}
 .tag.org{color:#9be7a6}.tag.inorg{color:#b6dcff}.tag.bord{color:#ffd59a}
-@media (max-width:820px){.grid2{grid-template-columns:1fr}.ptscroll{overflow-x:auto}#ptable{min-width:640px}}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}.ptscroll{overflow-x:auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -73,7 +73,7 @@ canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
   <canvas class="inst" id="avgCv" width="900" height="300" role="img" aria-describedby="avgTxt"></canvas>
   <div class="scrow"><button class="btn pri" id="avgRun">Start averaging</button><button class="btn" id="avgReset">Reset</button><label for="avgNoise">Noise in one sweep</label><input type="range" id="avgNoise" min="2" max="20" step="1" value="10" style="flex:0 1 200px"><b id="avgNoiseV"></b></div>
   <div class="read"><div><span>Sweeps averaged</span><b id="aN">0</b></div><div><span>Noise left (measured)</span><b id="aRes">—</b></div><div><span>Noise left (expected σ/√N)</span><b id="aExp">—</b></div><div><span>Signal-to-noise ratio</span><b id="aSnr">—</b></div></div>
-  <p id="avgTxt"></p>
+  <p id="avgTxt" aria-live="polite"></p>
 </section>
 
 <section class="card" id="lod" aria-labelledby="hLod">
@@ -84,7 +84,7 @@ canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
     <label for="lodC">True amount in the low sample</label> <input type="range" id="lodC" min="0" max="8" step="0.05" value="3.29"> <b id="lodCV"></b>
     <div class="scrow"><button class="btn pri" id="lodRun">Measure 60 blanks and 60 low samples</button></div>
     <div class="read"><div><span>Limit of blank</span><b id="lLoB">—</b></div><div><span>Limit of detection</span><b id="lLoD">—</b></div><div><span>Blanks wrongly above the limit of blank</span><b id="lFP">—</b></div><div><span>Low samples correctly above it</span><b id="lTP">—</b></div></div>
-    <p id="lodTxt" class="note"></p></div></div>
+    <p id="lodTxt" aria-live="polite" class="note"></p></div></div>
 </section>
 
 <section class="card" id="pet" aria-labelledby="hPet">
@@ -92,15 +92,15 @@ canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
   <p class="note"><span class="ev model">Model</span> a tracer collects in a small spot and, more faintly, everywhere else. Each positron meets an electron; their mass becomes two 511 keV gamma rays flying in opposite directions; the ring records the line between the two detectors hit. The picture is built by simple back-projection (real scanners use filtered or iterative reconstruction and correct for attenuation).</p>
   <div class="grid2"><canvas class="inst" id="petCv" width="560" height="420" role="img" aria-describedby="petTxt"></canvas>
   <div><div class="scrow"><button class="btn pri" id="petRun">Collect events</button><button class="btn" id="petReset">Reset</button></div>
-    <div class="read"><div><span>Coincidences recorded</span><b id="pN">0</b></div><div><span>Spot ÷ background in the image</span><b id="pC">—</b></div></div>
+    <div class="read"><div><span>Coincidences recorded</span><b id="pN">0</b></div><div><span>Spot ÷ background in the image</span><b id="pC">—</b></div><div><span>Spot ÷ background in the model (true)</span><b id="pTrue"></b></div></div>
     <label for="petT">Hours after making fluorine-18</label> <input type="range" id="petT" min="0" max="12" step="0.1" value="0"> <b id="petTV"></b>
-    <p id="petDecay"></p><p id="petTxt" class="note"></p></div></div>
+    <p id="petDecay"></p><p id="petTxt" aria-live="polite" class="note"></p></div></div>
 </section>
 
 <section class="card" id="mri" aria-labelledby="hMri">
   <h2 id="hMri">MRI: listening to spinning hydrogen</h2>
-  <p class="note"><span class="ev obs">Observed</span> hydrogen nuclei precess at 42.58 MHz per tesla. <span class="ev ill">Illustration</span> tissue relaxation times are round numbers in the range reported at 1.5 T; real values vary with field strength, tissue and method. Signal = proton density × (1 − e<sup>−TR/T1</sup>) × e<sup>−TE/T2</sup> (a simple spin-echo model).</p>
-  <div class="scrow"><label for="mriB">Magnet</label><input type="range" id="mriB" min="0.2" max="7" step="0.1" value="1.5" style="flex:0 1 200px"><b id="mriBV"></b><span id="mriF"></span></div>
+  <p class="note"><span class="ev obs">Observed</span> hydrogen nuclei precess at 42.58 MHz per tesla. <span class="ev ill">Illustration</span> tissue relaxation times are round numbers in the range reported at 1.5 T; real values vary with field strength, tissue and method. The magnet slider changes only the frequency; the tissue values stay at 1.5 T. Signal = proton density × (1 − e<sup>−TR/T1</sup>) × e<sup>−TE/T2</sup> (a simple spin-echo model).</p>
+  <div class="scrow"><label for="mriB">Magnet</label><input type="range" id="mriB" min="0.2" max="7" step="0.1" value="1.5" style="flex:0 1 200px"><b id="mriBV"></b><span id="mriF"></span><canvas id="mriSpin" width="60" height="60" aria-hidden="true" style="width:30px;height:30px"></canvas></div>
   <div class="scrow" role="group" aria-label="Weighting presets"><button class="btn" data-w="t1">T1-weighted</button><button class="btn" data-w="t2">T2-weighted</button><button class="btn" data-w="pd">Proton-density</button></div>
   <div class="scrow"><label for="mriTR">TR (repeat time)</label><input type="range" id="mriTR" min="100" max="6000" step="50" value="500"><b id="mriTRV"></b></div>
   <div class="scrow"><label for="mriTE">TE (echo time)</label><input type="range" id="mriTE" min="5" max="200" step="1" value="15"><b id="mriTEV"></b></div>
@@ -110,7 +110,7 @@ canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
 
 <section class="card" id="dose" aria-labelledby="hDose">
   <h2 id="hDose">Radiation dose: putting numbers side by side</h2>
-  <p class="note"><span class="ev obs">Observed</span> typical effective doses for an average-sized adult from RadiologyInfo.org (Radiological Society of North America and American College of Radiology); real doses vary with body size, the reason for the scan and the equipment. Effective dose (sieverts) estimates overall risk across the body; it is not the energy absorbed by any one organ.</p>
+  <p class="note"><span class="ev obs">Observed</span> typical effective doses for an average-sized adult from RadiologyInfo.org (Radiological Society of North America and American College of Radiology); real doses vary with body size, the reason for the scan and the equipment. Effective dose (sieverts) estimates overall risk across the body; it is not the energy absorbed by any one organ, and it is meant for comparing risks across a population, not for predicting one person's risk. Background equivalents are RadiologyInfo's own.</p>
   <svg id="doseSvg" viewBox="0 0 900 380" role="img" aria-labelledby="hDose doseList" style="width:100%;background:#020309;border-radius:12px"></svg>
   <details><summary>Values as a list</summary><ul id="doseList" class="note"></ul></details>
 </section>
@@ -202,21 +202,24 @@ function drawPet() {
   const val = (X, Y, r) => { let s = 0, n = 0; for (let j = 0; j < 64; j++) for (let i = 0; i < 64; i++) { const px = (i + 0.5) / 32 - 1, py = (j + 0.5) / 32 - 1; if (Math.hypot(px - X, py - Y) < r) { s += P.img[j * 64 + i]; n++; } } return s / Math.max(1, n); };
   const ratio = P.n ? val(HOT.x, HOT.y, HOT.r) / Math.max(1e-9, val(-0.3, 0.2, 0.12)) : 0;
   $('pN').textContent = P.n.toLocaleString(); $('pC').textContent = P.n > 200 ? ratio.toFixed(1) + '×' : '—';
-  $('petTxt').textContent = P.n < 200 ? 'Each line joins the two detectors that fired at the same moment. The tracer molecule must lie somewhere on that line.' : `Where many lines cross, the image brightens: the spot appears. Simple back-projection blurs it, which is why real scanners filter the data first. Each pair of gamma rays carries 2 × 511 keV, the mass-energy of an electron and a positron.`;
+  $('petTxt').textContent = P.n < 200 ? 'Each line joins the two detectors that fired at the same moment. The tracer molecule must lie somewhere on that line.' : `Where many lines cross, the image brightens: the spot appears. Simple back-projection recovers only a fraction of the true contrast because every line also smears across the background, which is why real scanners filter the data first. Each pair of gamma rays carries 2 × 511 keV, the mass-energy of an electron and a positron.`;
   $('petCv').setAttribute('aria-label', `PET ring after ${P.n} coincidences; spot to background ratio ${P.n > 200 ? ratio.toFixed(1) : 'not yet measurable'}.`);
 }
 $('petRun').onclick = () => { P.run = !P.run; $('petRun').textContent = P.run ? 'Pause' : 'Continue'; };
 $('petReset').onclick = () => { P.img.fill(0); P.n = 0; P.lines = []; drawPet(); };
+// true concentration ratio in the model: 25% of events in the spot (radius 0.08), 75% spread over the disk (radius 0.6)
+const TRUE_C = (0.25 / (HOT.r ** 2) + 0.75 / 0.36) / (0.75 / 0.36); $('pTrue').textContent = `about ${Math.round(TRUE_C)}×`;
 const HALF_F18 = 109.77; // minutes
 function petDecay() { const t = +$('petT').value, f = Math.pow(0.5, t * 60 / HALF_F18); $('petTV').textContent = `${t.toFixed(1)} h`;
-  $('petDecay').textContent = `Fluorine-18 has a half-life of ${HALF_F18} minutes. After ${t.toFixed(1)} hours, ${(f * 100).toFixed(f < 0.01 ? 2 : 1)}% of it is left. That is why it is made near the hospital and used the same day.`; }
+  $('petDecay').textContent = `Fluorine-18 has a half-life of ${HALF_F18} minutes. After ${t.toFixed(1)} hours, ${(f * 100).toFixed(f < 0.01 ? 2 : 1)}% of it is left. That is why it is made in a cyclotron, often at a regional site a few hours away, and used the same day.`; }
 $('petT').oninput = petDecay; petDecay();
 
 // ================= MRI =================
 const TISSUE = [['Fat', 1.0, 260, 80, '#ffd59a'], ['White matter', 0.7, 650, 75, '#ecebff'], ['Grey matter', 0.8, 950, 100, '#b6b4d6'], ['Fluid (CSF)', 1.0, 3500, 2000, '#7cc4ff']];
 const signal = (pd, T1, T2, TR, TE) => pd * (1 - Math.exp(-TR / T1)) * Math.exp(-TE / T2);
 let mriPhase = 0;
-function drawMri(dt = 0) {
+function drawSpin(dt) { mriPhase += dt * 4; const cv = $('mriSpin'), x = cv.getContext('2d'); x.clearRect(0, 0, 60, 60); x.strokeStyle = '#4ff0d2'; x.lineWidth = 3; x.beginPath(); x.moveTo(30, 50); x.lineTo(30 + 18 * Math.cos(mriPhase), 20 + 6 * Math.sin(mriPhase)); x.stroke(); }
+function drawMri() {
   const B = +$('mriB').value, TR = +$('mriTR').value, TE = +$('mriTE').value, f = 42.577 * B;
   $('mriBV').textContent = `${B.toFixed(1)} T`; $('mriF').textContent = `Hydrogen precesses at ${f.toFixed(1)} MHz, a radio frequency.`; $('mriTRV').textContent = `${TR} ms`; $('mriTEV').textContent = `${TE} ms`;
   const [x, W, H] = fit($('mriCv'), 0.54); x.clearRect(0, 0, W, H);
@@ -227,28 +230,26 @@ function drawMri(dt = 0) {
     x.setLineDash([4, 4]); x.beginPath(); for (let t = 0; t <= 200; t += 4) { const v = pd * Math.exp(-t / T2); t ? x.lineTo(X(t * 20), Y(v)) : x.moveTo(X(t * 20), Y(v)); } x.stroke(); x.setLineDash([]); }
   x.strokeStyle = '#ffc861'; x.beginPath(); x.moveTo(X(TR), 24); x.lineTo(X(TR), H - 24); x.stroke(); x.fillStyle = '#ffc861'; x.fillText('TR', X(TR) + 3, 34);
   x.strokeStyle = '#ff9db8'; x.beginPath(); x.moveTo(X(TE * 20), 24); x.lineTo(X(TE * 20), H - 24); x.stroke(); x.fillStyle = '#ff9db8'; x.fillText('TE', X(TE * 20) + 3, 48);
-  // precessing spin
-  mriPhase += dt * 4; const sx = W - 46, sy = H - 60; x.strokeStyle = '#4ff0d2'; x.lineWidth = 3; x.beginPath(); x.moveTo(sx, sy); x.lineTo(sx + 18 * Math.cos(mriPhase), sy - 30 + 6 * Math.sin(mriPhase)); x.stroke();
   const sig = TISSUE.map(([n, pd, T1, T2]) => signal(pd, T1, T2, TR, TE)), mx = Math.max(...sig, 1e-9);
   $('mriBars').innerHTML = TISSUE.map(([n, , , , col], i) => `<div class="read" style="grid-template-columns:120px 1fr;align-items:center;margin:4px 0"><span><i style="display:inline-block;width:12px;height:3px;background:${col};vertical-align:middle;margin-right:6px"></i>${n}</span><div style="height:28px;border-radius:6px;background:rgb(${Array(3).fill(Math.round(255 * sig[i] / mx)).join(',')});border:1px solid var(--line)" role="img" aria-label="${n} brightness ${Math.round(100 * sig[i] / mx)}%"></div></div>`).join('');
   const brightest = TISSUE[sig.indexOf(mx)][0], csf = sig[3] / mx;
   $('mriCv').setAttribute('aria-label', `Recovery (T1) and echo decay (T2) curves for fat, white matter, grey matter and fluid, with TR ${TR} ms and TE ${TE} ms marked.`);
-  $('mriTxt').textContent = `With TR ${TR} ms and TE ${TE} ms the brightest tissue is ${brightest.toLowerCase()}. ${csf > 0.8 ? 'Fluid is bright: a T2-weighted look, good for showing swelling and fluid.' : csf < 0.3 ? 'Fluid is dark and fat is bright: a T1-weighted look, good for anatomy.' : 'An in-between weighting.'} Short TR favours tissues that recover fast (short T1); long TE favours tissues whose echo fades slowly (long T2).`;
+  $('mriTxt').textContent = `With TR ${TR} ms and TE ${TE} ms the brightest tissue is ${brightest.toLowerCase()}. ${TE >= 80 && TR >= 2000 ? 'Long TR and long TE: a T2-weighted look, fluid bright, good for showing swelling and fluid.' : TR <= 800 && TE <= 30 ? 'Short TR and short TE: a T1-weighted look, fluid dark and fat bright, good for anatomy.' : TR >= 2000 && TE <= 30 ? 'Long TR and short TE: a proton-density look, showing mostly how much water each tissue holds.' : 'A mixed weighting.'} Short TR favours tissues that recover fast (short T1); long TE favours tissues whose echo fades slowly (long T2).`;
 }
 document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const p = { t1: [500, 15], t2: [4000, 100], pd: [3000, 15] }[b.dataset.w]; $('mriTR').value = p[0]; $('mriTE').value = p[1]; drawMri(); });
 ['mriB', 'mriTR', 'mriTE'].forEach(id => $(id).oninput = () => drawMri());
 
 // ================= Dose =================
-const DOSE = [['Dental X-ray', 0.005], ['Chest X-ray', 0.1], ['Screening mammogram', 0.28], ['Lumbar spine X-ray', 1.4], ['CT brain', 1.6], ['CT lung cancer screening', 1.5], ['Natural background, one year (US average)', 3], ['CT chest', 6.1], ['CT abdomen and pelvis', 7.7], ['Coronary CT angiography', 8.7]].sort((a, b) => a[1] - b[1]);
+const DOSE = [['Dental X-ray', 0.005, '1 day'], ['Chest X-ray', 0.1, '10 days'], ['Screening mammogram', 0.28, '34 days'], ['Lumbar spine X-ray', 1.4, '6 months'], ['CT brain', 1.6, '7 months'], ['CT lung cancer screening', 1.5, '6 months'], ['Natural background, one year (US average)', 3, '1 year'], ['CT chest', 6.1, '2 years'], ['CT abdomen and pelvis', 7.7, '2.6 years'], ['Coronary CT angiography', 8.7, '3 years']].sort((a, b) => a[1] - b[1]);
 (function drawDose() { const lo = -3, hi = 1.3, X = v => 300 + (Math.log10(v) - lo) / (hi - lo) * 570; let o = '';
   for (const t of [0.001, 0.01, 0.1, 1, 10]) o += `<line x1="${X(t)}" x2="${X(t)}" y1="10" y2="350" stroke="rgba(255,255,255,.08)"/><text x="${X(t)}" y="372" text-anchor="middle" fill="#a7a5c9" font-size="12">${t} mSv</text>`;
-  DOSE.forEach(([n, v], i) => { const y = 20 + i * 33, bg = /background/.test(n); o += `<text x="290" y="${y + 15}" text-anchor="end" fill="${bg ? '#ffc861' : '#ecebff'}" font-size="13">${n}</text><rect x="${X(0.001)}" y="${y + 3}" width="${X(v) - X(0.001)}" height="16" rx="4" fill="${bg ? '#ffc861' : '#4ff0d2'}" opacity=".8"/><text x="${X(v) + 6}" y="${y + 15}" fill="#a7a5c9" font-size="12">${v} mSv · ${v / 3 * 365 < 60 ? (Math.round(v / 3 * 365) === 1 ? '1 day' : Math.round(v / 3 * 365) + ' days') : (v / 3).toFixed(1) + ' years'} of background</text>`; });
-  $('doseSvg').innerHTML = o; $('doseList').innerHTML = DOSE.map(([n, v]) => `<li>${n}: ${v} mSv</li>`).join(''); })();
+  DOSE.forEach(([n, v, eq], i) => { const y = 20 + i * 33, bg = /background/.test(n); o += `<text x="290" y="${y + 15}" text-anchor="end" fill="${bg ? '#ffc861' : '#ecebff'}" font-size="13">${n}</text><rect x="${X(0.001)}" y="${y + 3}" width="${X(v) - X(0.001)}" height="16" rx="4" fill="${bg ? '#ffc861' : '#4ff0d2'}" opacity=".8"/><text x="${X(v) + 6}" y="${y + 15}" fill="#a7a5c9" font-size="12">${v} mSv · ${eq} of background</text>`; });
+  $('doseSvg').innerHTML = o; $('doseList').innerHTML = DOSE.map(([n, v, eq]) => `<li>${n}: ${v} mSv (about ${eq} of natural background)</li>`).join(''); if (innerWidth < 600) $('doseList').closest('details').open = true; })();
 
 // ================= Loop =================
 let last = performance.now();
 function frame(now) { const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
-  if (!document.hidden) { if (A.run) { for (let k = 0; k < 20; k++) sweep(); drawAvg(); } if (P.run) { for (let k = 0; k < 30; k++) petEvent(); drawPet(); } if (!reduce) drawMri(dt); }
+  if (!document.hidden) { if (A.run) { for (let k = 0; k < 20; k++) sweep(); drawAvg(); } if (P.run) { for (let k = 0; k < 30; k++) petEvent(); drawPet(); } if (!reduce) drawSpin(dt); }
   requestAnimationFrame(frame); }
 drawAvg(); drawLod(); drawPet(); drawMri(); requestAnimationFrame(frame);
 addEventListener('resize', () => { drawAvg(); drawLod(); drawPet(); drawMri(); });

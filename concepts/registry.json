@@ -2183,8 +2183,8 @@
     "medicine"
    ],
    "title": {
-    "en": "Radiation dose (gray)",
-    "es": "Dosis de radiación (gray)"
+    "en": "Radiation dose (gray and sievert)",
+    "es": "Dosis de radiación (gray y sievert)"
    },
    "aliases": {
     "en": [
@@ -2200,8 +2200,8 @@
     ]
    },
    "hover": {
-    "en": "Energy absorbed per kilogram of tissue; 1 Gy = 1 J/kg.",
-    "es": "Energía absorbida por kilogramo de tejido; 1 Gy = 1 J/kg."
+    "en": "Absorbed dose (gray) is energy per kilogram of tissue, 1 Gy = 1 J/kg. Effective dose (sievert) weights it by radiation type and organ sensitivity to compare risks.",
+    "es": "Dosis absorbida (gray): energía por kilogramo. Dosis efectiva (sievert): ponderada para comparar riesgos."
    },
    "levels": {
     "beginner": {
@@ -4187,10 +4187,7 @@
      "limit of blank",
      "LoD",
      "LoB",
-     "detection limit",
-     "analytical sensitivity",
-     "false positive",
-     "false positives"
+     "detection limit"
     ],
     "es": [
      "límite de detección",
@@ -4209,7 +4206,7 @@
      "en": "Laboratories measure many blanks (samples known to contain none of the substance). The limit of blank is their average plus 1.645 standard deviations: only about 5% of blanks read higher. The limit of detection is the limit of blank plus 1.645 standard deviations of a low sample: a sample at that level reads above the limit of blank about 95% of the time. Less scatter means smaller amounts can be detected."
     },
     "advanced": {
-     "en": "The limit of quantitation is higher still: the lowest level measured with acceptable bias and imprecision, set by the laboratory's goals. The 5% error rates are choices, made explicit in the CLSI EP17 protocol, not laws of nature; stricter rates raise the limits."
+     "en": "The limit of quantitation is higher still: the lowest level measured with acceptable bias and imprecision, set by the laboratory's goals. The 5% error rates are choices, made explicit in the CLSI EP17 protocol, not laws of nature; stricter rates raise the limits. When blank results are skewed or cut off at zero, EP17 uses a non-parametric limit of blank (the 95th percentile of the blanks), and the parametric form adjusts 1.645 slightly for small numbers of replicates."
     }
    },
    "mechanism": {
@@ -4278,10 +4275,10 @@
      "en": "A PET scan uses a slightly radioactive tracer, often a sugar labelled with fluorine-18. Cells that use a lot of sugar collect more of it. The tracer sends out tiny flashes that a ring of detectors catches, building a picture of where it went."
     },
     "intermediate": {
-     "en": "Fluorine-18 emits a positron, the electron's antimatter twin. Within about a millimetre it meets an electron; both vanish and their mass becomes two gamma rays of 511 keV each, flying in opposite directions. When two detectors on opposite sides fire together, the tracer lay somewhere on the line between them. Many such lines cross where the tracer collected."
+     "en": "Fluorine-18 emits a positron, the electron's antimatter twin. Usually within a millimetre it meets an electron; both vanish and their mass becomes two gamma rays of 511 keV each, flying in opposite directions. When two detectors on opposite sides fire together, the tracer lay somewhere on the line between them. Many such lines cross where the tracer collected."
     },
     "advanced": {
-     "en": "Fluorine-18's half-life is 109.8 minutes, so it is made in a cyclotron close to the scanner. Real reconstruction filters the data or iterates, and corrects for gamma rays absorbed or scattered in the body; simple back-projection, as in this site's model, gives a blurred picture."
+     "en": "Fluorine-18's half-life is 109.8 minutes, so it is made in a cyclotron, often at a regional site a few hours away, and used the same day; tracers with shorter half-lives such as carbon-11 need a cyclotron on site. Real reconstruction filters the data or iterates, and corrects for gamma rays absorbed or scattered in the body; simple back-projection, as in this site's model, gives a blurred picture."
     }
    },
    "mechanism": {
@@ -4338,7 +4335,6 @@
      "MRI",
      "magnetic resonance imaging",
      "Larmor frequency",
-     "precession",
      "T1",
      "T2",
      "T1-weighted",
@@ -4362,7 +4358,7 @@
      "en": "The wobble rate is 42.58 MHz per tesla: about 64 MHz in a 1.5 T scanner, 128 MHz at 3 T. Different tissues recover at different speeds after the pulse (T1) and lose their echo at different speeds (T2). Choosing the repeat time (TR) and echo time (TE) decides which difference shows: short TR and TE make fat bright and fluid dark (T1-weighted); long TR and TE make fluid bright (T2-weighted)."
     },
     "advanced": {
-     "en": "Magnetic field gradients make the frequency vary with position, which is how the signal is located in space. Relaxation times lengthen or shorten with field strength and depend on the tissue's water environment, which is why disease changes the picture. Gadolinium contrast agents work by shortening T1 nearby."
+     "en": "Magnetic field gradients make the frequency vary with position, which is how the signal is located in space. T1 generally lengthens at higher field while T2 changes little; both depend on the tissue's water environment, which is why disease changes the picture. Gadolinium contrast agents work by shortening T1 nearby."
     }
    },
    "mechanism": {
@@ -6740,7 +6736,9 @@
       "en": "starting activity"
      },
      "unit": "MBq",
-     "dims": {},
+     "dims": {
+      "T": -1
+     },
      "value": 370,
      "min": 1,
      "max": 1000,
@@ -6781,7 +6779,9 @@
      "en": "activity left"
     },
     "unit": "MBq",
-    "dims": {}
+    "dims": {
+     "T": -1
+    }
    },
    "dimForm": {
     "A0": 1
