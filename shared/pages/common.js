@@ -2,6 +2,7 @@
 // AI translation, independently checked by a second AI; not reviewed by a native speaker.
 export default [
 ["Site", "Sitio", "Sit"],
+["Skip to content", "Saltar al contenido", "Ale nan kontni an"],
 ["The 3D engine did not load. This page needs internet access to cdn.jsdelivr.net. Try reloading.", "El motor 3D no se cargó. Esta página necesita acceso a internet para cdn.jsdelivr.net. Prueba a recargarla.", "Motè 3D a pa t chaje. Paj sa a bezwen entènèt pou rive sou cdn.jsdelivr.net. Eseye rechaje l."],
 ["Concepts", "Conceptos", "Konsèp"],
 ["Milky Way", "Vía Láctea", "Lavwa Lakte"],

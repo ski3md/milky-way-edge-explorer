@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+.skip{position:absolute;left:-999px;top:8px;background:#ffc861;color:#241800;padding:8px 12px;border-radius:8px;z-index:100}.skip:focus{left:8px}
 /* VOICE: a museum guide with a microscope and a telescope. IDEA: you are made of star stuff; follow it down the scale.
    COLOUR: night background; origin colours shared with the element table. LAYOUT: one readable column, three instruments. */
 :root{color-scheme:dark;--bg:#05060f;--panel:#0d0f20;--line:rgba(200,190,255,.15);--ink:#ecebff;--mute:#a7a5c9;--gold:#ffc861;--teal:#4ff0d2;--vio:#b794ff;--red:#ff6b7d}
@@ -57,12 +58,14 @@ header p{color:var(--mute);max-width:760px;margin:0}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header>
   <nav class="site" aria-label="Site"><a href="../learn/">Concepts</a><a href="../">Milky Way</a><a href="../dark-matter/">Dark matter</a><a href="../black-hole/">Black holes</a><a href="./" aria-current="page">Star stuff</a><a href="../solar/">Solar system</a><a href="../medicine/">Clinic</a><a href="../math/">Maths</a><a href="../history/">Many hands</a><a href="../reflect/">Reflection (optional)</a><button type="button" data-shell="concepts">Concept help</button></nav>
   <h1>Star stuff</h1>
   <p id="intro">Apart from hydrogen and a little helium and lithium, nearly every atom in your body was made inside stars, or when stars died or collided. Zoom from the galaxy down to a single atom, find out which cosmic event made each element, and turn the molecules those atoms build, both in space and in you.</p>
 </header>
+<main id="main">
 
 <section class="card" aria-labelledby="hScale">
   <h2 id="hScale">Zoom: from the galaxy to an atomic nucleus</h2>
@@ -101,6 +104,7 @@ header p{color:var(--mute);max-width:760px;margin:0}
   <p>Inside the Sun, four hydrogen nuclei fuse into one helium nucleus. The helium weighs about 0.7% less than the four hydrogens it came from. That missing mass leaves as energy, E = mc². <a href="../learn/#/c/mass-energy?depth=4">Calculate how much energy one kilogram of hydrogen releases →</a></p>
 </section>
 <p class="note">Sources: J. A. Johnson (2019), Science 363:474; NASA Goddard Scientific Visualization Studio, Origins of the Elements; OpenStax Anatomy and Physiology, chapter 2; molecular geometries from standard reference values. See each concept in the <a href="../learn/">concept hub</a> for full references.</p>
+</main>
 </div>
 
 <script type="module">

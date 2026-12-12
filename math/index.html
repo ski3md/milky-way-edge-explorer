@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+.skip{position:absolute;left:-999px;top:8px;background:#ffc861;color:#241800;padding:8px 12px;border-radius:8px;z-index:100}.skip:focus{left:8px}
 /* VOICE: a patient maths teacher with a world history shelf. IDEA: the same few ideas run the whole site.
    COLOUR: night background, gold for the idea, teal for the result. LAYOUT: one readable column, six instruments. */
 :root{color-scheme:dark;--bg:#05060f;--panel:#0d0f20;--line:rgba(200,190,255,.15);--ink:#ecebff;--mute:#a7a5c9;--gold:#ffc861;--teal:#4ff0d2;--vio:#b794ff;--red:#ff6b7d}
@@ -35,18 +36,20 @@ canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
 .scrow input[type=range]{flex:1 1 320px}
 .grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.logwrap{overflow-x:auto}#logSvg{min-width:640px}
+.logwrap{overflow-x:auto;border-radius:12px}.logwrap:focus-visible{outline:2px solid var(--teal);outline-offset:2px}#logSvg{min-width:640px}
 @media (max-width:820px){.grid2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header>
   <nav class="site" aria-label="Site"><a href="../learn/">Concepts</a><a href="../">Milky Way</a><a href="../dark-matter/">Dark matter</a><a href="../black-hole/">Black holes</a><a href="../stuff/">Star stuff</a><a href="../solar/">Solar system</a><a href="../medicine/">Clinic</a><a href="./" aria-current="page">Maths</a><a href="../history/">Many hands</a><a href="../reflect/">Reflection (optional)</a><button type="button" data-shell="concepts">Concept help</button></nav>
   <h1>The maths lens</h1>
   <p id="intro">Six ideas run every page of this site: writing numbers with place value and zero, logarithms for things that span huge ranges, vectors for pushes and motions, stepping a simulation forward in time, building curves from series, and statistics for noisy measurements. Each came from many hands across the world.</p>
 </header>
+<main id="main">
 
 <section class="card" id="place" aria-labelledby="hPlace">
   <h2 id="hPlace">Place value and zero</h2>
@@ -59,7 +62,7 @@ canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
 <section class="card" id="log" aria-labelledby="hLog">
   <h2 id="hLog">Logarithms: taming huge ranges</h2>
   <p>A logarithm counts how many times you multiply by 10. On a log scale, equal steps mean equal <em>factors</em>, so a proton and the Milky Way fit on one line.</p>
-  <div class="logwrap"><svg id="logSvg" viewBox="0 0 900 220" role="img" aria-labelledby="hLog logDesc" style="width:100%;background:#020309;border-radius:12px"></svg></div>
+  <div class="logwrap" tabindex="0" role="region" aria-label="Logarithm chart (scroll sideways on small screens)"><svg id="logSvg" viewBox="0 0 900 220" role="img" aria-labelledby="hLog logDesc" style="width:100%;background:#020309;border-radius:12px"></svg></div>
   <p class="note" id="logDesc">Top: sizes on an ordinary (linear) line, where everything but the largest piles up at zero. Bottom: the same sizes on a log line.</p>
   <h3>Decibels</h3>
   <div class="scrow"><label for="dbR">How many times the sound power</label><input type="range" id="dbR" min="0" max="12" step="0.1" value="3"><b id="dbRV"></b></div>
@@ -104,6 +107,7 @@ canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
     <p class="note"><span class="ev model">Model</span> single results come from a lopsided (exponential) distribution with an average of 1 and a standard deviation of 1 (the standard deviation measures the typical distance of single results from the average), like waiting times.</p></div></div>
 </section>
 <p class="note">History sources: MacTutor History of Mathematics (Brahmagupta, al-Khwārizmī, Mādhava, Babylonian numerals, Mayan mathematics); Broemeling (2011) on al-Kindī. See each concept in the <a href="../learn/">concept hub</a> for full references.</p>
+</main>
 </div>
 
 <script type="module">

@@ -274,6 +274,44 @@ async def run(p, engine):
     await rctx.close(); await b.close()
 
 
+async def run_audit(p, engine):
+    """Fixes from the independent benchmark: landmarks and skip links, concept-to-lab links at every level, tap targets, keyboard scroll areas, reduced motion."""
+    proxy = os.environ.get('HTTPS_PROXY'); kw = dict(proxy={'server': proxy, 'bypass': '127.0.0.1,localhost'} if proxy else None)
+    b = await (p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'], **kw) if engine == 'chromium' else p.webkit.launch(**kw))
+    U = f'http://127.0.0.1:{PORT}/'
+    PAGES = ['', 'learn/', 'dark-matter/', 'black-hole/', 'stuff/', 'solar/', 'medicine/', 'math/', 'history/', 'reflect/', 'pale-blue-dot/']
+    ctx = await newctx(b, viewport={'width': 1400, 'height': 900}); pg = await ctx.new_page(); bad = []
+    for path in PAGES:
+        await pg.goto(U + path); await pg.wait_for_timeout(1800)
+        r = await pg.evaluate("""() => { const m = document.querySelectorAll('main'), s = document.querySelector('a.skip'); const tgt = s && document.querySelector(s.getAttribute('href'));
+            return { mains: m.length, skipFirst: !!s && document.body.querySelector('a, button, input, select') === s, target: !!tgt }; }""")
+        if r['mains'] != 1 or not r['skipFirst'] or not r['target']: bad.append([path, r])
+    check(engine, f'every page ({len(PAGES)} of {len(PAGES)}) has one main landmark and a working skip link as its first control', not bad, json.dumps(bad)[:300])
+    await pg.add_script_tag(path=AXE); reg = []
+    for path in PAGES:
+        await pg.goto(U + path); await pg.wait_for_timeout(1800); await pg.add_script_tag(path=AXE)
+        n = await pg.evaluate("async () => (await axe.run(document, {runOnly: {type: 'rule', values: ['region', 'landmark-one-main', 'bypass']}})).violations.reduce((a, v) => a + v.nodes.length, 0)")
+        if n: reg.append([path, n])
+    check(engine, 'axe landmark rules (region, one main, bypass): 0 problems on every page', not reg, json.dumps(reg))
+    await pg.goto(U + 'learn/#/c/gravity'); await pg.wait_for_timeout(1500)
+    links = await pg.evaluate("[...document.querySelectorAll('.kcard h4')].some(h => h.textContent === 'Try it') && [...document.querySelectorAll('.kcard a')].some(a => /\\/solar\\/|black-hole/.test(a.href))")
+    check(engine, 'concept card at the default level shows "Try it" links to the labs that use it (gravity)', links)
+    await ctx.close()
+    ctx = await newctx(b, viewport={'width': 390, 'height': 844}); pg = await ctx.new_page()
+    await pg.goto(U + 'history/'); await pg.wait_for_timeout(1500)
+    small = await pg.evaluate("[...document.querySelectorAll('#tl .dot')].map(a => a.getBoundingClientRect()).filter(r => r.width < 24 || r.height < 24).length")
+    total = await pg.evaluate("document.querySelectorAll('#tl .dot').length")
+    check(engine, f'history at 390 px: timeline targets at least 24 × 24 px ({total - small} of {total})', total and not small)
+    await pg.goto(U + 'math/'); await pg.wait_for_timeout(1200)
+    lw = await pg.evaluate("(() => { const w = document.querySelector('.logwrap'); return w.tabIndex === 0 && !!w.getAttribute('aria-label') && w.scrollWidth > w.clientWidth; })()")
+    check(engine, 'maths at 390 px: the sideways-scrolling chart can be reached and scrolled with the keyboard', lw)
+    await ctx.close()
+    ctx = await newctx(b, viewport={'width': 1400, 'height': 900}, reduced_motion='reduce'); pg = await ctx.new_page()
+    await pg.goto(U); await pg.wait_for_function('window.__gxReady', timeout=60000); t1 = await pg.evaluate('window.__gx.S.tF'); await pg.wait_for_timeout(1500); t2 = await pg.evaluate('window.__gx.S.tF')
+    await pg.goto(U + 'black-hole/'); await pg.wait_for_function('window.__bhReady', timeout=60000); bh = await pg.locator('#bhPause').inner_text()
+    check(engine, 'reduced motion: the Milky Way and Black Hole simulations start paused (Play button shown)', t1 == t2 and bh.strip() == 'Play', f'{t1} {t2} {bh!r}')
+    await b.close()
+
 async def run_find(p, engine):
     """Milky Way explorer: the Sun, the solar system and the neighbour galaxies can be found (audit finding C1)."""
     proxy = os.environ.get('HTTPS_PROXY'); kw = dict(proxy={'server': proxy, 'bypass': '127.0.0.1,localhost'} if proxy else None)
@@ -604,7 +642,7 @@ async def main():
     while PORT is None: await asyncio.sleep(0.05)
     async with async_playwright() as p:
         for engine in (sys.argv[1:] or ['chromium', 'webkit']):
-            await run(p, engine); await run_apps(p, engine); await run_pbd(p, engine); await run_find(p, engine)
+            await run(p, engine); await run_apps(p, engine); await run_pbd(p, engine); await run_find(p, engine); await run_audit(p, engine)
     fails = [r for r in results if not r[2]]
     print(f"\n{len(results) - len(fails)} of {len(results)} checks passed")
     sys.exit(len(fails))

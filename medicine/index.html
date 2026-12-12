@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+.skip{position:absolute;left:-999px;top:8px;background:#ffc861;color:#241800;padding:8px 12px;border-radius:8px;z-index:100}.skip:focus{left:8px}
 /* VOICE: a laboratory-medicine teacher at the bench. IDEA: the physics of the cosmos is the physics of the clinic.
    COLOUR: night background, signal teal, noise violet. LAYOUT: one readable column, five instruments. */
 :root{color-scheme:dark;--bg:#05060f;--panel:#0d0f20;--line:rgba(200,190,255,.15);--ink:#ecebff;--mute:#a7a5c9;--gold:#ffc861;--teal:#4ff0d2;--vio:#b794ff;--red:#ff6b7d}
@@ -59,6 +60,7 @@ canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header>
   <nav class="site" aria-label="Site"><a href="../learn/">Concepts</a><a href="../">Milky Way</a><a href="../dark-matter/">Dark matter</a><a href="../black-hole/">Black holes</a><a href="../stuff/">Star stuff</a><a href="../solar/">Solar system</a><a href="./" aria-current="page">Clinic</a><a href="../math/">Maths</a><a href="../history/">Many hands</a><a href="../reflect/">Reflection (optional)</a><button type="button" data-shell="concepts">Concept help</button></nav>
@@ -66,6 +68,7 @@ canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
   <p id="intro">The tricks astronomers use to find dark matter and read starlight are the same ones laboratories and hospitals use every day: averaging away noise, deciding when a result is really above zero, turning mass into energy in a PET scan, and listening to hydrogen nuclei spin in an MRI scanner.</p>
   <p class="note">For learning only. Nothing on this page is medical advice; questions about a test or scan belong with the clinician who ordered it.</p>
 </header>
+<main id="main">
 
 <section class="card" id="avg" aria-labelledby="hAvg">
   <h2 id="hAvg">Signal averaging: hearing a whisper in a crowd</h2>
@@ -115,6 +118,7 @@ canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
   <details><summary>Values as a list</summary><ul id="doseList" class="note"></ul></details>
 </section>
 <p class="note">Sources: Armbruster and Pry (2008), Clinical Biochemist Reviews 29 Suppl 1; RadiologyInfo.org, Radiation Dose; American Speech-Language-Hearing Association, Short Latency Auditory Evoked Potentials (1987); CODATA 2018 (proton gyromagnetic ratio); OpenStax University Physics volume 3 (nuclear physics). See the <a href="../learn/#/c/signal-averaging?depth=4">concept hub</a> for investigations and full references.</p>
+</main>
 </div>
 
 <script type="module">

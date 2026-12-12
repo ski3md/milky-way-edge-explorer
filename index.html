@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+.skip{position:absolute;left:-999px;top:8px;background:#ffc861;color:#241800;padding:8px 12px;border-radius:8px;z-index:100}.skip:focus{left:8px}
 /* VOICE: a planetarium show you can drive; calm, precise, a little awe.
    IDEA: an observatory console looking at a live galaxy.
    PICTURE: the galaxy itself, full-bleed, stars moving at their real relative speeds.
@@ -35,6 +36,8 @@ button,input{font:inherit;color:inherit}
 </style>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
+<main id="main">
 <style>
 #stage{position:fixed;inset:0}#stage canvas{display:block;width:100%;height:100%}
 #labels{position:fixed;inset:0;pointer-events:none;z-index:2}
@@ -88,10 +91,10 @@ input[type=range]{width:100%;accent-color:var(--edge);height:28px}
 .q button.ok{border-color:#4ade80;background:rgba(74,222,128,.12)}.q button.no{border-color:#f87171;background:rgba(248,113,113,.1)}
 .q .why{font-size:13px;color:var(--mute);margin-top:4px}
 </style>
-<aside id="panel" class="card" aria-label="Controls">
+<section id="panel" class="card" aria-label="Controls">
   <header>
     <nav class="site" aria-label="Site"><a href="learn/">Concepts</a><a href="./" aria-current="page">Milky Way</a><a href="dark-matter/">Dark matter</a><a href="black-hole/">Black holes</a><a href="stuff/">Star stuff</a><a href="solar/">Solar system</a><a href="medicine/">Clinic</a><a href="math/">Maths</a><a href="history/">Many hands</a><a href="reflect/">Reflection (optional)</a><button type="button" data-shell="concepts">Concept help</button></nav>
-    <h1>Milky Way Edge Explorer</h1>
+    <h1 id="content" tabindex="-1">Milky Way Edge Explorer</h1>
     <p>Where does our galaxy end? It depends on what you count. Watch it spin, then switch off dark matter.</p>
   </header>
   <div class="tabs" role="tablist">
@@ -134,7 +137,7 @@ input[type=range]{width:100%;accent-color:var(--edge);height:28px}
     <div style="display:flex;gap:8px"><button class="btn" id="tPrev">Back</button><button class="btn pri" id="tNext">Next</button></div>
   </div>
   <div class="pane" id="quiz" hidden><div id="quizBody"></div><p class="note" id="score"></p></div>
-</aside>
+</section>
 
 <style>
 #hud{position:fixed;right:14px;top:14px;z-index:5;padding:12px 16px;display:grid;grid-template-columns:repeat(3,auto);gap:4px 22px}
@@ -194,6 +197,7 @@ input[type=range]{width:100%;accent-color:var(--edge);height:28px}
 <button id="menuBtn" class="btn pri">Controls</button>
 
 
+</main>
 <script>
 // Show a clear message if the 3D engine cannot load (e.g. offline).
 window.__gxReady=false;
@@ -230,7 +234,8 @@ const vVis = r => KN * Math.sqrt(mVis(r / 4) / Math.max(r / 4, 1e-3));
 const omega = (v, r) => v * KLY_PER_MYR / Math.max(r, 0.5); // radians per Myr
 
 // ---------- State ----------
-const S = { dm: 1, dmTarget: 1, warp: 8, paused: false, edge: 39, bright: 1, tF: 0, tK: 0, sim: 0, sunAngle: 0,
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches; // the visitor's 'reduce motion' setting
+const S = { dm: 1, dmTarget: 1, warp: 8, paused: RM, edge: 39, bright: 1, tF: 0, tK: 0, sim: 0, sunAngle: 0,
   layers: { young: true, old: true, bar: true, dust: true, gmc: true, ring: true, orbit: true, halo: true, gc: true, lg: false, dmc: false, sun: true, labels: true, glow: true } };
 const rnd = Math.random;
 const gauss = (m = 0, s = 1) => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return m + s * Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
@@ -431,6 +436,7 @@ $('dmOn').onclick = () => setDM(true); $('dmOff').onclick = () => setDM(false);
 $('warp').oninput = e => { S.warp = +e.target.value; $('warpV').textContent = S.warp + ' million yr / s'; };
 $('warp').oninput({ target: $('warp') });
 $('pause').onclick = () => { S.paused = !S.paused; $('pause').textContent = S.paused ? 'Play' : 'Pause'; };
+if (S.paused) $('pause').textContent = 'Play';
 $('rewind').onclick = () => { S.tF = S.tK = S.sim = S.sunAngle = 0; };
 $('edge').oninput = e => { S.edge = +e.target.value; $('edgeV').textContent = (S.edge * 1000).toLocaleString('en') + ' ly'; };
 $('edge').onchange = () => { scene.remove(ring); ring = ringLine(S.edge, 0x4ff0d2, 0.9); scene.add(ring); rebuildYoung(); applyLayers(); drawChart(); };
@@ -615,7 +621,7 @@ function tick() {
   uniforms.uTF.value = S.tF; uniforms.uTK.value = S.tK; uniforms.uSim.value = S.sim; uniforms.uClock.value += dt;
   const a = SUN_T0 + DIR * S.sunAngle; sunPos.set(SUN_R * Math.cos(a), 0.4, SUN_R * Math.sin(a)); sun.position.copy(sunPos);
   if (tween) {
-    tween.t = Math.min(1, tween.t + dt / 1.6); const e = tween.t < .5 ? 4 * tween.t ** 3 : 1 - (-2 * tween.t + 2) ** 3 / 2;
+    tween.t = RM ? 1 : Math.min(1, tween.t + dt / 1.6); const e = tween.t < .5 ? 4 * tween.t ** 3 : 1 - (-2 * tween.t + 2) ** 3 / 2;
     if (follow) tween.to.copy(sunCam());
     camera.position.lerpVectors(tween.from, tween.to, e); controls.target.lerpVectors(tween.fromT, tween.toT, e);
     if (tween.t >= 1) tween = null;

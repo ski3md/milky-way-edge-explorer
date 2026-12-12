@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+.skip{position:absolute;left:-999px;top:8px;background:#ffc861;color:#241800;padding:8px 12px;border-radius:8px;z-index:100}.skip:focus{left:8px}
 /* VOICE: a planetarium guide who lets you push the buttons. IDEA: one gravity rule explains orbits, tides and (with a tilt) seasons.
    COLOUR: night background, planet colours. LAYOUT: one readable column, four instruments. */
 :root{color-scheme:dark;--bg:#05060f;--panel:#0d0f20;--line:rgba(200,190,255,.15);--ink:#ecebff;--mute:#a7a5c9;--gold:#ffc861;--teal:#4ff0d2;--vio:#b794ff;--red:#ff6b7d}
@@ -59,12 +60,14 @@ canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header>
   <nav class="site" aria-label="Site"><a href="../learn/">Concepts</a><a href="../">Milky Way</a><a href="../dark-matter/">Dark matter</a><a href="../black-hole/">Black holes</a><a href="../stuff/">Star stuff</a><a href="./" aria-current="page">Solar system</a><a href="../medicine/">Clinic</a><a href="../math/">Maths</a><a href="../history/">Many hands</a><a href="../reflect/">Reflection (optional)</a><button type="button" data-shell="concepts">Concept help</button></nav>
   <h1>Solar system lab</h1>
   <p id="intro">One rule of gravity, pulling more weakly with distance, explains why planets move in ellipses, why the far ones are so slow, why the Moon raises two tides a day, and, together with Earth's tilt, why we have seasons.</p>
 </header>
+<main id="main">
 
 <section class="card" aria-labelledby="hOrb">
   <h2 id="hOrb">Orbits: Kepler's laws from one gravity rule</h2>
@@ -120,6 +123,7 @@ canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
   <p>In 1990 Voyager 1 turned its camera back and photographed six of these planets, and Earth as a dot smaller than one pixel. <a href="../pale-blue-dot/">Explore the Pale Blue Dot →</a></p>
 </section>
 <p class="note">Sources: NASA NSSDCA Planetary Fact Sheet; OpenStax University Physics volume 1 (gravitation, tides) and Astronomy 2e (seasons). See the <a href="../learn/#/c/kepler-laws?depth=4">concept hub</a> for the Kepler investigation and full references.</p>
+</main>
 </div>
 
 <script type="module">

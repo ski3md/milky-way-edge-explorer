@@ -2,6 +2,7 @@
 // AI translation, independently checked by a second AI; not reviewed by a native speaker.
 // "M" is the lab's distance unit (half the horizon size of a still black hole) and stays "M" in every language.
 export default [
+["Motion", "Movimiento", "Mouvman"],
 ["Black Hole Lab", "Laboratorio de agujeros negros", "Laboratwa twou nwa"],
 ["Black Hole Lab: fly, orbit and fall into a black hole", "Laboratorio de agujeros negros: vuela, orbita y cae en un agujero negro", "Laboratwa twou nwa: vole, fè òbit e tonbe nan yon twou nwa"],
 ["Loading the 3D engine…", "Cargando el motor 3D…", "N ap chaje motè 3D a…"],

@@ -263,3 +263,15 @@ test('page phrase lists: every row has Spanish and Haitian Creole with the same 
   }
   assert.ok(rows > 0);
 });
+
+test('concept-to-lab links: backlinks point to real lab pages and known concepts; at least 42 of 47 concepts reach a lab', () => {
+  const bl = JSON.parse(readFileSync(new URL('../concepts/backlinks.json', import.meta.url)));
+  const reg = JSON.parse(readFileSync(new URL('../concepts/registry.json', import.meta.url)));
+  const ids = new Set(reg.concepts.map(c => c.id));
+  for (const [id, labs] of Object.entries(bl.uses)) {
+    assert.ok(ids.has(id), 'unknown concept ' + id);
+    for (const lab of labs) { assert.ok(existsSync(new URL('../' + lab + 'index.html', import.meta.url)), 'missing lab ' + lab); assert.notEqual(lab, 'reflect/', 'science concepts must not point to the reflection page'); }
+  }
+  const reach = reg.concepts.filter(c => (c.simulations || []).some(s => s.href) || (bl.uses[c.id] || []).length).length;
+  assert.ok(reach >= 42, `${reach} of ${reg.concepts.length} concepts link to a lab`);
+});
