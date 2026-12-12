@@ -185,7 +185,7 @@ test('offline: only this site\'s own caches are ever deleted, and every library 
   for (const a of used) assert.ok(sw.includes(`'${a}'`), `three addon ${a} not pre-saved`);
 });
 
-test('demonstration path: every lesson, investigation and quiz text has Spanish and Haitian Creole drafts with the same numbers, signs, exponents and units as the English, option by option', () => {
+test('fully translated concepts: every lesson, investigation and quiz text has Spanish and Haitian Creole drafts with the same numbers, signs, exponents and units as the English, option by option', () => {
   const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
   // English: comma groups thousands. Spanish and Haitian Creole: spaces group thousands and the comma is the decimal mark.
   const norm = (s, l) => { s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + [...m].map(c => SUP[c]).join('')).replace(/−/g, '-');
@@ -205,8 +205,11 @@ test('demonstration path: every lesson, investigation and quiz text has Spanish 
     }
     if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) walk(v, path + '.' + k);
   };
-  for (const c of R.concepts.filter(c => c.core)) for (const f of ['levels', 'mechanism', 'investigation', 'assessment']) if (c[f]) walk(c[f], c.id + '.' + f);
-  assert.equal(n, 133);
+  const full = R.translationStatus.es.fullConcepts;
+  assert.deepEqual(full, R.translationStatus.ht.fullConcepts);
+  for (const c of R.concepts.filter(c => c.core)) assert.ok(full.includes(c.id), `demonstration concept ${c.id} not fully translated`);
+  for (const c of R.concepts.filter(c => full.includes(c.id))) for (const f of ['levels', 'mechanism', 'investigation', 'assessment']) if (c[f]) walk(c[f], c.id + '.' + f);
+  assert.equal(n, 198);
 });
 
 test('answers in Spanish and Haitian Creole read the comma as the decimal mark', async () => {
