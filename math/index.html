@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Maths Lens: zero, logarithms, vectors, steps, series and statistics</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="The mathematics behind every page of this site, with its history from many cultures: place value and zero, logarithms, vectors, stepping a simulation forward, series and waves, and the statistics of noisy measurements.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient maths teacher with a world history shelf. IDEA: the same few ideas run the whole site.
+   COLOUR: night background, gold for the idea, teal for the result. LAYOUT: one readable column, six instruments. */
+:root{color-scheme:dark;--bg:#05060f;--panel:#0d0f20;--line:rgba(200,190,255,.15);--ink:#ecebff;--mute:#a7a5c9;--gold:#ffc861;--teal:#4ff0d2;--vio:#b794ff;--red:#ff6b7d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.15;margin:0 0 8px}
+a{color:var(--teal)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:18px}
+nav.site{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;align-items:center;margin-bottom:14px}
+nav.site a{color:var(--mute);text-decoration:none}nav.site a[aria-current]{color:var(--ink)}
+nav.site button{all:unset;cursor:pointer;color:var(--mute);min-height:24px}nav.site button:focus-visible{outline:2px solid currentColor}
+header p{color:var(--mute);max-width:760px;margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.btn{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:10px;padding:6px 12px;cursor:pointer;min-height:36px}
+.btn[aria-pressed=true],.btn.pri{background:var(--gold);color:#221700;border-color:transparent}
+.note{color:var(--mute);font-size:14px}
+.ev{display:inline-block;font-size:11px;border:1px solid currentColor;border-radius:999px;padding:0 7px;margin-right:4px;vertical-align:1px}
+.ev.obs{color:#9be7a6}.ev.rec{color:#b6dcff}.ev.ill{color:#ffd59a}.ev.model{color:#d7c2ff}
+canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}.read div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.read b{display:block;font-family:Sora;font-size:18px}.read span{font-size:13px;color:var(--mute)}
+/* scale */
+#scaleCv{width:100%;height:420px;display:block;background:#020309;border-radius:12px}@media (max-width:820px){#scaleCv{height:340px}}
+.scrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.scrow input[type=range]{flex:1 1 320px}
+#jump{display:flex;flex-wrap:wrap;gap:6px}
+#fov{font-family:Sora;font-size:18px}
+/* table */
+#ptable{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px}
+#ptable button{aspect-ratio:1;border:0;border-radius:6px;cursor:pointer;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1.05;color:#0a0a14;position:relative;overflow:hidden}
+#ptable button small{font-size:9px}#ptable button.dim{color:#ecebff}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#ptable button[aria-pressed=true]{outline:3px solid #fff;outline-offset:1px}
+#ptable .gap{font-size:10px;color:var(--mute);display:flex;align-items:center;justify-content:center}
+#legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0;font-size:13px}
+#legend span i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#elInfo{min-height:110px}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+#body .bar{display:grid;grid-template-columns:110px 1fr 54px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+#body .bar i{height:12px;border-radius:6px;background:#1c1f3a;overflow:hidden;display:block}#body .bar u{display:block;height:100%}
+/* molecules */
+#molSvg{width:100%;height:360px;display:block;background:#020309;border-radius:12px;touch-action:none}
+#molList{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:12px;border-radius:999px;padding:1px 8px;margin-right:4px;border:1px solid var(--line)}
+.tag.org{color:#9be7a6}.tag.inorg{color:#b6dcff}.tag.bord{color:#ffd59a}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}.ptscroll{overflow-x:auto}#ptable{min-width:640px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <nav class="site" aria-label="Site"><a href="../learn/">Concepts</a><a href="../">Milky Way</a><a href="../dark-matter/">Dark matter</a><a href="../black-hole/">Black holes</a><a href="../stuff/">Star stuff</a><a href="../solar/">Solar system</a><a href="../medicine/">Clinic</a><a href="./" aria-current="page">Maths</a><button type="button" data-shell="concepts">Concept help</button></nav>
+  <h1>The maths lens</h1>
+  <p id="intro">Six ideas run every page of this site: writing numbers with place value and zero, logarithms for things that span huge ranges, vectors for pushes and motions, stepping a simulation forward in time, building curves from series, and statistics for noisy measurements. Each came from many hands across the world.</p>
+</header>
+
+<section class="card" id="place" aria-labelledby="hPlace">
+  <h2 id="hPlace">Place value and zero</h2>
+  <p>The same number written three ways. In each, a digit's position multiplies its value: by 10s in our system, by 20s in Maya counting, by 60s in Babylonian. An empty place needs a sign, which is where zero began.</p>
+  <div class="scrow"><label for="pvN">Number</label><input type="number" id="pvN" class="btn" value="2026" min="0" max="10000000" step="1" style="width:9em"></div>
+  <div class="grid2"><div id="pvOut" aria-live="polite"></div><svg id="maya" viewBox="0 0 220 300" role="img" aria-labelledby="mayaCap" style="width:100%;max-width:240px;background:#020309;border-radius:12px"></svg></div>
+  <p class="note" id="mayaCap"></p>
+</section>
+
+<section class="card" id="log" aria-labelledby="hLog">
+  <h2 id="hLog">Logarithms: taming huge ranges</h2>
+  <p>A logarithm counts how many times you multiply by 10. On a log scale, equal steps mean equal <em>factors</em>, so a proton and the Milky Way fit on one line.</p>
+  <svg id="logSvg" viewBox="0 0 900 220" role="img" aria-labelledby="hLog logDesc" style="width:100%;background:#020309;border-radius:12px"></svg>
+  <p class="note" id="logDesc">Top: sizes on an ordinary (linear) line, where everything but the largest piles up at zero. Bottom: the same sizes on a log line.</p>
+  <h3>Decibels</h3>
+  <div class="scrow"><label for="dbR">How many times stronger</label><input type="range" id="dbR" min="0" max="12" step="0.1" value="3"><b id="dbRV"></b></div>
+  <p id="dbOut"></p>
+</section>
+
+<section class="card" id="vec" aria-labelledby="hVec">
+  <h2 id="hVec">Vectors: arrows that add</h2>
+  <p>Forces, velocities and momenta have a size and a direction. Two pushes combine by placing the arrows tip to tail.</p>
+  <div class="grid2"><canvas class="inst" id="vecCv" width="520" height="400" role="img" aria-describedby="vecOut"></canvas>
+  <div>
+    <div class="scrow"><label for="aM">Arrow A size</label><input type="range" id="aM" min="0" max="10" step="0.1" value="6"><label for="aA">angle</label><input type="range" id="aA" min="0" max="360" step="1" value="20"></div>
+    <div class="scrow"><label for="bM">Arrow B size</label><input type="range" id="bM" min="0" max="10" step="0.1" value="4"><label for="bA">angle</label><input type="range" id="bA" min="0" max="360" step="1" value="110"></div>
+    <div class="read" id="vecOut" aria-live="polite"></div>
+    <p class="note">Angles are measured anticlockwise from the right. Opposite arrows of equal size cancel: that is a balanced force, as when the Black Hole Lab's engines hold you hovering.</p></div></div>
+</section>
+
+<section class="card" id="steps" aria-labelledby="hStep">
+  <h2 id="hStep">Stepping forward in time</h2>
+  <p>Computers move a simulation forward in small time steps: use the current pull to update the speed, then the speed to update the position. How you order those updates matters. Every orbit on this site uses the third method below.</p>
+  <canvas class="inst" id="stepCv" width="900" height="380" role="img" aria-describedby="stepOut"></canvas>
+  <div class="scrow"><label for="dtS">Steps per orbit</label><input type="range" id="dtS" min="10" max="400" step="1" value="40"><b id="dtSV"></b></div>
+  <div class="read" id="stepOut" aria-live="polite"></div>
+  <p class="note"><span class="ev model">Model</span> a circular orbit in units where the period is one; each method runs for five orbits.</p>
+</section>
+
+<section class="card" id="series" aria-labelledby="hSer">
+  <h2 id="hSer">Series: building curves from simple pieces</h2>
+  <div class="grid2"><div><h3>A square wave from sine waves</h3><canvas class="inst" id="fCv" width="520" height="260" role="img" aria-describedby="fOut"></canvas>
+    <div class="scrow"><label for="fN">Sine waves added</label><input type="range" id="fN" min="1" max="40" step="1" value="3"><b id="fNV"></b></div><p class="note" id="fOut"></p></div>
+  <div><h3>Mādhava's series for the sine</h3><canvas class="inst" id="mCv" width="520" height="260" role="img" aria-describedby="mOut"></canvas>
+    <div class="scrow"><label for="mN">Terms</label><input type="range" id="mN" min="1" max="8" step="1" value="2"><b id="mNV"></b></div><p class="note" id="mOut"></p></div></div>
+</section>
+
+<section class="card" id="stats" aria-labelledby="hStat">
+  <h2 id="hStat">Statistics: why averages are trustworthy</h2>
+  <p>Single measurements scatter. Averages of several scatter less: by the square root of how many you average. And averages pile up in a bell shape even when single results do not.</p>
+  <div class="grid2"><canvas class="inst" id="sCv" width="520" height="320" role="img" aria-describedby="sOut"></canvas>
+  <div><div class="scrow"><label for="sN">Measurements per average</label><input type="range" id="sN" min="1" max="64" step="1" value="1"><b id="sNV"></b></div>
+    <div class="scrow"><button class="btn pri" id="sRun">Take 2,000 averages</button></div>
+    <div class="read" id="sOut" aria-live="polite"></div><p id="sNote"></p>
+    <p class="note"><span class="ev model">Model</span> single results come from a lopsided (exponential) distribution with mean 1 and standard deviation 1, like waiting times.</p></div></div>
+</section>
+<p class="note">History sources: MacTutor History of Mathematics (Brahmagupta, al-Khwārizmī, Mādhava, Babylonian numerals, Mayan mathematics); Broemeling (2011) on al-Kindī. See each concept in the <a href="../learn/">concept hub</a> for full references.</p>
+</div>
+
+<script type="module">
+const $ = id => document.getElementById(id);
+function fit(cv, ar) { const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = Math.round(w * ar); cv.style.height = h + 'px'; if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } const x = cv.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); return [x, w, h]; }
+
+// ================= Place value =================
+const digits = (n, b) => { if (n === 0) return [0]; const out = []; while (n > 0) { out.unshift(n % b); n = Math.floor(n / b); } return out; };
+function drawPlace() {
+  let n = Math.max(0, Math.min(10000000, Math.floor(+$('pvN').value || 0)));
+  const d10 = digits(n, 10), d20 = digits(n, 20), d60 = digits(n, 60);
+  const expl = (ds, b) => ds.map((d, i) => `${d}×${b}${ds.length - 1 - i > 1 ? '<sup>' + (ds.length - 1 - i) + '</sup>' : ds.length - 1 - i === 1 ? '' : '<sup>0</sup>'}`).join(' + ');
+  $('pvOut').innerHTML = `<div class="read"><div><span>Base 10 (Indian numerals, spread via the Arabic world)</span><b>${n.toLocaleString()}</b><span>${expl(d10, 10)}</span></div>
+    <div><span>Base 20 (Maya counting)</span><b>${d20.join(' | ')}</b><span>${expl(d20, 20)}</span></div>
+    <div><span>Base 60 (Babylonian)</span><b>${d60.join(' ; ')}</b><span>${expl(d60, 60)}</span></div></div>`;
+  // Maya numerals: digits stacked top (highest place) to bottom; dot = 1, bar = 5, shell = 0
+  let o = '', y = 10; const h = Math.min(70, 280 / d20.length);
+  d20.forEach(d => { const bars = Math.floor(d / 5), dots = d % 5, cy = y + h / 2;
+    if (d === 0) o += `<ellipse cx="110" cy="${cy}" rx="34" ry="${Math.min(16, h * 0.3)}" fill="none" stroke="#ffc861" stroke-width="3"/><path d="M84 ${cy} q26 -10 52 0" fill="none" stroke="#ffc861" stroke-width="2"/>`;
+    else { const rows = bars + (dots ? 1 : 0), gap = Math.min(14, (h - 8) / rows); let yy = cy - (rows - 1) * gap / 2;
+      if (dots) { for (let i = 0; i < dots; i++) o += `<circle cx="${110 + (i - (dots - 1) / 2) * 18}" cy="${yy}" r="5" fill="#4ff0d2"/>`; yy += gap; }
+      for (let i = 0; i < bars; i++) { o += `<rect x="70" y="${yy - 4}" width="80" height="8" rx="3" fill="#4ff0d2"/>`; yy += gap; } }
+    o += `<line x1="20" x2="200" y1="${y + h}" y2="${y + h}" stroke="rgba(255,255,255,.12)"/>`; y += h; });
+  $('maya').innerHTML = o;
+  $('mayaCap').textContent = `Maya numerals for ${n.toLocaleString()}, highest place at the top: a dot is 1, a bar is 5, a shell is zero. Everyday Maya counting was base 20; in calendar counts the third place was 18 × 20 = 360 instead of 400.`;
+}
+$('pvN').oninput = drawPlace; drawPlace();
+
+// ================= Logarithms =================
+const SIZES = [['Proton', 1.7e-15], ['Atom', 1e-10], ['Red blood cell', 7.5e-6], ['Human', 1.7], ['Earth', 1.27e7], ['Sun', 1.39e9], ['Milky Way', 9.5e20]];
+(function drawLog() { let o = ''; const X0 = 40, X1 = 860;
+  o += `<line x1="${X0}" x2="${X1}" y1="60" y2="60" stroke="#a7a5c9"/><text x="${X0}" y="30" fill="#a7a5c9" font-size="13">linear: 0 to 10²¹ m</text>`;
+  SIZES.forEach(([n, s], i) => { const x = X0 + s / 1e21 * (X1 - X0); o += `<circle cx="${x}" cy="60" r="5" fill="#ffc861"/>`; if (s > 1e19) o += `<text x="${x - 4}" y="84" text-anchor="end" fill="#ecebff" font-size="12">${n}</text>`; });
+  o += `<text x="${X0 + 6}" y="84" fill="#ecebff" font-size="12">6 objects squashed at 0</text>`;
+  o += `<line x1="${X0}" x2="${X1}" y1="160" y2="160" stroke="#a7a5c9"/><text x="${X0}" y="130" fill="#a7a5c9" font-size="13">log: each tick is ×10</text>`;
+  for (let e = -15; e <= 21; e += 3) { const x = X0 + (e + 15) / 36 * (X1 - X0); o += `<line x1="${x}" x2="${x}" y1="154" y2="166" stroke="#a7a5c9"/><text x="${x}" y="182" text-anchor="middle" fill="#a7a5c9" font-size="11">10${e < 0 ? '⁻' : ''}${String(Math.abs(e)).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')}</text>`; }
+  SIZES.forEach(([n, s], i) => { const x = X0 + (Math.log10(s) + 15) / 36 * (X1 - X0); o += `<circle cx="${x}" cy="160" r="6" fill="#4ff0d2"/><text x="${x}" y="${i % 2 ? 205 : 146}" text-anchor="middle" fill="#ecebff" font-size="12">${n}</text>`; });
+  $('logSvg').innerHTML = o; })();
+function drawDb() { const L = +$('dbR').value, ratio = 10 ** L; $('dbRV').textContent = `× ${ratio >= 1000 ? Number(ratio.toPrecision(2)).toLocaleString() : ratio.toPrecision(3)}`;
+  $('dbR').setAttribute('aria-valuetext', `${ratio.toPrecision(3)} times`);
+  $('dbOut').textContent = `log₁₀(${ratio.toPrecision(3)}) = ${L.toFixed(1)}, so the difference is ${(10 * L).toFixed(0)} decibels. Each 10 dB is 10 times the sound power; about 3 dB is double. Your ears handle about a million-million-fold range of sound power, which is why hearing tests use decibels.`; }
+$('dbR').oninput = drawDb; drawDb();
+
+// ================= Vectors =================
+function drawVec() {
+  const A = [+$('aM').value, +$('aA').value * Math.PI / 180], B = [+$('bM').value, +$('bA').value * Math.PI / 180];
+  const ax = A[0] * Math.cos(A[1]), ay = A[0] * Math.sin(A[1]), bx = B[0] * Math.cos(B[1]), by = B[0] * Math.sin(B[1]), sx = ax + bx, sy = ay + by;
+  const [x, W, H] = fit($('vecCv'), 0.77), k = Math.min(W, H) / 22, cx = W / 2, cy = H / 2;
+  x.clearRect(0, 0, W, H); x.strokeStyle = 'rgba(255,255,255,.07)'; for (let i = -10; i <= 10; i++) { x.beginPath(); x.moveTo(cx + i * k, 0); x.lineTo(cx + i * k, H); x.stroke(); x.beginPath(); x.moveTo(0, cy + i * k); x.lineTo(W, cy + i * k); x.stroke(); }
+  const arrow = (x0, y0, dx, dy, col, lab, dash) => { const X0 = cx + x0 * k, Y0 = cy - y0 * k, X1 = cx + (x0 + dx) * k, Y1 = cy - (y0 + dy) * k, an = Math.atan2(Y1 - Y0, X1 - X0); x.strokeStyle = x.fillStyle = col; x.lineWidth = 3; x.setLineDash(dash ? [6, 5] : []); x.beginPath(); x.moveTo(X0, Y0); x.lineTo(X1, Y1); x.stroke(); x.setLineDash([]); if (Math.hypot(dx, dy) > 0.05) { x.beginPath(); x.moveTo(X1, Y1); x.lineTo(X1 - 12 * Math.cos(an - 0.4), Y1 - 12 * Math.sin(an - 0.4)); x.lineTo(X1 - 12 * Math.cos(an + 0.4), Y1 - 12 * Math.sin(an + 0.4)); x.fill(); } x.font = '14px Inter, sans-serif'; x.fillText(lab, (X0 + X1) / 2 + 6, (Y0 + Y1) / 2 - 6); };
+  arrow(0, 0, ax, ay, '#ffc861', 'A'); arrow(ax, ay, bx, by, '#b794ff', 'B', true); arrow(0, 0, bx, by, 'rgba(183,148,255,.35)', ''); arrow(0, 0, sx, sy, '#4ff0d2', 'A + B');
+  const mag = Math.hypot(sx, sy), ang = ((Math.atan2(sy, sx) * 180 / Math.PI) + 360) % 360;
+  $('vecOut').innerHTML = `<div><span>A: across, up</span><b>${ax.toFixed(2)}, ${ay.toFixed(2)}</b></div><div><span>B: across, up</span><b>${bx.toFixed(2)}, ${by.toFixed(2)}</b></div><div><span>A + B: size, angle</span><b>${mag.toFixed(2)} at ${ang.toFixed(0)}°</b></div><div><span>Size check: √(across² + up²)</span><b>√(${sx.toFixed(2)}² + ${sy.toFixed(2)}²) = ${mag.toFixed(2)}</b></div>`;
+  $('vecCv').setAttribute('aria-label', `Arrow A ${A[0]} at ${$('aA').value} degrees plus arrow B ${B[0]} at ${$('bA').value} degrees gives ${mag.toFixed(2)} at ${ang.toFixed(0)} degrees.`);
+}
+['aM', 'aA', 'bM', 'bA'].forEach(id => $(id).oninput = drawVec); drawVec();
+
+// ================= Stepping =================
+// circular orbit with GM = 4π², r = 1, v = 2π, so one orbit takes time 1
+const GM = 4 * Math.PI ** 2;
+function integrate(method, steps) { const h = 1 / steps; let x = 1, y = 0, vx = 0, vy = 2 * Math.PI; const path = [[x, y]], energy = []; const E = () => (vx * vx + vy * vy) / 2 - GM / Math.hypot(x, y), E0 = E();
+  const acc = (x, y) => { const r3 = Math.hypot(x, y) ** 3; return [-GM * x / r3, -GM * y / r3]; };
+  for (let i = 0; i < steps * 5; i++) {
+    if (method === 'euler') { const [ax, ay] = acc(x, y); x += vx * h; y += vy * h; vx += ax * h; vy += ay * h; }
+    else if (method === 'symp') { const [ax, ay] = acc(x, y); vx += ax * h; vy += ay * h; x += vx * h; y += vy * h; }
+    else { let [ax, ay] = acc(x, y); vx += ax * h / 2; vy += ay * h / 2; x += vx * h; y += vy * h; [ax, ay] = acc(x, y); vx += ax * h / 2; vy += ay * h / 2; }
+    if (!isFinite(x) || Math.hypot(x, y) > 50) break; path.push([x, y]); energy.push((E() - E0) / Math.abs(E0)); }
+  return { path, energy, drift: energy.length ? energy[energy.length - 1] : NaN, maxErr: energy.reduce((m, e) => Math.max(m, Math.abs(e)), 0) };
+}
+const METHODS = [['euler', 'Plain Euler: move, then update speed', '#ff6b7d'], ['symp', 'Semi-implicit Euler: update speed first', '#ffc861'], ['verlet', 'Velocity-Verlet: half-steps (used on this site)', '#4ff0d2']];
+function drawSteps() {
+  const steps = +$('dtS').value; $('dtSV').textContent = steps; const R = METHODS.map(([m]) => integrate(m, steps));
+  const [x, W, H] = fit($('stepCv'), 0.42); x.clearRect(0, 0, W, H);
+  const panel = W / 3; METHODS.forEach(([m, lab, col], i) => { const cx = panel * i + panel / 2, cy = H / 2 + 8, k = Math.min(panel, H) * 0.3;
+    x.strokeStyle = 'rgba(255,255,255,.18)'; x.beginPath(); x.arc(cx, cy, k, 0, 7); x.stroke(); x.fillStyle = '#ffc861'; x.beginPath(); x.arc(cx, cy, 4, 0, 7); x.fill();
+    x.save(); x.beginPath(); x.rect(panel * i, 0, panel, H); x.clip(); x.strokeStyle = col; x.lineWidth = 1.5; x.beginPath(); R[i].path.forEach(([px, py], j) => { const X = cx + px * k, Y = cy - py * k; j ? x.lineTo(X, Y) : x.moveTo(X, Y); }); x.stroke(); x.restore();
+    x.fillStyle = col; x.font = '13px Inter, sans-serif'; x.fillText(lab.split(':')[0], panel * i + 10, 18); });
+  $('stepOut').innerHTML = METHODS.map(([m, lab, col], i) => `<div><span>${lab}</span><b style="color:${col}">${isFinite(R[i].maxErr) ? (R[i].maxErr * 100).toPrecision(2) + '%' : 'flew off'}</b><span>largest energy error over 5 orbits</span></div>`).join('');
+  $('stepCv').setAttribute('aria-label', `Five orbits with ${steps} steps per orbit: energy errors ${R.map(r => (r.maxErr * 100).toPrecision(2) + '%').join(', ')}.`);
+  $('dtS').setAttribute('aria-valuetext', `${steps} steps per orbit`);
+  window.__steps = R;
+}
+$('dtS').oninput = drawSteps; drawSteps();
+
+// ================= Series =================
+function drawF() { const N = +$('fN').value; $('fNV').textContent = N; const [x, W, H] = fit($('fCv'), 0.5); x.clearRect(0, 0, W, H);
+  const f = t => { let s = 0; for (let k = 0; k < N; k++) { const n = 2 * k + 1; s += Math.sin(n * t) / n; } return 4 / Math.PI * s; };
+  x.strokeStyle = 'rgba(255,200,97,.5)'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, H * 0.25); x.lineTo(W / 2, H * 0.25); x.lineTo(W / 2, H * 0.75); x.lineTo(W, H * 0.75); x.stroke();
+  x.strokeStyle = '#4ff0d2'; x.beginPath(); for (let i = 0; i <= 400; i++) { const t = i / 400 * 2 * Math.PI, X = i / 400 * W, Y = H / 2 - f(t) * H * 0.25; i ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.stroke();
+  let over = 0; for (let i = 1; i < 2000; i++) over = Math.max(over, f(i / 2000 * Math.PI)); 
+  $('fOut').textContent = `${N} odd harmonics (1, 3, 5 … ${2 * N - 1} times the basic frequency). Each jump overshoots by ${((over - 1) * 100).toFixed(0)}% of the wave's height here; however many you add, the overshoot never vanishes but settles near 18% (about 9% of the jump), only narrower: the Gibbs effect. The same idea, Fourier analysis, splits MRI signals, sounds and the dark-matter clock data into frequencies.`;
+  $('fCv').setAttribute('aria-label', `Square wave approximated by ${N} sine waves.`); }
+$('fN').oninput = drawF; drawF();
+function drawM() { const N = +$('mN').value; $('mNV').textContent = N; const [x, W, H] = fit($('mCv'), 0.5); x.clearRect(0, 0, W, H);
+  const S = t => { let s = 0, term = t; for (let k = 0; k < N; k++) { s += term; term *= -t * t / ((2 * k + 2) * (2 * k + 3)); } return s; };
+  const X = t => t / (2 * Math.PI) * W, Y = v => H / 2 - v * H * 0.35;
+  x.strokeStyle = 'rgba(255,200,97,.6)'; x.lineWidth = 2; x.beginPath(); for (let i = 0; i <= 300; i++) { const t = i / 300 * 2 * Math.PI; i ? x.lineTo(X(t), Y(Math.sin(t))) : x.moveTo(X(t), Y(Math.sin(t))); } x.stroke();
+  x.strokeStyle = '#4ff0d2'; x.beginPath(); for (let i = 0; i <= 300; i++) { const t = i / 300 * 2 * Math.PI, v = Math.max(-1.4, Math.min(1.4, S(t))); i ? x.lineTo(X(t), Y(v)) : x.moveTo(X(t), Y(v)); } x.stroke();
+  const err = Math.abs(S(Math.PI / 2) - 1);
+  $('mOut').textContent = `sin x ≈ x − x³/3! + x⁵/5! − … with ${N} term${N > 1 ? 's' : ''}. At a right angle (x = π/2) the error is ${err < 1e-3 ? (([m, e]) => m + ' × 10⁻' + [...e].map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''))(err.toExponential(1).split('e-')) : err.toPrecision(2)}. Mādhava of Sangamagrama (Kerala, about 1350–1425) found this series some 250 years before Newton; his followers in the Kerala school recorded it with proofs.`;
+  $('mCv').setAttribute('aria-label', `Sine curve and Mādhava's series with ${N} terms.`); }
+$('mN').oninput = drawM; drawM();
+
+// ================= Statistics =================
+let seed = 4242; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+let means = [];
+function sRun() { const n = +$('sN').value; means = Array.from({ length: 2000 }, () => { let s = 0; for (let i = 0; i < n; i++) s += -Math.log(1 - rnd()); return s / n; }); drawS(); }
+function drawS() { const n = +$('sN').value; $('sNV').textContent = n; const [x, W, H] = fit($('sCv'), 0.62); x.clearRect(0, 0, W, H);
+  const lo = 0, hi = 4, bins = 60, cnt = new Array(bins).fill(0); means.forEach(m => { const b = Math.floor((m - lo) / (hi - lo) * bins); if (b >= 0 && b < bins) cnt[b]++; });
+  const mx = Math.max(1, ...cnt), bw = W / bins; x.fillStyle = 'rgba(79,240,210,.7)'; cnt.forEach((c, i) => x.fillRect(i * bw, H - 24 - c / mx * (H - 50), bw - 1, c / mx * (H - 50)));
+  const se = 1 / Math.sqrt(n); x.strokeStyle = '#ffc861'; x.lineWidth = 2; x.beginPath(); for (let i = 0; i <= 300; i++) { const v = lo + i / 300 * (hi - lo), y = Math.exp(-(((v - 1) / se) ** 2) / 2); const Y = H - 24 - y * (H - 50) * (means.length ? 1 : 0.6); i ? x.lineTo(i / 300 * W, Y) : x.moveTo(0, Y); } x.stroke();
+  x.fillStyle = '#a7a5c9'; x.font = '12px Inter, sans-serif'; for (let v = 0; v <= 4; v++) x.fillText(v, v / 4 * W - (v === 4 ? 10 : 0), H - 6); x.fillText('gold: bell curve predicted for the averages', 8, 16);
+  const m = means.length ? means.reduce((a, b) => a + b, 0) / means.length : NaN, sd = means.length ? Math.sqrt(means.reduce((a, b) => a + (b - m) ** 2, 0) / (means.length - 1)) : NaN;
+  $('sOut').innerHTML = `<div><span>Average of the averages</span><b>${means.length ? m.toFixed(3) : '—'}</b></div><div><span>Scatter of the averages (measured)</span><b>${means.length ? sd.toFixed(3) : '—'}</b></div><div><span>Predicted: 1 ÷ √${n}</span><b>${se.toFixed(3)}</b></div>`;
+  $('sNote').textContent = n < 5 ? 'With so few measurements per average, the averages are still lopsided like single results: the bell curve does not fit yet.' : 'Averages of many measurements pile up in a bell shape (the central limit theorem), even though single results are lopsided.';
+  $('sCv').setAttribute('aria-label', `Histogram of 2000 averages of ${n} measurements; scatter ${means.length ? sd.toFixed(3) : 'not yet measured'}, predicted ${se.toFixed(3)}.`); }
+$('sRun').onclick = sRun; $('sN').oninput = () => { means = []; drawS(); }; drawS();
+
+addEventListener('resize', () => { drawVec(); drawSteps(); drawF(); drawM(); drawS(); });
+window.__math = { integrate, digits, sRun, get means() { return means; } };
+import('../shared/shell.js').then(m => m.initShell({ autolink: ['#intro', '#hPlace + p', '#hLog + p', '#hVec + p', '#hStep + p', '#hStat + p', '#mOut', '#fOut'] })).catch(e => console.warn('concept shell unavailable', e));
+</script>
+</body>
+</html>

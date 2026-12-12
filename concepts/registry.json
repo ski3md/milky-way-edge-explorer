@@ -4395,6 +4395,586 @@
     "codata-2018"
    ],
    "core": false
+  },
+  {
+   "id": "place-value",
+   "disciplines": [
+    "mathematics",
+    "history"
+   ],
+   "title": {
+    "en": "Place value and zero",
+    "es": "Valor posicional y cero"
+   },
+   "aliases": {
+    "en": [
+     "place value",
+     "base 10",
+     "base 20",
+     "base 60",
+     "decimal system",
+     "numerals"
+    ],
+    "es": [
+     "valor posicional",
+     "cero",
+     "sistema decimal"
+    ]
+   },
+   "hover": {
+    "en": "A digit's position multiplies its value (by 10, 20 or 60 depending on the system); zero marks an empty place.",
+    "es": "La posición de una cifra multiplica su valor; el cero marca un lugar vacío."
+   },
+   "levels": {
+    "beginner": {
+     "en": "In 2026 the 2 on the left means two thousand and the 2 near the end means twenty: position gives value. The 0 says \"no hundreds here\". Without a sign for an empty place, 2026 and 226 would look alike."
+    },
+    "intermediate": {
+     "en": "Several peoples built place-value systems. Babylonian scribes used base 60 from about 4,000 years ago, which is why an hour has 60 minutes and a circle 360 degrees; later texts used a placeholder for empty places. The Maya counted in base 20 with a shell sign for zero. The base-10 system we use grew in India, where Brahmagupta in 628 CE wrote rules for calculating with zero and negative numbers, and reached Europe through scholars of the Arabic-speaking world."
+    },
+    "advanced": {
+     "en": "Brahmagupta treated zero as a number with its own arithmetic (a number minus itself), though his rule that 0 ÷ 0 = 0 is not accepted today. Maya calendar counts used 18 × 20 = 360 for the third place, so zero there did not simply multiply by 20. Place value is what makes scientific notation and computers' binary (base 2) possible."
+    }
+   },
+   "mechanism": {
+    "en": "Positions stand for powers of the base; a zero holds an empty position."
+   },
+   "edges": [
+    {
+     "to": "logarithm",
+     "type": "explains"
+    },
+    {
+     "to": "scale",
+     "type": "related"
+    }
+   ],
+   "simulations": [
+    {
+     "href": "../math/#place",
+     "label": {
+      "en": "Write a number in three systems",
+      "es": "Escribir un número en tres sistemas"
+     }
+    }
+   ],
+   "history": [
+    {
+     "kind": "history",
+     "text": {
+      "en": "Brahmagupta's Brāhmasphuṭasiddhānta (628 CE) gave rules for adding, subtracting and multiplying with zero and with negative numbers (\"debts\" and \"fortunes\")."
+     },
+     "source": "mactutor-brahmagupta"
+    },
+    {
+     "kind": "history",
+     "text": {
+      "en": "The Maya wrote numbers with three signs (dot, bar and shell for zero) in a place-value system based on 20."
+     },
+     "source": "mactutor-maya"
+    },
+    {
+     "kind": "history",
+     "text": {
+      "en": "Babylonian base-60 place value, inherited from Sumerian and Akkadian counting, survives in our minutes, seconds and degrees."
+     },
+     "source": "mactutor-babylonian"
+    }
+   ],
+   "refs": [
+    "mactutor-brahmagupta",
+    "mactutor-maya",
+    "mactutor-babylonian"
+   ],
+   "core": false
+  },
+  {
+   "id": "logarithm",
+   "disciplines": [
+    "mathematics",
+    "medicine"
+   ],
+   "title": {
+    "en": "Logarithms and log scales",
+    "es": "Logaritmos y escalas logarítmicas"
+   },
+   "aliases": {
+    "en": [
+     "logarithm",
+     "logarithms",
+     "log scale",
+     "decibel",
+     "decibels"
+    ],
+    "es": [
+     "logaritmo",
+     "escala logarítmica",
+     "decibelio"
+    ]
+   },
+   "hover": {
+    "en": "A logarithm counts how many times you multiply by 10 (or another base). Log scales put equal factors at equal distances.",
+    "es": "Un logaritmo cuenta cuántas veces se multiplica por 10."
+   },
+   "levels": {
+    "beginner": {
+     "en": "log₁₀(1,000) = 3 because 10 × 10 × 10 = 1,000. On a log scale each step is ten times bigger, so tiny and enormous things fit on one ruler."
+    },
+    "intermediate": {
+     "en": "Logarithms turn multiplying into adding: log(a × b) = log a + log b. Decibels use them for sound: every 10 dB is ten times the sound power, so 60 dB is a million times the power of 0 dB. pH, star brightness (magnitudes) and earthquake scales are logarithmic too."
+    },
+    "advanced": {
+     "en": "Natural logarithms (base e) describe growth and decay: radioactive decay and drug clearance fall by equal fractions in equal times, so they appear as straight lines on log plots. That is how half-lives are read from data."
+    }
+   },
+   "mechanism": {
+    "en": "Counting factors instead of amounts turns huge ranges into small, even steps."
+   },
+   "edges": [
+    {
+     "to": "place-value",
+     "type": "prerequisite"
+    },
+    {
+     "to": "scale",
+     "type": "related"
+    },
+    {
+     "to": "signal-averaging",
+     "type": "related"
+    }
+   ],
+   "equations": [
+    "decibel"
+   ],
+   "simulations": [
+    {
+     "href": "../math/#log",
+     "label": {
+      "en": "Linear vs log scale and decibels",
+      "es": "Escala lineal y logarítmica"
+     }
+    },
+    {
+     "href": "../stuff/#zoom=0",
+     "label": {
+      "en": "A zoom that runs on a log scale",
+      "es": "Un zoom con escala logarítmica"
+     }
+    }
+   ],
+   "investigation": {
+    "observe": {
+     "en": "On the linear line, six of the seven sizes pile up at zero; on the log line they spread out evenly."
+    },
+    "predict": {
+     "q": {
+      "en": "One sound carries 1,000 times the power of another. How many decibels louder is it?"
+     },
+     "options": {
+      "en": [
+       "3 dB",
+       "30 dB",
+       "1,000 dB"
+      ]
+     },
+     "answer": 1,
+     "feedback": {
+      "en": "30 dB: three factors of 10, times 10."
+     }
+    },
+    "manipulate": {
+     "en": "In the maths lens, slide the decibel control from 1 to a trillion times stronger."
+    },
+    "measure": {
+     "en": "Read the decibel difference for ×2, ×10 and ×1,000."
+    },
+    "calculate": {
+     "eq": "decibel",
+     "prompt": {
+      "en": "A sound has an intensity of 10⁻⁹ W/m², 1,000 times the threshold of hearing (10⁻¹² W/m²). What is its level in decibels?"
+     },
+     "answer": 30,
+     "tol": 0.02
+    },
+    "explain": {
+     "en": "Decibels count factors of 10 in power, so huge ranges become manageable numbers."
+    },
+    "apply": {
+     "en": "Hearing tests report losses in decibels; the same logarithm sits behind pH in the laboratory and behind the brightness scale astronomers use."
+    },
+    "recall": "assessment"
+   },
+   "assessment": [
+    {
+     "q": {
+      "en": "log₁₀(100,000) is…"
+     },
+     "options": {
+      "en": [
+       "5",
+       "100",
+       "50,000"
+      ]
+     },
+     "answer": 0,
+     "why": {
+      "en": "100,000 = 10⁵."
+     }
+    },
+    {
+     "q": {
+      "en": "Doubling the sound power adds about…"
+     },
+     "options": {
+      "en": [
+       "3 dB",
+       "10 dB",
+       "20 dB"
+      ]
+     },
+     "answer": 0,
+     "why": {
+      "en": "10 × log₁₀(2) ≈ 3."
+     }
+    }
+   ],
+   "refs": [
+    "openstax-up1"
+   ],
+   "core": false
+  },
+  {
+   "id": "vector",
+   "disciplines": [
+    "mathematics",
+    "physics"
+   ],
+   "title": {
+    "en": "Vectors",
+    "es": "Vectores"
+   },
+   "aliases": {
+    "en": [
+     "vector",
+     "vectors",
+     "vector sum"
+    ],
+    "es": [
+     "vector",
+     "vectores",
+     "componentes"
+    ]
+   },
+   "hover": {
+    "en": "A quantity with both size and direction, drawn as an arrow. Vectors add tip to tail.",
+    "es": "Una cantidad con tamaño y dirección; se suman punta con cola."
+   },
+   "levels": {
+    "beginner": {
+     "en": "Speed tells how fast; velocity tells how fast and which way. Pushes, velocities and momenta are vectors: arrows with a length and a direction."
+    },
+    "intermediate": {
+     "en": "To add vectors, put them tip to tail; the result runs from the first tail to the last tip. Each vector can be split into parts along across and up (components); add the parts separately. Its size is √(across² + up²), Pythagoras's rule."
+    },
+    "advanced": {
+     "en": "Newton's second law is a vector equation: the total force sets the direction of the acceleration, which is why gravity can bend an orbit without changing the speed of a circular one."
+    }
+   },
+   "mechanism": {
+    "en": "Size and direction combine by adding components."
+   },
+   "edges": [
+    {
+     "to": "force",
+     "type": "explains"
+    },
+    {
+     "to": "velocity",
+     "type": "explains"
+    },
+    {
+     "to": "momentum",
+     "type": "explains"
+    }
+   ],
+   "simulations": [
+    {
+     "href": "../math/#vec",
+     "label": {
+      "en": "Add two arrows",
+      "es": "Sumar dos flechas"
+     }
+    },
+    {
+     "href": "../black-hole/#lesson=5",
+     "label": {
+      "en": "Force and momentum arrows near a black hole",
+      "es": "Flechas de fuerza y momento"
+     }
+    }
+   ],
+   "refs": [
+    "openstax-up1"
+   ],
+   "core": false
+  },
+  {
+   "id": "numerical-integration",
+   "disciplines": [
+    "mathematics",
+    "physics",
+    "engineering"
+   ],
+   "title": {
+    "en": "Stepping a simulation forward",
+    "es": "Avanzar una simulación paso a paso"
+   },
+   "aliases": {
+    "en": [
+     "numerical integration",
+     "time step",
+     "time steps",
+     "Euler method",
+     "Verlet",
+     "velocity-Verlet"
+    ],
+    "es": [
+     "integración numérica",
+     "paso de tiempo",
+     "simulación"
+    ]
+   },
+   "hover": {
+    "en": "Computers follow motion by taking small time steps: the force updates the speed, the speed updates the position. The order of the updates decides whether energy stays put.",
+    "es": "Las computadoras avanzan en pasos pequeños; el orden importa."
+   },
+   "levels": {
+    "beginner": {
+     "en": "A computer cannot follow motion smoothly. It takes tiny steps: work out the pull, nudge the speed, then nudge the position, again and again. Smaller steps are more accurate but slower."
+    },
+    "intermediate": {
+     "en": "The simplest recipe (Euler's method) makes an orbit spiral outwards because it keeps adding a little energy. Updating the speed first (semi-implicit Euler) keeps the orbit closed. Splitting each speed update into two half-steps around the position update (velocity-Verlet) is far more accurate for the same work; it runs every orbit on this site."
+    },
+    "advanced": {
+     "en": "Verlet-type methods are \"symplectic\": they preserve the geometry of the motion, so energy errors stay bounded over millions of steps instead of growing. Molecular simulations of proteins and drugs use the same method."
+    }
+   },
+   "mechanism": {
+    "en": "Small steps approximate smooth motion; symmetric updates keep energy from drifting."
+   },
+   "edges": [
+    {
+     "to": "orbit",
+     "type": "related"
+    },
+    {
+     "to": "energy",
+     "type": "related"
+    },
+    {
+     "to": "kepler-laws",
+     "type": "related"
+    }
+   ],
+   "simulations": [
+    {
+     "href": "../math/#steps",
+     "label": {
+      "en": "Three methods, one orbit",
+      "es": "Tres métodos, una órbita"
+     }
+    },
+    {
+     "href": "../solar/",
+     "label": {
+      "en": "The site's orbit engine at work",
+      "es": "El motor de órbitas en acción"
+     }
+    }
+   ],
+   "history": [
+    {
+     "kind": "history",
+     "text": {
+      "en": "The word \"algorithm\", a step-by-step recipe, comes from the name of al-Khwārizmī, a scholar in 9th-century Baghdad whose book on calculation also gave us the word \"algebra\"."
+     },
+     "source": "mactutor-alkhwarizmi"
+    }
+   ],
+   "refs": [
+    "openstax-up1",
+    "mactutor-alkhwarizmi"
+   ],
+   "core": false
+  },
+  {
+   "id": "series",
+   "disciplines": [
+    "mathematics",
+    "physics",
+    "history"
+   ],
+   "title": {
+    "en": "Series and Fourier analysis",
+    "es": "Series y análisis de Fourier"
+   },
+   "aliases": {
+    "en": [
+     "infinite series",
+     "Fourier",
+     "Fourier analysis",
+     "harmonics",
+     "power series"
+    ],
+    "es": [
+     "series",
+     "análisis de Fourier",
+     "armónicos"
+    ]
+   },
+   "hover": {
+    "en": "Complicated curves can be built by adding simple pieces: powers of x, or sine waves of different frequencies.",
+    "es": "Curvas complicadas se construyen sumando piezas simples."
+   },
+   "levels": {
+    "beginner": {
+     "en": "A square wave can be built by adding sine waves: the basic wave, then one three times faster and a third as tall, then five times faster, and so on. Each addition makes the shape squarer."
+    },
+    "intermediate": {
+     "en": "Fourier analysis runs this backwards: it splits any signal into its frequencies. MRI scanners use it to turn radio signals into pictures, and the dark-matter clock lab looks for one frequency hidden in noise. Power series build functions from powers: sin x = x − x³/3! + x⁵/5! − …"
+    },
+    "advanced": {
+     "en": "Mādhava of Sangamagrama in Kerala (about 1350–1425) found the power series for sine, cosine and arctangent about 250 years before Newton and Gregory; later Kerala school texts, such as the Yuktibhāṣā, give the derivations. Near jumps, Fourier sums overshoot by about 9% of the jump however many terms are used (the Gibbs effect)."
+    }
+   },
+   "mechanism": {
+    "en": "Adding many simple terms converges to complicated shapes; Fourier analysis reverses it into frequencies."
+   },
+   "edges": [
+    {
+     "to": "mri-physics",
+     "type": "application"
+    },
+    {
+     "to": "signal-averaging",
+     "type": "related"
+    },
+    {
+     "to": "light",
+     "type": "related"
+    }
+   ],
+   "simulations": [
+    {
+     "href": "../math/#series",
+     "label": {
+      "en": "Build a square wave; Mādhava's sine series",
+      "es": "Onda cuadrada; serie de Mādhava"
+     }
+    }
+   ],
+   "history": [
+    {
+     "kind": "history",
+     "text": {
+      "en": "Mādhava of Sangamagrama, founder of the Kerala school, found infinite series for sine, cosine and arctangent in the 14th–15th centuries; his followers recorded them with proofs."
+     },
+     "source": "mactutor-madhava"
+    }
+   ],
+   "refs": [
+    "mactutor-madhava",
+    "openstax-up1"
+   ],
+   "core": false
+  },
+  {
+   "id": "statistics",
+   "disciplines": [
+    "mathematics",
+    "medicine",
+    "history"
+   ],
+   "title": {
+    "en": "Statistics of measurement",
+    "es": "Estadística de las mediciones"
+   },
+   "aliases": {
+    "en": [
+     "statistics",
+     "standard deviation",
+     "standard error",
+     "normal distribution",
+     "bell curve",
+     "central limit theorem"
+    ],
+    "es": [
+     "estadística",
+     "desviación estándar",
+     "error estándar",
+     "media",
+     "curva normal"
+    ]
+   },
+   "hover": {
+    "en": "Measurements scatter; the standard deviation measures how much. Averages of n measurements scatter √n times less and form a bell curve.",
+    "es": "Las medidas se dispersan; los promedios se dispersan √n veces menos."
+   },
+   "levels": {
+    "beginner": {
+     "en": "Measure the same thing many times and the results scatter a little. Their average is steadier than any single result, and it gets steadier the more results you average."
+    },
+    "intermediate": {
+     "en": "The standard deviation (SD) measures the typical scatter of single results. The average of n results scatters by SD ÷ √n, the standard error: four times the measurements halves the uncertainty. Averages also form a bell-shaped (normal) curve even when single results are lopsided: the central limit theorem."
+    },
+    "advanced": {
+     "en": "This is why laboratories run replicates, why limits of detection use 1.645 standard deviations (the one-sided 95% point of the bell curve), and why averaging thousands of sweeps reveals a hearing response. The bell shape for averages needs enough measurements; for very lopsided data, more."
+    }
+   },
+   "mechanism": {
+    "en": "Independent errors partly cancel when averaged: the spread shrinks as √n."
+   },
+   "edges": [
+    {
+     "to": "signal-averaging",
+     "type": "explains"
+    },
+    {
+     "to": "limit-of-detection",
+     "type": "explains"
+    },
+    {
+     "to": "logarithm",
+     "type": "related"
+    }
+   ],
+   "equations": [
+    "standard-error"
+   ],
+   "simulations": [
+    {
+     "href": "../math/#stats",
+     "label": {
+      "en": "Average lopsided data",
+      "es": "Promediar datos asimétricos"
+     }
+    }
+   ],
+   "history": [
+    {
+     "kind": "history",
+     "text": {
+      "en": "Al-Kindī (about 801–873), working in Baghdad, broke secret codes by counting how often letters appear: one of the earliest recorded uses of statistical inference, in the oldest known book on code-breaking."
+     },
+     "source": "broemeling-2011"
+    }
+   ],
+   "refs": [
+    "broemeling-2011",
+    "armbruster-2008"
+   ],
+   "core": false
   }
  ],
  "equations": [
@@ -6813,6 +7393,157 @@
     "en": [
      "Each nucleus has the same chance of decaying per minute, independent of the others.",
      "So the number left halves every half-life: A = A₀ × 2^(−t/T½)."
+    ]
+   }
+  },
+  {
+   "id": "decibel",
+   "title": {
+    "en": "Decibels",
+    "es": "Decibelios"
+   },
+   "latex": "L = 10\\,\\log_{10}\\!\\left(\\frac{I}{I_0}\\right)",
+   "symbols": {
+    "I": {
+     "tex": "I",
+     "name": {
+      "en": "sound power (intensity)"
+     },
+     "unit": "W/m²",
+     "dims": {
+      "M": 1,
+      "T": -3
+     },
+     "value": 1e-09,
+     "min": 1e-12,
+     "max": 1,
+     "scale": "log"
+    },
+    "I0": {
+     "tex": "I_0",
+     "name": {
+      "en": "reference intensity (threshold of hearing)"
+     },
+     "unit": "W/m²",
+     "dims": {
+      "M": 1,
+      "T": -3
+     },
+     "value": 1e-12,
+     "const": true
+    }
+   },
+   "output": {
+    "sym": "L",
+    "tex": "L",
+    "name": {
+     "en": "sound level"
+    },
+    "unit": "dB",
+    "dims": {}
+   },
+   "dimForm": {},
+   "groups": [
+    {
+     "I": 1,
+     "I0": -1
+    }
+   ],
+   "assumptions": {
+    "en": [
+     "Intensity measured relative to 10⁻¹² W/m², the conventional threshold of hearing"
+    ]
+   },
+   "example": {
+    "label": {
+     "en": "A sound 1,000 times the threshold intensity"
+    },
+    "inputs": {
+     "I": 1e-09
+    },
+    "expect": 30,
+    "tol": 0.001
+   },
+   "derivation": {
+    "en": [
+     "Count the factors of 10 between the two intensities: that is log₁₀(I / I₀), in bels.",
+     "Multiply by 10 to get decibels."
+    ]
+   }
+  },
+  {
+   "id": "standard-error",
+   "title": {
+    "en": "Standard error of an average",
+    "es": "Error estándar de la media"
+   },
+   "latex": "\\text{SE} = \\frac{\\sigma}{\\sqrt{n}}",
+   "symbols": {
+    "sigma": {
+     "tex": "\\sigma",
+     "name": {
+      "en": "scatter (standard deviation) of single measurements"
+     },
+     "unit": "",
+     "dims": {},
+     "value": 10,
+     "min": 0.01,
+     "max": 1000,
+     "scale": "log"
+    },
+    "n": {
+     "tex": "n",
+     "name": {
+      "en": "measurements averaged"
+     },
+     "unit": "",
+     "dims": {},
+     "value": 25,
+     "min": 1,
+     "max": 10000,
+     "scale": "log"
+    }
+   },
+   "output": {
+    "sym": "SE",
+    "tex": "\\text{SE}",
+    "name": {
+     "en": "scatter of the average"
+    },
+    "unit": "",
+    "dims": {}
+   },
+   "dimForm": {},
+   "groups": [
+    {
+     "sigma": 1
+    },
+    {
+     "n": 1
+    }
+   ],
+   "assumptions": {
+    "en": [
+     "Measurements independent of each other",
+     "σ and SE share the measurement's units"
+    ]
+   },
+   "example": {
+    "label": {
+     "en": "Scatter 10, average of 25"
+    },
+    "inputs": {
+     "sigma": 10,
+     "n": 25
+    },
+    "expect": 2,
+    "tol": 0.001
+   },
+   "derivation": {
+    "en": [
+     "Adding n independent measurements adds their variances: n σ².",
+     "Dividing the sum by n divides the variance by n², leaving σ² / n.",
+     "The square root gives σ / √n."
     ]
    }
   }
