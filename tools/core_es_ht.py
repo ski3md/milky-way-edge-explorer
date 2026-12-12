@@ -128,7 +128,7 @@ T = {
 "orbit.investigation.apply": ("Las mismas reglas marcan el tiempo de los satélites GPS y la vuelta del Sol alrededor de la galaxia, de unos 230 millones de años (las estimaciones publicadas van de unos 225 a 250 millones).",
  "Menm règ yo regle tan satelit GPS yo ak wonn Solèy la fè toutotou galaksi a, anviwon 230 milyon ane (estimasyon ki pibliye yo varye ant anviwon 225 ak 250 milyon)."),
 "orbit.assessment[0].q": ("En una órbita elíptica, ¿dónde se mueve más rápido el satélite?", "Nan yon òbit elips, ki kote satelit la ale pi vit?"),
-"orbit.assessment[0].options": (["En el punto más lejano del planeta", "En el punto más cercano al planeta", "Va siempre a la misma velocidad"],
+"orbit.assessment[0].options": (["En el punto más lejano del planeta", "En el punto más cercano al planeta", "Va siempre con la misma rapidez"],
  ["Kote li pi lwen planèt la", "Kote li pi pre planèt la", "Li toujou ale menm vitès"]),
 "orbit.assessment[0].why": ("Al caer hacia dentro, la energía potencial se convierte en energía cinética.", "Lè li tonbe anndan, enèji potansyèl tounen enèji sinetik."),
 "orbit.assessment[1].q": ("¿Qué velocidad inicial permite a un objeto escapar de la Tierra desde una distancia dada?", "Ki vitès depa ki pèmèt yon objè chape anba Latè apati yon distans?"),

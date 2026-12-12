@@ -1225,7 +1225,7 @@
       "es": [
        "En el punto más lejano del planeta",
        "En el punto más cercano al planeta",
-       "Va siempre a la misma velocidad"
+       "Va siempre con la misma rapidez"
       ],
       "ht": [
        "Kote li pi lwen planèt la",
@@ -2777,12 +2777,12 @@
    "levels": {
     "beginner": {
      "en": "Dose measures energy deposited, not the number of particles. The biological effect also depends on the type of radiation and the tissue, which is why protection uses equivalent and effective dose, in sieverts.",
-     "es": "La dosis mide la energía depositada, no el número de partículas. El efecto biológico también depende del tipo de radiación y del tejido, y por eso la protección usa la dosis equivalente y la efectiva, en sieverts.",
+     "es": "La dosis mide la energía depositada, no el número de partículas. El efecto biológico también depende del tipo de radiación y del tejido, y por eso la protección radiológica usa la dosis equivalente y la efectiva, en sieverts.",
      "ht": "Doz mezire enèji ki depoze, pa kantite patikil. Efè biyolojik la depann tou de kalite radyasyon an ak tisi a, se poutèt sa pwoteksyon sèvi ak doz ekivalan ak doz efikas, an sievert."
     },
     "intermediate": {
      "en": "Effective dose, in millisieverts (mSv), lets very different exposures be compared. People in the US receive about 3 mSv a year from natural background (radon, cosmic rays, rocks, the body's own potassium). A chest X-ray gives about 0.1 mSv, about 10 days of background; a CT of the abdomen and pelvis about 7.7 mSv, about 2.6 years of background. These are typical figures for an average adult and vary with body size and technique.",
-     "es": "La dosis efectiva, en milisieverts (mSv), permite comparar exposiciones muy distintas. En Estados Unidos las personas reciben unos 3 mSv al año del fondo natural (radón, rayos cósmicos, rocas, el potasio del propio cuerpo). Una radiografía de tórax da unos 0,1 mSv, unos 10 días de fondo; una TC de abdomen y pelvis, unos 7,7 mSv, unos 2,6 años de fondo. Son cifras típicas para un adulto medio y varían con el tamaño corporal y la técnica.",
+     "es": "La dosis efectiva, en milisieverts (mSv), permite comparar exposiciones muy distintas. En Estados Unidos las personas reciben unos 3 mSv al año de la radiación natural de fondo (radón, rayos cósmicos, rocas, el potasio del propio cuerpo). Una radiografía de tórax da unos 0,1 mSv, unos 10 días de fondo; una tomografía computarizada (TC) de abdomen y pelvis, unos 7,7 mSv, unos 2,6 años de fondo. Son cifras típicas para un adulto medio y varían con el tamaño corporal y la técnica.",
      "ht": "Doz efikas, an milisievert (mSv), pèmèt nou konpare ekspozisyon ki diferan anpil. Moun Ozetazini resevwa anviwon 3 mSv chak ane nan radyasyon natirèl (radon, reyon kosmik, wòch, potasyòm pwòp kò a). Yon radyografi pwatrin bay anviwon 0,1 mSv, anviwon 10 jou radyasyon natirèl; yon eskanè (CT) vant ak basen, anviwon 7,7 mSv, anviwon 2,6 ane radyasyon natirèl. Sa se chif tipik pou yon granmoun mwayen, e yo varye dapre gwosè kò a ak teknik la."
     },
     "advanced": {
@@ -4452,7 +4452,7 @@
       "es": [
        "En el punto más lejano del Sol",
        "En el punto más cercano al Sol",
-       "Va siempre a la misma velocidad"
+       "Va siempre con la misma rapidez"
       ],
       "ht": [
        "Kote li pi lwen Solèy la",
@@ -4682,7 +4682,7 @@
     },
     "intermediate": {
      "en": "What matters is the difference in pull across Earth, which falls off with the cube of distance. The Sun pulls Earth far harder than the Moon does, but it is so far away that its tidal effect is only about 46% of the Moon's. At new and full Moon the two line up and tides are biggest (spring tides); at quarter Moon they partly cancel (neap tides).",
-     "es": "Lo que cuenta es la diferencia de atracción de un lado a otro de la Tierra, que disminuye con el cubo de la distancia. El Sol atrae a la Tierra mucho más que la Luna, pero está tan lejos que su efecto de marea es solo un 46 % del de la Luna. En luna nueva y luna llena ambos se alinean y las mareas son las mayores (mareas vivas); en cuarto creciente y menguante se anulan en parte (mareas muertas).",
+     "es": "Lo que cuenta es la diferencia de atracción de un lado a otro de la Tierra, que disminuye con el cubo de la distancia. El Sol atrae a la Tierra mucho más que la Luna, pero está tan lejos que su efecto de marea es solo alrededor del 46 % del de la Luna. En luna nueva y luna llena ambos se alinean y las mareas son las mayores (mareas vivas); en cuarto creciente y menguante se anulan en parte (mareas muertas).",
      "ht": "Sa ki konte se diferans rale a soti yon bò Latè rive nan lòt bò a, ki diminye ak kib distans lan. Solèy la rale Latè pi fò anpil pase Lalin lan, men li tèlman lwen ke efè mare li se sèlman anviwon 46 % efè Lalin lan. Nan nouvo lalin ak plèn lalin, de yo aliyen e mare yo pi gwo (gwo mare); nan premye ak dènye ka lalin, yo anile youn lòt an pati (ti mare)."
     },
     "advanced": {
@@ -4784,7 +4784,7 @@
     "beginner": {
      "en": "Earth's spin axis is tilted. For half the year the north leans toward the Sun: the Sun climbs higher and days are longer, so it is summer there and winter in the south. Six months later it is the other way round. Earth is actually closest to the Sun in January.",
      "es": "El eje de giro de la Tierra está inclinado. Durante medio año el norte se inclina hacia el Sol: el Sol sube más y los días son más largos, así que allí es verano y en el sur es invierno. Seis meses después ocurre al revés. En realidad, la Tierra está más cerca del Sol en enero.",
-     "ht": "Aks wotasyon Latè panche. Pandan mwatye ane a, nò a panche bò Solèy la: Solèy la monte pi wo e jou yo pi long, kidonk se ete la e se ivè nan sid. Sis mwa apre, se lekontrè. An reyalite, Latè pi pre Solèy la nan mwa janvye."
+     "ht": "Aks wotasyon Latè panche. Pandan mwatye ane a, nò a panche bò Solèy la: Solèy la monte pi wo e jou yo pi long, kidonk se ete nan nò e se ivè nan sid. Sis mwa apre, se lekontrè. An reyalite, Latè pi pre Solèy la nan mwa janvye."
     },
     "intermediate": {
      "en": "When the Sun is high, its light hits each square metre head-on; when it is low, the same light is spread over more ground. Longer days add more hours of sunshine. At Nashville (36° N) the noon Sun reaches about 77° in June but only about 30° in December, and daylight runs from about 14½ hours to about 9¾ (counting the few extra minutes the atmosphere adds). Near the equator, day length barely changes all year.",
@@ -4932,17 +4932,17 @@
     "beginner": {
      "en": "Some signals are much smaller than the background noise, like a whisper in a crowded room. If the whisper is repeated the same way many times and you average the recordings, the random noise cancels out and the whisper stays.",
      "es": "Algunas señales son mucho más pequeñas que el ruido de fondo, como un susurro en una sala llena de gente. Si el susurro se repite igual muchas veces y se promedian las grabaciones, el ruido aleatorio se cancela y el susurro se queda.",
-     "ht": "Gen siyal ki pi piti anpil pase bri ki an awondisman, tankou yon chichote nan yon sal ki plen moun. Si chichote a repete menm jan anpil fwa e ou fè mwayèn anrejistreman yo, bri aza a anile e chichote a rete."
+     "ht": "Gen siyal ki pi piti anpil pase bri anbyans lan, tankou yon chichote nan yon sal ki plen moun. Si chichote a repete menm jan anpil fwa e ou fè mwayèn anrejistreman yo, bri aza a anile e chichote a rete."
     },
     "intermediate": {
      "en": "Noise that is random goes up as often as down, so averaging N recordings shrinks it by √N while the repeating signal stays the same size. A hearing test for babies, the auditory brainstem response, records the brain's response to clicks, well under a microvolt, buried in much larger background activity; clinics typically average a thousand or more sweeps. Four times the sweeps halves the noise.",
-     "es": "El ruido aleatorio sube tantas veces como baja, así que promediar N registros lo reduce en √N mientras la señal que se repite mantiene su tamaño. Una prueba de audición para bebés, la respuesta auditiva del tronco encefálico, registra la respuesta del cerebro a clics, muy por debajo de un microvoltio, oculta en una actividad de fondo mucho mayor; las clínicas suelen promediar mil barridos o más. Cuatro veces más barridos reducen el ruido a la mitad.",
-     "ht": "Bri aza monte otan fwa li desann, kidonk fè mwayèn N anrejistreman diminye l pa √N pandan siyal ki repete a rete menm gwosè. Yon tès tande pou tibebe, repons oditif twon serebral la, anrejistre repons sèvo a pou ti klik, ki pi piti anpil pase yon mikwovòlt, kache nan yon aktivite awondisman ki pi gwo anpil; klinik yo konn fè mwayèn mil pasaj oswa plis. Kat fwa plis pasaj diminye bri a pa mwatye."
+     "es": "El ruido aleatorio sube tantas veces como baja, así que promediar N registros lo divide entre √N mientras la señal que se repite mantiene su tamaño. Una prueba de audición para bebés, la respuesta auditiva del tronco encefálico (PEATC), registra la respuesta del cerebro a clics, muy por debajo de un microvoltio, oculta en una actividad de fondo mucho mayor; las clínicas suelen promediar mil barridos o más. Cuatro veces más barridos reducen el ruido a la mitad.",
+     "ht": "Bri aza monte otan fwa li desann, kidonk fè mwayèn N anrejistreman diminye l pa yon faktè √N pandan siyal ki repete a rete menm gwosè. Yon tès tande pou tibebe, repons oditif twon serebral la, anrejistre repons sèvo a pou ti klik, ki pi piti anpil pase yon mikwovòlt, kache nan yon aktivite anbyans ki pi gwo anpil; klinik yo konn fè mwayèn mil pasaj oswa plis. Kat fwa plis pasaj diminye bri a pa mwatye."
     },
     "advanced": {
      "en": "Averaging only helps with noise that is random and unrelated to the stimulus; noise locked to the stimulus (such as electrical interference at a fixed timing) survives averaging. The dark-matter clock lab on this site uses the same principle, folding readings by phase; so do lock-in amplifiers and many telescopes.",
      "es": "Promediar solo sirve contra el ruido aleatorio y sin relación con el estímulo; el ruido ligado al estímulo (como una interferencia eléctrica siempre en el mismo momento) sobrevive al promedio. El laboratorio del reloj de materia oscura de este sitio usa el mismo principio, plegando las lecturas por fase; también lo usan los amplificadores lock-in y muchos telescopios.",
-     "ht": "Fè mwayèn itil sèlman kont bri ki aza e ki pa gen rapò ak estimilis la; bri ki mare ak estimilis la (tankou yon entèferans elektrik toujou nan menm moman an) rezite mwayèn lan. Laboratwa revèy matyè nwa sit sa a sèvi ak menm prensip la, li pliye mezi yo dapre faz; anplifikatè lock-in ak anpil teleskòp fè sa tou."
+     "ht": "Fè mwayèn itil sèlman kont bri ki aza e ki pa gen rapò ak estimilis la; bri ki mare ak estimilis la (tankou yon entèferans elektrik toujou nan menm moman an) reziste kont mwayèn lan. Laboratwa revèy matyè nwa sit sa a sèvi ak menm prensip la, li pliye mezi yo dapre faz; anplifikatè lock-in ak anpil teleskòp fè sa tou."
     }
    },
    "mechanism": {
@@ -4998,13 +4998,13 @@
        "250,000"
       ],
       "es": [
-       "1 000",
-       "2 000",
+       "1000",
+       "2000",
        "250 000"
       ],
       "ht": [
-       "1 000",
-       "2 000",
+       "1000",
+       "2000",
        "250 000"
       ]
      },
@@ -5022,7 +5022,7 @@
     },
     "measure": {
      "en": "Compare the measured noise left with the expected σ/√N at several points.",
-     "es": "Compara en varios puntos el ruido que queda medido con el esperado, σ/√N.",
+     "es": "Compara en varios puntos el ruido restante medido con el esperado, σ/√N.",
      "ht": "Konpare nan plizyè pwen bri ki rete a ak sa nou atann, σ/√N."
     },
     "calculate": {
@@ -5038,7 +5038,7 @@
     "explain": {
      "en": "The response is time-locked to the click; the background is not, so it averages toward zero.",
      "es": "La respuesta está sincronizada con el clic; el fondo no, así que su promedio tiende a cero.",
-     "ht": "Repons lan mache an menm tan ak klik la; awondisman an pa fè sa, kidonk mwayèn li tann vè zewo."
+     "ht": "Repons lan mache an menm tan ak klik la; aktivite anbyans lan pa fè sa, kidonk mwayèn li tann vè zewo."
     },
     "apply": {
      "en": "The same reasoning sets how long a PET scan must collect counts, and how many readings a dark-matter clock search needs.",
@@ -5096,7 +5096,7 @@
        "El pequeño ruido aleatorio de los electrodos"
       ],
       "ht": [
-       "Aktivite awondisman aza",
+       "Aktivite anbyans aza",
        "Yon entèferans ki parèt nan menm moman an apre chak klik",
        "Ti bri aza elektwòd yo"
       ]
@@ -5235,7 +5235,7 @@
     "intermediate": {
      "en": "Fluorine-18 emits a positron, the electron's antimatter twin. Usually within a millimetre it meets an electron; both vanish and their mass becomes two gamma rays of 511 keV each, flying in opposite directions. When two detectors on opposite sides fire together, the tracer lay somewhere on the line between them. Many such lines cross where the tracer collected.",
      "es": "El flúor-18 emite un positrón, el gemelo de antimateria del electrón. Normalmente, a menos de un milímetro se encuentra con un electrón; ambos desaparecen y su masa se convierte en dos rayos gamma de 511 keV cada uno, que salen en sentidos opuestos. Cuando dos detectores enfrentados se activan a la vez, el trazador estaba en algún punto de la línea entre ellos. Muchas de esas líneas se cruzan donde se acumuló el trazador.",
-     "ht": "Fliyò-18 voye yon pozitwon, marasa antimatyè elektwon an. Anjeneral, nan mwens pase yon milimèt li rankontre yon elektwon; toude disparèt e mas yo tounen de reyon gama 511 keV chak, ki pati nan direksyon opoze. Lè de detektè ki fè fas youn ak lòt deklanche an menm tan, trasè a te yon kote sou liy ki ant yo a. Anpil liy konsa kwaze kote trasè a te rasanble."
+     "ht": "Fliyò-18 voye yon pozitwon, marasa antimatyè elektwon an. Anjeneral, nan mwens pase yon milimèt li rankontre yon elektwon; toude disparèt e mas yo tounen de reyon gama 511 keV chak, ki pati nan direksyon opoze. Lè de detektè ki fè fas youn ak lòt deklanche an menm tan, trasè a te nan yon pwen sou liy ki ant yo a. Anpil liy konsa kwaze kote trasè a te rasanble."
     },
     "advanced": {
      "en": "Fluorine-18's half-life is 109.8 minutes, so it is made in a cyclotron, often at a regional site a few hours away, and used the same day; tracers with shorter half-lives such as carbon-11 need a cyclotron on site. Real reconstruction filters the data or iterates, and corrects for gamma rays absorbed or scattered in the body; simple back-projection, as in this site's model, gives a blurred picture.",
@@ -5245,7 +5245,7 @@
    },
    "mechanism": {
     "en": "Annihilation turns electron–positron mass into two back-to-back photons; coincident detection fixes a line.",
-    "es": "La aniquilación convierte la masa del electrón y el positrón en dos fotones que salen espalda con espalda; la detección simultánea fija una línea.",
+    "es": "La aniquilación convierte la masa del electrón y el positrón en dos fotones que salen en sentidos opuestos; la detección simultánea fija una línea.",
     "ht": "Anihilasyon fè mas elektwon ak pozitwon an tounen de foton ki pati do kont do; deteksyon an menm tan fikse yon liy."
    },
    "edges": [
@@ -5320,16 +5320,16 @@
     "beginner": {
      "en": "Your body is full of water, and each water molecule has hydrogen. In a very strong magnet, hydrogen nuclei line up and wobble like spinning tops. A radio pulse knocks them over; as they settle back they send out a faint radio signal that the scanner turns into a picture. No X-rays are used.",
      "es": "Tu cuerpo está lleno de agua, y cada molécula de agua tiene hidrógeno. En un imán muy potente, los núcleos de hidrógeno se alinean y se tambalean como trompos. Un pulso de radio los derriba; al volver a su sitio emiten una señal de radio débil que el escáner convierte en imagen. No se usan rayos X.",
-     "ht": "Kò ou plen dlo, e chak molekil dlo gen idwojèn. Nan yon leman ki fò anpil, nwayo idwojèn yo aliyen e yo balanse tankou topi k ap vire. Yon pilsasyon radyo fè yo tonbe; pandan y ap retounen nan plas yo, yo voye yon ti siyal radyo fèb ke eskanè a tounen yon imaj. Yo pa sèvi ak reyon X."
+     "ht": "Kò ou plen dlo, e chak molekil dlo gen idwojèn. Nan yon leman ki fò anpil, nwayo idwojèn yo aliyen e yo balanse tankou toupi k ap vire. Yon pilsasyon radyo fè yo tonbe; pandan y ap retounen nan plas yo, yo voye yon ti siyal radyo fèb ke eskanè a tounen yon imaj. Yo pa sèvi ak reyon X."
     },
     "intermediate": {
      "en": "The wobble rate is 42.58 MHz per tesla: about 64 MHz in a 1.5 T scanner, 128 MHz at 3 T. Different tissues recover at different speeds after the pulse (T1) and lose their echo at different speeds (T2). Choosing the repeat time (TR) and echo time (TE) decides which difference shows: short TR and TE make fat bright and fluid dark (T1-weighted); long TR and TE make fluid bright (T2-weighted).",
-     "es": "El ritmo de ese tambaleo es de 42,58 MHz por tesla: unos 64 MHz en un escáner de 1,5 T y 128 MHz a 3 T. Los distintos tejidos se recuperan a distinta velocidad después del pulso (T1) y pierden su eco a distinta velocidad (T2). Elegir el tiempo de repetición (TR) y el tiempo de eco (TE) decide qué diferencia se ve: TR y TE cortos hacen brillante la grasa y oscuro el líquido (potenciada en T1); TR y TE largos hacen brillante el líquido (potenciada en T2).",
-     "ht": "Ritm balansman an se 42,58 MHz pou chak tesla: anviwon 64 MHz nan yon eskanè 1,5 T, 128 MHz nan 3 T. Diferan tisi refè ak diferan vitès apre pilsasyon an (T1) e yo pèdi eko yo ak diferan vitès (T2). Chwa tan repetisyon an (TR) ak tan eko a (TE) deside ki diferans ki parèt: TR ak TE kout fè grès klere e likid fè nwa (pwa T1); TR ak TE long fè likid klere (pwa T2)."
+     "es": "El ritmo de ese tambaleo es de 42,58 MHz por tesla: unos 64 MHz en un escáner de 1,5 T y 128 MHz a 3 T. Los distintos tejidos se recuperan a distinto ritmo después del pulso (T1) y pierden su eco a distinto ritmo (T2). Elegir el tiempo de repetición (TR) y el tiempo de eco (TE) decide qué diferencia se ve: TR y TE cortos hacen brillante la grasa y oscuro el líquido (potenciada en T1); TR y TE largos hacen brillante el líquido (potenciada en T2).",
+     "ht": "Ritm balansman an se 42,58 MHz pou chak tesla: anviwon 64 MHz nan yon eskanè 1,5 T, 128 MHz nan 3 T. Diferan tisi refè ak diferan vitès apre pilsasyon an (T1) e yo pèdi eko yo ak diferan vitès (T2). Chwa tan repetisyon an (TR) ak tan eko a (TE) deside ki diferans ki parèt: TR ak TE kout fè grès klere e likid la parèt nwa (imaj ponderasyon T1); TR ak TE long fè likid klere (imaj ponderasyon T2)."
     },
     "advanced": {
      "en": "Magnetic field gradients make the frequency vary with position, which is how the signal is located in space. T1 generally lengthens at higher field while T2 changes little; both depend on the tissue's water environment, which is why disease changes the picture. Gadolinium contrast agents work by shortening T1 nearby.",
-     "es": "Los gradientes de campo magnético hacen que la frecuencia varíe con la posición, y así se localiza la señal en el espacio. En general T1 se alarga con campos más intensos, mientras T2 cambia poco; ambos dependen del entorno del agua en el tejido, y por eso la enfermedad cambia la imagen. Los contrastes de gadolinio funcionan acortando el T1 a su alrededor.",
+     "es": "Los gradientes de campo magnético hacen que la frecuencia varíe con la posición, y así se localiza la señal en el espacio. En general T1 se alarga con campos más intensos, mientras T2 cambia poco; ambos dependen del entorno del agua en el tejido, y por eso la enfermedad cambia la imagen. Los medios de contraste con gadolinio funcionan acortando el T1 a su alrededor.",
      "ht": "Gradyan jaden mayetik yo fè frekans lan varye dapre pozisyon, se konsa yo jwenn kote siyal la soti nan espas. Anjeneral T1 vin pi long nan jaden ki pi fò, pandan T2 chanje ti kras; toude depann de anviwònman dlo nan tisi a, se poutèt sa maladi chanje imaj la. Pwodwi kontras gadolinyòm yo mache lè yo fè T1 pi kout toutotou yo."
     }
    },

@@ -80,6 +80,8 @@ export const Progress = {
 };
 export const Prefs = { depth: () => store.get('ule.depth', 2), setDepth: d => store.set('ule.depth', d), level: () => store.get('ule.level', 'beginner'), setLevel: l => store.set('ule.level', l) };
 
+// Pages that exist in the learner's language; links to any other page are marked as English-only for es/ht readers.
+const ENGLISH_OK = /(^|\/)(dark-matter|learn)\//;
 // ---------------- Number formatting ----------------
 const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
 // Numbers follow the page's chosen language, not the browser's: English 15,000.5; Spanish and Haitian Creole 15 000,5 (narrow no-break space).
@@ -195,7 +197,7 @@ export function conceptCard(kn, id, { lang, depth = 2, level = 'beginner', full 
     if (c.mechanism) h += `<h4>${L('mechanism')}</h4><p>${kn.autolink(pick(c.mechanism, lang), lang, id)}</p>`;
     if (c.applications?.length) h += `<h4>${L('applications')}</h4><ul class="klist">${c.applications.map(a => `<li><b>${esc(pick(a.title, lang))}</b> — ${kn.autolink(pick(a.text, lang), lang, id)}</li>`).join('')}</ul>`;
     if (c.history?.length) h += `<h4>${L('history')}</h4><ul class="klist">${c.history.map(x => `<li>${ev(kn.reg.evidenceClasses[x.kind] ? x.kind : 'history', kn, lang)}${kn.autolink(pick(x.text, lang), lang, id)} <span class="kref">— ${esc(kn.src[x.source]?.short || kn.src[x.source]?.citation.split('.')[0])}</span></li>`).join('')}</ul>`;
-    if (c.simulations?.length) h += `<h4>${L('simulations')}</h4><ul class="klist">${c.simulations.map(s => s.href ? `<li><a href="${esc(new URL(s.href, hubURL()).href)}" target="_blank" rel="noopener">${esc(pick(s.label, lang))} ↗</a></li>` : `<li><a href="${esc(hubURL('/c/' + id + '?depth=4'))}">${esc(pick(s.label, lang))}</a></li>`).join('')}</ul>`;
+    if (c.simulations?.length) h += `<h4>${L('simulations')}</h4><ul class="klist">${c.simulations.map(s => s.href ? `<li><a href="${esc(new URL(s.href, hubURL()).href)}" target="_blank" rel="noopener"><span${lang !== 'en' && !s.label?.[lang] ? ' lang="en"' : ''}>${esc(pick(s.label, lang))}</span>${lang !== 'en' && !ENGLISH_OK.test(s.href) ? ` <span class="kref">(${t(lang, 'pageEnglish')})</span>` : ''} ↗</a></li>` : `<li><a href="${esc(hubURL('/c/' + id + '?depth=4'))}">${esc(pick(s.label, lang))}</a></li>`).join('')}</ul>`;
     if (c.refs?.length) h += `<h4>${L('references')}</h4><ul class="klist">${c.refs.map(r => cite(kn, r, lang)).join('')}</ul>`;
   }
   if (!full) h += `<p style="margin-top:14px"><a class="kbtn pri" href="${esc(hubHref(id) + (depth >= 4 ? '?depth=4' : ''))}" target="_blank" rel="noopener">${L('openFull')} ↗</a></p>`;

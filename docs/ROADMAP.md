@@ -50,6 +50,7 @@ This file is the durable plan. Progress and evidence live in `LEDGER.md`.
 | 8 | Optional, separate Faith, Hope and Love reflection experience, multiple traditions, opt-in | Done (E11) |
 | 9 | Hardening: ES/HT translations (draft, native review pending), offline support, teacher mode, progress saving | Done (E12); native-speaker review outstanding |
 | 10 | Spanish and Haitian Creole drafts for the full demonstration path (lessons, investigations, quizzes, simulation controls) | Done (E13); native-speaker review outstanding |
+| 11 | Spanish and Haitian Creole drafts for the Solar system and Clinic topics (9 concepts) | Done (E14); native-speaker review outstanding |
 
 ## Open items needing human review (non-blocking)
 

@@ -119,6 +119,8 @@ async def run(p, engine):
     inv = pg.locator('#main [data-inv]'); await inv.locator('[data-ans]').fill('686,6'); await inv.locator('[data-chk]').click(); await pg.wait_for_timeout(200)
     await pg.goto(U + '#/c/signal-averaging?depth=4'); await pg.wait_for_timeout(1500)
     tx = await pg.locator('#main').inner_text()
+    marks = await pg.evaluate("[...document.querySelectorAll('#main .klist a')].filter(a => /medicine|dark-matter/.test(a.href)).map(a => [a.href.includes('medicine'), a.textContent.includes('página en inglés')])")
+    check(engine, 'Spanish: the link to the English-only Clinic page says so; the translated dark-matter link does not', len(marks) == 2 and all(m == e for m, e in marks), str(marks))
     check(engine, 'Spanish: Clinic topic (signal averaging) lesson and investigation shown in Spanish', 'como un susurro' in tx and '¿cuántos barridos dejan 0,2 µV?' in tx and 'Texto en inglés' not in tx)
     await pg.goto(U + '#/c/gravity?depth=4'); await pg.wait_for_timeout(1200)
     inv = pg.locator('#main [data-inv]'); await inv.locator('[data-ans]').fill('686,6'); await inv.locator('[data-chk]').click(); await pg.wait_for_timeout(200)

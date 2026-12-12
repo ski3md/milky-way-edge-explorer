@@ -190,8 +190,9 @@ test('fully translated concepts: every lesson, investigation and quiz text has S
   // English: comma groups thousands. Spanish and Haitian Creole: spaces group thousands and the comma is the decimal mark.
   const norm = (s, l) => { s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + [...m].map(c => SUP[c]).join('')).replace(/−/g, '-');
     return l === 'en' ? s.replace(/(\d)[\s\u00a0\u202f,](?=\d{3}\b)/g, '$1') : s.replace(/(\d)[\s\u00a0\u202f](?=\d{3}\b)/g, '$1').replace(/(\d),(\d)/g, '$1.$2'); };
-  const nums = (s, l) => (norm(s, l).match(/[+-]?\^?-?\d+(?:\.\d+)?/g) || []).sort().join(' ');
-  const units = s => (s.match(/(?<![\p{L}\d])(?:km|cm|nm|mm|m|µs|kg|Gy|N|J|mmHg|eV)(?![\p{L}\d])|%/gu) || []).sort().join(' ');
+  // In order, not sorted: a reordered number (e.g. 14½ … 9¾ swapped) counts as a difference.
+  const nums = (s, l) => (norm(s, l).match(/[+-]?\^?-?\d+(?:\.\d+)?/g) || []).join(' ');
+  const units = s => (s.match(/(?<![\p{L}\d])(?:km|cm|nm|mm|m|µs|µV|kg|Gy|mSv|Sv|MHz|keV|T|N|J|mmHg|eV)(?![\p{L}\d])|%|°/gu) || []).sort().join(' ');
   const same = (a, b, path) => { assert.equal(nums(b, 'xx'), nums(a, 'en'), `${path}: numbers differ`); assert.equal(units(b), units(a), `${path}: units differ`); };
   let n = 0;
   const walk = (o, path) => {
