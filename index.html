@@ -38,6 +38,9 @@ button,input{font:inherit;color:inherit}
 <style>
 #stage{position:fixed;inset:0}#stage canvas{display:block;width:100%;height:100%}
 #labels{position:fixed;inset:0;pointer-events:none;z-index:2}
+#labels button.lab{pointer-events:auto;cursor:pointer;color:inherit;font:inherit;font-size:12px;min-height:24px}
+#scaleNote{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:6;max-width:440px;width:calc(100% - 24px);padding:14px 16px}
+#scaleNote h3{font-size:16px;margin:0 0 6px}#scaleNote p{margin:0 0 8px;font-size:14px}#scaleNote .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .lab{position:absolute;transform:translate(-50%,-120%);font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(3,6,18,.72);border:1px solid var(--line);white-space:nowrap;backdrop-filter:blur(4px)}
 .lab.sun{color:var(--sun);border-color:rgba(255,224,102,.5)}.lab.edge{color:var(--edge);border-color:rgba(79,240,210,.45)}.lab.dm{color:var(--dm)}.lab.old{color:var(--old)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
@@ -136,14 +139,14 @@ input[type=range]{width:100%;accent-color:var(--edge);height:28px}
 #hud{position:fixed;right:14px;top:14px;z-index:5;padding:12px 16px;display:grid;grid-template-columns:repeat(3,auto);gap:4px 22px}
 #hud div span{display:block;font-size:11px;color:var(--mute)}
 #hud div b{font:600 20px/1.2 Sora,sans-serif;white-space:nowrap}
-#chart{position:fixed;right:14px;bottom:76px;z-index:5;width:380px;padding:10px 12px 8px}
+#chart{position:fixed;right:14px;bottom:118px;z-index:5;width:380px;padding:10px 12px 8px}
 #chart .tabs{padding:0;border:0;margin-bottom:4px}
 #chart .tabs button{min-height:34px;font-size:13px}
 #chart .fig{position:relative;height:200px}#chart canvas{position:absolute;inset:0;width:100%;height:100%}
 #chart p{margin:4px 0 0;font-size:12px;color:var(--mute)}
 #views{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:5;display:flex;gap:6px;padding:6px;flex-wrap:wrap;justify-content:center}
 #views button{border:0;background:none;border-radius:10px;padding:8px 12px;cursor:pointer;min-height:40px;font-size:13px;color:var(--mute)}
-#views button[aria-pressed=true]{background:rgba(79,240,210,.14);color:var(--ink)}
+#views button[aria-pressed=true]{background:rgba(79,240,210,.14);color:var(--ink);box-shadow:inset 0 -3px 0 #4ff0d2}
 #menuBtn{display:none}
 @media (max-width:1100px){#views{left:380px;transform:none;right:14px;justify-content:flex-start}}
 @media (max-width:760px){
@@ -177,12 +180,17 @@ input[type=range]{width:100%;accent-color:var(--edge);height:28px}
   <button data-v="edge" aria-pressed="false">Edge-on</button>
   <button data-v="sun" aria-pressed="false">Ride with the Sun</button>
   <button data-v="halo" aria-pressed="false">Whole halo</button>
-  <button data-v="local" aria-pressed="false">Local Group</button>
+  <button data-v="local" aria-pressed="false">Neighbour galaxies</button>
   <button id="skyBtn" type="button">Sky from Earth</button>
   <button data-v="free" aria-pressed="true">Free</button>
   <button id="chartBtn" style="display:none">Chart</button>
 </nav>
 <button id="menuBtn" class="btn pri">Controls</button>
+<section id="scaleNote" class="card" hidden aria-labelledby="hScale">
+  <h3 id="hScale">The solar system is here, too small to see</h3>
+  <p>The yellow dot marks the Sun. It is drawn about 900 light-years wide so you can find it. The real solar system, out to Neptune's orbit, is about 8 light-hours across: roughly 100 million times smaller than the galaxy on this map.</p>
+  <div class="row"><a href="solar/">Open the Solar system lab →</a><a href="pale-blue-dot/">See Earth from Voyager 1 →</a><button class="btn" id="scaleClose">Close</button></div>
+</section>
 
 <script>
 // Show a clear message if the 3D engine cannot load (e.g. offline).
@@ -233,7 +241,9 @@ stage.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x03050d);
 const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 12000);
-camera.position.set(0, 58, 82);
+// Opening view: same height and distance as before, turned 210° so the Sun sits in open sky, clear of the chart and
+// control panels at every tested window size (390 to 1920 px wide).
+camera.position.set(82 * Math.sin(3.665), 58, 82 * Math.cos(3.665));
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = 0.07; controls.minDistance = 6; controls.maxDistance = 7000; controls.rotateSpeed = 0.5;
 const composer = new EffectComposer(renderer);
@@ -410,6 +420,7 @@ function applyLayers() {
   LAYERS.forEach(([k]) => { document.getElementById('ly-' + k).checked = S.layers[k]; });
 }
 LAYERS.forEach(([k]) => document.getElementById('ly-' + k).addEventListener('change', e => { S.layers[k] = e.target.checked; applyLayers(); }));
+applyLayers(); // the scene matches the switches from the first frame
 
 // ---------- Controls ----------
 const $ = id => document.getElementById(id);
@@ -437,7 +448,7 @@ let tween = null, follow = false;
 const sunPos = new THREE.Vector3();
 function goView(v) {
   document.querySelectorAll('#views button[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
-  follow = v === 'sun';
+  follow = v === 'sun'; $('scaleNote').hidden = v !== 'sun';
   const presets = { top: [0, 150, 0.01], edge: [0, 7, 150], halo: [0, 260, 460] };
   if (v === 'free') { tween = null; return; }
   let to = presets[v] ? new THREE.Vector3(...presets[v]) : sunCam(), toT = new THREE.Vector3();
@@ -456,8 +467,13 @@ const labels = [
   { t: 'Migrated old stars', cls: 'old', p: () => new THREE.Vector3(56 * Math.cos(2.5), -1, 56 * Math.sin(2.5)), on: () => S.layers.old },
   { t: 'Stellar halo', cls: '', p: () => new THREE.Vector3(-60, 70, 40), on: () => S.layers.halo },
   { t: 'Dark matter halo', cls: 'dm', p: () => new THREE.Vector3(0, 230, 0), on: () => S.layers.dmc },
-  ...LG.list.map(g => ({ lg: true, t: `${g.name} · ${g.dKly >= 1000 ? (g.dKly / 1000).toFixed(1) + ' million' : Math.round(g.dKly).toLocaleString('en') + ',000'} ly`, cls: '', p: () => g.pos, on: () => S.layers.lg }))];
-labels.forEach(l => { l.el = document.createElement('div'); l.el.className = 'lab ' + l.cls; l.el.textContent = l.t; $('labels').appendChild(l.el); });
+  { lg: true, t: 'Milky Way (we are here)', cls: 'sun here', p: () => new THREE.Vector3(0, 2.5, 0), on: () => far() },
+  ...LG.list.map(g => ({ lg: true, t: `${g.name} · ${g.dKly >= 1000 ? (g.dKly / 1000).toFixed(1) + ' million' : Math.round(g.dKly).toLocaleString('en') + ',000'} ly`, cls: '', p: () => g.pos, on: () => S.layers.lg || far() }))];
+labels.forEach(l => { l.el = document.createElement(l.cls === 'sun' ? 'button' : 'div'); l.el.className = 'lab ' + l.cls; l.el.textContent = l.t; $('labels').appendChild(l.el); });
+// The Sun's label opens the scale note: where the solar system is, and the way to the Solar system lab.
+labels[1].el.type = 'button'; labels[1].el.setAttribute('aria-controls', 'scaleNote'); labels[1].el.onclick = () => goView('sun');
+$('scaleClose').onclick = () => { $('scaleNote').hidden = true; labels[1].el.focus(); };
+const far = () => camera.position.length() > 900; // zoomed out past the halo: neighbour galaxies are the subject
 const tmp = new THREE.Vector3();
 function placeLabels() {
   const w = innerWidth, h = innerHeight;
@@ -466,6 +482,16 @@ function placeLabels() {
     tmp.copy(l.p()).project(camera);
     if (tmp.z > 1 || Math.abs(tmp.x) > 1.1 || Math.abs(tmp.y) > 1.1) { l.el.style.display = 'none'; continue; }
     l.el.style.display = 'block'; l.el.style.left = ((tmp.x + 1) / 2 * w) + 'px'; l.el.style.top = ((1 - tmp.y) / 2 * h) + 'px';
+  }
+  // Labels that would overlap are moved down, one line at a time, so every name stays readable.
+  const placed = [];
+  for (const l of labels) {
+    if (l.el.style.display === 'none') continue;
+    let r = l.el.getBoundingClientRect(), dy = 0, dx = r.right > w - 6 ? w - 6 - r.right : r.left < 6 ? 6 - r.left : 0;
+    if (dx) { l.el.style.left = (parseFloat(l.el.style.left) + dx) + 'px'; r = l.el.getBoundingClientRect(); }
+    for (let k = 0; k < 8 && placed.some(q => r.left < q.right && r.right > q.left && r.top + dy < q.bottom && r.bottom + dy > q.top); k++) dy += r.height + 2;
+    if (dy) l.el.style.top = (parseFloat(l.el.style.top) + dy) + 'px';
+    placed.push({ left: r.left, right: r.right, top: r.top + dy, bottom: r.bottom + dy });
   }
 }
 
@@ -586,7 +612,7 @@ function tick() {
       : `Visible matter only: the Sun could only be held at about ${vVis(SUN_R).toFixed(0)} km/s, a lap would take ${(6.2832 / omega(vVis(SUN_R), SUN_R)).toFixed(0)} million years, and outer stars lag badly.`;
     if (prev !== S.dm) drawChart();
   }
-  placeLabels();
+  LG.grp.visible = S.layers.lg || far(); placeLabels();
   if (S.layers.glow) composer.render(); else renderer.render(scene, camera);
   requestAnimationFrame(tick);
 }

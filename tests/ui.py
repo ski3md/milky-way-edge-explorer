@@ -274,6 +274,31 @@ async def run(p, engine):
     await rctx.close(); await b.close()
 
 
+async def run_find(p, engine):
+    """Milky Way explorer: the Sun, the solar system and the neighbour galaxies can be found (audit finding C1)."""
+    proxy = os.environ.get('HTTPS_PROXY'); kw = dict(proxy={'server': proxy, 'bypass': '127.0.0.1,localhost'} if proxy else None)
+    b = await (p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'], **kw) if engine == 'chromium' else p.webkit.launch(**kw))
+    U = f'http://127.0.0.1:{PORT}/'
+    for vw, vh in ((1400, 900), (390, 844)):
+        ctx = await newctx(b, viewport={'width': vw, 'height': vh}); pg = await ctx.new_page()
+        await pg.goto(U); await pg.wait_for_function('window.__gxReady', timeout=60000); await pg.wait_for_timeout(800)
+        r = await pg.evaluate("""() => { const g = window.__gx, V = g.camera.position.constructor, a = Math.PI * 0.25, v = new V(26 * Math.cos(a), 0.4, 26 * Math.sin(a)).project(g.camera);
+            const x = (v.x + 1) / 2 * innerWidth, y = (1 - v.y) / 2 * innerHeight, e = document.elementFromPoint(x, y);
+            return { canvas: !!e && e.tagName === 'CANVAS', lg: g.LG.grp.visible, sw: document.getElementById('ly-lg').checked }; }""")
+        check(engine, f'Milky Way {vw}px: on load the Sun is in open view (not under a panel), and the galaxy switch matches what is drawn', r['canvas'] and r['lg'] == r['sw'], json.dumps(r))
+        await ctx.close()
+    ctx = await newctx(b, viewport={'width': 1400, 'height': 900}); pg = await ctx.new_page()
+    await pg.goto(U); await pg.wait_for_function('window.__gxReady', timeout=60000)
+    await pg.click('#labels .lab.sun', force=True); await pg.wait_for_timeout(600)
+    note = await pg.evaluate("(() => { const n = document.getElementById('scaleNote'); return !n.hidden && !!n.querySelector('a[href=\"solar/\"]') && !!n.querySelector('a[href=\"pale-blue-dot/\"]'); })()")
+    check(engine, 'Milky Way: clicking the Sun explains why the solar system is too small to draw and links to the Solar system lab and Pale Blue Dot', note)
+    await pg.evaluate("document.getElementById('scaleClose').click()"); await pg.click('[data-v=local]'); await pg.wait_for_timeout(4500)
+    labs = await pg.evaluate("""[...document.querySelectorAll('#labels .lab')].filter(e => e.style.display === 'block').map(e => { const r = e.getBoundingClientRect(); return [e.textContent, r.left, r.top, r.right, r.bottom]; })""")
+    ov = [(a[0], c[0]) for i, a in enumerate(labs) for c in labs[i + 1:] if a[1] < c[3] and a[3] > c[1] and a[2] < c[4] and a[4] > c[2]]
+    offs = [a[0] for a in labs if a[1] < 0 or a[3] > 1400]
+    check(engine, 'Milky Way: the "Neighbour galaxies" view names our galaxy and at least 4 neighbours, with no overlapping or cut-off labels', len(labs) >= 5 and any('Milky Way' in a[0] for a in labs) and not ov and not offs, json.dumps([a[0] for a in labs]) + f' overlaps={ov} offscreen={offs}')
+    await b.close()
+
 async def run_pbd(p, engine):
     """Pale Blue Dot module: real NASA pictures load with credits; depth levels; keyboard-only use; calm view; sound clean-up; touch targets; AAA contrast."""
     proxy = os.environ.get('HTTPS_PROXY'); kw = dict(proxy={'server': proxy, 'bypass': '127.0.0.1,localhost'} if proxy else None)
@@ -292,7 +317,7 @@ async def run_pbd(p, engine):
     await pg.focus('#viewer'); await pg.keyboard.press('e'); await pg.wait_for_timeout(200)
     kb1 = 'Centred on Earth' in await pg.locator('#live').inner_text()
     await pg.focus('#next'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(100)
-    kb2 = await pg.locator('#stepTxt').inner_text() == 'Step 2 of 4'
+    kb2 = await pg.locator('#stepTxt').inner_text() == 'Step 2 of 4' and await pg.evaluate("document.activeElement && document.activeElement.id === 'h2s'")
     await pg.focus('[data-stage="3"]'); await pg.keyboard.press('Space'); await pg.focus('[data-f="0"]'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(100)
     kb3 = 'violet and blue' in await pg.locator('#rgbOut').inner_text()
     check(engine, 'Pale Blue Dot: keyboard only — E centres the magnifier on Earth and announces it; Enter moves to step 2; Space and Enter work the filter buttons', kb1 and kb2 and kb3, f'{kb1} {kb2} {kb3}')
@@ -307,6 +332,12 @@ async def run_pbd(p, engine):
     on_state = await pg.evaluate('window.__pbdAudio && window.__pbdAudio.state'); await pg.click('#sonify'); await pg.wait_for_timeout(300)
     off_state = await pg.evaluate('window.__pbdAudio && window.__pbdAudio.state')
     check(engine, 'Pale Blue Dot: sound starts only when asked and its audio engine is closed when switched off', off_state == 'closed' and on_state in ('running', 'suspended') and not errs, f'{on_state} → {off_state} {errs[:2]}')
+    await pg.goto(U + '?g=1#step-1'); await pg.wait_for_function('window.__pbdReady'); await pg.click('[data-depth=explorer]')
+    await pg.focus('#viewer'); await pg.keyboard.press('Enter'); await pg.keyboard.press('e'); await pg.wait_for_timeout(150)
+    nowin = 'Not there' in await pg.locator('#hunt').inner_text() and await pg.locator('#toEarth').is_hidden()
+    await pg.click('[data-depth=standard]'); await pg.evaluate("document.getElementById('showAll').click()"); await pg.click('[data-body=earth]')
+    tele = await pg.locator('#tele').inner_text()
+    check(engine, 'Pale Blue Dot: the Explorer game cannot be won without searching; Earth shows NASA exposure times 0.72 / 0.48 / 0.72 s', nowin and '0.48 s (green)' in tele, f'{nowin} {tele[:120]!r}')
     await ctx.close()
     m = await newctx(b, viewport={'width': 375, 'height': 800}); mp = await m.new_page(); await mp.goto(U); await mp.wait_for_function('window.__pbdReady')
     await mp.evaluate("document.getElementById('showAll').click(); document.querySelector('[data-depth=explorer]').click()"); await mp.wait_for_timeout(300)
@@ -560,7 +591,7 @@ async def main():
     while PORT is None: await asyncio.sleep(0.05)
     async with async_playwright() as p:
         for engine in (sys.argv[1:] or ['chromium', 'webkit']):
-            await run(p, engine); await run_apps(p, engine); await run_pbd(p, engine)
+            await run(p, engine); await run_apps(p, engine); await run_pbd(p, engine); await run_find(p, engine)
     fails = [r for r in results if not r[2]]
     print(f"\n{len(results) - len(fails)} of {len(results)} checks passed")
     sys.exit(len(fails))
