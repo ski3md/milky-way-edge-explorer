@@ -1,7 +1,7 @@
 // Validation panel for the concept registry: identifiers, links, references, equations, dimensions, translations.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { COMPUTE, evaluate, dimsOf, sameDims } from '../shared/equations.js';
 import { UI } from '../shared/i18n.js';
 
@@ -157,4 +157,14 @@ test('reflection: opt-in content is labelled, sourced, and quotes only public-do
     if (p.mode === 'quote') assert.ok(p.text.split(/\s+/).length <= 45, `${p.ref}: quote too long`);
   }
   assert.ok(new Set(ps.map(p => p.tradition.split(' ')[0])).size >= 7, 'at least seven traditions');
+});
+
+test('offline: the service worker pre-saves every page, shared module and data file', () => {
+  const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  const core = JSON.parse(sw.match(/const CORE = (\[[\s\S]*?\]);/)[1].replace(/'/g, '"'));
+  const root = new URL('../', import.meta.url);
+  const pages = readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory() && existsSync(new URL(d.name + '/index.html', root))).map(d => d.name + '/');
+  for (const p of pages) assert.ok(core.includes(p), `page ${p} not pre-saved`);
+  for (const f of readdirSync(new URL('shared/', root))) assert.ok(core.includes('shared/' + f), `shared/${f} not pre-saved`);
+  for (const f of readdirSync(new URL('concepts/', root))) assert.ok(core.includes('concepts/' + f), `concepts/${f} not pre-saved`);
 });

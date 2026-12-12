@@ -66,6 +66,17 @@ export class Knowledge {
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 export const History = { list: () => store.get('ule.history', []), add(id) { const h = store.get('ule.history', []).filter(x => x !== id); h.unshift(id); store.set('ule.history', h.slice(0, 15)); } };
 export const Bookmarks = { list: () => store.get('ule.bookmarks', []), has: id => store.get('ule.bookmarks', []).includes(id), toggle(id) { const b = store.get('ule.bookmarks', []); const i = b.indexOf(id); if (i < 0) b.push(id); else b.splice(i, 1); store.set('ule.bookmarks', b); return i < 0; } };
+// Progress: which investigation steps a learner has answered correctly. Kept only in this browser; exportable as a file.
+export const Progress = {
+  KEY: 'ule.progress', get() { const v = store.get(this.KEY, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; },
+  mark(id, step, ok) { const all = this.get(); const p = all[id] || (all[id] = {}); if (ok) p[step] = true; p.t = Date.now(); store.set(this.KEY, all); },
+  done(id, inv, nRecall) { const p = this.get()[id] || {}; return !!(p.predict && p.calc && Array.from({ length: nRecall }, (_, i) => p['rec' + i]).every(Boolean)); },
+  exportText() { return JSON.stringify({ site: 'universe-learning-environment', version: 1, saved: new Date().toISOString(), progress: this.get(), bookmarks: store.get('ule.bookmarks', []) }, null, 1); },
+  importText(txt) { const d = JSON.parse(txt); if (d?.site !== 'universe-learning-environment' || typeof d.progress !== 'object' || Array.isArray(d.progress)) throw new Error('not a progress file');
+    const clean = {}; for (const [id, v] of Object.entries(d.progress)) if (/^[a-z0-9-]{1,60}$/.test(id) && v && typeof v === 'object') { clean[id] = {}; for (const [k, b] of Object.entries(v)) if (/^(predict|calc|rec\d{1,2})$/.test(k) && b === true) clean[id][k] = true; }
+    store.set(this.KEY, clean); if (Array.isArray(d.bookmarks)) store.set('ule.bookmarks', d.bookmarks.filter(x => typeof x === 'string' && /^[a-z0-9-]{1,60}$/.test(x))); return Object.keys(clean).length; },
+  clear() { store.set(this.KEY, {}); }
+};
 export const Prefs = { depth: () => store.get('ule.depth', 2), setDepth: d => store.set('ule.depth', d), level: () => store.get('ule.level', 'beginner'), setLevel: l => store.set('ule.level', l) };
 
 // ---------------- Number formatting ----------------
@@ -243,14 +254,15 @@ export function investigation(el, kn, id, lang, { sim } = {}) {
     const grp = el.querySelectorAll(`[data-q="${b.dataset.q}"]`); if ([...grp].some(x => x.disabled)) return;
     const ok = +b.dataset.i === +b.dataset.a; grp.forEach(x => { x.disabled = true; if (+x.dataset.i === +x.dataset.a) x.classList.add('ok'); }); if (!ok) b.classList.add('no');
     const fb = el.querySelector(`#${b.dataset.q}-fb`); fb.textContent = (ok ? L('correct') : L('notQuite')) + ' ' + fb.dataset.why;
-    if (b.dataset.q.startsWith('rec-')) { done++; if (ok) score++; el.querySelector('[data-score]').textContent = `${score} / ${done}`; }
+    if (b.dataset.q.startsWith('rec-')) { done++; if (ok) score++; el.querySelector('[data-score]').textContent = `${score} / ${done}`; Progress.mark(id, 'rec' + b.dataset.q.split('-').pop(), ok); }
+    else Progress.mark(id, 'predict', ok);
   });
   const w = equationWidget(el.querySelector('[data-eq]'), kn, inv.calculate.eq, lang);
   el.querySelector('[data-chk]').onclick = () => {
     const raw = el.querySelector('[data-ans]').value.replace(/,/g, '').replace(/\s/g, '').replace(/[×x]10\^?/i, 'e');
     const v = parseFloat(raw), fb = el.querySelector(`#calc-${id}-fb`), want = inv.calculate.answer;
     if (!isFinite(v)) { fb.textContent = L('enterNumber'); return; }
-    const ok = Math.abs(v - want) <= Math.abs(want) * inv.calculate.tol;
+    const ok = Math.abs(v - want) <= Math.abs(want) * inv.calculate.tol; Progress.mark(id, 'calc', ok);
     fb.innerHTML = ok ? `${L('correct')} ${fmt(want)}.` : `${L('notQuite')} ${L('useWorked')}`;
   };
   if (sim) el.querySelector('[data-rec]').onclick = () => { const r = sim.readings(); el.querySelector('[data-tab]').insertAdjacentHTML('beforeend', `<tr>${Object.entries(r).map(([k, v]) => `<td style="padding:2px 8px">${esc(k)}: <b>${esc(v)}</b></td>`).join('')}</tr>`); };

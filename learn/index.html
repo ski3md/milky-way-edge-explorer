@@ -42,6 +42,11 @@ a{color:#4ff0d2}
 @media (max-width:1200px){.shell{grid-template-columns:260px minmax(0,1fr)}#insp{position:fixed;top:0;right:0;bottom:0;height:auto;width:min(420px,100vw);z-index:40;transform:translateX(105%);transition:transform .25s;box-shadow:-20px 0 60px rgba(0,0,0,.5)}#insp.open{transform:none}#insp .close{display:inline-block}}
 @media (max-width:820px){.shell{grid-template-columns:minmax(0,1fr)}#nav{position:fixed;top:0;left:0;bottom:0;height:auto;width:min(320px,100vw);z-index:40;background:#0b0d22;transform:translateX(-105%);transition:transform .25s}#nav.open{transform:none}.navtoggle{display:inline-block}}
 #insp .close{display:none;float:right}
+.prog{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.prog .kbtn{min-height:36px}
+.tinv{border:1px solid rgba(200,190,255,.15);border-radius:12px;padding:12px 14px;margin:12px 0;break-inside:avoid}
+.tinv ol{margin:6px 0 0 18px;padding:0}.tinv li{margin:3px 0}.ans{color:#9be7a6}
+body.hide-ans .ans{display:none}
+@media print{header.top,#nav,#insp,.bar,.noprint,#tdraft{display:none!important}.shell{display:block!important}body{background:#fff!important;color:#000!important}.tinv{border-color:#999}a{color:#000}.ans{color:#060}}
 </style>
 </head>
 <body>
@@ -74,7 +79,7 @@ a{color:#4ff0d2}
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, options: { enableMenu: false }, chtml: { displayAlign: 'left' } };</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js" async></script>
 <script type="module">
-import { loadKnowledge, Help, conceptCard, wireCard, masterMap, equationWidget, investigation, History, Bookmarks, Prefs, esc, typeset } from '../shared/kn.js';
+import { loadKnowledge, Help, conceptCard, wireCard, masterMap, equationWidget, investigation, History, Bookmarks, Prefs, Progress, esc, typeset } from '../shared/kn.js';
 import { SIMS } from '../shared/sims.js';
 import { t, pick, getLang, setLang, REVIEW } from '../shared/i18n.js';
 const $ = s => document.querySelector(s);
@@ -144,7 +149,45 @@ function home() {
   $('#main').innerHTML = `<div class="page">${bar()}<h1 tabindex="-1">${t(lang, 'homeTitle')}</h1>
    <p style="max-width:70ch">${kn.autolink(t(lang, 'homeIntro'), lang)}</p>
    <div class="tiles">${core.map(c => `<a class="tile" href="#/c/${c.id}"><b>${esc(pick(c.title, lang))}</b><span>${esc(pick(c.hover, lang))}</span></a>`).join('')}</div>
-   <section class="section"><h2>${t(lang, 'masterMap')}</h2>${masterMap(kn, lang)}</section></div>`;
+   <section class="section" aria-labelledby="hProg"><h2 id="hProg">${t(lang, 'progress')}</h2>${progressHTML()}</section>
+   <section class="section"><h2>${t(lang, 'masterMap')}</h2>${masterMap(kn, lang)}</section>
+   <p><a class="kbtn" href="#/teach">${t(lang, 'teacher')}</a></p></div>`;
+  wireProgress();
+}
+const invs = () => kn.reg.concepts.filter(c => c.investigation);
+function progressHTML() {
+  const P = Progress.get(), list = invs(), done = list.filter(c => Progress.done(c.id, c.investigation, c.assessment?.length || 0));
+  const qs = list.reduce((n, c) => n + 2 + (c.assessment?.length || 0), 0), ok = list.reduce((n, c) => { const p = P[c.id] || {}; return n + Object.keys(p).filter(k => k !== 't' && p[k] === true).length; }, 0);
+  return `<p><b data-pdone>${done.length}</b> / ${list.length} ${t(lang, 'investigationsDone')} · <b>${ok}</b> / ${qs} ${t(lang, 'answered')}</p>
+   <ul class="klist">${list.map(c => `<li><a href="#/c/${c.id}?depth=4">${esc(pick(c.title, lang))}</a>${Progress.done(c.id, c.investigation, c.assessment?.length || 0) ? ` ✓ <span class="k-sr">${t(lang, 'done')}</span>` : ''}</li>`).join('')}</ul>
+   <div class="prog noprint"><button class="kbtn" data-pexp>${t(lang, 'exportProgress')}</button><label class="kbtn" style="cursor:pointer">${t(lang, 'importProgress')}<input type="file" accept="application/json,.json" data-pimp style="position:absolute;left:-9999px"></label><button class="kbtn" data-pclr>${t(lang, 'resetProgress')}</button><span class="kref" data-pmsg aria-live="polite"></span></div>
+   <p class="kref">${t(lang, 'progressNote')}</p>`;
+}
+function wireProgress() {
+  const m = $('#main'), msg = x => { const el = m.querySelector('[data-pmsg]'); if (el) el.textContent = x; };
+  m.querySelector('[data-pexp]').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([Progress.exportText()], { type: 'application/json' })); a.download = 'universe-learning-progress.json'; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+  m.querySelector('[data-pimp]').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { Progress.importText(await f.text()); home(); msg(t(lang, 'progressLoaded')); } catch (err) { msg(t(lang, 'progressBad')); } };
+  m.querySelector('[data-pclr]').onclick = () => { Progress.clear(); home(); msg(t(lang, 'progressCleared')); };
+}
+function teachPage() {
+  document.title = t(lang, 'teacher') + ' · Concepts';
+  const steps = ['observe', 'predict', 'manipulate', 'measure', 'calculate', 'explain', 'apply', 'recall'];
+  const shown = (() => { try { return sessionStorage.getItem('ule.showAns') === '1'; } catch (e) { return false; } })();
+  document.body.classList.toggle('hide-ans', !shown);
+  $('#main').innerHTML = `<div class="page">${bar()}<h1 tabindex="-1">${t(lang, 'teacher')}</h1><p style="max-width:70ch">${t(lang, 'teacherIntro')}</p>
+   <div class="prog noprint"><button class="kbtn" data-tans aria-pressed="${shown}">${shown ? t(lang, 'hideAnswers') : t(lang, 'showAnswers')}</button><button class="kbtn" data-tprint>${t(lang, 'print')}</button></div>
+   ${invs().map(c => { const v = c.investigation, P = o => esc(pick(o, lang)), sims = (c.simulations || []).filter(x => x.href);
+     return `<section class="tinv" aria-labelledby="t-${c.id}"><h2 id="t-${c.id}" style="font-size:18px">${esc(pick(c.title, lang))}</h2>
+      <p class="kref">${steps.map(s => t(lang, s)).join(' → ')}</p>
+      <ol><li><b>${t(lang, 'observe')}:</b> ${P(v.observe)}</li>
+       <li><b>${t(lang, 'predict')}:</b> ${P(v.predict.q)} <span class="ans">— ${t(lang, 'answerKey')}: ${esc(pick(v.predict.options, lang)[v.predict.answer])}</span></li>
+       <li><b>${t(lang, 'manipulate')}:</b> ${P(v.manipulate)}</li><li><b>${t(lang, 'measure')}:</b> ${P(v.measure)}</li>
+       <li><b>${t(lang, 'calculate')}:</b> ${P(v.calculate.prompt)} <span class="ans">— ${t(lang, 'answerKey')}: ${esc(String(Number(v.calculate.answer.toPrecision(3))))} (±${Math.round(v.calculate.tol * 100)}%)</span></li>
+       <li><b>${t(lang, 'explain')}:</b> ${P(v.explain)}</li><li><b>${t(lang, 'apply')}:</b> ${P(v.apply)}</li>
+       <li><b>${t(lang, 'recall')}:</b><ol>${(c.assessment || []).map(a => `<li>${P(a.q)} <span class="ans">— ${esc(pick(a.options, lang)[a.answer])}. ${P(a.why)}</span></li>`).join('')}</ol></li></ol>
+      <p class="noprint"><a href="#/c/${c.id}?depth=4">${t(lang, 'openInvestigation')}</a>${sims.map(x => ` · <a href="${esc(new URL(x.href, location.href).href)}">${P(x.label)}</a>`).join('')}</p></section>`; }).join('')}</div>`;
+  $('#main [data-tans]').onclick = () => { try { sessionStorage.setItem('ule.showAns', shown ? '0' : '1'); } catch (e) {} teachPage(); $('#main [data-tans]').focus(); };
+  $('#main [data-tprint]').onclick = () => print();
 }
 function mapPage(d) {
   const title = d === 'master' ? t(lang, 'masterMap') : pick(kn.reg.disciplines[d], lang); document.title = title + ' · Concepts';
@@ -178,7 +221,8 @@ let lastPath = null;
 function route() {
   const { parts, q } = parse(); const path = parts.join('/');
   if (sim && !(parts[0] === 'c')) { sim.destroy(); sim = null; }
-  if (parts[0] === 'c' && parts[1]) conceptPage(parts[1], q); else if (parts[0] === 'map') mapPage(parts[1] || 'master'); else if (parts[0] === 'eq') eqPage(parts[1]); else home();
+  if (parts[0] !== 'teach') document.body.classList.remove('hide-ans');
+  if (parts[0] === 'c' && parts[1]) conceptPage(parts[1], q); else if (parts[0] === 'teach') teachPage(); else if (parts[0] === 'map') mapPage(parts[1] || 'master'); else if (parts[0] === 'eq') eqPage(parts[1]); else home();
   wireBar(); renderNav(); typeset($('#main'));
   if (path !== lastPath) { $('#main h1')?.focus({ preventScroll: false }); scrollTo(0, 0); }
   lastPath = path;
@@ -186,6 +230,7 @@ function route() {
 addEventListener('hashchange', route);
 staticText(); renderNav(); route();
 window.__hub = { kn, get sim() { return sim; } };
+try { if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {}); } catch (e) {}
 </script>
 </body>
 </html>

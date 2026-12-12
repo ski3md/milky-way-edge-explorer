@@ -151,11 +151,43 @@ async def run(p, engine):
     inv = pg.locator('#main [data-inv]')
     await inv.locator('[data-ans]').fill('30'); await inv.locator('[data-chk]').click()
     check(engine, 'Logarithm investigation: 30 dB accepted', (await inv.locator('#calc-logarithm-fb').inner_text()).startswith('Correct'))
+    # Phase 9: progress saving, teacher view
+    prog = await pg.evaluate("JSON.parse(localStorage.getItem('ule.progress') || '{}')")
+    check(engine, 'progress: a correct calculation is saved in this browser', prog.get('logarithm', {}).get('calc') is True, json.dumps(prog.get('logarithm')))
+    await pg.goto(U + '#/'); await pg.wait_for_timeout(600)
+    exp = await pg.evaluate("(async () => { const m = await import('../shared/kn.js'); return m.Progress.exportText(); })()")
+    check(engine, 'progress: export file carries the saved answers', json.loads(exp)['progress']['logarithm']['calc'] is True)
+    await pg.locator('[data-pclr]').click(); await pg.wait_for_timeout(200)
+    check(engine, 'progress: clear empties it and says so', await pg.evaluate("localStorage.getItem('ule.progress') === '{}'") and 'cleared' in (await pg.locator('[data-pmsg]').inner_text()).lower())
+    await pg.locator('[data-pimp]').set_input_files(files=[{'name': 'p.json', 'mimeType': 'application/json', 'buffer': exp.encode()}]); await pg.wait_for_timeout(400)
+    check(engine, 'progress: loading the exported file restores it', await pg.evaluate("JSON.parse(localStorage.getItem('ule.progress')).logarithm.calc === true"))
+    await pg.locator('[data-pimp]').set_input_files(files=[{'name': 'bad.json', 'mimeType': 'application/json', 'buffer': b'{"progress":{"x":{"calc":"<img>"}}}'}]); await pg.wait_for_timeout(300)
+    check(engine, 'progress: a foreign file is refused and nothing is overwritten', 'not a progress file' in await pg.locator('[data-pmsg]').inner_text() and await pg.evaluate("JSON.parse(localStorage.getItem('ule.progress')).logarithm.calc === true"))
+    await pg.goto(U + '#/teach'); await pg.wait_for_timeout(800)
+    n_inv = await pg.evaluate("window.__hub.kn.reg.concepts.filter(c => c.investigation).length")
+    check(engine, 'teacher view: every investigation listed, answers hidden until asked', await pg.locator('.tinv').count() == n_inv and not await pg.locator('.ans').first.is_visible(), f'{n_inv} investigations')
+    await pg.locator('[data-tans]').click(); await pg.wait_for_timeout(200)
+    check(engine, 'teacher view: show answers reveals the key', await pg.locator('.ans').first.is_visible())
+    await axe(pg, engine, 'teacher view with answers')
+    await pg.goto(U + '#/c/gravity'); await pg.wait_for_timeout(300)
+    check(engine, 'teacher view: leaving it removes its answer-hiding style from the hub', not await pg.evaluate("document.body.classList.contains('hide-ans')"))
     await pg.goto(U + '#/c/dark-constellations?depth=3'); await pg.wait_for_timeout(1200)
     check(engine, 'dark constellations: entries labelled as cultural knowledge', await pg.locator('#main .kev.culture').count() >= 2)
     await axe(pg, engine, 'dark constellations page')
     await pg.goto(U + '#/c/seasons?depth=3'); await pg.wait_for_timeout(1200)
     check(engine, 'concept page labels archaeology and cultural knowledge separately', await pg.locator('#main .kev.archaeology').count() >= 2 and await pg.locator('#main .kev.culture').count() >= 1)
+    # Offline: after one visit, pages open without a connection
+    if engine == 'chromium':
+        B = U.replace('learn/', '')
+        await pg.goto(B + 'math/'); await pg.evaluate("navigator.serviceWorker.ready.then(() => true)"); await pg.wait_for_timeout(2500)
+        await pg.goto(B + 'history/'); await pg.wait_for_timeout(1500)
+        await ctx.set_offline(True)
+        try:
+            await pg.goto(B + 'math/'); await pg.wait_for_timeout(1500); okm = (await pg.locator('h1').first.inner_text()) == 'The maths lens'
+            await pg.goto(U + '#/c/gravity'); await pg.wait_for_timeout(1500); okh = 'Gravity' in await pg.locator('#main h1').inner_text()
+        except Exception as e: okm = okh = False
+        await ctx.set_offline(False)
+        check(engine, 'offline: the Maths page and the concept hub open with no connection after one visit', okm and okh, f'{okm} {okh}')
     await ctx.close()
 
     # Reduced motion: simulations start paused

@@ -23,6 +23,9 @@ export function autolinkDOM(root, kn, lang) {
   }
 }
 
+// Offline support: register the site's service worker once (it lives at the site root).
+export function registerOffline() { try { if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register(new URL('../sw.js', import.meta.url), { scope: new URL('../', import.meta.url).pathname }).catch(() => {}); } catch (e) {} }
+registerOffline();
 export async function initShell({ autolink = [], lang: langFn = () => (document.documentElement.lang || 'en').slice(0, 2) } = {}) {
   const kn = await loadKnowledge(); const L = () => (['en', 'es'].includes(langFn()) ? langFn() : 'en');
   document.body.insertAdjacentHTML('beforeend', `

@@ -90,6 +90,7 @@ $('open').onclick = () => setOpen(true, true); $('close').onclick = () => setOpe
 if (store.get()) await setOpen(true); else if (location.hash === '#open') await setOpen(true, false, false);
 addEventListener('hashchange', () => { if (location.hash === '#open' && $('body').hidden) setOpen(true, true, false); });
 window.__reflect = { setOpen };
+try { if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {}); } catch (e) {}
 </script>
 </body>
 </html>
