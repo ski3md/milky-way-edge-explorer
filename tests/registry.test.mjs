@@ -168,3 +168,19 @@ test('offline: the service worker pre-saves every page, shared module and data f
   for (const f of readdirSync(new URL('shared/', root))) assert.ok(core.includes('shared/' + f), `shared/${f} not pre-saved`);
   for (const f of readdirSync(new URL('concepts/', root))) assert.ok(core.includes('concepts/' + f), `concepts/${f} not pre-saved`);
 });
+
+test('answers typed with a decimal comma or thousands separators are read correctly', async () => {
+  const { parseAnswer } = await import('../shared/kn.js');
+  for (const [txt, want] of [['687,4', 687.4], ['1,234,567', 1234567], ['6.87e2', 687], ['6,87×10^2', 687], ['1.234,5', 1234.5], ['5,94e7', 5.94e7], ['30', 30]])
+    assert.equal(parseFloat(parseAnswer(txt)), want, txt);
+});
+
+test('offline: only this site\'s own caches are ever deleted, and every library the pages import is pre-saved', () => {
+  const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  assert.match(sw, /k\.startsWith\(PREFIX\) && k !== VERSION/);
+  assert.doesNotMatch(sw, /filter\(k => k !== VERSION\)/);
+  const root = new URL('../', import.meta.url);
+  const pages = readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory() && existsSync(new URL(d.name + '/index.html', root))).map(d => d.name + '/index.html').concat('index.html');
+  const used = new Set(); for (const p of pages) for (const m of readFileSync(new URL(p, root), 'utf8').matchAll(/from 'three\/addons\/([\w/]+)\.js'/g)) used.add(m[1]);
+  for (const a of used) assert.ok(sw.includes(`'${a}'`), `three addon ${a} not pre-saved`);
+});

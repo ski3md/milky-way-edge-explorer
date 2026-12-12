@@ -22,51 +22,51 @@ export const UI = {
     progress: 'Your progress', progressNote: 'Saved only in this browser. Nothing is sent anywhere.', investigationsDone: 'investigations completed', answered: 'questions answered correctly',
     exportProgress: 'Save progress to a file', importProgress: 'Load progress from a file', resetProgress: 'Clear my progress', progressLoaded: 'Progress loaded.', progressBad: 'That file is not a progress file from this site.', progressCleared: 'Progress cleared.',
     teacher: 'Teacher view', teacherIntro: 'Every guided investigation on one page, with the learning sequence, links to each simulation and an answer key. Answers stay hidden until you choose to show them.', showAnswers: 'Show answers', hideAnswers: 'Hide answers', print: 'Print', answerKey: 'Answer key', openInvestigation: 'Open the investigation',
-    translationDraft: 'This translation is a draft and has not yet been reviewed by a native speaker. Some text is still in English.', done: 'done'
+    englishOnly: 'English text; translation pending', printNote: 'Printing while answers are hidden gives a clean student sheet.', translationDraft: 'This translation is a draft and has not yet been reviewed by a native speaker. Some text is still in English.', done: 'done'
   },
   es: {
     concepts: 'Conceptos', search: 'Buscar conceptos', searchPh: 'Busca, p. ej. órbita, gravedad, VSG', home: 'Inicio', map: 'Mapa de conceptos', masterMap: 'Mapa general',
     recent: 'Vistos recientemente', bookmarks: 'Marcadores', bookmark: 'Marcar', bookmarked: 'Marcado', back: 'Atrás', forward: 'Adelante', close: 'Cerrar',
     openConcept: 'Abrir concepto', openFull: 'Abrir la página completa', inspector: 'Inspector', depth: 'Nivel de detalle', learner: 'Nivel del estudiante',
     l0: 'Apagado', l1: 'Definiciones', l2: 'Tarjetas', l3: 'Detalles', l4: 'Clase magistral',
-    beginner: 'Inicial', intermediate: 'Intermedio', advanced: 'Avanzado',
+    beginner: 'Principiante', intermediate: 'Intermedio', advanced: 'Avanzado',
     mechanism: 'Cómo funciona', equations: 'Ecuaciones', simulations: 'Pruébalo', applications: 'Aplicaciones', history: 'Historia y cultura', related: 'Conexiones', references: 'Referencias',
     assumptions: 'Supuestos', derivation: 'Derivación', worked: 'Ejemplo resuelto', dims: 'Comprobación dimensional', units: 'Unidades', result: 'Resultado', constant: 'constante',
     observe: 'Observar', predict: 'Predecir', manipulate: 'Manipular', measure: 'Medir', calculate: 'Calcular', explain: 'Explicar', apply: 'Aplicar', recall: 'Recordar',
     check: 'Comprobar', correct: 'Correcto.', notQuite: 'No del todo.', yourAnswer: 'Tu respuesta', next: 'Siguiente', prev: 'Anterior',
-    noResults: 'No hay conceptos', evidence: 'Evidencia', source: 'Fuente', unverifiedLink: 'enlace aún no verificado', discipline: 'Disciplina',
+    noResults: 'Ningún concepto coincide', evidence: 'Evidencia', source: 'Fuente', unverifiedLink: 'enlace aún no verificado', discipline: 'Disciplina',
     simState: 'Enlace a esta vista exacta', copied: 'Copiado', copy: 'Copiar enlace', reset: 'Reiniciar', play: 'Reproducir', pause: 'Pausa', language: 'Idioma',
     help: 'Pulsa Escape para cerrar. Tab para moverte entre términos.', skip: 'Saltar al contenido', resultsFor: 'resultados',
     tapMore: 'Toca otra vez para más detalle', clickMore: 'Clic o Intro para más · Esc para cerrar', localMap: 'Mapa local de', masterMapLong: 'Mapa general de conceptos',
-    outOfRange: 'fuera del rango de esta fórmula', recordReading: 'Registrar lectura', enterNumber: 'Escribe un número, p. ej. 687 o 6.87e2.', useWorked: 'Usa el ejemplo resuelto de arriba para ver la sustitución paso a paso.', slowerFar: 'más lento que lejos',
+    outOfRange: 'fuera del rango de esta fórmula', recordReading: 'Registrar lectura', enterNumber: 'Escribe un número, p. ej. 687, 687,4 o 6.87e2.', useWorked: 'Usa el ejemplo resuelto de arriba para ver la sustitución paso a paso.', slowerFar: 'más lento que lejos de la masa',
     inspEmpty: 'Selecciona cualquier término subrayado para examinarlo aquí sin salir de la página.', homeTitle: 'Un mapa conectado de ideas',
     homeIntro: 'Cada término subrayado muestra una definición al pasar el cursor o enfocarlo, y abre una tarjeta al activarlo. Empieza con la demostración: gravedad, masa, fuerza, mecánica orbital, energía, dilatación del tiempo y luz.', guided: 'Investigación guiada',
     progress: 'Tu progreso', progressNote: 'Se guarda solo en este navegador. No se envía nada.', investigationsDone: 'investigaciones completadas', answered: 'preguntas respondidas correctamente',
     exportProgress: 'Guardar el progreso en un archivo', importProgress: 'Cargar el progreso desde un archivo', resetProgress: 'Borrar mi progreso', progressLoaded: 'Progreso cargado.', progressBad: 'Ese archivo no es un archivo de progreso de este sitio.', progressCleared: 'Progreso borrado.',
     teacher: 'Vista para docentes', teacherIntro: 'Todas las investigaciones guiadas en una página, con la secuencia de aprendizaje, enlaces a cada simulación y una clave de respuestas. Las respuestas quedan ocultas hasta que decidas mostrarlas.', showAnswers: 'Mostrar respuestas', hideAnswers: 'Ocultar respuestas', print: 'Imprimir', answerKey: 'Clave de respuestas', openInvestigation: 'Abrir la investigación',
-    translationDraft: 'Esta traducción es un borrador y aún no la ha revisado un hablante nativo. Parte del texto sigue en inglés.', done: 'hecho'
+    englishOnly: 'Texto en inglés; traducción pendiente', printNote: 'Si imprimes con las respuestas ocultas, obtienes una hoja limpia para estudiantes.', translationDraft: 'Esta traducción es un borrador y aún no la ha revisado un hablante nativo. Parte del texto sigue en inglés.', done: 'completada'
   },
   ht: {
     concepts: 'Konsèp', search: 'Chèche konsèp', searchPh: 'Chèche, pa egzanp òbit, gravite', home: 'Akèy', map: 'Kat konsèp', masterMap: 'Gwo kat',
-    recent: 'Sa ou te gade dènyèman', bookmarks: 'Makè', bookmark: 'Make', bookmarked: 'Make deja', back: 'Retounen', forward: 'Avanse', close: 'Fèmen',
+    recent: 'Sa ou te gade dènyèman', bookmarks: 'Favori', bookmark: 'Mete nan favori', bookmarked: 'Nan favori', back: 'Retounen', forward: 'Pi devan', close: 'Fèmen',
     openConcept: 'Louvri konsèp la', openFull: 'Louvri tout paj konsèp la', inspector: 'Enspektè', depth: 'Nivo detay', learner: 'Nivo elèv la',
-    l0: 'Fèmen', l1: 'Definisyon', l2: 'Kat', l3: 'Detay', l4: 'Gwo leson',
+    l0: 'Etenn', l1: 'Definisyon', l2: 'Fich', l3: 'Detay', l4: 'Gwo leson',
     beginner: 'Debitan', intermediate: 'Mwayen', advanced: 'Avanse',
     mechanism: 'Kijan sa mache', equations: 'Ekwasyon', simulations: 'Eseye li', applications: 'Itilizasyon', history: 'Istwa ak kilti', related: 'Koneksyon', references: 'Referans',
     assumptions: 'Sipozisyon', derivation: 'Kijan nou jwenn li', worked: 'Egzanp ki rezoud', dims: 'Verifikasyon inite', units: 'Inite', result: 'Rezilta', constant: 'konstan',
     observe: 'Obsève', predict: 'Prevwa', manipulate: 'Manipile', measure: 'Mezire', calculate: 'Kalkile', explain: 'Eksplike', apply: 'Aplike', recall: 'Sonje',
-    check: 'Verifye', correct: 'Se sa.', notQuite: 'Pa tout afè.', yourAnswer: 'Repons ou', next: 'Swivan', prev: 'Anvan',
+    check: 'Verifye', correct: 'Se sa.', notQuite: 'Pa egzakteman.', yourAnswer: 'Repons ou', next: 'Swivan', prev: 'Anvan',
     noResults: 'Pa gen konsèp ki koresponn', evidence: 'Prèv', source: 'Sous', unverifiedLink: 'lyen an poko verifye', discipline: 'Disiplin',
     simState: 'Lyen pou menm vi sa a', copied: 'Kopye', copy: 'Kopye lyen an', reset: 'Rekòmanse', play: 'Jwe', pause: 'Poz', language: 'Lang',
     help: 'Peze Escape pou fèmen. Peze Tab pou pase de yon mo a yon lòt.', skip: 'Ale dirèkteman nan kontni an', resultsFor: 'rezilta',
     tapMore: 'Touche ankò pou plis detay', clickMore: 'Klike oswa peze Enter pou plis · Esc pou fèmen', localMap: 'Ti kat konsèp pou', masterMapLong: 'Gwo kat tout konsèp yo',
-    outOfRange: 'andeyò limit fòmil sa a', recordReading: 'Anrejistre yon mezi', enterNumber: 'Ekri yon nonb, pa egzanp 687 oswa 6.87e2.', useWorked: 'Gade egzanp ki rezoud anwo a pou wè chak etap.', slowerFar: 'pi dousman pase byen lwen',
+    outOfRange: 'andeyò limit fòmil sa a', recordReading: 'Anrejistre yon mezi', enterNumber: 'Ekri yon nonb, pa egzanp 687, 687,4 oswa 6.87e2.', useWorked: 'Gade egzanp ki rezoud anwo a pou wè chak etap.', slowerFar: 'pi dousman pase byen lwen',
     inspEmpty: 'Chwazi nenpòt mo ki souliye pou egzamine l isit la san ou pa kite paj la.', homeTitle: 'Yon kat lide ki konekte',
     homeIntro: 'Chak mo ki souliye montre yon definisyon lè ou pase sou li oswa lè ou mete fokis sou li, epi li louvri yon kat lè ou aktive l. Kòmanse ak chemen demonstrasyon an: gravite, mas, fòs, mekanik òbit, enèji, dilatasyon tan ak limyè.', guided: 'Envestigasyon gide',
-    progress: 'Pwogrè ou', progressNote: 'Li anrejistre sèlman nan navigatè sa a. Anyen pa voye okenn kote.', investigationsDone: 'envestigasyon fini', answered: 'kesyon ou reponn kòrèkteman',
+    progress: 'Pwogrè ou', progressNote: 'Li anrejistre sèlman nan navigatè sa a. Nou pa voye anyen okenn kote.', investigationsDone: 'envestigasyon fini', answered: 'kesyon ou reponn kòrèkteman',
     exportProgress: 'Anrejistre pwogrè a nan yon fichye', importProgress: 'Chaje pwogrè a soti nan yon fichye', resetProgress: 'Efase pwogrè mwen', progressLoaded: 'Pwogrè a chaje.', progressBad: 'Fichye sa a pa yon fichye pwogrè sit sa a.', progressCleared: 'Pwogrè a efase.',
     teacher: 'Paj pou pwofesè', teacherIntro: 'Tout envestigasyon gide yo sou yon sèl paj, ak etap aprantisaj yo, lyen pou chak simulasyon ak yon kle repons. Repons yo rete kache jiskaske ou chwazi montre yo.', showAnswers: 'Montre repons yo', hideAnswers: 'Kache repons yo', print: 'Enprime', answerKey: 'Kle repons', openInvestigation: 'Louvri envestigasyon an',
-    translationDraft: 'Tradiksyon sa a se yon bouyon. Yon moun ki pale lang lan natifnatal poko revize l. Gen kèk tèks ki toujou an angle.', done: 'fini'
+    englishOnly: 'Tèks an angle; tradiksyon an poko fèt', printNote: 'Si ou enprime pandan repons yo kache, ou jwenn yon fèy pwòp pou elèv yo.', translationDraft: 'Tradiksyon sa a se yon premye vèsyon. Yon moun ki pale lang lan natifnatal poko revize l. Gen kèk tèks ki toujou an angle.', done: 'fini'
   }
 };
 export const LANGS = ['en', 'es', 'ht'];

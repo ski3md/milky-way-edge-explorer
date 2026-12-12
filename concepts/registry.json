@@ -8,35 +8,43 @@
  "disciplines": {
   "physics": {
    "en": "Physics",
-   "es": "Física"
+   "es": "Física",
+   "ht": "Fizik"
   },
   "astronomy": {
    "en": "Astronomy",
-   "es": "Astronomía"
+   "es": "Astronomía",
+   "ht": "Astwonomi"
   },
   "mathematics": {
    "en": "Mathematics",
-   "es": "Matemáticas"
+   "es": "Matemáticas",
+   "ht": "Matematik"
   },
   "medicine": {
    "en": "Medicine & pathology",
-   "es": "Medicina y patología"
+   "es": "Medicina y patología",
+   "ht": "Medsin ak patoloji"
   },
   "engineering": {
    "en": "Engineering & technology",
-   "es": "Ingeniería y tecnología"
+   "es": "Ingeniería y tecnología",
+   "ht": "Jeni ak teknoloji"
   },
   "history": {
    "en": "History of science",
-   "es": "Historia de la ciencia"
+   "es": "Historia de la ciencia",
+   "ht": "Istwa syans"
   },
   "culture": {
    "en": "Culture & sky knowledge",
-   "es": "Cultura y saberes del cielo"
+   "es": "Cultura y saberes del cielo",
+   "ht": "Kilti ak konesans syèl la"
   },
   "chemistry": {
    "en": "Chemistry",
-   "es": "Química"
+   "es": "Química",
+   "ht": "Chimi"
   }
  },
  "evidenceClasses": {
@@ -403,7 +411,7 @@
    "hover": {
     "en": "How much matter something has. It sets how hard the object is to speed up and how strongly it pulls and is pulled by gravity.",
     "es": "Cuánta materia tiene algo. Determina cuán difícil es acelerarlo y cuánto atrae y es atraído por la gravedad.",
-    "ht": "Konbyen matyè yon bagay genyen. Li deside konbyen li difisil pou fè l ale pi vit, ak konbyen li rale e li rale pa gravite."
+    "ht": "Konbyen matyè yon bagay genyen. Li deside konbyen li difisil pou fè l ale pi vit, konbyen li rale lòt bagay, ak konbyen gravite rale l."
    },
    "levels": {
     "beginner": {
@@ -810,7 +818,7 @@
    },
    "hover": {
     "en": "An orbit is falling around something forever: moving sideways fast enough that you keep missing the ground.",
-    "es": "Una órbita es caer alrededor de algo para siempre: moverse de lado tan rápido que siempre fallas el suelo.",
+    "es": "Una órbita es caer alrededor de algo para siempre: moverse de lado tan rápido que nunca llegas a tocar el suelo.",
     "ht": "Yon òbit se tonbe toutotou yon bagay pou tout tan: ou deplase sou kote tèlman vit ke ou toujou rate tè a."
    },
    "levels": {
@@ -2842,7 +2850,7 @@
    "hover": {
     "en": "Our galaxy's neighbourhood: the Milky Way, Andromeda, Triangulum and dozens of smaller galaxies bound together by gravity.",
     "es": "El vecindario de nuestra galaxia: la Vía Láctea, Andrómeda, Triángulo y decenas de galaxias menores.",
-    "ht": "Katye galaksi nou an: Vwa Lakte, Andwomèd, Triyang ak plizyè douzèn ti galaksi ke gravite kenbe ansanm."
+    "ht": "Katye galaksi nou an: Lavwa Lakte, Andwomèd, Triyang ak plizyè douzèn ti galaksi ke gravite kenbe ansanm."
    },
    "levels": {
     "beginner": {
@@ -2920,7 +2928,7 @@
    "title": {
     "en": "Dark constellations of the Milky Way",
     "es": "Constelaciones oscuras de la Vía Láctea",
-    "ht": "Konstelasyon nwa nan Vwa Lakte"
+    "ht": "Konstelasyon nwa nan Lavwa Lakte"
    },
    "aliases": {
     "en": [
@@ -2941,7 +2949,7 @@
    "hover": {
     "en": "Figures made from the dark dust clouds of the Milky Way rather than from bright stars, known in many Southern Hemisphere sky traditions.",
     "es": "Figuras formadas por las nubes oscuras de la Vía Láctea, no por estrellas brillantes.",
-    "ht": "Fòm ki fèt ak nwaj pousyè nwa nan Vwa Lakte olye de zetwal ki klere, ke anpil tradisyon syèl nan Emisfè Sid la konnen."
+    "ht": "Fòm ki fèt ak nwaj pousyè nwa nan Lavwa Lakte olye de zetwal ki klere, ke anpil tradisyon syèl nan Emisfè Sid la konnen."
    },
    "levels": {
     "beginner": {
@@ -3030,7 +3038,7 @@
    "title": {
     "en": "Redshift and blueshift",
     "es": "Corrimiento al rojo y al azul",
-    "ht": "Dekalaj vè wouj ak vè ble"
+    "ht": "Dekalaj nan wouj ak nan ble"
    },
    "aliases": {
     "en": [
@@ -7979,31 +7987,38 @@
  "regions": {
   "africa": {
    "en": "Africa",
-   "es": "África"
+   "es": "África",
+   "ht": "Afrik"
   },
   "west-asia": {
    "en": "West & Central Asia",
-   "es": "Asia occidental y central"
+   "es": "Asia occidental y central",
+   "ht": "Azi Lwès ak Azi Santral"
   },
   "south-asia": {
    "en": "South Asia",
-   "es": "Asia del Sur"
+   "es": "Asia del Sur",
+   "ht": "Azi Sid"
   },
   "east-asia": {
    "en": "East Asia",
-   "es": "Asia oriental"
+   "es": "Asia oriental",
+   "ht": "Azi Lès"
   },
   "americas": {
    "en": "The Americas",
-   "es": "Las Américas"
+   "es": "Las Américas",
+   "ht": "Amerik yo"
   },
   "oceania": {
    "en": "Oceania",
-   "es": "Oceanía"
+   "es": "Oceanía",
+   "ht": "Oseyani"
   },
   "europe": {
    "en": "Europe",
-   "es": "Europa"
+   "es": "Europa",
+   "ht": "Ewòp"
   }
  },
  "timeline": [

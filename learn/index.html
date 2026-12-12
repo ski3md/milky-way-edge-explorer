@@ -77,9 +77,9 @@ body.hide-ans .ans{display:none}
 </div>
 <p class="k-sr" id="announce" aria-live="polite"></p>
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, options: { enableMenu: false }, chtml: { displayAlign: 'left' } };</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js" async></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js" crossorigin="anonymous" async></script>
 <script type="module">
-import { loadKnowledge, Help, conceptCard, wireCard, masterMap, equationWidget, investigation, History, Bookmarks, Prefs, Progress, esc, typeset } from '../shared/kn.js';
+import { loadKnowledge, Help, conceptCard, wireCard, masterMap, equationWidget, investigation, fmt, History, Bookmarks, Prefs, Progress, esc, typeset } from '../shared/kn.js';
 import { SIMS } from '../shared/sims.js';
 import { t, pick, getLang, setLang, REVIEW } from '../shared/i18n.js';
 const $ = s => document.querySelector(s);
@@ -157,15 +157,16 @@ function home() {
 const invs = () => kn.reg.concepts.filter(c => c.investigation);
 function progressHTML() {
   const P = Progress.get(), list = invs(), done = list.filter(c => Progress.done(c.id, c.investigation, c.assessment?.length || 0));
-  const qs = list.reduce((n, c) => n + 2 + (c.assessment?.length || 0), 0), ok = list.reduce((n, c) => { const p = P[c.id] || {}; return n + Object.keys(p).filter(k => k !== 't' && p[k] === true).length; }, 0);
+  const qs = list.reduce((n, c) => n + 2 + (c.assessment?.length || 0), 0), ok = list.reduce((n, c) => n + Progress.count(c.id, c.assessment?.length || 0), 0);
   return `<p><b data-pdone>${done.length}</b> / ${list.length} ${t(lang, 'investigationsDone')} · <b>${ok}</b> / ${qs} ${t(lang, 'answered')}</p>
    <ul class="klist">${list.map(c => `<li><a href="#/c/${c.id}?depth=4">${esc(pick(c.title, lang))}</a>${Progress.done(c.id, c.investigation, c.assessment?.length || 0) ? ` ✓ <span class="k-sr">${t(lang, 'done')}</span>` : ''}</li>`).join('')}</ul>
-   <div class="prog noprint"><button class="kbtn" data-pexp>${t(lang, 'exportProgress')}</button><label class="kbtn" style="cursor:pointer">${t(lang, 'importProgress')}<input type="file" accept="application/json,.json" data-pimp style="position:absolute;left:-9999px"></label><button class="kbtn" data-pclr>${t(lang, 'resetProgress')}</button><span class="kref" data-pmsg aria-live="polite"></span></div>
+   <div class="prog noprint"><button class="kbtn" data-pexp>${t(lang, 'exportProgress')}</button><button class="kbtn" data-pimpbtn>${t(lang, 'importProgress')}</button><input type="file" accept="application/json,.json" data-pimp tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"><button class="kbtn" data-pclr>${t(lang, 'resetProgress')}</button><span class="kref" data-pmsg aria-live="polite"></span></div>
    <p class="kref">${t(lang, 'progressNote')}</p>`;
 }
 function wireProgress() {
   const m = $('#main'), msg = x => { const el = m.querySelector('[data-pmsg]'); if (el) el.textContent = x; };
   m.querySelector('[data-pexp]').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([Progress.exportText()], { type: 'application/json' })); a.download = 'universe-learning-progress.json'; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+  m.querySelector('[data-pimpbtn]').onclick = () => m.querySelector('[data-pimp]').click();
   m.querySelector('[data-pimp]').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { Progress.importText(await f.text()); home(); msg(t(lang, 'progressLoaded')); } catch (err) { msg(t(lang, 'progressBad')); } };
   m.querySelector('[data-pclr]').onclick = () => { Progress.clear(); home(); msg(t(lang, 'progressCleared')); };
 }
@@ -175,14 +176,14 @@ function teachPage() {
   const shown = (() => { try { return sessionStorage.getItem('ule.showAns') === '1'; } catch (e) { return false; } })();
   document.body.classList.toggle('hide-ans', !shown);
   $('#main').innerHTML = `<div class="page">${bar()}<h1 tabindex="-1">${t(lang, 'teacher')}</h1><p style="max-width:70ch">${t(lang, 'teacherIntro')}</p>
-   <div class="prog noprint"><button class="kbtn" data-tans aria-pressed="${shown}">${shown ? t(lang, 'hideAnswers') : t(lang, 'showAnswers')}</button><button class="kbtn" data-tprint>${t(lang, 'print')}</button></div>
+   <div class="prog noprint"><button class="kbtn" data-tans aria-pressed="${shown}">${t(lang, 'showAnswers')}</button><button class="kbtn" data-tprint>${t(lang, 'print')}</button><span class="kref">${t(lang, 'printNote')}</span></div>
    ${invs().map(c => { const v = c.investigation, P = o => esc(pick(o, lang)), sims = (c.simulations || []).filter(x => x.href);
      return `<section class="tinv" aria-labelledby="t-${c.id}"><h2 id="t-${c.id}" style="font-size:18px">${esc(pick(c.title, lang))}</h2>
       <p class="kref">${steps.map(s => t(lang, s)).join(' → ')}</p>
       <ol><li><b>${t(lang, 'observe')}:</b> ${P(v.observe)}</li>
        <li><b>${t(lang, 'predict')}:</b> ${P(v.predict.q)} <span class="ans">— ${t(lang, 'answerKey')}: ${esc(pick(v.predict.options, lang)[v.predict.answer])}</span></li>
        <li><b>${t(lang, 'manipulate')}:</b> ${P(v.manipulate)}</li><li><b>${t(lang, 'measure')}:</b> ${P(v.measure)}</li>
-       <li><b>${t(lang, 'calculate')}:</b> ${P(v.calculate.prompt)} <span class="ans">— ${t(lang, 'answerKey')}: ${esc(String(Number(v.calculate.answer.toPrecision(3))))} (±${Math.round(v.calculate.tol * 100)}%)</span></li>
+       <li><b>${t(lang, 'calculate')}:</b> ${P(v.calculate.prompt)} <span class="ans">— ${t(lang, 'answerKey')}: ${esc(fmt(v.calculate.answer, 4))} ${esc(kn.eq.get(v.calculate.eq)?.output?.unit || '')} (±${+(v.calculate.tol * 100).toPrecision(2)}%)</span></li>
        <li><b>${t(lang, 'explain')}:</b> ${P(v.explain)}</li><li><b>${t(lang, 'apply')}:</b> ${P(v.apply)}</li>
        <li><b>${t(lang, 'recall')}:</b><ol>${(c.assessment || []).map(a => `<li>${P(a.q)} <span class="ans">— ${esc(pick(a.options, lang)[a.answer])}. ${P(a.why)}</span></li>`).join('')}</ol></li></ol>
       <p class="noprint"><a href="#/c/${c.id}?depth=4">${t(lang, 'openInvestigation')}</a>${sims.map(x => ` · <a href="${esc(new URL(x.href, location.href).href)}">${P(x.label)}</a>`).join('')}</p></section>`; }).join('')}</div>`;

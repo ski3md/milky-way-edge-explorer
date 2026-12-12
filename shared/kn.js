@@ -70,9 +70,10 @@ export const Bookmarks = { list: () => store.get('ule.bookmarks', []), has: id =
 export const Progress = {
   KEY: 'ule.progress', get() { const v = store.get(this.KEY, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; },
   mark(id, step, ok) { const all = this.get(); const p = all[id] || (all[id] = {}); if (ok) p[step] = true; p.t = Date.now(); store.set(this.KEY, all); },
+  count(id, nRecall) { const p = this.get()[id] || {}; return ['predict', 'calc', ...Array.from({ length: nRecall }, (_, i) => 'rec' + i)].filter(k => p[k] === true).length; },
   done(id, inv, nRecall) { const p = this.get()[id] || {}; return !!(p.predict && p.calc && Array.from({ length: nRecall }, (_, i) => p['rec' + i]).every(Boolean)); },
   exportText() { return JSON.stringify({ site: 'universe-learning-environment', version: 1, saved: new Date().toISOString(), progress: this.get(), bookmarks: store.get('ule.bookmarks', []) }, null, 1); },
-  importText(txt) { const d = JSON.parse(txt); if (d?.site !== 'universe-learning-environment' || typeof d.progress !== 'object' || Array.isArray(d.progress)) throw new Error('not a progress file');
+  importText(txt) { if (txt.length > 1e6) throw new Error('file too large'); const d = JSON.parse(txt); if (d?.site !== 'universe-learning-environment' || typeof d.progress !== 'object' || Array.isArray(d.progress)) throw new Error('not a progress file');
     const clean = {}; for (const [id, v] of Object.entries(d.progress)) if (/^[a-z0-9-]{1,60}$/.test(id) && v && typeof v === 'object') { clean[id] = {}; for (const [k, b] of Object.entries(v)) if (/^(predict|calc|rec\d{1,2})$/.test(k) && b === true) clean[id][k] = true; }
     store.set(this.KEY, clean); if (Array.isArray(d.bookmarks)) store.set('ule.bookmarks', d.bookmarks.filter(x => typeof x === 'string' && /^[a-z0-9-]{1,60}$/.test(x))); return Object.keys(clean).length; },
   clear() { store.set(this.KEY, {}); }
@@ -183,7 +184,7 @@ export function conceptCard(kn, id, { lang, depth = 2, level = 'beginner', full 
   h += `<p class="kdef">${kn.autolink(pick(c.hover, lang), lang, id)}</p>`;
   const levels = ['beginner', 'intermediate', 'advanced'].filter(k => c.levels?.[k]);
   if (levels.length > 1) h += `<div class="kseg" role="group" aria-label="${L('learner')}">${levels.map(k => `<button type="button" data-lv="${k}" aria-pressed="${k === lv}">${L(k)}</button>`).join('')}</div>`;
-  if (c.levels?.[lv]) h += `<p style="margin-top:8px">${kn.autolink(pick(c.levels[lv], lang), lang, id)}</p>${c.levels?.[lv]?.[lang] ? '' : (lang !== 'en' ? `<p class="kref">(English text; translation pending)</p>` : '')}`;
+  if (c.levels?.[lv]) { const own = !!c.levels[lv][lang]; h += `<p style="margin-top:8px"${own ? '' : ' lang="en"'}>${kn.autolink(pick(c.levels[lv], lang), lang, id)}</p>${own || lang === 'en' ? '' : `<p class="kref">(${t(lang, 'englishOnly')})</p>`}`; }
   const eq0 = c.equations?.[0] && kn.eq.get(c.equations[0]);
   if (eq0) h += `<h4>${L('equations')}</h4>${ev('model', kn, lang)}<div class="ktex" aria-hidden="true">\\[${eq0.latex}\\]</div><p class="k-sr">${esc(texToText(eq0.latex))}</p>`;
   h += `<h4>${L('related')}</h4>${localMap(kn, id, lang, { href: mapHref || (x => hubURL('/c/' + x)) })}`;
@@ -236,6 +237,14 @@ export function equationWidget(el, kn, eqId, lang, { onChange } = {}) {
   return { get value() { return evaluate(eq, vars); }, set: setAll, vars };
 }
 
+// Read a typed number: accepts 687.4, 687,4 (decimal comma), 1,234,567 or 1 234 567 (thousands), 6.87e2 and 6.87×10^2.
+export function parseAnswer(txt) {
+  let s = String(txt).trim().replace(/\s/g, '').replace(/[×x]10\^?/i, 'e').replace(/[⁻−]/g, '-');
+  if (/^-?\d{1,3}(,\d{3})+(\.\d+)?(e-?\d+)?$/i.test(s)) s = s.replace(/,/g, '');
+  else if (/^-?\d*,\d+(e-?\d+)?$/i.test(s)) s = s.replace(',', '.');
+  else if (/^-?\d{1,3}(\.\d{3})+,\d+$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');
+  return s;
+}
 // ---------------- Investigation: Observe → Predict → Manipulate → Measure → Calculate → Explain → Apply → Recall ----------------
 export function investigation(el, kn, id, lang, { sim } = {}) {
   const c = kn.concept(id), inv = c.investigation, L = k => t(lang, k), P = o => kn.autolink(pick(o, lang), lang, id);
@@ -259,7 +268,7 @@ export function investigation(el, kn, id, lang, { sim } = {}) {
   });
   const w = equationWidget(el.querySelector('[data-eq]'), kn, inv.calculate.eq, lang);
   el.querySelector('[data-chk]').onclick = () => {
-    const raw = el.querySelector('[data-ans]').value.replace(/,/g, '').replace(/\s/g, '').replace(/[×x]10\^?/i, 'e');
+    const raw = parseAnswer(el.querySelector('[data-ans]').value);
     const v = parseFloat(raw), fb = el.querySelector(`#calc-${id}-fb`), want = inv.calculate.answer;
     if (!isFinite(v)) { fb.textContent = L('enterNumber'); return; }
     const ok = Math.abs(v - want) <= Math.abs(want) * inv.calculate.tol; Progress.mark(id, 'calc', ok);

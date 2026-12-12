@@ -27,7 +27,7 @@ export function autolinkDOM(root, kn, lang) {
 export function registerOffline() { try { if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register(new URL('../sw.js', import.meta.url), { scope: new URL('../', import.meta.url).pathname }).catch(() => {}); } catch (e) {} }
 registerOffline();
 export async function initShell({ autolink = [], lang: langFn = () => (document.documentElement.lang || 'en').slice(0, 2) } = {}) {
-  const kn = await loadKnowledge(); const L = () => (['en', 'es'].includes(langFn()) ? langFn() : 'en');
+  const kn = await loadKnowledge(); const L = () => (['en', 'es', 'ht'].includes(langFn()) ? langFn() : 'en');
   document.body.insertAdjacentHTML('beforeend', `
     <aside id="knav" aria-label="Concepts" aria-hidden="true" inert>
       <header style="display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--k-line)"><h2 style="font:600 15px Sora,Inter,sans-serif;margin:0;flex:1" data-kt="concepts"></h2><button type="button" class="kbtn" data-kclose aria-label="Close">✕</button></header>
