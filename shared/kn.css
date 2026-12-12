@@ -28,7 +28,7 @@ body.k-depth-0 .kterm{border-bottom:0;cursor:inherit}
 .kcrumb{font-size:13px;color:var(--k-mute);display:flex;gap:6px;flex-wrap:wrap;align-items:center}.kcrumb a{color:var(--k-mute);display:inline-block;min-height:24px;min-width:24px;padding:2px 2px;line-height:20px}
 .kdef{font-size:16px}
 .kev{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--k-line);color:var(--k-mute);margin:0 6px 4px 0;vertical-align:middle;white-space:nowrap}
-.kev.observed{border-color:#4ade80;color:#8af0b2}.kev.model{border-color:#4ff0d2;color:#9ff7e6}.kev.illustration{border-color:#b794ff;color:#d4c2ff}.kev.history{border-color:#ffc861;color:#ffdca0}.kev.reconstructed{border-color:#7cc4ff;color:#b6dcff}.kev.culture{border-color:#ff9db8;color:#ffc6d6}
+.kev.observed{border-color:#4ade80;color:#8af0b2}.kev.model{border-color:#4ff0d2;color:#9ff7e6}.kev.illustration{border-color:#b794ff;color:#d4c2ff}.kev.history{border-color:#ffc861;color:#ffdca0}.kev.reconstructed{border-color:#7cc4ff;color:#b6dcff}.kev.culture{border-color:#ff9db8;color:#ffc6d6}.kev.archaeology{border-color:#e0a872;color:#f3cda6}
 .kill{width:100%;max-height:140px;margin:6px 0 10px;display:block}
 .klist{list-style:none;padding:0;margin:0}.klist li{margin:0 0 8px}
 .kref{font-size:13px;color:var(--k-mute)}.kref a{color:var(--k-teal);word-break:break-word}

@@ -86,6 +86,14 @@
     "en": "Knowledge of a living culture, reported from a published source with attribution; not a scientific claim.",
     "es": "Saber de una cultura viva, tomado de una fuente publicada y atribuida; no es una afirmación científica."
    }
+  },
+  "archaeology": {
+   "en": "Archaeological interpretation",
+   "es": "Interpretación arqueológica",
+   "desc": {
+    "en": "A published reading of physical remains such as stones or carvings; specialists may disagree about what the builders intended.",
+    "es": "Una lectura publicada de restos físicos; los especialistas pueden discrepar sobre la intención de los constructores."
+   }
   }
  },
  "edgeTypes": {
@@ -241,14 +249,30 @@
      "text": {
       "en": "Newton published the law of universal gravitation in the Principia (1687), showing that the same force that makes objects fall also governs the Moon and planets."
      },
-     "source": "newton-1687"
+     "source": "newton-1687",
+     "year": 1687,
+     "date": {
+      "en": "1687"
+     },
+     "region": "europe",
+     "title": {
+      "en": "Newton's law of gravity"
+     }
     },
     {
      "kind": "history",
      "text": {
       "en": "Einstein's general relativity (1915) reinterpreted gravity as curved spacetime; it was tested by the 1919 eclipse measurement of starlight bending."
      },
-     "source": "einstein-1915"
+     "source": "einstein-1915",
+     "year": 1915,
+     "date": {
+      "en": "1915"
+     },
+     "region": "europe",
+     "title": {
+      "en": "Gravity as curved spacetime"
+     }
     }
    ],
    "refs": [
@@ -436,7 +460,15 @@
      "text": {
       "en": "Al-Khāzinī's Book of the Balance of Wisdom (1121, written in Merv, in today's Turkmenistan) described precision balances and tables of specific weights for metals and minerals, used to test purity."
      },
-     "source": "khanikoff-1859"
+     "source": "khanikoff-1859",
+     "year": 1121,
+     "date": {
+      "en": "1121 CE"
+     },
+     "region": "west-asia",
+     "title": {
+      "en": "Al-Khāzinī's Balance of Wisdom"
+     }
     }
    ],
    "refs": [
@@ -639,7 +671,15 @@
      "text": {
       "en": "The Mohist Canon (China, around the 4th–3rd century BCE) defines force (lì) as what makes a body move, one of the earliest recorded definitions of force."
      },
-     "source": "sep-mohist"
+     "source": "sep-mohist",
+     "year": -300,
+     "date": {
+      "en": "4th–3rd century BCE"
+     },
+     "region": "east-asia",
+     "title": {
+      "en": "The Mohist Canon defines force"
+     }
     }
    ],
    "refs": [
@@ -846,14 +886,23 @@
      "text": {
       "en": "Āryabhaṭa (India, 499 CE) taught in the Āryabhaṭīya that the apparent daily motion of the stars is caused by Earth spinning on its axis."
      },
-     "source": "clark-1930"
+     "source": "clark-1930",
+     "timeline": false
     },
     {
      "kind": "history",
      "text": {
       "en": "Pacific navigators crossed thousands of kilometres of open ocean by reading star rising and setting points, ocean swells and birds. In 1976 the Polynesian voyaging canoe Hōkūleʻa sailed from Hawaiʻi to Tahiti without instruments, guided by Mau Piailug, a Micronesian master navigator from Satawal; the voyage demonstrated that intentional non-instrument voyaging was feasible."
      },
-     "source": "finney-1979"
+     "source": "finney-1979",
+     "year": 1976,
+     "date": {
+      "en": "1976"
+     },
+     "region": "oceania",
+     "title": {
+      "en": "Hōkūleʻa sails to Tahiti without instruments"
+     }
     }
    ],
    "refs": [
@@ -1247,7 +1296,15 @@
      "text": {
       "en": "Measuring time precisely: Su Song's astronomical clock tower in Kaifeng, China (built about 1088–1092, described in his 1092 treatise), used a water-driven escapement to keep time and turn an armillary sphere, building on earlier escapements by Yi Xing (725) and Zhang Sixun (976). It preceded the first weight-driven mechanical clocks in Europe by about two centuries."
      },
-     "source": "needham-1960"
+     "source": "needham-1960",
+     "year": 1092,
+     "date": {
+      "en": "1088–1092 CE"
+     },
+     "region": "east-asia",
+     "title": {
+      "en": "Su Song's astronomical clock tower"
+     }
     }
    ],
    "refs": [
@@ -1444,14 +1501,30 @@
      "text": {
       "en": "Ibn al-Haytham's Book of Optics (Cairo, early 11th century) argued from experiment that vision occurs when light enters the eye, and used darkened rooms with pinholes to study light travelling in straight lines."
      },
-     "source": "sabra-1989"
+     "source": "sabra-1989",
+     "year": 1020,
+     "date": {
+      "en": "early 11th century"
+     },
+     "region": "west-asia",
+     "title": {
+      "en": "Ibn al-Haytham's Book of Optics"
+     }
     },
     {
      "kind": "history",
      "text": {
       "en": "The Mohist Canon (China, around the 4th–3rd century BCE) describes the inverted image formed through a small aperture, an early record of pinhole optics."
      },
-     "source": "sep-mohist"
+     "source": "sep-mohist",
+     "year": -290,
+     "date": {
+      "en": "4th–3rd century BCE"
+     },
+     "region": "east-asia",
+     "title": {
+      "en": "Pinhole images in the Mohist Canon"
+     }
     }
    ],
    "refs": [
@@ -2011,7 +2084,8 @@
      "text": {
       "en": "The relativistic clock correction was built into GPS from the start; Neil Ashby's 2003 review explains each term as the system uses it."
      },
-     "source": "ashby-2003"
+     "source": "ashby-2003",
+     "timeline": false
     }
    ]
   },
@@ -2456,7 +2530,24 @@
     "openstax-astro",
     "licquia-2015"
    ],
-   "core": false
+   "core": false,
+   "history": [
+    {
+     "kind": "culture",
+     "year": null,
+     "date": {
+      "en": "living knowledge; shared in a 2017 exhibition"
+     },
+     "region": "oceania",
+     "title": {
+      "en": "The Seven Sisters songlines"
+     },
+     "source": "nma-songlines",
+     "text": {
+      "en": "In the Western and Central Deserts of Australia, the Seven Sisters are pursued across the land by a man, Wati Nyiru, and finally rise into the night sky as the Pleiades. The songlines that carry this story hold knowledge of country, law and survival; senior Martu, Anangu Pitjantjatjara Yankunytjatjara and Ngaanyatjarra custodians directed how it was shared in the National Museum of Australia's exhibition."
+     }
+    }
+   ]
   },
   {
    "id": "galaxy-rotation",
@@ -2560,7 +2651,15 @@
      "text": {
       "en": "Vera Rubin and Kent Ford measured the rotation of the Andromeda galaxy in 1970 and, with later surveys of many spiral galaxies, showed that outer rotation speeds stay high."
      },
-     "source": "rubin-1970"
+     "source": "rubin-1970",
+     "year": 1970,
+     "date": {
+      "en": "1970"
+     },
+     "region": "americas",
+     "title": {
+      "en": "Rubin and Ford: galaxies spin too fast"
+     }
     }
    ],
    "refs": [
@@ -2725,7 +2824,15 @@
      "text": {
       "en": "In his Book of Fixed Stars (964 CE), the Persian astronomer ʿAbd al-Raḥmān al-Ṣūfī described a small cloud in the constellation Andromeda: the earliest known written record of the Andromeda galaxy."
      },
-     "source": "sciencemuseum-alsufi"
+     "source": "sciencemuseum-alsufi",
+     "year": 964,
+     "date": {
+      "en": "964 CE"
+     },
+     "region": "west-asia",
+     "title": {
+      "en": "Al-Ṣūfī records the Andromeda galaxy"
+     }
     }
    ],
    "refs": [
@@ -2810,14 +2917,30 @@
      "text": {
       "en": "Emu in the Sky: described in detail by Kamilaroi and Euahlayi knowledge holders, and known to many other Aboriginal nations."
      },
-     "source": "fuller-2014"
+     "source": "fuller-2014",
+     "year": null,
+     "date": {
+      "en": "living knowledge; published 2014"
+     },
+     "region": "oceania",
+     "title": {
+      "en": "The Emu in the Sky"
+     }
     },
     {
      "kind": "culture",
      "text": {
       "en": "Yacana and Mach'acuay: dark-cloud animals documented in the Quechua community of Misminay, Peru."
      },
-     "source": "urton-1981"
+     "source": "urton-1981",
+     "year": null,
+     "date": {
+      "en": "living knowledge; published 1981"
+     },
+     "region": "americas",
+     "title": {
+      "en": "Yacana and Mach'acuay, Quechua dark-cloud animals"
+     }
     }
    ],
    "refs": [
@@ -3014,7 +3137,15 @@
      "text": {
       "en": "The idea that matter is made of smallest parts appeared in several ancient traditions. Atomism in classical Indian philosophy, such as the Vaiśeṣika school, likely dates from several centuries before the common era, and may predate the Greek atomists."
      },
-     "source": "sep-atomism"
+     "source": "sep-atomism",
+     "year": -400,
+     "date": {
+      "en": "before the common era"
+     },
+     "region": "south-asia",
+     "title": {
+      "en": "Indian atomism (Vaiśeṣika)"
+     }
     }
    ],
    "refs": [
@@ -3120,7 +3251,30 @@
      "text": {
       "en": "In her 1925 thesis Cecilia Payne showed that stars are made mostly of hydrogen and helium, using the ionisation equation of the Indian astrophysicist Meghnad Saha to read stellar spectra."
      },
-     "source": "britannica-payne"
+     "source": "britannica-payne",
+     "year": 1925,
+     "date": {
+      "en": "1925"
+     },
+     "region": "americas",
+     "title": {
+      "en": "Payne: stars are mostly hydrogen"
+     }
+    },
+    {
+     "kind": "history",
+     "year": 1054,
+     "date": {
+      "en": "1054 CE"
+     },
+     "region": "east-asia",
+     "title": {
+      "en": "Chinese astronomers record a \"guest star\""
+     },
+     "source": "nasa-crab",
+     "text": {
+      "en": "In 1054 astronomers of the Song court recorded a new \"guest star\" in Taurus, bright enough to see in daylight for weeks. In the 20th century astronomers matched it to the Crab Nebula: the debris of an exploded star, still spreading the elements it made."
+     }
     }
    ],
    "refs": [
@@ -3541,7 +3695,24 @@
    "refs": [
     "openstax-up1"
    ],
-   "core": false
+   "core": false,
+   "history": [
+    {
+     "kind": "history",
+     "year": 1025,
+     "date": {
+      "en": "early 11th century"
+     },
+     "region": "west-asia",
+     "title": {
+      "en": "Al-Bīrūnī measures the size of the Earth"
+     },
+     "source": "mactutor-biruni",
+     "text": {
+      "en": "Near Nandana fort (in today's Pakistan), al-Bīrūnī measured the height of a hill and how far the horizon dipped below level from its top. With trigonometry, those two numbers give the radius of the Earth. His result was close to the modern value, though how precise his angle measurement could really have been is debated."
+     }
+    }
+   ]
   },
   {
    "id": "kepler-laws",
@@ -3643,7 +3814,15 @@
      "text": {
       "en": "In 14th-century Damascus, Ibn al-Shāṭir, timekeeper of the Umayyad Mosque, built Earth-centred planetary models whose mathematics is essentially identical to models Copernicus used later; whether Copernicus knew of them is debated."
      },
-     "source": "king-ibn-shatir"
+     "source": "king-ibn-shatir",
+     "year": 1350,
+     "date": {
+      "en": "14th century"
+     },
+     "region": "west-asia",
+     "title": {
+      "en": "Ibn al-Shāṭir's planetary models"
+     }
     }
    ],
    "investigation": {
@@ -3810,14 +3989,45 @@
      "text": {
       "en": "In his Āryabhaṭīya (499 CE), the Indian astronomer Āryabhaṭa held that Earth rotates on its axis, explaining the daily turning of the sky, and gave a sidereal day close to the modern value."
      },
-     "source": "datta-2006"
+     "source": "datta-2006",
+     "year": 499,
+     "date": {
+      "en": "499 CE"
+     },
+     "region": "south-asia",
+     "title": {
+      "en": "Āryabhaṭa: Earth spins"
+     }
     },
     {
      "kind": "history",
      "text": {
       "en": "The Maya Venus Table in the Dresden Codex tracked Venus's 584-day cycle (more exactly 583.92 days) and corrected for the fraction; historian Gerardo Aldana argues the correction was worked out at Chich'en Itza in the 10th century."
      },
-     "source": "aldana-2016"
+     "source": "aldana-2016",
+     "year": 1250,
+     "date": {
+      "en": "Dresden Codex, about 13th–15th century"
+     },
+     "region": "americas",
+     "title": {
+      "en": "The Maya Venus Table"
+     }
+    },
+    {
+     "kind": "history",
+     "year": 1437,
+     "date": {
+      "en": "1420s–1437"
+     },
+     "region": "west-asia",
+     "title": {
+      "en": "Ulugh Beg's observatory, Samarkand"
+     },
+     "source": "mactutor-ulughbeg",
+     "text": {
+      "en": "Ulugh Beg, ruler of Samarkand, founded a school and a great observatory where al-Kāshī, Qāḍīzāde and others measured the planets and stars. Their tables (the Zīj-i Sulṭānī) included a catalogue of about a thousand stars, largely measured anew, and a very precise length for the year."
+     }
     }
    ],
    "refs": [
@@ -4013,7 +4223,54 @@
     "openstax-astro",
     "nasa-factsheet"
    ],
-   "core": false
+   "core": false,
+   "history": [
+    {
+     "kind": "archaeology",
+     "year": -4500,
+     "date": {
+      "en": "about 6,000–7,000 years ago"
+     },
+     "region": "africa",
+     "title": {
+      "en": "Nabta Playa stone circle, Sahara"
+     },
+     "source": "malville-1998",
+     "text": {
+      "en": "At Nabta Playa in the Egyptian Sahara, herding communities set up a small stone circle and lines of standing stones. A 1998 survey found sight lines to north–south and to the midsummer sunrise, making it the oldest known astronomically aligned megalith site, about a thousand years older than Stonehenge. What the builders intended is inferred from the alignments."
+     }
+    },
+    {
+     "kind": "archaeology",
+     "year": 1050,
+     "date": {
+      "en": "Chacoan era, about 900–1150 CE"
+     },
+     "region": "americas",
+     "title": {
+      "en": "The Sun Dagger of Fajada Butte"
+     },
+     "source": "sofaer-1979",
+     "text": {
+      "en": "Near the top of Fajada Butte in Chaco Canyon (New Mexico), three stone slabs lean against a cliff carved with spirals. Close to noon on midsummer's day a thin blade of light runs through the centre of the large spiral, with other light patterns at the equinoxes and midwinter. Researchers read it as an Ancestral Puebloan solar calendar marker; since 1989 shifted slabs have changed the pattern."
+     }
+    },
+    {
+     "kind": "culture",
+     "year": 2022,
+     "date": {
+      "en": "ancient knowledge; national holiday since 2022"
+     },
+     "region": "oceania",
+     "title": {
+      "en": "Matariki marks the Māori New Year"
+     },
+     "source": "tepapa-matariki",
+     "text": {
+      "en": "For Māori, the first rising of the star cluster Matariki (the Pleiades) before dawn in midwinter opens the new year: a time to remember those who have died, celebrate the present and plan for the future. Since 2022 it has been a public holiday in Aotearoa New Zealand, the first to recognise te ao Māori."
+     }
+    }
+   ]
   },
   {
    "id": "signal-averaging",
@@ -4464,21 +4721,60 @@
      "text": {
       "en": "Brahmagupta's Brāhmasphuṭasiddhānta (628 CE) gave rules for adding, subtracting and multiplying with zero and with negative numbers (\"debts\" and \"fortunes\")."
      },
-     "source": "mactutor-brahmagupta"
+     "source": "mactutor-brahmagupta",
+     "year": 628,
+     "date": {
+      "en": "628 CE"
+     },
+     "region": "south-asia",
+     "title": {
+      "en": "Brahmagupta: rules for zero"
+     }
     },
     {
      "kind": "history",
      "text": {
       "en": "The Maya wrote numbers with three signs (dot, bar and shell for zero) in a place-value system based on 20."
      },
-     "source": "mactutor-maya"
+     "source": "mactutor-maya",
+     "year": 300,
+     "date": {
+      "en": "first millennium CE"
+     },
+     "region": "americas",
+     "title": {
+      "en": "Maya numerals with a zero shell"
+     }
     },
     {
      "kind": "history",
      "text": {
       "en": "Babylonian base-60 place value, inherited from Sumerian and Akkadian counting, survives in our minutes, seconds and degrees."
      },
-     "source": "mactutor-babylonian"
+     "source": "mactutor-babylonian",
+     "year": -1800,
+     "date": {
+      "en": "about 4,000 years ago"
+     },
+     "region": "west-asia",
+     "title": {
+      "en": "Babylonian base-60 place value"
+     }
+    },
+    {
+     "kind": "history",
+     "year": 1450,
+     "date": {
+      "en": "Inka Empire, about 1400–1532"
+     },
+     "region": "americas",
+     "title": {
+      "en": "Inka khipu: numbers in knotted cords"
+     },
+     "source": "mactutor-inca",
+     "text": {
+      "en": "Inka record-keepers (khipukamayuq) stored census, tax and calendar records as knots on hanging cords. Numbers used base-10 place value: a cluster of knots at the \"hundreds\" position on a cord meant hundreds, and so on. Whether some khipu also recorded words is still being studied."
+     }
     }
    ],
    "refs": [
@@ -4799,7 +5095,15 @@
      "text": {
       "en": "The word \"algorithm\", a step-by-step recipe, comes from the name of al-Khwārizmī, a scholar in 9th-century Baghdad whose book on calculation also gave us the word \"algebra\"."
      },
-     "source": "mactutor-alkhwarizmi"
+     "source": "mactutor-alkhwarizmi",
+     "year": 825,
+     "date": {
+      "en": "9th century"
+     },
+     "region": "west-asia",
+     "title": {
+      "en": "Al-Khwārizmī: \"algebra\" and \"algorithm\""
+     }
     }
    ],
    "refs": [
@@ -4880,7 +5184,15 @@
      "text": {
       "en": "Mādhava of Sangamagrama, founder of the Kerala school, found infinite series for sine, cosine and arctangent in the 14th–15th centuries; his followers recorded them with proofs."
      },
-     "source": "mactutor-madhava"
+     "source": "mactutor-madhava",
+     "year": 1400,
+     "date": {
+      "en": "about 1350–1425"
+     },
+     "region": "south-asia",
+     "title": {
+      "en": "Mādhava's infinite series"
+     }
     }
    ],
    "refs": [
@@ -4967,7 +5279,15 @@
      "text": {
       "en": "Al-Kindī (about 801–873), working in Baghdad, broke secret codes by counting how often letters appear: one of the earliest recorded uses of statistical inference, in the oldest known book on code-breaking."
      },
-     "source": "broemeling-2011"
+     "source": "broemeling-2011",
+     "year": 850,
+     "date": {
+      "en": "9th century"
+     },
+     "region": "west-asia",
+     "title": {
+      "en": "Al-Kindī counts letters to break codes"
+     }
     }
    ],
    "refs": [
@@ -7545,6 +7865,170 @@
      "Dividing the sum by n divides the variance by n², leaving σ² / n.",
      "The square root gives σ / √n."
     ]
+   }
+  }
+ ],
+ "regions": {
+  "africa": {
+   "en": "Africa",
+   "es": "África"
+  },
+  "west-asia": {
+   "en": "West & Central Asia",
+   "es": "Asia occidental y central"
+  },
+  "south-asia": {
+   "en": "South Asia",
+   "es": "Asia del Sur"
+  },
+  "east-asia": {
+   "en": "East Asia",
+   "es": "Asia oriental"
+  },
+  "americas": {
+   "en": "The Americas",
+   "es": "Las Américas"
+  },
+  "oceania": {
+   "en": "Oceania",
+   "es": "Oceanía"
+  },
+  "europe": {
+   "en": "Europe",
+   "es": "Europa"
+  }
+ },
+ "timeline": [
+  {
+   "id": "smith-papyrus",
+   "kind": "history",
+   "year": -1600,
+   "date": {
+    "en": "about 1600 BCE"
+   },
+   "region": "africa",
+   "title": {
+    "en": "The Edwin Smith surgical papyrus, Egypt"
+   },
+   "source": "nlm-smith-papyrus",
+   "link": {
+    "href": "../medicine/",
+    "label": {
+     "en": "Physics in the clinic"
+    }
+   },
+   "text": {
+    "en": "Written in Egypt in hieratic script around 1600 BCE, probably copied from a text a thousand years older, this is the oldest known surgical document. It works through injuries case by case: examine, judge the outlook, then treat."
+   }
+  },
+  {
+   "id": "ibn-al-nafis",
+   "kind": "history",
+   "year": 1242,
+   "date": {
+    "en": "13th century"
+   },
+   "region": "west-asia",
+   "title": {
+    "en": "Ibn al-Nafīs: blood passes through the lungs"
+   },
+   "source": "west-2008",
+   "link": {
+    "href": "../medicine/",
+    "label": {
+     "en": "Physics in the clinic"
+    }
+   },
+   "text": {
+    "en": "Working in Damascus and Cairo, Ibn al-Nafīs argued that blood cannot seep through the wall between the heart's two sides, as Galen taught; it must travel from the right side through the lungs to the left. This was the first known description of the pulmonary circulation, about 300 years before it appeared in European texts."
+   }
+  },
+  {
+   "id": "shen-kuo",
+   "kind": "history",
+   "year": 1088,
+   "date": {
+    "en": "1088 CE"
+   },
+   "region": "east-asia",
+   "title": {
+    "en": "Shen Kuo describes the magnetic needle compass"
+   },
+   "source": "aaas-shenkuo",
+   "link": {
+    "href": "../math/#vec",
+    "label": {
+     "en": "Vectors: arrows with direction"
+    }
+   },
+   "text": {
+    "en": "In his Dream Pool Essays, the Song scholar Shen Kuo described a magnetised needle compass and noted that it points not exactly north but slightly off: the first known record of magnetic declination."
+   }
+  },
+  {
+   "id": "timbuktu",
+   "kind": "history",
+   "year": 1550,
+   "date": {
+    "en": "mainly 13th–19th centuries"
+   },
+   "region": "africa",
+   "title": {
+    "en": "The manuscript libraries of Timbuktu"
+   },
+   "source": "loc-timbuktu",
+   "link": {
+    "href": "../solar/",
+    "label": {
+     "en": "Solar system lab"
+    }
+   },
+   "text": {
+    "en": "Family and mosque libraries in Timbuktu, Mali, preserved large collections of manuscripts, including works on astronomy, mathematics and medicine written and copied by West African scholars."
+   }
+  },
+  {
+   "id": "onesimus",
+   "kind": "history",
+   "year": 1721,
+   "date": {
+    "en": "1721"
+   },
+   "region": "americas",
+   "title": {
+    "en": "Onesimus brings inoculation knowledge to Boston"
+   },
+   "source": "houghton-1721",
+   "link": {
+    "href": "../math/#stats",
+    "label": {
+     "en": "Statistics of measurement"
+    }
+   },
+   "text": {
+    "en": "Onesimus, an enslaved West African man in Boston, described how he had been protected from smallpox by deliberate inoculation in Africa. His testimony persuaded Cotton Mather to push for inoculation during the 1721 epidemic, when the doctor Zabdiel Boylston inoculated hundreds of people and kept records comparing their deaths with those of the uninoculated."
+   }
+  },
+  {
+   "id": "xam-milky-way",
+   "kind": "culture",
+   "year": 1873,
+   "date": {
+    "en": "ancient story; recorded 1873"
+   },
+   "region": "africa",
+   "title": {
+    "en": "The girl who made the Milky Way (|xam)"
+   },
+   "source": "bleek-lloyd-milkyway",
+   "link": {
+    "href": "../",
+    "label": {
+     "en": "Milky Way explorer"
+    }
+   },
+   "text": {
+    "en": "In a story told by the |xam storyteller ||kabbo to Lucy Lloyd in Cape Town in 1873, a girl of the early people threw wood ashes into the sky so that people walking home at night would have a little light. The ashes became the Milky Way."
    }
   }
  ]

@@ -126,3 +126,19 @@ test('no alias is shared by two concepts (autolinking stays unambiguous)', () =>
   for (const l of ['en', 'es']) { const seen = new Map();
     for (const c of R.concepts) for (const a of [c.title[l], ...(c.aliases?.[l] || [])].filter(Boolean)) { const k = a.toLowerCase(); assert.ok(!seen.has(k) || seen.get(k) === c.id, `${l} "${a}" in ${seen.get(k)} and ${c.id}`); seen.set(k, c.id); } }
 });
+
+test('timeline entries are complete: region, date, title, known source and evidence class', () => {
+  const all = [...R.concepts.flatMap(c => (c.history || []).filter(h => h.timeline !== false && h.region)), ...(R.timeline || [])];
+  assert.ok(all.length >= 30, `only ${all.length} timeline entries`);
+  for (const h of all) {
+    const t = h.title?.en || JSON.stringify(h.text).slice(0, 40);
+    assert.ok(R.regions[h.region], `${t}: region ${h.region}`);
+    assert.ok(h.date?.en && h.title?.en && h.text?.en, `${t}: date/title/text`);
+    assert.ok(S[h.source], `${t}: source ${h.source}`);
+    assert.ok(R.evidenceClasses[h.kind], `${t}: kind ${h.kind}`);
+    assert.ok(h.year === null || Number.isFinite(h.year), `${t}: year`);
+  }
+  for (const r of Object.keys(R.regions)) assert.ok(all.some(h => h.region === r), `no entry for region ${r}`);
+  const eu = all.filter(h => h.region === 'europe').length;
+  assert.ok(eu / all.length < 0.2, `Europe is ${eu} of ${all.length} entries`);
+});
