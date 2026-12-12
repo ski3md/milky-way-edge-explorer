@@ -88,7 +88,7 @@ export const Prefs = { depth: () => store.get('ule.depth', 2), setDepth: d => st
 
 // Pages that exist in the learner's language; links to any other page are marked as English-only for es/ht readers.
 // Lab names for "Try it in" links (every lab page is translated).
-const LABN = { '': { en: 'Milky Way explorer', es: 'Explorador de la Vía Láctea', ht: 'Eksploratè Lavwa Lakte' }, 'solar/': { en: 'Solar system lab', es: 'Laboratorio del sistema solar', ht: 'Laboratwa sistèm solè a' },
+const LABN = { '': { en: 'Milky Way explorer', es: 'Explorador de la Vía Láctea', ht: 'Eksploratè Lavwa Lakte' }, 'solar/': { en: 'Solar system lab', es: 'Laboratorio del sistema solar', ht: 'Laboratwa sistèm solè' },
   'stuff/': { en: 'Star stuff', es: 'Polvo de estrellas', ht: 'Materyèl zetwal' }, 'medicine/': { en: 'Clinic', es: 'Clínica', ht: 'Klinik' }, 'math/': { en: 'Maths lens', es: 'La lente de las matemáticas', ht: 'Lantiy matematik la' },
   'black-hole/': { en: 'Black Hole Lab', es: 'Laboratorio de agujeros negros', ht: 'Laboratwa twou nwa' }, 'dark-matter/': { en: 'Dark Matter Clock Lab', es: 'Laboratorio del reloj de materia oscura', ht: 'Laboratwa revèy matyè nwa' },
   'history/': { en: 'Many hands', es: 'Muchas manos', ht: 'Anpil men' }, 'pale-blue-dot/': { en: 'Pale Blue Dot', es: 'Un punto azul pálido', ht: 'Ti pwen ble pal' } };
@@ -96,7 +96,7 @@ const labOf = href => { const m = new URL(href, BASE).pathname.slice(new URL(BAS
 // Links to the "Try it" labs at every detail level: curated simulations first, then every lab that uses the concept.
 function tryLinks(kn, c, id, lang) {
   const here = labOf(location.href), seen = new Set(), items = [];
-  for (const s of c.simulations || []) { if (!s.href) continue; const lab = labOf(new URL(s.href, hubURL()).href); seen.add(lab); items.push(`<li><a href="${esc(new URL(s.href, hubURL()).href)}"><span${lang !== 'en' && !s.label?.[lang] ? ' lang="en"' : ''}>${esc(pick(s.label, lang))}</span></a></li>`); }
+  for (const s of c.simulations || []) { if (!s.href) { items.push(`<li><a href="${esc(hubURL('/c/' + id + '?depth=4'))}">${esc(pick(s.label, lang))}</a></li>`); continue; } const lab = labOf(new URL(s.href, hubURL()).href); seen.add(lab); if (lab === here && !new URL(s.href, hubURL()).hash) continue; items.push(`<li><a href="${esc(new URL(s.href, hubURL()).href)}"><span${lang !== 'en' && !s.label?.[lang] ? ' lang="en"' : ''}>${esc(pick(s.label, lang))}</span></a></li>`); }
   for (const lab of kn.uses?.[id] || []) { if (seen.has(lab) || lab === here || !LABN[lab]) continue; seen.add(lab); items.push(`<li><a href="${esc(new URL(lab, BASE).href)}">${esc(pick(LABN[lab], lang))}</a></li>`); }
   return items.length ? `<h4>${t(lang, 'simulations')}</h4><ul class="klist">${items.join('')}</ul>` : '';
 }

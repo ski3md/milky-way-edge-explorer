@@ -8,89 +8,50 @@
   "math/": "Maths lens",
   "black-hole/": "Black Hole Lab",
   "dark-matter/": "Dark Matter Clock Lab",
-  "history/": "Many hands",
   "pale-blue-dot/": "Pale Blue Dot"
  },
  "uses": {
   "atom": [
    "stuff/",
-   "dark-matter/",
-   "history/"
-  ],
-  "dark-constellations": [
-   "history/"
+   "dark-matter/"
   ],
   "energy": [
-   "",
-   "solar/",
    "stuff/",
-   "medicine/",
-   "math/",
-   "black-hole/",
-   "dark-matter/",
-   "history/"
+   "medicine/"
   ],
   "event-horizon": [
    "black-hole/"
   ],
   "force": [
-   "",
-   "solar/",
-   "stuff/",
-   "medicine/",
-   "math/",
-   "black-hole/",
-   "dark-matter/",
-   "history/"
+   "math/"
   ],
   "galaxy-rotation": [
    "",
    "medicine/",
-   "dark-matter/",
-   "history/"
+   "dark-matter/"
   ],
   "gravity": [
-   "",
    "solar/",
-   "stuff/",
-   "medicine/",
-   "math/",
-   "black-hole/",
-   "dark-matter/",
-   "history/"
+   "dark-matter/"
   ],
   "kepler-laws": [
-   "solar/",
-   "history/"
+   "solar/"
   ],
   "light": [
-   "",
    "solar/",
-   "stuff/",
-   "medicine/",
-   "math/",
    "black-hole/",
-   "dark-matter/",
-   "history/"
+   "dark-matter/"
   ],
   "limit-of-detection": [
    "medicine/"
-  ],
-  "local-group": [
-   "history/"
   ],
   "logarithm": [
    "math/"
   ],
   "mass": [
-   "",
-   "solar/",
    "stuff/",
    "medicine/",
-   "math/",
-   "black-hole/",
-   "dark-matter/",
-   "history/"
+   "black-hole/"
   ],
   "mass-energy": [
    "stuff/"
@@ -104,22 +65,14 @@
    "math/"
   ],
   "nucleosynthesis": [
-   "stuff/",
-   "history/"
+   "stuff/"
   ],
   "numerical-integration": [
-   "math/",
-   "history/"
+   "math/"
   ],
   "orbit": [
-   "",
-   "solar/",
-   "stuff/",
-   "medicine/",
    "math/",
-   "black-hole/",
-   "dark-matter/",
-   "history/"
+   "black-hole/"
   ],
   "organic-matter": [
    "stuff/"
@@ -128,51 +81,32 @@
    "medicine/"
   ],
   "place-value": [
-   "math/",
-   "history/"
+   "math/"
   ],
   "redshift": [
    "black-hole/"
   ],
   "scale": [
-   "math/",
-   "history/"
+   "math/"
   ],
   "seasons": [
-   "solar/",
-   "history/"
+   "solar/"
   ],
   "series": [
-   "math/",
-   "history/"
+   "math/"
   ],
   "signal-averaging": [
    "medicine/"
   ],
   "solar-system": [
    "solar/",
-   "math/",
-   "history/"
-  ],
-  "star-formation": [
-   "history/"
+   "math/"
   ],
   "statistics": [
-   "math/",
-   "history/"
+   "math/"
   ],
   "tides": [
    "solar/"
-  ],
-  "time-dilation": [
-   "",
-   "solar/",
-   "stuff/",
-   "medicine/",
-   "math/",
-   "black-hole/",
-   "dark-matter/",
-   "history/"
   ],
   "vector": [
    "math/"

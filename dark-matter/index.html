@@ -30,7 +30,7 @@ section{padding:36px 0}h2{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
 </style>
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a>
+<a class="skip" href="#content" data-i="skip">Skip to content</a>
 <style>
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:18px}
 .top b{font-family:Sora;font-size:15px;color:var(--dm)}
@@ -228,7 +228,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']]},options:{enableMenu:false}};
 // ================= Translations =================
 const T = {
 en:{},
-es:{title:"¿Puede un reloj sentir la materia oscura?",sub:"La materia oscura es invisible, pero algunos tipos podrían hacer temblar suavemente el tic-tac de los mejores relojes jamás construidos. Ajusta la materia oscura, elige un reloj y escucha el temblor escondido en el ruido.",
+es:{skip:"Saltar al contenido",title:"¿Puede un reloj sentir la materia oscura?",sub:"La materia oscura es invisible, pero algunos tipos podrían hacer temblar suavemente el tic-tac de los mejores relojes jamás construidos. Ajusta la materia oscura, elige un reloj y escucha el temblor escondido en el ruido.",
 s1:"El laboratorio del reloj",mass:"Masa de la materia oscura",massHelp:"La materia oscura más ligera tiembla más despacio.",coup:"Escala de acoplamiento Λ",coupHelp:"Qué tan débilmente toca la materia ordinaria. Una Λ más grande significa un toque más débil, más difícil de ver.",clock:"Reloj",atomic:"Reloj atómico óptico",nuclear:"Reloj nuclear de torio-229",clockHelp:"Algunas teorías sugieren que el núcleo de torio podría ser unas 10 000 veces más sensible. Ese número aún se estudia.",prec:"Ruido del reloj por lectura",precHelp:"Más pequeño es mejor. Los mejores relojes de hoy son estables a 1 parte en 10¹⁸.",period:"El campo sube y baja cada",amp:"Tamaño del temblor",snr1:"Temblor ÷ ruido, una lectura",viz:"Dentro del reloj",vizCap:"La lámina violeta es el campo de materia oscura. El núcleo brillante es el reloj: va un poco más rápido (azul) o más lento (rojo) cuando el campo sube y baja. Acelerado para que un temblor dure 3 segundos.",
 start:"Empezar a escuchar",pause:"Pausa",reset:"Reiniciar",speedLbl:"Velocidad",raw:"Lecturas del reloj",fold:"Lecturas apiladas en un temblor",foldCap:"Apila muchos temblores uno sobre otro y el ruido se promedia. Si hay una señal escondida, aparece una onda. La línea dorada es la señal real.",meter:"Fuerza de la señal",readings:"Lecturas",campaign:"Tiempo real de reloj necesario",stListen:"Escuchando…",stHint:"Algo parece asomar…",stDet:"¡Detectado! Descubrimiento a 5σ",stWeak:"Nada todavía. Sigue escuchando, o la señal es demasiado débil.",
 s2:"¿Dónde puede buscar cada reloj?",reachCap:"Área sombreada: materia oscura que tu reloj podría detectar tras 100 000 lecturas. La estrella es tu ajuste actual. La materia oscura más pesada produce un temblor más pequeño, por eso las líneas suben.",eqT:"Las matemáticas (simplificadas)",eq1:"El campo tiembla:",eq2:"Su tamaño depende de cuánta materia oscura hay aquí:",eq3:"Cuánto cambia el tic-tac del reloj:",eqNote:"ρ ≈ 0,4 GeV/cm³ es la densidad de materia oscura cerca del Sol. K es la sensibilidad del reloj (1 para el atómico, 10 000 supuesto para el torio). Unidades naturales, ħ = c = 1. Un modelo para aprender, no una búsqueda real.",
@@ -236,7 +236,7 @@ s3:"Explícamelo como si tuviera 10 años",k1t:"Invisible pero pesada",k1:"Las g
 s4:"Patio de ondas",waveCap:"Dos fuentes de ondas forman franjas brillantes donde las ondas se suman y franjas oscuras donde se cancelan. Las ondas de materia oscura podrían sumarse igual.",wl:"Longitud de onda",sepL:"Distancia entre fuentes",one:"Una fuente",two:"Dos fuentes",modeW:"Ondas en movimiento",modeL:"Mapa de intensidad",
 s5:"Juegos",vocabT:"Une las palabras",vocabNew:"Palabras nuevas",vOk:"¡Pareja!",vNo:"No es pareja. Intenta otra vez.",vDone:"¡Todas unidas!",flashT:"Tarjetas",flip:"Toca la tarjeta para voltearla.",next:"Siguiente",powT:"Potencias de diez",powBig:"¿Qué número es más grande?",powTimes:"¿Cuántas veces más grande es {a} que {b}?",ok:"¡Correcto!",no:"Casi. La respuesta es",streak:"Racha",quizT:"Prueba rápida",score:"Puntos",foot:"Sobre esta página: un modelo para aprender. Los números están simplificados para mostrar cómo funciona la búsqueda, no para dar límites reales. El texto en kreyòl es un borrador de traducción.",
 mwLink:"Mira la evidencia en la galaxia: apaga la materia oscura en el Explorador del borde de la Vía Láctea →",lnA:"reloj atómico",lnN:"reloj de torio",axX:"masa de la materia oscura",axY:"fuerza de acoplamiento",grav:"tan fuerte como la gravedad (1 / masa de Planck)",units:{s:"segundos",min:"minutos",h:"horas",d:"días",y:"años"}},
-ht:{title:"Èske yon revèy ka santi matyè nwa?",sub:"Matyè nwa envizib, men kèk kalite ta ka fè tik-tak pi bon revèy yo tranble yon ti kras. Regle matyè nwa a, chwazi yon revèy, epi koute tranbleman ki kache nan bri a.",
+ht:{skip:"Ale dirèkteman nan kontni an",title:"Èske yon revèy ka santi matyè nwa?",sub:"Matyè nwa envizib, men kèk kalite ta ka fè tik-tak pi bon revèy yo tranble yon ti kras. Regle matyè nwa a, chwazi yon revèy, epi koute tranbleman ki kache nan bri a.",
 s1:"Laboratwa revèy la",mass:"Mas matyè nwa a",massHelp:"Matyè nwa ki pi lejè tranble pi dousman.",coup:"Echèl kouplaj Λ",coupHelp:"Ki jan li manyen matyè òdinè fèb. Yon Λ pi gwo vle di yon manyen pi fèb, ki pi difisil pou wè.",clock:"Revèy",atomic:"Revèy atomik optik",nuclear:"Revèy nikleyè toryòm-229",clockHelp:"Kèk teyori di nwayo toryòm nan ta ka apeprè 10 000 fwa pi sansib. Syantis yo toujou ap etidye chif sa a.",prec:"Bri revèy la pou chak lekti",precHelp:"Pi piti pi bon. Pi bon revèy jodi a estab jiska 1 pati sou 10¹⁸.",period:"Chan an monte epi desann chak",amp:"Gwosè tranbleman an",snr1:"Tranbleman ÷ bri, yon lekti",viz:"Anndan revèy la",vizCap:"Fèy vyolèt la se chan matyè nwa a. Nwayo ki klere a se revèy la: li mache yon ti kras pi vit (ble) oswa pi dousman (wouj) lè chan an monte ak desann. Nou akselere l pou yon tranbleman dire 3 segonn.",
 start:"Kòmanse koute",pause:"Poz",reset:"Rekòmanse",speedLbl:"Vitès",raw:"Lekti revèy la",fold:"Lekti yo anpile sou yon tranbleman",foldCap:"Anpile anpil tranbleman youn sou lòt epi bri a fè mwayèn li disparèt. Si gen yon siyal kache, yon vag parèt. Liy lò a se vrè siyal la.",meter:"Fòs siyal la",readings:"Lekti",campaign:"Vrè tan revèy la ta pran",stListen:"N ap koute…",stHint:"Gen yon bagay k ap parèt…",stDet:"Detekte! Dekouvèt 5σ",stWeak:"Pa gen anyen toujou. Kontinye koute, oswa siyal la twò fèb.",
 s2:"Ki kote chak revèy ka gade?",reachCap:"Zòn ki gen lonbraj la: matyè nwa revèy ou a ta ka detekte apre 100 000 lekti. Zetwal la se reglaj ou kounye a. Matyè nwa ki pi lou fè yon tranbleman pi piti, se pou sa liy yo monte.",eqT:"Matematik la (senplifye)",eq1:"Chan an tranble:",eq2:"Gwosè li depann de konbyen matyè nwa ki la:",eq3:"Konbyen tik-tak revèy la chanje:",eqNote:"ρ ≈ 0,4 GeV/cm³ se dansite matyè nwa toupre Solèy la. K se sansiblite revèy la (1 pou atomik la, nou sipoze 10 000 pou toryòm). Inite natirèl, ħ = c = 1. Yon modèl pou aprann, se pa yon vrè rechèch.",
@@ -457,7 +457,7 @@ function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; fr++;
   if (R.run) { sampleStep(+$('spd').value); updateRunUI(); drawRaw(); drawFold(); }
   else if (fr % 20 === 0) { drawRaw(); drawFold(); }
-  drawTank(dt);
+  drawTank(matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : dt); // the ripple tank holds still with reduced motion
   requestAnimationFrame(loop);
 }
 setLang($('lang').value); requestAnimationFrame(loop);
@@ -473,7 +473,8 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); box.appendChild(renderer.domElement);
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
 cam.position.set(0, 3.2, 7.5);
-const ctl = new OrbitControls(cam, renderer.domElement); ctl.enableDamping = true; ctl.autoRotate = true; ctl.autoRotateSpeed = 0.6; ctl.enableZoom = false; ctl.target.set(0, 0.3, 0);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches; // the visitor's 'reduce motion' setting
+const ctl = new OrbitControls(cam, renderer.domElement); ctl.enableDamping = true; ctl.autoRotate = !RM; ctl.autoRotateSpeed = 0.6; ctl.enableZoom = false; ctl.target.set(0, 0.3, 0);
 const geo = new THREE.PlaneGeometry(14, 14, 70, 70); geo.rotateX(-Math.PI / 2);
 const field = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xa98bff, wireframe: true, transparent: true, opacity: 0.45 }));
 field.position.y = -1.2; scene.add(field);
@@ -487,7 +488,6 @@ for (let i = 0; i < 12; i++) { const tk = new THREE.Mesh(new THREE.BoxGeometry(0
 const blue = new THREE.Color(0x4cc9f0), red = new THREE.Color(0xff6b6b), white = new THREE.Color(0xeaeeff);
 function resize() { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
 new ResizeObserver(resize).observe(box); resize();
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches; // the visitor's 'reduce motion' setting
 let t = 0, handA = 0, last = performance.now();
 function frame(now) {
   const dt = RM ? 0 : Math.min(0.05, (now - last) / 1000); last = now; t += dt;

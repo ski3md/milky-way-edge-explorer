@@ -2473,7 +2473,7 @@
    ],
    "simulations": [
     {
-     "href": "../black-hole/",
+     "href": "../black-hole/#mode=fly",
      "label": {
       "en": "Black Hole Lab: free flight shows when you have enough energy to escape",
       "es": "Laboratorio de agujeros negros: el vuelo libre muestra cuándo tienes energía suficiente para escapar",
@@ -3150,7 +3150,7 @@
      "href": "../stuff/#zoom=-7",
      "label": {
       "en": "Star stuff: zoom to where light microscopes stop",
-      "es": "Polvo de estrellas: acércate hasta donde se detienen los microscopios ópticos",
+      "es": "Polvo de estrellas: acércate hasta donde los microscopios ópticos llegan a su límite",
       "ht": "Materyèl zetwal: zoume jiska kote mikwoskòp limyè yo rive nan limit yo"
      }
     }

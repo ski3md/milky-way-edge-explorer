@@ -105,5 +105,5 @@ export default [
 ["History sources: MacTutor History of Mathematics (Brahmagupta, al-Khwārizmī, Mādhava, Babylonian numerals, Mayan mathematics); Broemeling ({#}) on al-Kindī. See each concept in the <a>concept hub</a> for full references.",
  "Fuentes históricas: MacTutor History of Mathematics (Brahmagupta, al-Khwārizmī, Mādhava, numerales babilonios, matemáticas mayas); Broemeling ({#}) sobre al-Kindī. Consulta cada concepto en el <a>centro de conceptos</a> para las referencias completas.",
  "Sous istorik: MacTutor History of Mathematics (Brahmagupta, al-Khwārizmī, Mādhava, chif babilonyen, matematik maya); Broemeling ({#}) sou al-Kindī. Gade chak konsèp nan <a>sant konsèp yo</a> pou tout referans yo."],
-["Logarithm chart (scroll sideways on small screens)", "Gráfico de logaritmos (desplázate de lado en pantallas pequeñas)", "Graf logaritm (glise sou kote sou ti ekran)"],
+["Logarithm chart (scroll sideways on small screens)", "Gráfico de logaritmos (desplázate lateralmente en pantallas pequeñas)", "Graf logaritm (glise sou kote sou ti ekran)"],
 ];

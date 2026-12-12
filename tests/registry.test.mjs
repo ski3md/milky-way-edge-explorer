@@ -274,4 +274,9 @@ test('concept-to-lab links: backlinks point to real lab pages and known concepts
   }
   const reach = reg.concepts.filter(c => (c.simulations || []).some(s => s.href) || (bl.uses[c.id] || []).length).length;
   assert.ok(reach >= 42, `${reach} of ${reg.concepts.length} concepts link to a lab`);
+  // Generated links must come from what a lab teaches, not from the concepts menu every lab carries.
+  const labs = Object.keys(bl.labs).length;
+  for (const [id, l] of Object.entries(bl.uses)) assert.ok(l.length < labs, `${id} is listed for every lab: menu leak?`);
+  assert.ok(!(bl.uses['time-dilation'] || []).includes('medicine/'), 'time dilation is not taught in the Clinic');
+  assert.ok(!Object.values(bl.uses).flat().includes('history/'), 'Many hands is a reading page, not a lab');
 });

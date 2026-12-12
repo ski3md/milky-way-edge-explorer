@@ -1,11 +1,12 @@
 """Builds concepts/backlinks.json: for each concept, the lab pages that use it (link back from concept to lab).
 Run after changing a lab's text: python3 tools/backlinks.py   (needs Playwright + Chromium; serves the site locally).
-Reflection is left out on purpose: science concepts do not point to the faith and philosophy page."""
+Elements inside the concepts menu (#knav) and drawer (#kdrawer) are ignored: every lab carries those."""
 import asyncio, json, os, sys, threading, http.server, functools, socketserver, hashlib, subprocess
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LABS = [('', 'Milky Way explorer'), ('solar/', 'Solar system lab'), ('stuff/', 'Star stuff'), ('medicine/', 'Clinic'), ('math/', 'Maths lens'),
-        ('black-hole/', 'Black Hole Lab'), ('dark-matter/', 'Dark Matter Clock Lab'), ('history/', 'Many hands'), ('pale-blue-dot/', 'Pale Blue Dot')]
+        ('black-hole/', 'Black Hole Lab'), ('dark-matter/', 'Dark Matter Clock Lab'), ('pale-blue-dot/', 'Pale Blue Dot')]
+# Many hands (history/) and Reflection are left out: they are reading pages, not places to try a concept.
 CACHE = '/tmp/cdn-cache'
 async def cdn(route):
     url = route.request.url; os.makedirs(CACHE, exist_ok=True); f = os.path.join(CACHE, hashlib.sha1(url.encode()).hexdigest())
@@ -27,7 +28,7 @@ async def main():
             c = await b.new_context(viewport={'width': 1400, 'height': 900}); await c.route('https://cdn.jsdelivr.net/**', cdn); await c.route('https://cdnjs.cloudflare.com/**', cdn)
             pg = await c.new_page(); await pg.add_init_script("localStorage.setItem('ule.lang','en')")
             await pg.goto(B + path); await pg.wait_for_timeout(6000)
-            ids = await pg.evaluate("[...new Set([...document.querySelectorAll('.kterm[data-c], [data-shell-concept], a[href*=\"/c/\"]')].map(e => e.dataset.c || e.dataset.shellConcept || (e.getAttribute('href').match(/\\/c\\/([a-z0-9-]+)/) || [])[1]).filter(Boolean))]")
+            ids = await pg.evaluate("[...new Set([...document.querySelectorAll('.kterm[data-c], [data-shell-concept], a[href*=\"/c/\"]')].filter(e => !e.closest('#knav, #kdrawer')).map(e => e.dataset.c || e.dataset.shellConcept || (e.getAttribute('href').match(/\\/c\\/([a-z0-9-]+)/) || [])[1]).filter(Boolean))]")
             for i in ids: out.setdefault(i, []).append(path)
             print(f'{name}: {len(ids)} concepts', file=sys.stderr); await c.close()
         await b.close()

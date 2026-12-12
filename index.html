@@ -36,7 +36,7 @@ button,input{font:inherit;color:inherit}
 </style>
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a>
+<a class="skip" href="#content" onclick="const m=document.getElementById('menuBtn');if(m&&getComputedStyle(m).display!=='none'){event.preventDefault();m.focus();}">Skip to content</a>
 <main id="main">
 <style>
 #stage{position:fixed;inset:0}#stage canvas{display:block;width:100%;height:100%}
@@ -618,7 +618,7 @@ function tick() {
   S.tF += myr * S.dm; S.tK += myr * (1 - S.dm); S.sim += myr;
   const vs = S.dm * vFlat(SUN_R) + (1 - S.dm) * vVis(SUN_R);
   S.sunAngle += omega(vs, SUN_R) * myr;
-  uniforms.uTF.value = S.tF; uniforms.uTK.value = S.tK; uniforms.uSim.value = S.sim; uniforms.uClock.value += dt;
+  uniforms.uTF.value = S.tF; uniforms.uTK.value = S.tK; uniforms.uSim.value = S.sim; uniforms.uClock.value += RM ? 0 : dt;
   const a = SUN_T0 + DIR * S.sunAngle; sunPos.set(SUN_R * Math.cos(a), 0.4, SUN_R * Math.sin(a)); sun.position.copy(sunPos);
   if (tween) {
     tween.t = RM ? 1 : Math.min(1, tween.t + dt / 1.6); const e = tween.t < .5 ? 4 * tween.t ** 3 : 1 - (-2 * tween.t + 2) ** 3 / 2;

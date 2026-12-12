@@ -155,7 +155,7 @@ async def run(p, engine):
     await pg.goto(U + '#/c/signal-averaging?depth=4'); await pg.wait_for_timeout(1500)
     tx = await pg.locator('#main').inner_text()
     marks = await pg.evaluate("[...document.querySelectorAll('#main .klist a')].filter(a => /medicine|dark-matter/.test(a.href)).map(a => [a.href.includes('medicine'), a.textContent.includes('página en inglés')])")
-    check(engine, 'Spanish: the link to the English-only Clinic page says so; the translated dark-matter link does not', len(marks) == 2 and all(m == e for m, e in marks), str(marks))
+    check(engine, 'Spanish: lab links on concept cards (Clinic, Dark Matter) carry no "page in English" note, now that every lab is translated', any(m for m, _ in marks) and not any(e for _, e in marks), str(marks))
     check(engine, 'Spanish: Clinic topic (signal averaging) lesson and investigation shown in Spanish', 'como un susurro' in tx and '¿cuántos barridos dejan 0,2 µV?' in tx and 'Texto en inglés' not in tx)
     await pg.goto(U + '#/c/gps?depth=4'); await pg.wait_for_timeout(1200)
     tx = await pg.locator('#main').inner_text()
@@ -301,7 +301,9 @@ async def run_audit(p, engine):
     await pg.goto(U + 'history/'); await pg.wait_for_timeout(1500)
     small = await pg.evaluate("[...document.querySelectorAll('#tl .dot')].map(a => a.getBoundingClientRect()).filter(r => r.width < 24 || r.height < 24).length")
     total = await pg.evaluate("document.querySelectorAll('#tl .dot').length")
-    check(engine, f'history at 390 px: timeline targets at least 24 × 24 px ({total - small} of {total})', total and not small)
+    ovl = await pg.evaluate("""(() => { const c = [...document.querySelectorAll('#tl .dot circle[fill=transparent]')].map(e => [+e.getAttribute('cx'), +e.getAttribute('cy'), +e.getAttribute('r')]); let n = 0;
+        for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) if (Math.hypot(c[i][0] - c[j][0], c[i][1] - c[j][1]) < c[i][2] + c[j][2]) n++; return n; })()""")
+    check(engine, f'history at 390 px: timeline targets at least 24 × 24 px ({total - small} of {total}) and no two targets overlap ({ovl} overlapping pairs)', total and not small and not ovl)
     await pg.goto(U + 'math/'); await pg.wait_for_timeout(1200)
     lw = await pg.evaluate("(() => { const w = document.querySelector('.logwrap'); return w.tabIndex === 0 && !!w.getAttribute('aria-label') && w.scrollWidth > w.clientWidth; })()")
     check(engine, 'maths at 390 px: the sideways-scrolling chart can be reached and scrolled with the keyboard', lw)
@@ -310,6 +312,16 @@ async def run_audit(p, engine):
     await pg.goto(U); await pg.wait_for_function('window.__gxReady', timeout=60000); t1 = await pg.evaluate('window.__gx.S.tF'); await pg.wait_for_timeout(1500); t2 = await pg.evaluate('window.__gx.S.tF')
     await pg.goto(U + 'black-hole/'); await pg.wait_for_function('window.__bhReady', timeout=60000); bh = await pg.locator('#bhPause').inner_text()
     check(engine, 'reduced motion: the Milky Way and Black Hole simulations start paused (Play button shown)', t1 == t2 and bh.strip() == 'Play', f'{t1} {t2} {bh!r}')
+    await pg.goto(U + 'dark-matter/'); await pg.wait_for_timeout(2500)
+    snap = "(() => { const c = document.querySelector('#cTank'); const g = document.createElement('canvas'); g.width = c.width; g.height = c.height; g.getContext('2d').drawImage(c, 0, 0); return g.toDataURL(); })()"
+    a1 = await pg.evaluate(snap); await pg.wait_for_timeout(1500); a2 = await pg.evaluate(snap)
+    check(engine, 'reduced motion: the Dark Matter ripple tank holds still', a1 == a2)
+    await ctx.close()
+    ctx = await newctx(b, viewport={'width': 390, 'height': 844}, reduced_motion='reduce'); pg = await ctx.new_page()
+    await pg.goto(U + 'black-hole/'); await pg.wait_for_function('window.__bhReady', timeout=60000)
+    vis = await pg.evaluate("(() => { const b = document.getElementById('bhPause'); return !!b.offsetParent && b.textContent.trim() === 'Play'; })()")
+    await pg.evaluate("document.getElementById('bhPause').click()"); await pg.wait_for_timeout(200)
+    check(engine, 'reduced motion at 390 px: the Black Hole Play button is visible and starts the motion', vis and (await pg.locator('#bhPause').inner_text()).strip() == 'Pause')
     await b.close()
 
 async def run_find(p, engine):
