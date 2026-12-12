@@ -2197,8 +2197,8 @@
    "levels": {
     "beginner": {
      "en": "A heavy truck and a fast baseball are both hard to stop because they have momentum. In a collision the total momentum is conserved.",
-     "es": "Un camión pesado y una pelota de béisbol rápida son difíciles de detener porque tienen momento lineal (cantidad de movimiento). En un choque, el momento total se conserva.",
-     "ht": "Yon gwo kamyon lou ak yon boul bezbòl ki vit difisil pou kanpe paske yo gen kantite mouvman. Nan yon kolizyon, kantite mouvman total la konsève."
+     "es": "Un camión pesado y una pelota de béisbol rápida son difíciles de detener porque tienen cantidad de movimiento (momento lineal). En un choque, la cantidad de movimiento total se conserva.",
+     "ht": "Yon gwo kamyon lou ak yon boul bezbòl ki vit difisil pou fè yo kanpe paske yo gen kantite mouvman. Nan yon kolizyon, kantite mouvman total la konsève."
     }
    },
    "edges": [
@@ -2393,7 +2393,7 @@
     "beginner": {
      "en": "For a non-spinning black hole the horizon radius is 2GM/c²: about 3 km for each Sun's worth of mass.",
      "es": "Para un agujero negro sin rotación, el radio del horizonte es 2GM/c²: unos 3 km por cada masa solar.",
-     "ht": "Pou yon twou nwa ki pa vire, reyon orizon an se 2GM/c²: anviwon 3 km pou chak mas Solèy."
+     "ht": "Pou yon twou nwa ki pa vire, reyon orizon an se 2GM/c²: anviwon 3 km pou chak fwa mas Solèy la."
     }
    },
    "edges": [
@@ -2455,7 +2455,7 @@
    "levels": {
     "beginner": {
      "en": "Each GPS satellite carries atomic clocks. Weaker gravity makes them run fast, their speed makes them run slow, and the net is corrected in the system design.",
-     "es": "Cada satélite GPS lleva relojes atómicos. La gravedad más débil los adelanta, su velocidad los atrasa, y el resultado neto se corrige en el diseño del sistema.",
+     "es": "Cada satélite GPS lleva relojes atómicos. La gravedad más débil hace que adelanten, su velocidad hace que atrasen, y el resultado neto se corrige en el diseño del sistema.",
      "ht": "Chak satelit GPS pote revèy atomik. Gravite ki pi fèb fè yo avanse, vitès yo fè yo reta, e diferans final la korije nan konsepsyon sistèm nan."
     },
     "intermediate": {
@@ -2466,7 +2466,7 @@
     "advanced": {
      "en": "The satellite clocks are tuned slightly slow before launch so that in orbit they tick at the right average rate; receivers then correct a small extra term from the orbit's slight ellipticity. Receivers also correct for Earth turning while the signal travels (the Sagnac effect). Very low orbits flip the balance: for a satellite 400 km up, like the International Space Station, speed wins and the clock runs about 25 microseconds per day slow.",
      "es": "Los relojes de los satélites se ajustan un poco más lentos antes del lanzamiento para que en órbita marquen el ritmo medio correcto; los receptores corrigen después un pequeño término adicional por la ligera excentricidad de la órbita. Los receptores también corrigen el giro de la Tierra mientras viaja la señal (el efecto Sagnac). Las órbitas muy bajas invierten el equilibrio: para un satélite a 400 km de altura, como la Estación Espacial Internacional, gana la velocidad y el reloj atrasa unos 25 microsegundos al día.",
-     "ht": "Yo regle revèy satelit yo yon ti kras pi dousman anvan lansman, konsa nan òbit yo bat nan bon ritm mwayen an; apre sa, resepte yo korije yon ti tèm anplis akoz òbit la yon ti jan elips. Resepte yo korije tou wotasyon Latè pandan siyal la ap vwayaje (efè Sagnac). Òbit ki ba anpil chanje balans lan: pou yon satelit 400 km anwo, tankou Estasyon Espasyal Entènasyonal la, se vitès ki genyen e revèy la reta anviwon 25 mikwosegonn chak jou."
+     "ht": "Yo regle revèy satelit yo yon ti kras pi dousman anvan lansman, konsa nan òbit yo bat nan bon ritm mwayen an; apre sa, resepte yo korije yon ti tèm anplis akoz òbit la yon ti jan elips. Resepte yo korije tou wotasyon Latè pandan siyal la ap vwayaje (efè Sagnac). Òbit ki ba anpil ranvèse balans lan: pou yon satelit 400 km anwo, tankou Estasyon Espasyal Entènasyonal la, se vitès ki genyen e revèy la reta anviwon 25 mikwosegonn chak jou."
     }
    },
    "edges": [
@@ -2508,14 +2508,14 @@
    ],
    "mechanism": {
     "en": "Weaker gravity speeds a clock up; orbital speed slows it down; for GPS the gravity effect is larger.",
-    "es": "La gravedad más débil adelanta un reloj; la velocidad orbital lo atrasa; en el GPS el efecto de la gravedad es mayor.",
+    "es": "La gravedad más débil hace que un reloj adelante; la velocidad orbital hace que atrase; en el GPS el efecto de la gravedad es mayor.",
     "ht": "Gravite ki pi fèb fè yon revèy avanse; vitès òbit la fè l reta; pou GPS, efè gravite a pi gwo."
    },
    "investigation": {
     "observe": {
      "en": "The satellite in the simulation orbits at GPS height, 26,561 km from Earth's center. Its readings include how much its clock gains or loses per day compared with a clock on the ground.",
      "es": "El satélite de la simulación orbita a la altura del GPS, a 26 561 km del centro de la Tierra. Sus lecturas incluyen cuánto adelanta o atrasa su reloj al día respecto a un reloj en el suelo.",
-     "ht": "Satelit ki nan simulasyon an fè òbit nan wotè GPS, 26 561 km sant Latè. Mezi li yo montre konbyen revèy li avanse oswa reta chak jou konpare ak yon revèy atè."
+     "ht": "Satelit ki nan simulasyon an fè òbit nan wotè GPS, 26 561 km lwen sant Latè. Mezi li yo montre konbyen revèy li avanse oswa reta chak jou konpare ak yon revèy atè."
     },
     "predict": {
      "q": {
@@ -2535,8 +2535,8 @@
        "Igual: los efectos se anulan"
       ],
       "ht": [
-       "Li reta: vitès li genyen",
-       "Li avanse: gravite ki pi fèb la genyen",
+       "Li reta: se vitès li ki genyen",
+       "Li avanse: se gravite ki pi fèb la ki genyen",
        "Menm jan: efè yo anile"
       ]
      },
@@ -2569,7 +2569,7 @@
     },
     "explain": {
      "en": "Going up out of Earth's gravity well speeds a clock up; moving fast slows it. High orbits are dominated by the gravity effect, low orbits by the speed effect.",
-     "es": "Subir y salir del pozo de gravedad de la Tierra adelanta un reloj; moverse rápido lo atrasa. En las órbitas altas domina el efecto de la gravedad; en las bajas, el de la velocidad.",
+     "es": "Alejarse hacia arriba del pozo de gravedad de la Tierra hace que un reloj adelante; moverse rápido lo atrasa. En las órbitas altas domina el efecto de la gravedad; en las bajas, el de la velocidad.",
      "ht": "Monte soti nan twou gravite Latè fè yon revèy avanse; deplase vit fè l reta. Nan òbit ki wo, se efè gravite a ki domine; nan òbit ki ba, se efè vitès la."
     },
     "apply": {
@@ -3581,12 +3581,12 @@
     },
     "intermediate": {
      "en": "Two causes, often together. Motion (the Doppler effect): sources moving away are redshifted, sources approaching are blueshifted. Gravity: light leaving a deep gravity well arrives with a longer wavelength, by the same factor that a clock there runs slow. In the Black Hole Lab, the disk's approaching side is bluer and brighter, the receding side redder and dimmer, and everything close to the hole is reddened by gravity.",
-     "es": "Dos causas, a menudo juntas. El movimiento (efecto Doppler): las fuentes que se alejan se desplazan al rojo y las que se acercan, al azul. La gravedad: la luz que sale de un pozo de gravedad profundo llega con una longitud de onda mayor, en el mismo factor en que allí un reloj marca más despacio. En el laboratorio del agujero negro, el lado del disco que se acerca se ve más azul y brillante, el que se aleja más rojo y tenue, y todo lo que está cerca del agujero se enrojece por la gravedad.",
-     "ht": "De koz, souvan ansanm. Mouvman (efè Doppler): sous k ap ale lwen yo dekale nan wouj, sous k ap pwoche yo dekale nan ble. Gravite: limyè k ap soti nan yon twou gravite ki fon rive ak yon longè vag ki pi long, nan menm faktè yon revèy la a bat pi dousman. Nan laboratwa twou nwa a, bò disk la k ap pwoche a pi ble e pi klere, bò k ap ale a pi wouj e pi fèb, e tout sa ki toupre twou a vin pi wouj akoz gravite."
+     "es": "Dos causas, a menudo juntas. El movimiento (efecto Doppler): las fuentes que se alejan muestran corrimiento al rojo, y las que se acercan, corrimiento al azul. La gravedad: la luz que sale de un pozo de gravedad profundo llega con una longitud de onda mayor, en el mismo factor en que allí un reloj marca más despacio. En el Laboratorio de agujeros negros, el lado del disco que se acerca se ve más azul y brillante, el que se aleja más rojo y tenue, y todo lo que está cerca del agujero se enrojece por la gravedad.",
+     "ht": "De koz, souvan ansanm. Mouvman (efè Doppler): sous k ap ale lwen yo dekale nan wouj, sous k ap pwoche yo dekale nan ble. Gravite: limyè k ap soti nan yon twou gravite ki fon rive ak yon longè vag ki pi long, nan menm faktè yon revèy la a bat pi dousman. Nan laboratwa twou nwa a, bò disk la k ap pwoche a pi ble e pi klere, bò k ap ale lwen an pi wouj e pi fèb, e tout sa ki toupre twou a vin pi wouj akoz gravite."
     },
     "advanced": {
      "en": "For a source hovering at radius r from a non-spinning mass, the wavelength stretches by 1/√(1 − 2GM/rc²). At r = 3GM/c² (3 M in the lab's units) that is √3 ≈ 1.73. Galaxies far away are also redshifted because space itself expands while their light travels, a third cause that this site does not model yet.",
-     "es": "Para una fuente suspendida a una distancia r de una masa sin rotación, la longitud de onda se estira en 1/√(1 − 2GM/rc²). En r = 3GM/c² (3 M en las unidades del laboratorio) eso da √3 ≈ 1,73. Las galaxias lejanas también se desplazan al rojo porque el propio espacio se expande mientras viaja su luz, una tercera causa que este sitio todavía no modela.",
+     "es": "Para una fuente en reposo a una distancia r de una masa sin rotación, la longitud de onda se multiplica por 1/√(1 − 2GM/rc²). En r = 3GM/c² (3 M en las unidades del laboratorio) eso da √3 ≈ 1,73. Las galaxias lejanas también presentan corrimiento al rojo porque el propio espacio se expande mientras viaja su luz, una tercera causa que este sitio todavía no modela.",
      "ht": "Pou yon sous ki rete kanpe a yon distans r de yon mas ki pa vire, longè vag la etire pa 1/√(1 − 2GM/rc²). Nan r = 3GM/c² (3 M nan inite laboratwa a) sa bay √3 ≈ 1,73. Galaksi ki byen lwen yo dekale nan wouj tou paske espas li menm ap elaji pandan limyè yo ap vwayaje, yon twazyèm koz sit sa a poko modelize."
     }
    },

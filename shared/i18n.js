@@ -22,7 +22,7 @@ export const UI = {
     progress: 'Your progress', progressNote: 'Saved only in this browser. Nothing is sent anywhere.', investigationsDone: 'investigations completed', answered: 'questions answered correctly',
     exportProgress: 'Save progress to a file', importProgress: 'Load progress from a file', resetProgress: 'Clear my progress', progressLoaded: 'Progress loaded.', progressBad: 'That file is not a progress file from this site.', progressCleared: 'Progress cleared.',
     teacher: 'Teacher view', teacherIntro: 'Every guided investigation on one page, with the learning sequence, links to each simulation and an answer key. Answers stay hidden until you choose to show them.', showAnswers: 'Show answers', hideAnswers: 'Hide answers', print: 'Print', answerKey: 'Answer key', openInvestigation: 'Open the investigation',
-    englishOnly: 'English text; translation pending', pageEnglish: 'page in English', printNote: 'Printing while answers are hidden gives a clean student sheet.', translationDraft: 'This translation is a draft and has not yet been reviewed by a native speaker. Some text is still in English.', done: 'done'
+    englishOnly: 'English text; translation pending', pageEnglish: 'page in English', usPerDay: 'µs/day', printNote: 'Printing while answers are hidden gives a clean student sheet.', translationDraft: 'This translation is a draft and has not yet been reviewed by a native speaker. Some text is still in English.', done: 'done'
   },
   es: {
     concepts: 'Conceptos', search: 'Buscar conceptos', searchPh: 'Busca, p. ej. órbita, gravedad, VSG', home: 'Inicio', map: 'Mapa de conceptos', masterMap: 'Mapa general',
@@ -44,7 +44,7 @@ export const UI = {
     progress: 'Tu progreso', progressNote: 'Se guarda solo en este navegador. No se envía nada.', investigationsDone: 'investigaciones completadas', answered: 'preguntas respondidas correctamente',
     exportProgress: 'Guardar el progreso en un archivo', importProgress: 'Cargar el progreso desde un archivo', resetProgress: 'Borrar mi progreso', progressLoaded: 'Progreso cargado.', progressBad: 'Ese archivo no es un archivo de progreso de este sitio.', progressCleared: 'Progreso borrado.',
     teacher: 'Vista para docentes', teacherIntro: 'Todas las investigaciones guiadas en una página, con la secuencia de aprendizaje, enlaces a cada simulación y una clave de respuestas. Las respuestas quedan ocultas hasta que decidas mostrarlas.', showAnswers: 'Mostrar respuestas', hideAnswers: 'Ocultar respuestas', print: 'Imprimir', answerKey: 'Clave de respuestas', openInvestigation: 'Abrir la investigación',
-    englishOnly: 'Texto en inglés; traducción pendiente', pageEnglish: 'página en inglés', printNote: 'Si imprimes con las respuestas ocultas, obtienes una hoja limpia para estudiantes.', translationDraft: 'Esta traducción es un borrador y aún no la ha revisado un hablante nativo. Parte del texto sigue en inglés.', done: 'completada'
+    englishOnly: 'Texto en inglés; traducción pendiente', pageEnglish: 'página en inglés', usPerDay: 'µs/día', printNote: 'Si imprimes con las respuestas ocultas, obtienes una hoja limpia para estudiantes.', translationDraft: 'Esta traducción es un borrador y aún no la ha revisado un hablante nativo. Parte del texto sigue en inglés.', done: 'completada'
   },
   ht: {
     concepts: 'Konsèp', search: 'Chèche konsèp', searchPh: 'Chèche, pa egzanp òbit, gravite', home: 'Akèy', map: 'Kat konsèp', masterMap: 'Gwo kat',
@@ -66,7 +66,7 @@ export const UI = {
     progress: 'Pwogrè ou', progressNote: 'Li anrejistre sèlman nan navigatè sa a. Nou pa voye anyen okenn kote.', investigationsDone: 'envestigasyon fini', answered: 'kesyon ou reponn kòrèkteman',
     exportProgress: 'Anrejistre pwogrè a nan yon fichye', importProgress: 'Chaje pwogrè a soti nan yon fichye', resetProgress: 'Efase pwogrè mwen', progressLoaded: 'Pwogrè a chaje.', progressBad: 'Fichye sa a pa yon fichye pwogrè sit sa a.', progressCleared: 'Pwogrè a efase.',
     teacher: 'Paj pou pwofesè', teacherIntro: 'Tout envestigasyon gide yo sou yon sèl paj, ak etap aprantisaj yo, lyen pou chak simulasyon ak yon kle repons. Repons yo rete kache jiskaske ou chwazi montre yo.', showAnswers: 'Montre repons yo', hideAnswers: 'Kache repons yo', print: 'Enprime', answerKey: 'Kle repons', openInvestigation: 'Louvri envestigasyon an',
-    englishOnly: 'Tèks an angle; tradiksyon an poko fèt', pageEnglish: 'paj an angle', printNote: 'Si ou enprime pandan repons yo kache, ou jwenn yon fèy pwòp pou elèv yo.', translationDraft: 'Tradiksyon sa a se yon premye vèsyon. Yon moun ki pale lang lan natifnatal poko revize l. Gen kèk tèks ki toujou an angle.', done: 'fini'
+    englishOnly: 'Tèks an angle; tradiksyon an poko fèt', pageEnglish: 'paj an angle', usPerDay: 'µs/jou', printNote: 'Si ou enprime pandan repons yo kache, ou jwenn yon fèy pwòp pou elèv yo.', translationDraft: 'Tradiksyon sa a se yon premye vèsyon. Yon moun ki pale lang lan natifnatal poko revize l. Gen kèk tèks ki toujou an angle.', done: 'fini'
   }
 };
 export const LANGS = ['en', 'es', 'ht'];

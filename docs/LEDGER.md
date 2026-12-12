@@ -107,3 +107,10 @@ Validation commands: `node --test tests/*.test.mjs` and `python3 tests/ui.py` (s
 - **Test strengthened:** units now include mSv, Sv, MHz, keV, µV, tesla and degrees, and numbers are compared in order. Of the reviewer's 7 deliberate errors, 4 are now caught (previously 2). The 3 not caught are pure meaning changes (two numberless options swapped, MRI bright and dark reversed, a dropped "not"); only native-speaker review can catch these.
 - **Validated:** registry panel 33 of 33 groups pass; interface panel 285 of 285 checks pass (Chromium and WebKit), axe WCAG 2.2 AA zero violations on audited states.
 - **Not verified / open:** native-speaker review; the Solar system and Clinic pages themselves, equation cards and worked examples are still English-only.
+
+## E15 — Translation batch: motion, light and relativity (2026-12-12)
+- **Built:** draft Spanish and Haitian Creole for 30 passages across 9 concepts (acceleration, velocity, momentum, weight, escape velocity, speed of light, event horizon, GPS clock corrections, redshift); 25 of 47 concepts now fully translated. The GPS simulation readout now names itself as the instructions do («reloj frente al suelo») and shows its unit per language (µs/día, µs/jou); the equation card's clock-deficit unit likewise.
+- **Independent review** (not a native speaker): no errors in the physics; clocks running fast and slow ("adelanta/atrasa", "avanse/reta") correct everywhere; all quiz options in order. Fixed: two Kreyòl options that could be read the wrong way ("se vitès li ki genyen"), Spanish redshift wording made to match the concept title ("corrimiento al rojo"), a missing "lwen" in Kreyòl, and nine smaller wording improvements.
+- **Test fix:** the number check now treats a hyphen after a letter (base-10, iodine-131) as part of a name, not a minus sign.
+- **Validated:** registry panel 33 of 33 groups pass; interface panel 287 of 287 checks pass (Chromium and WebKit).
+- **Held:** two further batches are drafted in `tools/pending/` (matter and laboratory, 40 passages; galaxy, sky and maths, 78 passages) and pass the number check in a scratch copy; they ship only after their own reviews.
