@@ -20,7 +20,7 @@ export function orbit2d(el, state = {}, { lang = 'en', onState } = {}) {
     <path data-vel data-c="velocity" tabindex="0" role="button" aria-label="${(lang === 'ht' ? 'Flèch velosite' : es ? 'Flecha de velocidad' : 'Velocity arrow')}" stroke="#4ff0d2" stroke-width="3" fill="none"/>
     <circle data-sat data-c="orbit" tabindex="0" role="button" aria-label="${(lang === 'ht' ? 'Satelit' : es ? 'Satélite' : 'Satellite')}" r="7" fill="#fff"/>
     <text x="12" y="22" fill="#a3a8c9" font-size="13" data-scale></text></svg>
-    <div class="ctl">${slider('o-M', (lang === 'ht' ? 'Mas planèt la (× Latè)' : es ? 'Masa del planeta (× Tierra)' : 'Planet mass (× Earth)'), 0.5, 4, 0.1, S.M)}${slider('o-r', (lang === 'ht' ? 'Distans depa (km soti nan sant lan)' : es ? 'Distancia inicial (km desde el centro)' : 'Start distance (km from center)'), 6600, 45000, 1, S.r)}${slider('o-v', (lang === 'ht' ? 'Vitès (× sèk)' : es ? 'Velocidad (× circular)' : 'Speed (× circular)'), 0.5, 1.5, 0.01, S.v)}${slider('o-m', (lang === 'ht' ? 'Mas satelit la (kg)' : es ? 'Masa del satélite (kg)' : 'Satellite mass (kg)'), 1, 10000, 1, S.m)}</div>
+    <div class="ctl">${slider('o-M', (lang === 'ht' ? 'Mas planèt la (× Latè)' : es ? 'Masa del planeta (× Tierra)' : 'Planet mass (× Earth)'), 0.5, 4, 0.1, S.M)}${slider('o-r', (lang === 'ht' ? 'Distans depa (km soti nan sant lan)' : es ? 'Distancia inicial (km desde el centro)' : 'Start distance (km from center)'), 6600, 45000, 1, S.r)}${slider('o-v', (lang === 'ht' ? 'Vitès (× sikilè)' : es ? 'Rapidez (× circular)' : 'Speed (× circular)'), 0.5, 1.5, 0.01, S.v)}${slider('o-m', (lang === 'ht' ? 'Mas satelit la (kg)' : es ? 'Masa del satélite (kg)' : 'Satellite mass (kg)'), 1, 10000, 1, S.m)}</div>
     <div class="krow" style="margin-top:6px"><button type="button" class="kbtn" data-play>${(lang === 'ht' ? 'Poz' : es ? 'Pausa' : 'Pause')}</button><button type="button" class="kbtn" data-reset>${(lang === 'ht' ? 'Rekòmanse' : es ? 'Reiniciar' : 'Restart')}</button>
     <label class="krow" style="font-size:13px"><input type="checkbox" data-vecs ${S.vec ? 'checked' : ''}> ${(lang === 'ht' ? 'Flèch' : es ? 'Flechas' : 'Arrows')}</label><label class="krow" style="font-size:13px"><input type="checkbox" data-bars ${S.bars ? 'checked' : ''}> ${(lang === 'ht' ? 'Ba enèji' : es ? 'Energía' : 'Energy bars')}</label></div>
     <div class="kread" data-read></div><div data-energy></div><p class="kstatus" data-status aria-live="polite"></p><p class="k-sr" data-desc aria-live="off"></p></div>`;
@@ -31,7 +31,8 @@ export function orbit2d(el, state = {}, { lang = 'en', onState } = {}) {
     x = S.r * 1e3; y = 0; vx = 0; vy = -S.v * Math.sqrt(GM() / x); t = 0; trail = [];
     const E = 0.5 * S.v ** 2 * GM() / x - GM() / x, a = E < 0 ? -GM() / (2 * E) : x * 3; period = E < 0 ? 2 * Math.PI * Math.sqrt(a ** 3 / GM()) : 0;
     const extent = E < 0 ? Math.min(2 * a - x, 1.2e8) : x * 3; scale = 190 / Math.max(extent, x, R_EARTH * Math.cbrt(S.M) * 1.2);
-    q('[data-earth]').setAttribute('r', Math.max(4, R_EARTH * Math.cbrt(S.M) * scale)); // same density: radius grows as ∛mass q('[data-scale]').textContent = `${(lang === 'ht' ? 'Echèl' : es ? 'Escala' : 'Scale')}: 100 px = ${fmt(100 / scale / 1e3, 3)} km`;
+    q('[data-earth]').setAttribute('r', Math.max(4, R_EARTH * Math.cbrt(S.M) * scale)); // same density: radius grows as ∛mass
+    q('[data-scale]').textContent = `${(lang === 'ht' ? 'Echèl' : es ? 'Escala' : 'Scale')}: 100 px = ${fmt(100 / scale / 1e3, 3)} km`;
     q('[data-status]').textContent = ''; draw(); onState?.({ ...S });
   }
   function step(dt) {

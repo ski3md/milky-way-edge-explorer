@@ -82,12 +82,15 @@ export const Prefs = { depth: () => store.get('ule.depth', 2), setDepth: d => st
 
 // ---------------- Number formatting ----------------
 const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+// Numbers follow the page's chosen language, not the browser's: English 15,000.5; Spanish and Haitian Creole 15 000,5 (narrow no-break space).
+const commaLang = () => { try { return ['es', 'ht'].includes((globalThis.document?.documentElement.lang || 'en').slice(0, 2)); } catch (e) { return false; } };
+const loc = t => commaLang() ? t.replace(/[,.]/g, c => (c === ',' ? '\u202f' : ',')) : t;
 export function fmt(x, sig = 4) {
   if (!isFinite(x)) return '—'; if (x === 0) return '0';
   const ax = Math.abs(x);
-  if (ax >= 1e-3 && ax < 1e6) return Number(x.toPrecision(sig)).toLocaleString(undefined, { maximumSignificantDigits: sig });
+  if (ax >= 1e-3 && ax < 1e6) return loc(Number(x.toPrecision(sig)).toLocaleString('en', { maximumSignificantDigits: sig }));
   const e = Math.floor(Math.log10(ax)), m = x / 10 ** e;
-  return `${Number(m.toPrecision(sig))} × 10${String(e).split('').map(c => SUP[c]).join('')}`;
+  return `${loc(String(Number(m.toPrecision(sig))))} × 10${String(e).split('').map(c => SUP[c]).join('')}`;
 }
 // Plain-text rendering of the registry's LaTeX, for screen readers and pages without MathJax.
 export function texToText(s) {
@@ -238,7 +241,12 @@ export function equationWidget(el, kn, eqId, lang, { onChange } = {}) {
 }
 
 // Read a typed number: accepts 687.4, 687,4 (decimal comma), 1,234,567 or 1 234 567 (thousands), 6.87e2 and 6.87×10^2.
-export function parseAnswer(txt) {
+export function parseAnswer(txt, lang = 'en') {
+  if (lang === 'es' || lang === 'ht') { // decimal comma; dots or spaces group thousands
+    let t = String(txt).trim().replace(/[\s\u00a0\u202f]/g, '').replace(/[×x]10\^?/i, 'e').replace(/[⁻−]/g, '-');
+    if (/^-?\d{1,3}(\.\d{3})+(,\d+)?(e-?\d+)?$/i.test(t)) t = t.replace(/\./g, '');
+    return t.replace(',', '.');
+  }
   let s = String(txt).trim().replace(/\s/g, '').replace(/[×x]10\^?/i, 'e').replace(/[⁻−]/g, '-');
   if (/^-?\d{1,3}(,\d{3})+(\.\d+)?(e-?\d+)?$/i.test(s)) s = s.replace(/,/g, '');
   else if (/^-?\d*,\d+(e-?\d+)?$/i.test(s)) s = s.replace(',', '.');
@@ -268,7 +276,7 @@ export function investigation(el, kn, id, lang, { sim } = {}) {
   });
   const w = equationWidget(el.querySelector('[data-eq]'), kn, inv.calculate.eq, lang);
   el.querySelector('[data-chk]').onclick = () => {
-    const raw = parseAnswer(el.querySelector('[data-ans]').value);
+    const raw = parseAnswer(el.querySelector('[data-ans]').value, lang);
     const v = parseFloat(raw), fb = el.querySelector(`#calc-${id}-fb`), want = inv.calculate.answer;
     if (!isFinite(v)) { fb.textContent = L('enterNumber'); return; }
     const ok = Math.abs(v - want) <= Math.abs(want) * inv.calculate.tol; Progress.mark(id, 'calc', ok);

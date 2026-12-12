@@ -185,16 +185,21 @@ test('offline: only this site\'s own caches are ever deleted, and every library 
   for (const a of used) assert.ok(sw.includes(`'${a}'`), `three addon ${a} not pre-saved`);
 });
 
-test('demonstration path: every lesson, investigation and quiz text has Spanish and Haitian Creole drafts with the same numbers as the English', () => {
-  const norm = s => (Array.isArray(s) ? s.join(' ') : s).replace(/(\d)[ ,](?=\d{3}\b)/g, '$1').replace(/(\d),(\d)/g, '$1.$2');
-  const nums = s => (norm(s).match(/\d+(?:\.\d+)?/g) || []).sort().join(' ');
+test('demonstration path: every lesson, investigation and quiz text has Spanish and Haitian Creole drafts with the same numbers, signs, exponents and units as the English, option by option', () => {
+  const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
+  // English: comma groups thousands. Spanish and Haitian Creole: spaces group thousands and the comma is the decimal mark.
+  const norm = (s, l) => { s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + [...m].map(c => SUP[c]).join('')).replace(/−/g, '-');
+    return l === 'en' ? s.replace(/(\d)[\s\u00a0\u202f,](?=\d{3}\b)/g, '$1') : s.replace(/(\d)[\s\u00a0\u202f](?=\d{3}\b)/g, '$1').replace(/(\d),(\d)/g, '$1.$2'); };
+  const nums = (s, l) => (norm(s, l).match(/[+-]?\^?-?\d+(?:\.\d+)?/g) || []).sort().join(' ');
+  const units = s => (s.match(/(?<![\p{L}\d])(?:km|cm|nm|mm|m|µs|kg|Gy|N|J|mmHg|eV)(?![\p{L}\d])|%/gu) || []).sort().join(' ');
+  const same = (a, b, path) => { assert.equal(nums(b, 'xx'), nums(a, 'en'), `${path}: numbers differ`); assert.equal(units(b), units(a), `${path}: units differ`); };
   let n = 0;
   const walk = (o, path) => {
     if (o && typeof o === 'object' && !Array.isArray(o) && 'en' in o) {
       for (const l of ['es', 'ht']) {
         assert.ok(o[l], `${path}: missing ${l}`);
-        if (Array.isArray(o.en)) assert.equal(o[l].length, o.en.length, `${path}: ${l} option count`);
-        assert.equal(nums(o[l]), nums(o.en), `${path}: numbers differ in ${l}`);
+        if (Array.isArray(o.en)) { assert.equal(o[l].length, o.en.length, `${path}: ${l} option count`); o.en.forEach((x, i) => same(x, o[l][i], `${path}[${i}] ${l}`)); }
+        else same(o.en, o[l], `${path} ${l}`);
       }
       n++; return;
     }
@@ -202,4 +207,11 @@ test('demonstration path: every lesson, investigation and quiz text has Spanish 
   };
   for (const c of R.concepts.filter(c => c.core)) for (const f of ['levels', 'mechanism', 'investigation', 'assessment']) if (c[f]) walk(c[f], c.id + '.' + f);
   assert.equal(n, 133);
+});
+
+test('answers in Spanish and Haitian Creole read the comma as the decimal mark', async () => {
+  const { parseAnswer } = await import('../shared/kn.js');
+  for (const l of ['es', 'ht']) for (const [txt, want] of [['1,250', 1.25], ['1,25', 1.25], ['5.544', 5544], ['5 544', 5544], ['6,371 × 10^6', 6.371e6], ['687,4', 687.4], ['687.4', 687.4], ['1.234,5', 1234.5]])
+    assert.equal(parseFloat(parseAnswer(txt, l)), want, `${l}: ${txt}`);
+  assert.equal(parseFloat(parseAnswer('1,250', 'en')), 1250);
 });

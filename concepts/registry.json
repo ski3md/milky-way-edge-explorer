@@ -188,7 +188,7 @@
    "mechanism": {
     "en": "Mass sets the strength of the pull; distance spreads it out over a growing sphere, which is why the force falls as one over distance squared.",
     "es": "La masa fija la intensidad de la atracción; la distancia la reparte sobre una esfera cada vez mayor, y por eso la fuerza disminuye como uno entre la distancia al cuadrado.",
-    "ht": "Mas la deside fòs rale a; distans lan gaye l sou yon esfè ki ap grandi, se poutèt sa fòs la diminye tankou en sou distans lan o kare."
+    "ht": "Mas la deside fòs rale a; distans lan gaye l sou yon esfè ki ap grandi, se poutèt sa fòs la diminye tankou en divize pa kare distans lan."
    },
    "edges": [
     {
@@ -357,8 +357,8 @@
     },
     "manipulate": {
      "en": "Use the distance slider to double the starting distance (for example from 6,771 km to 13,542 km).",
-     "es": "Usa el control de distancia para duplicar la distancia inicial (por ejemplo, de 6 771 km a 13 542 km).",
-     "ht": "Sèvi ak kontwòl distans lan pou double distans depa a (pa egzanp, soti 6 771 km rive 13 542 km)."
+     "es": "Usa el control «Distancia inicial» para duplicar la distancia inicial (por ejemplo, de 6 771 km a 13 542 km).",
+     "ht": "Sèvi ak kontwòl «Distans depa» a pou double distans depa a (pa egzanp, soti 6 771 km rive 13 542 km)."
     },
     "measure": {
      "en": "Read the force value at both distances. Their ratio should be close to 4.",
@@ -369,8 +369,8 @@
      "eq": "newton-gravitation",
      "prompt": {
       "en": "Calculate the pull of Earth on a 70 kg person standing on the surface (r = 6.371 × 10⁶ m). Answer in newtons.",
-      "es": "Calcula la atracción de la Tierra sobre una persona de 70 kg de pie en la superficie (r = 6.371 × 10⁶ m). Responde en newtons.",
-      "ht": "Kalkile rale Latè sou yon moun 70 kg ki kanpe sou sifas la (r = 6.371 × 10⁶ m). Reponn an newton."
+      "es": "Calcula la atracción de la Tierra sobre una persona de 70 kg de pie en la superficie (r = 6,371 × 10⁶ m). Responde en newtons.",
+      "ht": "Kalkile rale Latè sou yon moun 70 kg ki kanpe sou sifas la (r = 6,371 × 10⁶ m). Reponn an newton."
      },
      "answer": 687.4,
      "tol": 0.01
@@ -485,8 +485,8 @@
     },
     "intermediate": {
      "en": "Mass plays two roles. Inertial mass resists acceleration (F = ma). Gravitational mass sets the strength of gravity (F = GMm/r²). Experiments show the two are equal to about one part in 10¹⁵ (MICROSCOPE satellite, 2022), which is why all objects fall at the same rate.",
-     "es": "La masa cumple dos funciones. La masa inercial se opone a la aceleración (F = ma). La masa gravitatoria fija la intensidad de la gravedad (F = GMm/r²). Los experimentos muestran que ambas son iguales con una precisión de una parte en 10¹⁵ (satélite MICROSCOPE, 2022), y por eso todos los objetos caen al mismo ritmo.",
-     "ht": "Mas gen de wòl. Mas inèsi a reziste akselerasyon (F = ma). Mas gravitasyonèl la deside fòs gravite a (F = GMm/r²). Eksperyans montre de a egal jiska yon pati sou 10¹⁵ (satelit MICROSCOPE, 2022), se poutèt sa tout objè tonbe menm vitès."
+     "es": "La masa cumple dos funciones. La masa inercial se opone a la aceleración (F = ma). La masa gravitatoria fija la intensidad de la gravedad (F = GMm/r²). Los experimentos muestran que ambas son iguales con una precisión de alrededor de una parte en 10¹⁵ (satélite MICROSCOPE, 2022), y por eso todos los objetos caen al mismo ritmo.",
+     "ht": "Mas gen de wòl. Mas inèsi a reziste akselerasyon (F = ma). Mas gravitasyonèl la deside fòs gravite a (F = GMm/r²). Eksperyans montre de a egal jiska anviwon yon pati sou 10¹⁵ (satelit MICROSCOPE, 2022), se poutèt sa tout objè tonbe menm vitès."
     },
     "advanced": {
      "en": "The equality of inertial and gravitational mass (the equivalence principle) is the foundation of general relativity. Mass is also a form of energy, E = mc²; in nuclei and in the PET scanner, mass converts measurably into energy.",
@@ -581,13 +581,13 @@
     "observe": {
      "en": "Watch the satellite in a circular orbit. Note its speed.",
      "es": "Observa el satélite en una órbita circular. Fíjate en su velocidad.",
-     "ht": "Gade satelit la nan yon òbit sèk. Remake vitès li."
+     "ht": "Gade satelit la nan yon òbit sikilè. Remake vitès li."
     },
     "predict": {
      "q": {
       "en": "Earth is replaced by a planet with twice the mass. To stay in a circle at the same distance, the satellite must move…",
       "es": "La Tierra se sustituye por un planeta con el doble de masa. Para seguir en un círculo a la misma distancia, el satélite debe moverse…",
-      "ht": "Nou ranplase Latè pa yon planèt ki gen de fwa plis mas. Pou satelit la rete nan yon sèk a menm distans lan, li dwe deplase…"
+      "ht": "Nou ranplase Latè pa yon planèt ki gen de fwa plis mas. Pou satelit la rete nan yon wonn a menm distans lan, li dwe deplase…"
      },
      "options": {
       "en": [
@@ -618,20 +618,20 @@
     },
     "manipulate": {
      "en": "Starting 15,000 km from the center, set planet mass to 2 and keep the distance the same. Then change the satellite's mass and see that nothing about the orbit changes. (The model keeps the planet's density fixed, so a heavier planet is also larger.)",
-     "es": "Empezando a 15 000 km del centro, pon la masa del planeta en 2 y mantén la distancia. Después cambia la masa del satélite y comprueba que la órbita no cambia en nada. (El modelo mantiene fija la densidad del planeta, así que un planeta más masivo también es más grande.)",
-     "ht": "Kòmanse a 15 000 km sant lan, mete mas planèt la sou 2 e kenbe menm distans lan. Apre sa, chanje mas satelit la e wè òbit la pa chanje ditou. (Modèl la kenbe dansite planèt la fiks, kidonk yon planèt ki gen plis mas pi gwo tou.)"
+     "es": "Empezando a 15 000 km del centro, pon la masa del planeta en 2 y mantén la distancia. Después cambia la masa del satélite y comprueba que la órbita no cambia en nada. (El modelo mantiene fija la densidad del planeta, así que un planeta más masivo también es más grande.)",
+     "ht": "Kòmanse 15 000 km lwen sant lan, mete mas planèt la sou 2 e kenbe menm distans lan. Apre sa, chanje mas satelit la e wè òbit la pa chanje ditou. (Modèl la kenbe dansite planèt la fiks, kidonk yon planèt ki gen plis mas pi gwo tou.)"
     },
     "measure": {
      "en": "Compare the speed readout at the start for planet mass 1 and planet mass 2 (speed setting 1 = circular).",
-     "es": "Compara la velocidad que se muestra al inicio con masa del planeta 1 y con masa 2 (velocidad 1 = circular).",
-     "ht": "Konpare vitès ki afiche nan kòmansman an ak mas planèt 1 epi ak mas 2 (vitès 1 = sèk)."
+     "es": "Compara la rapidez que se muestra al inicio con masa del planeta 1 y con masa 2 (velocidad 1 = circular).",
+     "ht": "Konpare vitès ki afiche nan kòmansman an ak mas planèt 1 epi ak mas 2 (vitès 1 = sikilè)."
     },
     "calculate": {
      "eq": "orbital-speed",
      "prompt": {
       "en": "Find the circular orbit speed 400 km above Earth (r = 6.771 × 10⁶ m). Answer in m/s.",
-      "es": "Calcula la velocidad de una órbita circular a 400 km sobre la Tierra (r = 6.771 × 10⁶ m). Responde en m/s.",
-      "ht": "Kalkile vitès yon òbit sèk 400 km anwo Latè (r = 6.771 × 10⁶ m). Reponn an m/s."
+      "es": "Calcula la velocidad de una órbita circular a 400 km sobre la Tierra (r = 6,771 × 10⁶ m). Responde en m/s.",
+      "ht": "Kalkile vitès yon òbit sikilè 400 km anwo Latè (r = 6,771 × 10⁶ m). Reponn an m/s."
      },
      "answer": 7673,
      "tol": 0.01
@@ -639,7 +639,7 @@
     "explain": {
      "en": "More planet mass means a stronger pull, which can bend a faster path into a circle. The satellite's mass cancels because it appears in both the force and the inertia.",
      "es": "Más masa del planeta significa una atracción más fuerte, capaz de curvar en círculo una trayectoria más rápida. La masa del satélite se cancela porque aparece tanto en la fuerza como en la inercia.",
-     "ht": "Plis mas nan planèt la vle di yon rale ki pi fò, ki ka koube yon chemen ki pi vit an sèk. Mas satelit la anile paske li parèt ni nan fòs la ni nan inèsi a."
+     "ht": "Plis mas nan planèt la vle di yon rale ki pi fò, ki ka koube yon chemen ki pi vit an wonn. Mas satelit la anile paske li parèt ni nan fòs la ni nan inèsi a."
     },
     "apply": {
      "en": "This is why astronauts float: they and their station fall around Earth together at the same rate.",
@@ -749,13 +749,13 @@
     },
     "intermediate": {
      "en": "Newton's second law: net force equals mass times acceleration (F = ma). Force has a direction; forces add like arrows (vectors). An object moving in a circle needs a force pointing toward the center (centripetal force) even at constant speed.",
-     "es": "Segunda ley de Newton: la fuerza neta es igual a la masa por la aceleración (F = ma). La fuerza tiene dirección; las fuerzas se suman como flechas (vectores). Un objeto que se mueve en círculo necesita una fuerza que apunte hacia el centro (fuerza centrípeta), incluso a velocidad constante.",
+     "es": "Segunda ley de Newton: la fuerza neta es igual a la masa por la aceleración (F = ma). La fuerza tiene dirección; las fuerzas se suman como flechas (vectores). Un objeto que se mueve en círculo necesita una fuerza que apunte hacia el centro (fuerza centrípeta), incluso con rapidez constante.",
      "ht": "Dezyèm lwa Newton: fòs total la egal mas fwa akselerasyon (F = ma). Fòs gen yon direksyon; fòs yo adisyone tankou flèch (vektè). Yon objè k ap fè wonn bezwen yon fòs ki montre sant lan (fòs santripèt), menm si vitès li pa chanje."
     },
     "advanced": {
      "en": "More generally, force is the rate of change of momentum, F = dp/dt. In relativity, gravity is replaced by geometry, and a freely falling observer feels no force at all; what remains is tidal force, the difference in gravity across an object.",
      "es": "En general, la fuerza es el ritmo de cambio del momento lineal, F = dp/dt. En la relatividad, la gravedad se sustituye por geometría, y un observador en caída libre no siente ninguna fuerza; lo que queda es la fuerza de marea, la diferencia de gravedad de un extremo a otro de un objeto.",
-     "ht": "Pi jeneralman, fòs se vitès chanjman kantite mouvman an, F = dp/dt. Nan relativite, jeyometri ranplase gravite, e yon obsèvatè k ap tonbe lib pa santi okenn fòs ditou; sa ki rete se fòs mare a, diferans gravite ant de bout yon objè."
+     "ht": "Pi jeneralman, fòs se vitès chanjman kantite mouvman an, F = dp/dt. Nan relativite, jeyometri ranplase gravite, e yon obsèvatè k ap tonbe lib pa santi okenn fòs ditou; sa ki rete se fòs mare a (tankou mare lanmè), diferans gravite ant de bout yon objè."
     }
    },
    "mechanism": {
@@ -857,15 +857,15 @@
    ],
    "investigation": {
     "observe": {
-     "en": "Turn on the arrows. Orange is force (gravity), blue is velocity. In a circular orbit they are at right angles.",
-     "es": "Activa las flechas. La naranja es la fuerza (gravedad); la azul, la velocidad. En una órbita circular forman ángulo recto.",
-     "ht": "Limen flèch yo. Oranj se fòs la (gravite), ble se velosite a. Nan yon òbit sèk yo fè yon ang dwat."
+     "en": "Turn on the arrows. Orange is force (gravity), teal is velocity. In a circular orbit they are at right angles.",
+     "es": "Activa las flechas. La naranja es la fuerza (gravedad); la turquesa, la velocidad. En una órbita circular forman ángulo recto.",
+     "ht": "Limen flèch yo. Oranj se fòs la (gravite), turkwaz se velosite a. Nan yon òbit sikilè yo fè yon ang dwat."
     },
     "predict": {
      "q": {
       "en": "In a circular orbit, gravity pulls toward Earth but the satellite never gets closer. Why?",
       "es": "En una órbita circular, la gravedad tira hacia la Tierra, pero el satélite nunca se acerca. ¿Por qué?",
-      "ht": "Nan yon òbit sèk, gravite rale bò Latè, men satelit la pa janm vin pi pre. Poukisa?"
+      "ht": "Nan yon òbit sikilè, gravite rale bò Latè, men satelit la pa janm vin pi pre. Poukisa?"
      },
      "options": {
       "en": [
@@ -881,7 +881,7 @@
       "ht": [
        "Gravite etenn nan òbit",
        "Fòs la chanje sèlman direksyon mouvman an, pa vitès la",
-       "Satelit la twò lejè pou li rale l"
+       "Satelit la twò lejè pou gravite rale l"
       ]
      },
      "answer": 1,
@@ -893,8 +893,8 @@
     },
     "manipulate": {
      "en": "With the satellite starting 15,000 km from Earth's center, lower the speed to 0.8. The path becomes an ellipse, and the arrows are no longer at right angles.",
-     "es": "Con el satélite empezando a 15 000 km del centro de la Tierra, baja la velocidad a 0,8. La trayectoria se vuelve una elipse y las flechas dejan de formar ángulo recto.",
-     "ht": "Avèk satelit la ki kòmanse a 15 000 km sant Latè, bese vitès la sou 0,8. Chemen an tounen yon elips, e flèch yo pa fè ang dwat ankò."
+     "es": "Con el satélite empezando a 15 000 km del centro de la Tierra, baja la velocidad a 0,8. La trayectoria se vuelve una elipse y las flechas dejan de formar ángulo recto.",
+     "ht": "Avèk satelit la ki kòmanse 15 000 km lwen sant Latè, bese vitès la sou 0,8. Chemen an tounen yon elips, e flèch yo pa fè ang dwat ankò."
     },
     "measure": {
      "en": "Read the acceleration at the start: it is the force divided by the satellite's mass.",
@@ -905,7 +905,7 @@
      "eq": "centrifuge-rcf",
      "prompt": {
       "en": "A centrifuge spins at 3,000 rpm with a 15 cm radius. How many times gravity (RCF) do the samples feel?",
-      "es": "Una centrífuga gira a 3000 rpm con un radio de 15 cm. ¿Cuántas veces la gravedad (FCR) sienten las muestras?",
+      "es": "Una centrífuga gira a 3000 rpm con un radio de 15 cm. ¿Cuántas veces la gravedad sienten las muestras (fuerza centrífuga relativa, FCR; RCF en la fórmula)?",
       "ht": "Yon santrifijèz vire a 3000 tou pa minit ak yon reyon 15 cm. Konbyen fwa gravite (RCF) echantiyon yo santi?"
      },
      "answer": 1510,
@@ -914,7 +914,7 @@
     "explain": {
      "en": "Circular motion needs an inward force of mv²/r. In orbit, gravity provides it; in a centrifuge, the tube wall does.",
      "es": "El movimiento circular necesita una fuerza hacia dentro de mv²/r. En órbita la aporta la gravedad; en una centrífuga, la pared del tubo.",
-     "ht": "Mouvman sèk bezwen yon fòs ki montre anndan ki egal mv²/r. Nan òbit, se gravite ki bay li; nan yon santrifijèz, se mi tib la."
+     "ht": "Mouvman sikilè bezwen yon fòs ki montre anndan ki egal mv²/r. Nan òbit, se gravite ki bay li; nan yon santrifijèz, se mi tib la."
     },
     "apply": {
      "en": "Centrifuge protocols specify RCF (× g), not rpm, because the force depends on both speed and radius.",
@@ -927,7 +927,7 @@
     {
      "q": {
       "en": "A car turns a corner at constant speed. Is there a net force on it?",
-      "es": "Un coche toma una curva a velocidad constante. ¿Actúa sobre él una fuerza neta?",
+      "es": "Un auto toma una curva con rapidez constante. ¿Actúa sobre él una fuerza neta?",
       "ht": "Yon machin vire nan yon kwen ak menm vitès. Èske gen yon fòs total sou li?"
      },
      "options": {
@@ -1018,12 +1018,12 @@
     "intermediate": {
      "en": "For a circular orbit, gravity supplies exactly the centripetal force: GMm/r² = mv²/r, so v = √(GM/r). Slower than that and the orbit becomes an ellipse that dips closer; faster gives a larger ellipse, and at or above √2 times the circular speed the object escapes. Kepler's third law follows: the period squared is proportional to the orbit size cubed.",
      "es": "En una órbita circular, la gravedad aporta exactamente la fuerza centrípeta: GMm/r² = mv²/r, de modo que v = √(GM/r). Con menos velocidad, la órbita se vuelve una elipse que se acerca más; con más, una elipse mayor, y a partir de √2 veces la velocidad circular el objeto escapa. De aquí sale la tercera ley de Kepler: el periodo al cuadrado es proporcional al tamaño de la órbita al cubo.",
-     "ht": "Pou yon òbit sèk, gravite bay egzakteman fòs santripèt la: GMm/r² = mv²/r, kidonk v = √(GM/r). Ak mwens vitès, òbit la tounen yon elips ki vin pi pre; ak plis, yon elips ki pi gwo, e apati √2 fwa vitès sèk la objè a chape. Twazyèm lwa Kepler soti la: peryòd la o kare pwopòsyonèl ak gwosè òbit la o kib."
+     "ht": "Pou yon òbit sikilè, gravite bay egzakteman fòs santripèt la: GMm/r² = mv²/r, kidonk v = √(GM/r). Ak mwens vitès, òbit la tounen yon elips ki vin pi pre; ak plis, yon elips ki pi gwo, e apati √2 fwa vitès sikilè a objè a chape. Twazyèm lwa Kepler soti la: peryòd la o kare pwopòsyonèl ak gwosè òbit la o kib."
     },
     "advanced": {
      "en": "Orbits conserve energy and angular momentum. Near very compact masses, relativity changes the picture: orbits precess, and inside the innermost stable circular orbit (6 GM/c² for a non-spinning black hole) no stable circular orbit exists.",
      "es": "Las órbitas conservan la energía y el momento angular. Cerca de masas muy compactas, la relatividad cambia el panorama: las órbitas precesan y, por dentro de la órbita circular estable más interna (6 GM/c² para un agujero negro sin rotación), no existe ninguna órbita circular estable.",
-     "ht": "Òbit yo konsève enèji ak moman angilè. Toupre mas ki trè konpak, relativite chanje bagay yo: òbit yo vire tou dousman (presesyon), e anndan dènye òbit sèk ki estab la (6 GM/c² pou yon twou nwa ki pa vire), pa gen okenn òbit sèk ki estab."
+     "ht": "Òbit yo konsève enèji ak moman angilè. Toupre mas ki trè konpak, relativite chanje bagay yo: òbit yo vire tou dousman (presesyon), e anndan dènye òbit sikilè ki estab la (6 GM/c² pou yon twou nwa ki pa vire), pa gen okenn òbit sikilè ki estab."
     }
    },
    "mechanism": {
@@ -1145,13 +1145,13 @@
     "observe": {
      "en": "The satellite starts at the circular-orbit speed and traces a circle.",
      "es": "El satélite empieza con la velocidad de órbita circular y traza un círculo.",
-     "ht": "Satelit la kòmanse ak vitès òbit sèk la e li trase yon sèk."
+     "ht": "Satelit la kòmanse ak vitès òbit sikilè a e li trase yon wonn."
     },
     "predict": {
      "q": {
       "en": "If you start the satellite at 85% of the circular speed, what happens?",
       "es": "Si el satélite empieza con el 85 % de la velocidad circular, ¿qué ocurre?",
-      "ht": "Si satelit la kòmanse ak 85 % vitès sèk la, kisa k ap pase?"
+      "ht": "Si satelit la kòmanse ak 85 % vitès sikilè a, kisa k ap pase?"
      },
      "options": {
       "en": [
@@ -1179,20 +1179,20 @@
     },
     "manipulate": {
      "en": "Start 15,000 km from Earth's center. Set speed to 0.85, then 1.2, then 1.42. (Close to Earth, 0.85 would dip below the surface and crash.)",
-     "es": "Empieza a 15 000 km del centro de la Tierra. Pon la velocidad en 0,85, luego en 1,2 y luego en 1,42. (Cerca de la Tierra, 0,85 bajaría de la superficie y se estrellaría.)",
-     "ht": "Kòmanse a 15 000 km sant Latè. Mete vitès la sou 0,85, apre sou 1,2, apre sou 1,42. (Pre Latè, 0,85 ta desann anba sifas la e li ta kraze.)"
+     "es": "Empieza a 15 000 km del centro de la Tierra. Pon la velocidad en 0,85, luego en 1,2 y luego en 1,42. (Cerca de la Tierra, 0,85 bajaría de la superficie y se estrellaría.)",
+     "ht": "Kòmanse 15 000 km lwen sant Latè. Mete vitès la sou 0,85, apre sou 1,2, apre sou 1,42. (Pre Latè, 0,85 ta desann anba sifas la e li ta kraze.)"
     },
     "measure": {
      "en": "Read the period for the circular orbit and compare with the formula.",
      "es": "Lee el periodo de la órbita circular y compáralo con la fórmula.",
-     "ht": "Li peryòd òbit sèk la e konpare l ak fòmil la."
+     "ht": "Li peryòd òbit sikilè a e konpare l ak fòmil la."
     },
     "calculate": {
      "eq": "kepler-third",
      "prompt": {
       "en": "Find the period of a circular orbit 400 km above Earth (r = 6.771 × 10⁶ m). Answer in seconds.",
-      "es": "Calcula el periodo de una órbita circular a 400 km sobre la Tierra (r = 6.771 × 10⁶ m). Responde en segundos.",
-      "ht": "Kalkile peryòd yon òbit sèk 400 km anwo Latè (r = 6.771 × 10⁶ m). Reponn an segonn."
+      "es": "Calcula el periodo de una órbita circular a 400 km sobre la Tierra (r = 6,771 × 10⁶ m). Responde en segundos.",
+      "ht": "Kalkile peryòd yon òbit sikilè 400 km anwo Latè (r = 6,771 × 10⁶ m). Reponn an segonn."
      },
      "answer": 5545,
      "tol": 0.01
@@ -1258,9 +1258,9 @@
        "El doble de la velocidad circular"
       ],
       "ht": [
-       "Vitès sèk la",
-       "√2 fwa vitès sèk la",
-       "De fwa vitès sèk la"
+       "Vitès sikilè a",
+       "√2 fwa vitès sikilè a",
+       "De fwa vitès sikilè a"
       ]
      },
      "answer": 1,
@@ -1315,7 +1315,7 @@
     "advanced": {
      "en": "Energy conservation follows from the laws of physics being the same at all times (Noether's theorem). In relativity, mass is a form of energy (E = mc²); light carries energy in packets E = hf. The absorbed radiation dose in medicine, the gray, is energy per mass: 1 Gy = 1 J/kg.",
      "es": "La conservación de la energía se debe a que las leyes de la física son las mismas en todo momento (teorema de Noether). En la relatividad, la masa es una forma de energía (E = mc²); la luz transporta energía en paquetes E = hf. La dosis de radiación absorbida en medicina, el gray, es energía por masa: 1 Gy = 1 J/kg.",
-     "ht": "Konsèvasyon enèji soti nan lefèt lwa fizik yo menm nan tout moman (teyorèm Noether). Nan relativite, mas se yon fòm enèji (E = mc²); limyè pote enèji an ti pake E = hf. Doz radyasyon absòbe nan medsin, gray la, se enèji pou chak mas: 1 Gy = 1 J/kg."
+     "ht": "Konsèvasyon enèji soti nan lefèt lwa fizik yo pa chanje ak tan (teyorèm Noether). Nan relativite, mas se yon fòm enèji (E = mc²); limyè pote enèji an ti pake E = hf. Doz radyasyon absòbe nan medsin, gray la, se enèji pou chak mas: 1 Gy = 1 J/kg."
     }
    },
    "mechanism": {
@@ -1434,8 +1434,8 @@
     },
     "manipulate": {
      "en": "Starting 15,000 km from Earth's center, use speed 0.85 and watch the bars around one lap.",
-     "es": "Empezando a 15 000 km del centro de la Tierra, usa velocidad 0,85 y observa las barras durante una vuelta.",
-     "ht": "Kòmanse a 15 000 km sant Latè, sèvi ak vitès 0,85 e gade ba yo pandan yon wonn."
+     "es": "Empezando a 15 000 km del centro de la Tierra, usa velocidad 0,85 y observa las barras durante una vuelta.",
+     "ht": "Kòmanse 15 000 km lwen sant Latè, sèvi ak vitès 0,85 e gade ba yo pandan yon wonn."
     },
     "measure": {
      "en": "Read kinetic energy at closest and farthest points.",
@@ -1446,8 +1446,8 @@
      "eq": "escape-speed",
      "prompt": {
       "en": "What speed would a rocket need to escape Earth from its surface (r = 6.371 × 10⁶ m), ignoring air? Answer in m/s.",
-      "es": "¿Qué velocidad necesitaría un cohete para escapar de la Tierra desde su superficie (r = 6.371 × 10⁶ m), sin contar el aire? Responde en m/s.",
-      "ht": "Ki vitès yon fize ta bezwen pou chape anba Latè apati sifas li (r = 6.371 × 10⁶ m), san konte lè a? Reponn an m/s."
+      "es": "¿Qué velocidad necesitaría un cohete para escapar de la Tierra desde su superficie (r = 6,371 × 10⁶ m), sin contar el aire? Responde en m/s.",
+      "ht": "Ki vitès yon fize ta bezwen pou chape anba Latè apati sifas li (r = 6,371 × 10⁶ m), san konte lè a? Reponn an m/s."
      },
      "answer": 11186,
      "tol": 0.01
@@ -1483,7 +1483,7 @@
        "La energía no se conserva"
       ],
       "ht": [
-       "Li mare e li pa ka chape san plis enèji",
+       "Li rete kole nan òbit la, li pa ka chape san plis enèji",
        "Li prèt pou kraze",
        "Enèji pa konsève"
       ]
@@ -1508,8 +1508,8 @@
        "1 sievert per second"
       ],
       "es": [
-       "1 julio por kilogramo",
-       "1 vatio",
+       "1 joule por kilogramo",
+       "1 watt",
        "1 sievert por segundo"
       ],
       "ht": [
@@ -1565,7 +1565,7 @@
     "intermediate": {
      "en": "Speed: a moving clock ticks slower by the Lorentz factor γ = 1/√(1 − v²/c²). Gravity: a clock at distance r from mass M ticks at √(1 − 2GM/(rc²)) of the rate far away. For GPS satellites, gravity makes their clocks run about 45.7 µs/day fast compared with ground clocks, and speed makes them about 7.2 µs/day slow: net about +38 µs/day.",
      "es": "Velocidad: un reloj en movimiento marca más despacio según el factor de Lorentz γ = 1/√(1 − v²/c²). Gravedad: un reloj a distancia r de una masa M marca al ritmo √(1 − 2GM/(rc²)) respecto a uno muy lejano. En los satélites GPS, la gravedad hace que sus relojes adelanten unos 45,7 µs/día respecto a los del suelo, y la velocidad los atrasa unos 7,2 µs/día: en total, unos +38 µs/día.",
-     "ht": "Vitès: yon revèy k ap deplase bat pi dousman dapre faktè Lorentz γ = 1/√(1 − v²/c²). Gravite: yon revèy a distans r yon mas M bat a vitès √(1 − 2GM/(rc²)) konpare ak yon revèy byen lwen. Pou satelit GPS yo, gravite fè revèy yo avanse anviwon 45,7 µs chak jou konpare ak revèy atè, e vitès fè yo reta anviwon 7,2 µs chak jou: total anviwon +38 µs chak jou."
+     "ht": "Vitès: yon revèy k ap deplase bat pi dousman dapre faktè Lorentz γ = 1/√(1 − v²/c²). Gravite: yon revèy a distans r yon mas M bat nan ritm √(1 − 2GM/(rc²)) konpare ak yon revèy byen lwen. Pou satelit GPS yo, gravite fè revèy yo avanse anviwon 45,7 µs chak jou konpare ak revèy atè, e vitès fè yo reta anviwon 7,2 µs chak jou: total anviwon +38 µs chak jou."
     },
     "advanced": {
      "en": "Both effects come from the geometry of spacetime: proper time is the length of a path through spacetime. Measurements: Pound and Rebka (1960) measured gravitational frequency shift over 22.5 m; Hafele and Keating (1972) flew atomic clocks around the world; Chou et al. (2010) detected the difference from a 33 cm height change with optical clocks.",
@@ -1722,8 +1722,8 @@
      "eq": "lorentz-factor",
      "prompt": {
       "en": "Find γ at 60% of the speed of light (v = 1.7988 × 10⁸ m/s).",
-      "es": "Calcula γ al 60 % de la velocidad de la luz (v = 1.7988 × 10⁸ m/s).",
-      "ht": "Kalkile γ a 60 % vitès limyè (v = 1.7988 × 10⁸ m/s)."
+      "es": "Calcula γ al 60 % de la velocidad de la luz (v = 1,7988 × 10⁸ m/s).",
+      "ht": "Kalkile γ a 60 % vitès limyè (v = 1,7988 × 10⁸ m/s)."
      },
      "answer": 1.25,
      "tol": 0.005
@@ -1956,7 +1956,7 @@
     "observe": {
      "en": "Slide the wavelength through the visible range and watch the color and the photon energy.",
      "es": "Desliza la longitud de onda por el rango visible y observa el color y la energía del fotón.",
-     "ht": "Glise longè vag la nan limit limyè nou wè a e gade koulè a ak enèji foton an."
+     "ht": "Glise longè vag la nan tout ranje limyè nou wè a e gade koulè a ak enèji foton an."
     },
     "predict": {
      "q": {
@@ -2002,7 +2002,7 @@
      "eq": "abbe-limit",
      "prompt": {
       "en": "Best resolution with 550 nm light and NA 1.4? Answer in nanometres.",
-      "es": "¿Mejor resolución con luz de 550 nm y NA 1,4? Responde en nanómetros.",
+      "es": "¿Mejor resolución con luz de 550 nm y apertura numérica (NA) de 1,4? Responde en nanómetros.",
       "ht": "Pi bon rezolisyon ak limyè 550 nm ak NA 1,4? Reponn an nanomèt."
      },
      "answer": 196.4,
