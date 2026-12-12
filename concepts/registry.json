@@ -53,90 +53,112 @@
    "es": "Observado",
    "desc": {
     "en": "Directly measured.",
-    "es": "Medido directamente."
-   }
+    "es": "Medido directamente.",
+    "ht": "Yo mezire l dirèkteman."
+   },
+   "ht": "Obsève"
   },
   "reconstructed": {
    "en": "Reconstructed",
    "es": "Reconstruido",
    "desc": {
     "en": "Derived from observations by a published analysis.",
-    "es": "Derivado de observaciones por un análisis publicado."
-   }
+    "es": "Derivado de observaciones por un análisis publicado.",
+    "ht": "Yon analiz ki pibliye tire l nan obsèvasyon."
+   },
+   "ht": "Rekonstwi"
   },
   "model": {
    "en": "Model",
    "es": "Modelo",
    "desc": {
     "en": "A mathematical model with stated assumptions.",
-    "es": "Un modelo matemático con supuestos declarados."
-   }
+    "es": "Un modelo matemático con supuestos declarados.",
+    "ht": "Yon modèl matematik ak sipozisyon ki deklare."
+   },
+   "ht": "Modèl"
   },
   "illustration": {
    "en": "Illustration",
    "es": "Ilustración",
    "desc": {
     "en": "A drawing to aid understanding; not to scale or not physical.",
-    "es": "Un dibujo para ayudar a entender; no a escala o no físico."
-   }
+    "es": "Un dibujo para ayudar a entender; no está a escala o no es físico.",
+    "ht": "Yon desen pou ede konprann; li pa a echèl oswa li pa fizik."
+   },
+   "ht": "Ilistrasyon"
   },
   "history": {
    "en": "Historical record",
    "es": "Registro histórico",
    "desc": {
     "en": "What a documented source says people did or thought.",
-    "es": "Lo que una fuente documentada dice que la gente hizo o pensó."
-   }
+    "es": "Lo que una fuente documentada dice que la gente hizo o pensó.",
+    "ht": "Sa yon sous ki dokimante di moun te fè oswa te panse."
+   },
+   "ht": "Dosye istorik"
   },
   "culture": {
    "en": "Cultural knowledge",
    "es": "Saber cultural",
    "desc": {
     "en": "Knowledge of a culture, living or historical, reported from a published source with attribution; not a scientific claim.",
-    "es": "Saber de una cultura viva, tomado de una fuente publicada y atribuida; no es una afirmación científica."
-   }
+    "es": "Saber de una cultura, viva o histórica, tomado de una fuente publicada y atribuida; no es una afirmación científica.",
+    "ht": "Konesans yon kilti, vivan oswa istorik, ki soti nan yon sous pibliye ak non otè l; se pa yon afimasyon syantifik."
+   },
+   "ht": "Konesans kiltirèl"
   },
   "archaeology": {
    "en": "Archaeological interpretation",
    "es": "Interpretación arqueológica",
    "desc": {
     "en": "A published reading of physical remains such as stones or carvings; specialists may disagree about what the builders intended.",
-    "es": "Una lectura publicada de restos físicos; los especialistas pueden discrepar sobre la intención de los constructores."
-   }
+    "es": "Una lectura publicada de restos físicos, como piedras o tallas; los especialistas pueden discrepar sobre lo que pretendían los constructores.",
+    "ht": "Yon lekti ki pibliye sou rès fizik tankou wòch oswa eskilti; espesyalis yo ka pa dakò sou sa bòs yo te vle fè."
+   },
+   "ht": "Entèpretasyon akeyolojik"
   },
   "theology": {
    "en": "Faith tradition",
    "es": "Tradición de fe",
    "desc": {
     "en": "Words from a religious tradition, quoted from a named public-domain translation or summarised in our words. A matter of faith and interpretation, not a scientific claim.",
-    "es": "Palabras de una tradición religiosa; asunto de fe e interpretación, no una afirmación científica."
-   }
+    "es": "Palabras de una tradición religiosa, citadas de una traducción de dominio público con nombre o resumidas con nuestras palabras. Es asunto de fe e interpretación, no una afirmación científica.",
+    "ht": "Pawòl yon tradisyon relijye, ki soti nan yon tradiksyon domèn piblik ki gen non, oswa rezime ak pwòp mo pa nou. Se yon kesyon lafwa ak entèpretasyon, se pa yon afimasyon syantifik."
+   },
+   "ht": "Tradisyon lafwa"
   },
   "philosophy": {
    "en": "Philosophy",
    "es": "Filosofía",
    "desc": {
     "en": "An idea about how to live or what matters, from a named thinker or tradition. Argued and reflected on, not tested by experiment.",
-    "es": "Una idea sobre cómo vivir o qué importa; se argumenta, no se prueba con experimentos."
-   }
+    "es": "Una idea sobre cómo vivir o qué importa, de un pensador o una tradición con nombre. Se argumenta y se reflexiona; no se prueba con experimentos.",
+    "ht": "Yon lide sou kijan pou viv oswa sa ki enpòtan, ki soti nan yon pansè oswa yon tradisyon ki gen non. Nou diskite l e reflechi sou li; nou pa teste l ak eksperyans."
+   },
+   "ht": "Filozofi"
   }
  },
  "edgeTypes": {
   "prerequisite": {
    "en": "Builds on",
-   "es": "Se basa en"
+   "es": "Se basa en",
+   "ht": "Bati sou"
   },
   "related": {
    "en": "Related",
-   "es": "Relacionado"
+   "es": "Relacionado",
+   "ht": "Gen rapò"
   },
   "application": {
    "en": "Applied in",
-   "es": "Se aplica en"
+   "es": "Se aplica en",
+   "ht": "Aplike nan"
   },
   "explains": {
    "en": "Explains",
-   "es": "Explica"
+   "es": "Explica",
+   "ht": "Eksplike"
   }
  },
  "concepts": [
@@ -161,6 +183,10 @@
     "es": [
      "gravitación",
      "fuerza gravitatoria"
+    ],
+    "ht": [
+     "gravitasyon",
+     "fòs gravitasyonèl"
     ]
    },
    "hover": {
@@ -238,21 +264,24 @@
      },
      "label": {
       "en": "Satellite around Earth",
-      "es": "Satélite alrededor de la Tierra"
+      "es": "Satélite alrededor de la Tierra",
+      "ht": "Satelit ozalantou Latè"
      }
     },
     {
      "href": "../black-hole/#mode=orbit&r=20",
      "label": {
       "en": "Gravity near a black hole",
-      "es": "Gravedad cerca de un agujero negro"
+      "es": "Gravedad cerca de un agujero negro",
+      "ht": "Gravite toupre yon twou nwa"
      }
     },
     {
      "href": "../#tour=6",
      "label": {
       "en": "Gravity holding a galaxy together",
-      "es": "La gravedad que mantiene unida una galaxia"
+      "es": "La gravedad que mantiene unida una galaxia",
+      "ht": "Gravite ki kenbe yon galaksi ansanm"
      }
     }
    ],
@@ -260,20 +289,28 @@
     {
      "field": "medicine",
      "title": {
-      "en": "Blood pressure depends on posture"
+      "en": "Blood pressure depends on posture",
+      "es": "La presión arterial depende de la postura",
+      "ht": "Tansyon depann de pozisyon kò a"
      },
      "text": {
-      "en": "In a standing adult, the weight of the blood column adds roughly 90 mmHg to pressure in the feet compared with the heart. Blood pools in the stretchy leg veins, less returns to the heart, and cardiac output falls; that is why standing up too fast can briefly reduce blood flow to the brain (orthostatic hypotension)."
+      "en": "In a standing adult, the weight of the blood column adds roughly 90 mmHg to pressure in the feet compared with the heart. Blood pools in the stretchy leg veins, less returns to the heart, and cardiac output falls; that is why standing up too fast can briefly reduce blood flow to the brain (orthostatic hypotension).",
+      "es": "En un adulto de pie, el peso de la columna de sangre añade unos 90 mmHg a la presión en los pies en comparación con el corazón. La sangre se acumula en las venas elásticas de las piernas, vuelve menos al corazón y el gasto cardíaco baja; por eso levantarse demasiado rápido puede reducir por un momento el flujo de sangre al cerebro (hipotensión ortostática).",
+      "ht": "Lè yon granmoun kanpe, pwa kolòn san an ajoute anviwon 90 mmHg nan presyon nan pye yo konpare ak kè a. San an rasanble nan venn janm yo ki ka lonje, mwens san retounen nan kè a, e debi kadyak la bese; se poutèt sa leve twò vit ka diminye pou yon ti moman sikilasyon san nan sèvo a (ipotansyon ortostatik)."
      },
      "concept": "hydrostatic-pressure"
     },
     {
      "field": "medicine",
      "title": {
-      "en": "Erythrocyte sedimentation rate"
+      "en": "Erythrocyte sedimentation rate",
+      "es": "Velocidad de sedimentación globular",
+      "ht": "Vitès sedimantasyon globil wouj"
      },
      "text": {
-      "en": "Red cells settle under gravity in a vertical tube. Inflammatory proteins make them stack and fall faster, which is why the ESR is a rough marker of inflammation."
+      "en": "Red cells settle under gravity in a vertical tube. Inflammatory proteins make them stack and fall faster, which is why the ESR is a rough marker of inflammation.",
+      "es": "Los glóbulos rojos se asientan por la gravedad en un tubo vertical. Las proteínas de la inflamación hacen que se apilen y caigan más rápido; por eso la VSG es un marcador aproximado de inflamación.",
+      "ht": "Globil wouj yo depoze anba gravite nan yon tib vètikal. Pwoteyin enflamasyon fè yo anpile e tonbe pi vit; se poutèt sa VS a se yon makè apeprè pou enflamasyon."
      },
      "concept": "sedimentation"
     }
@@ -282,31 +319,43 @@
     {
      "kind": "history",
      "text": {
-      "en": "Newton published the law of universal gravitation in the Principia (1687), showing that the same force that makes objects fall also governs the Moon and planets."
+      "en": "Newton published the law of universal gravitation in the Principia (1687), showing that the same force that makes objects fall also governs the Moon and planets.",
+      "es": "Newton publicó la ley de la gravitación universal en los Principia (1687) y mostró que la misma fuerza que hace caer los objetos gobierna también la Luna y los planetas.",
+      "ht": "Newton te pibliye lwa gravitasyon inivèsèl la nan Principia (1687), e li te montre menm fòs ki fè bagay tonbe a gouvène Lalin lan ak planèt yo tou."
      },
      "source": "newton-1687",
      "year": 1687,
      "date": {
-      "en": "1687"
+      "en": "1687",
+      "es": "1687",
+      "ht": "1687"
      },
      "region": "europe",
      "title": {
-      "en": "Newton's law of gravity"
+      "en": "Newton's law of gravity",
+      "es": "La ley de la gravedad de Newton",
+      "ht": "Lwa gravite Newton"
      }
     },
     {
      "kind": "history",
      "text": {
-      "en": "Einstein's general relativity (1915) reinterpreted gravity as curved spacetime; it was tested by the 1919 eclipse measurement of starlight bending."
+      "en": "Einstein's general relativity (1915) reinterpreted gravity as curved spacetime; it was tested by the 1919 eclipse measurement of starlight bending.",
+      "es": "La relatividad general de Einstein (1915) reinterpretó la gravedad como un espacio-tiempo curvo; se puso a prueba con la medición de la desviación de la luz de las estrellas durante el eclipse de 1919.",
+      "ht": "Relativite jeneral Einstein (1915) te reentèprete gravite kòm espas-tan ki koube; yo te teste l ak mezi limyè zetwal ki devye pandan eklips 1919 la."
      },
      "source": "einstein-1915",
      "year": 1915,
      "date": {
-      "en": "1915"
+      "en": "1915",
+      "es": "1915",
+      "ht": "1915"
      },
      "region": "europe",
      "title": {
-      "en": "Gravity as curved spacetime"
+      "en": "Gravity as curved spacetime",
+      "es": "La gravedad como espacio-tiempo curvo",
+      "ht": "Gravite kòm espas-tan ki koube"
      }
     }
    ],
@@ -357,8 +406,8 @@
     },
     "manipulate": {
      "en": "Use the distance slider to double the starting distance (for example from 6,771 km to 13,542 km).",
-     "es": "Usa el control «Distancia inicial» para duplicar la distancia inicial (por ejemplo, de 6 771 km a 13 542 km).",
-     "ht": "Sèvi ak kontwòl «Distans depa» a pou double distans depa a (pa egzanp, soti 6 771 km rive 13 542 km)."
+     "es": "Usa el control «Distancia inicial» para duplicar la distancia inicial (por ejemplo, de 6771 km a 13 542 km).",
+     "ht": "Sèvi ak kontwòl «Distans depa» a pou double distans depa a (pa egzanp, soti 6771 km rive 13 542 km)."
     },
     "measure": {
      "en": "Read the force value at both distances. Their ratio should be close to 4.",
@@ -470,6 +519,9 @@
     ],
     "es": [
      "inercia"
+    ],
+    "ht": [
+     "inèsi"
     ]
    },
    "hover": {
@@ -539,7 +591,8 @@
      },
      "label": {
       "en": "Heavier planet, same distance",
-      "es": "Planeta más masivo, misma distancia"
+      "es": "Planeta más masivo, misma distancia",
+      "ht": "Planèt ki pi lou, menm distans"
      }
     }
    ],
@@ -547,10 +600,14 @@
     {
      "field": "medicine",
      "title": {
-      "en": "Identifying bacteria by mass"
+      "en": "Identifying bacteria by mass",
+      "es": "Identificar bacterias por su masa",
+      "ht": "Idantifye bakteri pa mas yo"
      },
      "text": {
-      "en": "MALDI-TOF mass spectrometry ionizes intact proteins (mostly ribosomal) and accelerates them through the same voltage, so each ion gains the same energy per unit charge; for the same charge, lighter ions fly faster and arrive first. The pattern of masses identifies the organism in minutes."
+      "en": "MALDI-TOF mass spectrometry ionizes intact proteins (mostly ribosomal) and accelerates them through the same voltage, so each ion gains the same energy per unit charge; for the same charge, lighter ions fly faster and arrive first. The pattern of masses identifies the organism in minutes.",
+      "es": "La espectrometría de masas MALDI-TOF ioniza proteínas intactas (sobre todo ribosomales) y las acelera con el mismo voltaje, así que cada ion gana la misma energía por unidad de carga; con la misma carga, los iones más ligeros vuelan más rápido y llegan primero. El patrón de masas identifica el organismo en minutos.",
+      "ht": "Espektwometri mas MALDI-TOF iyonize pwoteyin ki entak (sitou ribozomal) e li akselere yo ak menm vòltaj la, kidonk chak iyon jwenn menm enèji pou chak inite chaj; ak menm chaj, iyon ki pi lejè yo vole pi vit e yo rive anvan. Modèl mas yo idantifye òganis lan nan kèk minit."
      },
      "concept": "mass-spectrometry"
     }
@@ -559,16 +616,22 @@
     {
      "kind": "history",
      "text": {
-      "en": "Al-Khāzinī's Book of the Balance of Wisdom (1121, written in Merv, in today's Turkmenistan) described precision balances and tables of specific weights for metals and minerals, used to test purity."
+      "en": "Al-Khāzinī's Book of the Balance of Wisdom (1121, written in Merv, in today's Turkmenistan) described precision balances and tables of specific weights for metals and minerals, used to test purity.",
+      "es": "El Libro de la Balanza de la Sabiduría de al-Jaziní (1121, escrito en Merv, en el actual Turkmenistán) describió balanzas de precisión y tablas de pesos específicos de metales y minerales, usadas para comprobar su pureza.",
+      "ht": "Liv Balans Sajès al-Khāzinī a (1121, ekri nan Merv, nan Tirkmenistan jodi a) te dekri balans presizyon ak tablo pwa espesifik metal ak mineral, yo te sèvi avè yo pou teste pite."
      },
      "source": "khanikoff-1859",
      "year": 1121,
      "date": {
-      "en": "1121 CE"
+      "en": "1121 CE",
+      "es": "1121 e. c.",
+      "ht": "1121 epòk nou"
      },
      "region": "west-asia",
      "title": {
-      "en": "Al-Khāzinī's Balance of Wisdom"
+      "en": "Al-Khāzinī's Balance of Wisdom",
+      "es": "La Balanza de la Sabiduría de al-Jaziní",
+      "ht": "Balans Sajès al-Khāzinī"
      }
     }
    ],
@@ -734,6 +797,9 @@
     ],
     "es": [
      "segunda ley de Newton"
+    ],
+    "ht": [
+     "dezyèm lwa Newton"
     ]
    },
    "hover": {
@@ -804,21 +870,24 @@
      },
      "label": {
       "en": "Force and velocity arrows",
-      "es": "Flechas de fuerza y velocidad"
+      "es": "Flechas de fuerza y velocidad",
+      "ht": "Flèch fòs ak velosite"
      }
     },
     {
      "href": "../black-hole/#mode=fly",
      "label": {
       "en": "Fly with thrusters",
-      "es": "Vuela con propulsores"
+      "es": "Vuela con propulsores",
+      "ht": "Vole ak motè"
      }
     },
     {
      "href": "../black-hole/#lesson=5",
      "label": {
       "en": "Force, momentum and energy near a black hole",
-      "es": "Fuerza, momento y energía cerca de un agujero negro"
+      "es": "Fuerza, cantidad de movimiento y energía cerca de un agujero negro",
+      "ht": "Fòs, kantite mouvman ak enèji toupre yon twou nwa"
      }
     }
    ],
@@ -826,10 +895,14 @@
     {
      "field": "medicine",
      "title": {
-      "en": "The laboratory centrifuge"
+      "en": "The laboratory centrifuge",
+      "es": "La centrífuga de laboratorio",
+      "ht": "Santrifij laboratwa a"
      },
      "text": {
-      "en": "A spinning rotor supplies the inward force that keeps the tube moving in a circle. Relative to the tube, cells and particles are pushed outward at hundreds to thousands of times gravity, separating plasma from cells."
+      "en": "A spinning rotor supplies the inward force that keeps the tube moving in a circle. Relative to the tube, cells and particles are pushed outward at hundreds to thousands of times gravity, separating plasma from cells.",
+      "es": "Un rotor que gira aporta la fuerza hacia dentro que mantiene el tubo en movimiento circular. Respecto al tubo, las células y las partículas son empujadas hacia fuera con cientos a miles de veces la gravedad, y así se separa el plasma de las células.",
+      "ht": "Yon wotò k ap vire bay fòs ki rale anndan an pou tib la kontinye fè wonn. Pa rapò ak tib la, selil ak patikil yo pouse deyò ak plizyè santèn rive plizyè milye fwa gravite, sa ki separe plasma a ak selil yo."
      },
      "concept": "centrifugation"
     }
@@ -838,16 +911,22 @@
     {
      "kind": "history",
      "text": {
-      "en": "The Mohist Canon (China, around the 4th–3rd century BCE) defines force (lì) as what makes a body move, one of the earliest recorded definitions of force."
+      "en": "The Mohist Canon (China, around the 4th–3rd century BCE) defines force (lì) as what makes a body move, one of the earliest recorded definitions of force.",
+      "es": "El Canon mohísta (China, hacia los siglos IV–III a. e. c.) define la fuerza (lì) como lo que hace moverse a un cuerpo, una de las definiciones de fuerza más antiguas que se conservan.",
+      "ht": "Kanon Mois la (Lachin, anviwon 4yèm–3yèm syèk anvan epòk nou) defini fòs (lì) kòm sa ki fè yon kò deplase, youn nan pi ansyen definisyon fòs ki ekri."
      },
      "source": "sep-mohist",
      "year": -300,
      "date": {
-      "en": "4th–3rd century BCE"
+      "en": "4th–3rd century BCE",
+      "es": "siglos IV–III a. e. c.",
+      "ht": "4yèm–3yèm syèk anvan epòk nou"
      },
      "region": "east-asia",
      "title": {
-      "en": "The Mohist Canon defines force"
+      "en": "The Mohist Canon defines force",
+      "es": "El Canon mohísta define la fuerza",
+      "ht": "Kanon Mois la defini fòs"
      }
     }
    ],
@@ -1002,6 +1081,9 @@
     "es": [
      "órbita",
      "órbitas"
+    ],
+    "ht": [
+     "òbit yo"
     ]
    },
    "hover": {
@@ -1079,21 +1161,24 @@
      },
      "label": {
       "en": "An elliptical orbit",
-      "es": "Una órbita elíptica"
+      "es": "Una órbita elíptica",
+      "ht": "Yon òbit elips"
      }
     },
     {
      "href": "../black-hole/#mode=orbit&r=7",
      "label": {
       "en": "The last stable orbit near a black hole",
-      "es": "La última órbita estable cerca de un agujero negro"
+      "es": "La última órbita estable cerca de un agujero negro",
+      "ht": "Dènye òbit estab toupre yon twou nwa"
      }
     },
     {
      "href": "../#view=top",
      "label": {
       "en": "The Sun's orbit in the galaxy",
-      "es": "La órbita del Sol en la galaxia"
+      "es": "La órbita del Sol en la galaxia",
+      "ht": "Òbit Solèy la nan galaksi a"
      }
     }
    ],
@@ -1101,10 +1186,14 @@
     {
      "field": "engineering",
      "title": {
-      "en": "Navigation satellites"
+      "en": "Navigation satellites",
+      "es": "Satélites de navegación",
+      "ht": "Satelit navigasyon"
      },
      "text": {
-      "en": "GPS satellites orbit about 20,200 km up with a period of half a sidereal day, so the same pattern repeats over the ground each day."
+      "en": "GPS satellites orbit about 20,200 km up with a period of half a sidereal day, so the same pattern repeats over the ground each day.",
+      "es": "Los satélites GPS orbitan a unos 20 200 km de altura con un período de medio día sideral, así que el mismo patrón se repite sobre el suelo cada día.",
+      "ht": "Satelit GPS yo fè òbit anviwon 20 200 km wotè ak yon peryòd mwatye jou sideral, kidonk menm modèl la repete sou tè a chak jou."
      },
      "concept": "gps"
     }
@@ -1113,7 +1202,9 @@
     {
      "kind": "history",
      "text": {
-      "en": "Āryabhaṭa (India, 499 CE) taught in the Āryabhaṭīya that the apparent daily motion of the stars is caused by Earth spinning on its axis."
+      "en": "Āryabhaṭa (India, 499 CE) taught in the Āryabhaṭīya that the apparent daily motion of the stars is caused by Earth spinning on its axis.",
+      "es": "Aryabhata (India, 499 e. c.) enseñó en el Aryabhatiya que el movimiento diario aparente de las estrellas se debe a que la Tierra gira sobre su eje.",
+      "ht": "Āryabhaṭa (End, 499 epòk nou) te anseye nan Āryabhaṭīya a ke mouvman zetwal yo sanble fè chak jou a soti nan Latè k ap vire sou aks li."
      },
      "source": "clark-1930",
      "timeline": false
@@ -1121,16 +1212,22 @@
     {
      "kind": "history",
      "text": {
-      "en": "Pacific navigators crossed thousands of kilometres of open ocean by reading star rising and setting points, ocean swells and birds. In 1976 the Polynesian voyaging canoe Hōkūleʻa sailed from Hawaiʻi to Tahiti without instruments, guided by Mau Piailug, a Micronesian master navigator from Satawal; the voyage demonstrated that intentional non-instrument voyaging was feasible."
+      "en": "Pacific navigators crossed thousands of kilometres of open ocean by reading star rising and setting points, ocean swells and birds. In 1976 the Polynesian voyaging canoe Hōkūleʻa sailed from Hawaiʻi to Tahiti without instruments, guided by Mau Piailug, a Micronesian master navigator from Satawal; the voyage demonstrated that intentional non-instrument voyaging was feasible.",
+      "es": "Los navegantes del Pacífico cruzaban miles de kilómetros de mar abierto leyendo los puntos por donde salen y se ponen las estrellas, el oleaje y las aves. En 1976 la canoa de travesía polinesia Hōkūleʻa navegó de Hawái a Tahití sin instrumentos, guiada por Mau Piailug, maestro navegante micronesio de Satawal; el viaje demostró que la navegación intencional sin instrumentos era posible.",
+      "ht": "Navigatè Pasifik yo te travèse plizyè milye kilomèt lanmè louvri lè yo li kote zetwal yo leve ak kouche, lanm lanmè yo ak zwazo yo. An 1976, kannòt vwayaj polinezyen Hōkūleʻa a te navige soti Awayi rive Tahiti san enstriman, ak gid Mau Piailug, yon mèt navigatè mikwonezyen ki soti Satawal; vwayaj la te montre navigasyon entansyonèl san enstriman te posib."
      },
      "source": "finney-1979",
      "year": 1976,
      "date": {
-      "en": "1976"
+      "en": "1976",
+      "es": "1976",
+      "ht": "1976"
      },
      "region": "oceania",
      "title": {
-      "en": "Hōkūleʻa sails to Tahiti without instruments"
+      "en": "Hōkūleʻa sails to Tahiti without instruments",
+      "es": "La Hōkūleʻa navega hasta Tahití sin instrumentos",
+      "ht": "Hōkūleʻa navige rive Tahiti san enstriman"
      }
     }
    ],
@@ -1294,6 +1391,11 @@
      "energía cinética",
      "energía potencial",
      "conservación de la energía"
+    ],
+    "ht": [
+     "enèji sinetik",
+     "enèji potansyèl",
+     "konsèvasyon enèji"
     ]
    },
    "hover": {
@@ -1369,14 +1471,16 @@
      },
      "label": {
       "en": "Energy bars on an ellipse",
-      "es": "Barras de energía en una elipse"
+      "es": "Barras de energía en una elipse",
+      "ht": "Ba enèji sou yon elips"
      }
     },
     {
      "href": "../black-hole/#lesson=5",
      "label": {
       "en": "Force, momentum and energy near a black hole",
-      "es": "Fuerza, momento y energía cerca de un agujero negro"
+      "es": "Fuerza, cantidad de movimiento y energía cerca de un agujero negro",
+      "ht": "Fòs, kantite mouvman ak enèji toupre yon twou nwa"
      }
     }
    ],
@@ -1384,10 +1488,14 @@
     {
      "field": "medicine",
      "title": {
-      "en": "Radiation dose"
+      "en": "Radiation dose",
+      "es": "Dosis de radiación",
+      "ht": "Doz radyasyon"
      },
      "text": {
-      "en": "Radiation therapy doses are prescribed in grays: joules of energy absorbed per kilogram of tissue. A typical fraction of 2 Gy deposits only about 2 J per kilogram, yet that energy arrives as ionizing packets that break DNA."
+      "en": "Radiation therapy doses are prescribed in grays: joules of energy absorbed per kilogram of tissue. A typical fraction of 2 Gy deposits only about 2 J per kilogram, yet that energy arrives as ionizing packets that break DNA.",
+      "es": "Las dosis de radioterapia se prescriben en grays: julios de energía absorbida por kilogramo de tejido. Una fracción típica de 2 Gy deposita solo unos 2 J por kilogramo, pero esa energía llega en paquetes ionizantes que rompen el ADN.",
+      "ht": "Doz radyoterapi yo preskri an gre: joul enèji ki absòbe pou chak kilogram tisi. Yon fraksyon tipik 2 Gy depoze sèlman anviwon 2 J pou chak kilogram, men enèji sa a rive an pake iyonizan ki kase ADN."
      },
      "concept": "radiation-dose"
     }
@@ -1549,6 +1657,9 @@
     "es": [
      "dilatación temporal",
      "factor de Lorentz"
+    ],
+    "ht": [
+     "faktè Lorentz"
     ]
    },
    "hover": {
@@ -1617,21 +1728,24 @@
      },
      "label": {
       "en": "A light clock in motion",
-      "es": "Un reloj de luz en movimiento"
+      "es": "Un reloj de luz en movimiento",
+      "ht": "Yon revèy limyè k ap deplase"
      }
     },
     {
      "href": "../black-hole/#mode=hover&r=3",
      "label": {
       "en": "Hovering near a black hole",
-      "es": "Flotando cerca de un agujero negro"
+      "es": "Flotando cerca de un agujero negro",
+      "ht": "Kanpe toupre yon twou nwa"
      }
     },
     {
      "href": "../black-hole/#lesson=3",
      "label": {
       "en": "Gravity and speed, split apart",
-      "es": "Gravedad y rapidez, por separado"
+      "es": "Gravedad y rapidez, por separado",
+      "ht": "Gravite ak vitès, separe"
      }
     }
    ],
@@ -1639,10 +1753,14 @@
     {
      "field": "engineering",
      "title": {
-      "en": "GPS and emergency navigation"
+      "en": "GPS and emergency navigation",
+      "es": "GPS y navegación de emergencia",
+      "ht": "GPS ak navigasyon ijans"
      },
      "text": {
-      "en": "Without relativity corrections, GPS range errors would grow by roughly 10 km per day. Ambulance routing and every phone map depend on these corrections."
+      "en": "Without relativity corrections, GPS range errors would grow by roughly 10 km per day. Ambulance routing and every phone map depend on these corrections.",
+      "es": "Sin las correcciones de la relatividad, los errores de distancia del GPS crecerían unos 10 km al día. Las rutas de las ambulancias y todos los mapas del teléfono dependen de estas correcciones.",
+      "ht": "San koreksyon relativite yo, erè distans GPS yo ta grandi anviwon 10 km chak jou. Wout anbilans yo ak tout kat nan telefòn depann de koreksyon sa yo."
      },
      "concept": "gps"
     }
@@ -1651,16 +1769,22 @@
     {
      "kind": "history",
      "text": {
-      "en": "Measuring time precisely: Su Song's astronomical clock tower in Kaifeng, China (built about 1088–1092, described in his 1092 treatise), used a water-driven escapement to keep time and turn an armillary sphere, building on earlier escapements by Yi Xing (725) and Zhang Sixun (976). It preceded the first weight-driven mechanical clocks in Europe by about two centuries."
+      "en": "Measuring time precisely: Su Song's astronomical clock tower in Kaifeng, China (built about 1088–1092, described in his 1092 treatise), used a water-driven escapement to keep time and turn an armillary sphere, building on earlier escapements by Yi Xing (725) and Zhang Sixun (976). It preceded the first weight-driven mechanical clocks in Europe by about two centuries.",
+      "es": "Medir el tiempo con precisión: la torre del reloj astronómico de Su Song en Kaifeng, China (construida hacia 1088–1092 y descrita en su tratado de 1092), usaba un escape movido por agua para marcar el tiempo y hacer girar una esfera armilar, a partir de escapes anteriores de Yi Xing (725) y Zhang Sixun (976). Precedió en unos dos siglos a los primeros relojes mecánicos de pesas de Europa.",
+      "ht": "Mezire tan ak presizyon: gwo fò revèy astwonomik Su Song nan Kaifeng, Lachin (bati anviwon 1088–1092, dekri nan trete li te ekri an 1092), te sèvi ak yon echapman dlo fè mache pou kenbe lè e fè yon esfè amilè vire, apati echapman pi ansyen Yi Xing (725) ak Zhang Sixun (976). Li te vini anviwon de syèk anvan premye revèy mekanik ak pwa an Ewòp."
      },
      "source": "needham-1960",
      "year": 1092,
      "date": {
-      "en": "1088–1092 CE"
+      "en": "1088–1092 CE",
+      "es": "1088–1092 e. c.",
+      "ht": "1088–1092 epòk nou"
      },
      "region": "east-asia",
      "title": {
-      "en": "Su Song's astronomical clock tower"
+      "en": "Su Song's astronomical clock tower",
+      "es": "La torre del reloj astronómico de Su Song",
+      "ht": "Gwo fò revèy astwonomik Su Song"
      }
     }
    ],
@@ -1821,6 +1945,10 @@
      "radiación electromagnética",
      "fotón",
      "fotones"
+    ],
+    "ht": [
+     "radyasyon elektwomayetik",
+     "foton"
     ]
    },
    "hover": {
@@ -1889,14 +2017,16 @@
      },
      "label": {
       "en": "Color, frequency and photon energy",
-      "es": "Color, frecuencia y energía del fotón"
+      "es": "Color, frecuencia y energía del fotón",
+      "ht": "Koulè, frekans ak enèji foton"
      }
     },
     {
      "href": "../black-hole/#mode=lens",
      "label": {
       "en": "Light bent by a black hole",
-      "es": "Luz curvada por un agujero negro"
+      "es": "Luz curvada por un agujero negro",
+      "ht": "Limyè yon twou nwa koube"
      }
     }
    ],
@@ -1904,10 +2034,14 @@
     {
      "field": "medicine",
      "title": {
-      "en": "The limit of the microscope"
+      "en": "The limit of the microscope",
+      "es": "El límite del microscopio",
+      "ht": "Limit mikwoskòp la"
      },
      "text": {
-      "en": "With green light and a 1.4 NA oil objective, the best resolution is about 200 nm, so bacteria are resolved but most viruses are not resolved by ordinary light microscopy."
+      "en": "With green light and a 1.4 NA oil objective, the best resolution is about 200 nm, so bacteria are resolved but most viruses are not resolved by ordinary light microscopy.",
+      "es": "Con luz verde y un objetivo de inmersión en aceite de AN 1,4, la mejor resolución es de unos 200 nm, así que las bacterias se resuelven, pero la mayoría de los virus no se resuelven con la microscopía óptica común.",
+      "ht": "Ak limyè vèt ak yon objektif lwil NA 1,4, pi bon rezolisyon an se anviwon 200 nm, kidonk nou ka separe bakteri, men pifò viris pa ka separe ak mikwoskòp limyè òdinè."
      },
      "concept": "microscopy-resolution"
     }
@@ -1916,31 +2050,43 @@
     {
      "kind": "history",
      "text": {
-      "en": "Ibn al-Haytham's Book of Optics (Cairo, early 11th century) argued from experiment that vision occurs when light enters the eye, and used darkened rooms with pinholes to study light travelling in straight lines."
+      "en": "Ibn al-Haytham's Book of Optics (Cairo, early 11th century) argued from experiment that vision occurs when light enters the eye, and used darkened rooms with pinholes to study light travelling in straight lines.",
+      "es": "El Libro de óptica de Ibn al-Haytham (El Cairo, principios del siglo XI) defendió con experimentos que la visión ocurre cuando la luz entra en el ojo, y usó cuartos oscuros con un agujero pequeño para estudiar cómo la luz viaja en línea recta.",
+      "ht": "Liv Optik Ibn al-Haytham (Kè, kòmansman 11yèm syèk) te demontre ak eksperyans ke nou wè lè limyè antre nan je a, e li te sèvi ak chanm fènwa ki gen yon ti twou pou etidye limyè k ap vwayaje an liy dwat."
      },
      "source": "sabra-1989",
      "year": 1020,
      "date": {
-      "en": "early 11th century"
+      "en": "early 11th century",
+      "es": "principios del siglo XI",
+      "ht": "kòmansman 11yèm syèk"
      },
      "region": "west-asia",
      "title": {
-      "en": "Ibn al-Haytham's Book of Optics"
+      "en": "Ibn al-Haytham's Book of Optics",
+      "es": "El Libro de óptica de Ibn al-Haytham",
+      "ht": "Liv Optik Ibn al-Haytham"
      }
     },
     {
      "kind": "history",
      "text": {
-      "en": "The Mohist Canon (China, around the 4th–3rd century BCE) describes the inverted image formed through a small aperture, an early record of pinhole optics."
+      "en": "The Mohist Canon (China, around the 4th–3rd century BCE) describes the inverted image formed through a small aperture, an early record of pinhole optics.",
+      "es": "El Canon mohísta (China, hacia los siglos IV–III a. e. c.) describe la imagen invertida que se forma a través de una abertura pequeña, un registro temprano de la óptica de la cámara oscura.",
+      "ht": "Kanon Mois la (Lachin, anviwon 4yèm–3yèm syèk anvan epòk nou) dekri imaj ki parèt tèt anba atravè yon ti ouvèti, yon ansyen dosye sou optik twou zepeng."
      },
      "source": "sep-mohist",
      "year": -300,
      "date": {
-      "en": "4th–3rd century BCE"
+      "en": "4th–3rd century BCE",
+      "es": "siglos IV–III a. e. c.",
+      "ht": "4yèm–3yèm syèk anvan epòk nou"
      },
      "region": "east-asia",
      "title": {
-      "en": "Pinhole images in the Mohist Canon"
+      "en": "Pinhole images in the Mohist Canon",
+      "es": "Imágenes por un agujero pequeño en el Canon mohísta",
+      "ht": "Imaj atravè yon ti twou nan Kanon Mois la"
      }
     }
    ],
@@ -2142,7 +2288,8 @@
     ],
     "es": [
      "rapidez"
-    ]
+    ],
+    "ht": []
    },
    "hover": {
     "en": "Speed together with direction.",
@@ -2187,7 +2334,8 @@
     ],
     "es": [
      "momento lineal"
-    ]
+    ],
+    "ht": []
    },
    "hover": {
     "en": "Mass times velocity: how hard it is to stop something moving.",
@@ -2226,7 +2374,8 @@
      "href": "../black-hole/#lesson=5",
      "label": {
       "en": "Force, momentum and energy near a black hole",
-      "es": "Fuerza, momento y energía cerca de un agujero negro"
+      "es": "Fuerza, cantidad de movimiento y energía cerca de un agujero negro",
+      "ht": "Fòs, kantite mouvman ak enèji toupre yon twou nwa"
      }
     }
    ]
@@ -2289,7 +2438,10 @@
     "en": [
      "escape speed"
     ],
-    "es": []
+    "es": [
+     "velocidad de escape"
+    ],
+    "ht": []
    },
    "hover": {
     "en": "The launch speed needed to coast away from a mass forever, without further thrust.",
@@ -2334,7 +2486,8 @@
     "en": [
      "c"
     ],
-    "es": []
+    "es": [],
+    "ht": []
    },
    "hover": {
     "en": "299,792,458 m/s in vacuum, the same for every observer. Nothing carrying information goes faster.",
@@ -2382,6 +2535,9 @@
     ],
     "es": [
      "radio de Schwarzschild"
+    ],
+    "ht": [
+     "reyon Schwarzschild"
     ]
    },
    "hover": {
@@ -2418,7 +2574,8 @@
      "href": "../black-hole/",
      "label": {
       "en": "Black Hole Lab",
-      "es": "Laboratorio de agujeros negros"
+      "es": "Laboratorio de agujeros negros",
+      "ht": "Laboratwa twou nwa"
      }
     }
    ],
@@ -2444,6 +2601,9 @@
      "satellite navigation"
     ],
     "es": [
+     "GPS"
+    ],
+    "ht": [
      "GPS"
     ]
    },
@@ -2495,14 +2655,16 @@
      },
      "label": {
       "en": "A satellite at GPS height",
-      "es": "Un satélite a la altura del GPS"
+      "es": "Un satélite a la altura del GPS",
+      "ht": "Yon satelit nan wotè GPS"
      }
     },
     {
      "href": "../black-hole/#lesson=3",
      "label": {
       "en": "The same two effects near a black hole",
-      "es": "Los mismos dos efectos cerca de un agujero negro"
+      "es": "Los mismos dos efectos cerca de un agujero negro",
+      "ht": "Menm de efè yo toupre yon twou nwa"
      }
     }
    ],
@@ -2645,7 +2807,9 @@
     {
      "kind": "history",
      "text": {
-      "en": "The relativistic clock correction was built into GPS from the start; Neil Ashby's 2003 review explains each term as the system uses it."
+      "en": "The relativistic clock correction was built into GPS from the start; Neil Ashby's 2003 review explains each term as the system uses it.",
+      "es": "La corrección relativista de los relojes se incorporó al GPS desde el principio; la revisión de Neil Ashby de 2003 explica cada término tal como lo usa el sistema.",
+      "ht": "Koreksyon relativis revèy yo te bati nan GPS depi nan kòmansman; revizyon Neil Ashby te fè an 2003 eksplike chak tèm jan sistèm nan sèvi avè l."
      },
      "source": "ashby-2003",
      "timeline": false
@@ -2665,7 +2829,9 @@
    },
    "aliases": {
     "en": [],
-    "es": []
+    "es": [
+     "presión hidrostática"
+    ]
    },
    "hover": {
     "en": "Pressure from the weight of a fluid column: ρgh. In a standing adult it adds about 90 mmHg at the feet.",
@@ -2709,6 +2875,9 @@
     ],
     "es": [
      "VSG"
+    ],
+    "ht": [
+     "VS"
     ]
    },
    "hover": {
@@ -2754,6 +2923,10 @@
     "es": [
      "centrífuga",
      "FCR"
+    ],
+    "ht": [
+     "santrifij",
+     "RCF"
     ]
    },
    "hover": {
@@ -2799,7 +2972,12 @@
     "en": [
      "MALDI-TOF"
     ],
-    "es": []
+    "es": [
+     "MALDI-TOF"
+    ],
+    "ht": [
+     "MALDI-TOF"
+    ]
    },
    "hover": {
     "en": "Identifying molecules by timing ions accelerated through the same voltage; for the same charge, lighter ions arrive first.",
@@ -2851,6 +3029,9 @@
     ],
     "es": [
      "Gy"
+    ],
+    "ht": [
+     "Gy"
     ]
    },
    "hover": {
@@ -2891,7 +3072,8 @@
      "href": "../medicine/#dose",
      "label": {
       "en": "Doses side by side",
-      "es": "Dosis lado a lado"
+      "es": "Dosis lado a lado",
+      "ht": "Doz youn bò lòt"
      }
     }
    ]
@@ -2914,6 +3096,9 @@
     ],
     "es": [
      "límite de Abbe"
+    ],
+    "ht": [
+     "limit Abbe"
     ]
    },
    "hover": {
@@ -2965,6 +3150,10 @@
      "medio interestelar",
      "polvo interestelar",
      "nubes moleculares"
+    ],
+    "ht": [
+     "pousyè entèstelè",
+     "nwaj molekilè"
     ]
    },
    "hover": {
@@ -3025,14 +3214,16 @@
      "href": "../#view=edge",
      "label": {
       "en": "See the dark dust lane edge-on",
-      "es": "Ver la franja de polvo de canto"
+      "es": "Ver la franja de polvo de canto",
+      "ht": "Gade liy pousyè nwa a sou kote"
      }
     },
     {
      "href": "../#view=top",
      "label": {
       "en": "Dust lanes along the spiral arms",
-      "es": "Franjas de polvo en los brazos"
+      "es": "Franjas de polvo en los brazos",
+      "ht": "Liy pousyè sou bra espiral yo"
      }
     }
    ],
@@ -3040,10 +3231,14 @@
     {
      "field": "medicine",
      "title": {
-      "en": "Seeing through tissue"
+      "en": "Seeing through tissue",
+      "es": "Ver a través del tejido",
+      "ht": "Wè atravè tisi"
      },
      "text": {
-      "en": "Tissue, like dust, scatters and absorbs short wavelengths most. Pulse oximeters use red and infrared light partly because these get through skin and blood, just as astronomers use infrared to see through dust."
+      "en": "Tissue, like dust, scatters and absorbs short wavelengths most. Pulse oximeters use red and infrared light partly because these get through skin and blood, just as astronomers use infrared to see through dust.",
+      "es": "El tejido, como el polvo, dispersa y absorbe sobre todo las longitudes de onda cortas. Los oxímetros de pulso usan luz roja e infrarroja en parte porque atraviesan la piel y la sangre, igual que los astrónomos usan el infrarrojo para ver a través del polvo.",
+      "ht": "Tisi, tankou pousyè, gaye e absòbe sitou longè vag ki kout yo. Oksimèt pou pou yo sèvi ak limyè wouj ak enfrawouj an pati paske yo travèse po ak san, menm jan astwonòm yo sèvi ak enfrawouj pou wè atravè pousyè."
      },
      "concept": "light"
     }
@@ -3077,6 +3272,10 @@
      "formación estelar",
      "estrellas jóvenes",
      "guardería estelar"
+    ],
+    "ht": [
+     "fòmasyon zetwal",
+     "jèn zetwal"
     ]
    },
    "hover": {
@@ -3133,7 +3332,8 @@
      "href": "../#view=top",
      "label": {
       "en": "Watch young stars switch on and fade in the arms",
-      "es": "Ver estrellas jóvenes encenderse y apagarse"
+      "es": "Ver estrellas jóvenes encenderse y apagarse en los brazos",
+      "ht": "Gade jèn zetwal limen e vin pi fèb nan bra yo"
      }
     }
    ],
@@ -3147,15 +3347,21 @@
      "kind": "culture",
      "year": null,
      "date": {
-      "en": "living knowledge; shared in a 2017 exhibition"
+      "en": "living knowledge; shared in a 2017 exhibition",
+      "es": "conocimiento vivo; compartido en una exposición de 2017",
+      "ht": "konesans vivan; pataje nan yon ekspozisyon an 2017"
      },
      "region": "oceania",
      "title": {
-      "en": "The Seven Sisters songlines"
+      "en": "The Seven Sisters songlines",
+      "es": "Las líneas de canto de las Siete Hermanas",
+      "ht": "Liy chante Sèt Sè yo"
      },
      "source": "nma-songlines",
      "text": {
-      "en": "In the Western and Central Deserts of Australia, the Seven Sisters are pursued across the land by a man, Wati Nyiru, and finally rise into the night sky as the Pleiades. The story was shared in the National Museum of Australia's 2017 exhibition, developed in collaboration with senior Martu, Anangu Pitjantjatjara Yankunytjatjara and Ngaanyatjarra custodians."
+      "en": "In the Western and Central Deserts of Australia, the Seven Sisters are pursued across the land by a man, Wati Nyiru, and finally rise into the night sky as the Pleiades. The story was shared in the National Museum of Australia's 2017 exhibition, developed in collaboration with senior Martu, Anangu Pitjantjatjara Yankunytjatjara and Ngaanyatjarra custodians.",
+      "es": "En los desiertos Occidental y Central de Australia, un hombre, Wati Nyiru, persigue a las Siete Hermanas a través de la tierra, y al final ellas suben al cielo nocturno como las Pléyades. El relato se compartió en la exposición de 2017 del Museo Nacional de Australia, desarrollada en colaboración con custodios mayores martu, anangu pitjantjatjara yankunytjatjara y ngaanyatjarra.",
+      "ht": "Nan Dezè Lwès ak Dezè Santral Ostrali, yon gason, Wati Nyiru, kouri dèyè Sèt Sè yo atravè peyi a, e alafen yo monte nan syèl lannwit lan kòm Pleyad yo. Istwa a te pataje nan ekspozisyon 2017 Mize Nasyonal Ostrali a, ki te devlope an kolaborasyon ak gadyen ansyen martu, anangu pitjantjatjara yankunytjatjara ak ngaanyatjarra."
      }
     }
    ]
@@ -3184,6 +3390,10 @@
      "curva de rotación",
      "materia oscura",
      "halo de materia oscura"
+    ],
+    "ht": [
+     "koub wotasyon",
+     "matyè nwa"
     ]
    },
    "hover": {
@@ -3248,21 +3458,24 @@
      "href": "../#view=top&dm=1",
      "label": {
       "en": "Galaxy with dark matter",
-      "es": "Galaxia con materia oscura"
+      "es": "Galaxia con materia oscura",
+      "ht": "Galaksi ak matyè nwa"
      }
     },
     {
      "href": "../#view=top&dm=0",
      "label": {
       "en": "Galaxy with visible matter only",
-      "es": "Galaxia solo con materia visible"
+      "es": "Galaxia solo con materia visible",
+      "ht": "Galaksi ak matyè vizib sèlman"
      }
     },
     {
      "href": "../dark-matter/",
      "label": {
       "en": "Dark Matter Clock Lab",
-      "es": "Laboratorio del reloj de materia oscura"
+      "es": "Laboratorio del reloj de materia oscura",
+      "ht": "Laboratwa revèy matyè nwa"
      }
     }
    ],
@@ -3270,16 +3483,22 @@
     {
      "kind": "history",
      "text": {
-      "en": "Vera Rubin and Kent Ford measured the rotation of the Andromeda galaxy in 1970 and, with later surveys of many spiral galaxies, showed that outer rotation speeds stay high."
+      "en": "Vera Rubin and Kent Ford measured the rotation of the Andromeda galaxy in 1970 and, with later surveys of many spiral galaxies, showed that outer rotation speeds stay high.",
+      "es": "Vera Rubin y Kent Ford midieron la rotación de la galaxia de Andrómeda en 1970 y, con estudios posteriores de muchas galaxias espirales, mostraron que las velocidades de rotación exteriores se mantienen altas.",
+      "ht": "Vera Rubin ak Kent Ford te mezire wotasyon galaksi Andwomèd an 1970 e, ak etid pita sou anpil galaksi espiral, yo te montre vitès wotasyon deyò yo rete wo."
      },
      "source": "rubin-1970",
      "year": 1970,
      "date": {
-      "en": "1970"
+      "en": "1970",
+      "es": "1970",
+      "ht": "1970"
      },
      "region": "americas",
      "title": {
-      "en": "Rubin and Ford: galaxies spin too fast"
+      "en": "Rubin and Ford: galaxies spin too fast",
+      "es": "Rubin y Ford: las galaxias giran demasiado rápido",
+      "ht": "Rubin ak Ford: galaksi yo vire twò vit"
      }
     }
    ],
@@ -3447,6 +3666,11 @@
      "Grupo Local",
      "Andrómeda",
      "Nubes de Magallanes"
+    ],
+    "ht": [
+     "Gwoup Lokal",
+     "Andwomèd",
+     "Nwaj Magellan"
     ]
    },
    "hover": {
@@ -3499,7 +3723,8 @@
      "href": "../#view=local",
      "label": {
       "en": "Fly out to the Local Group",
-      "es": "Volar al Grupo Local"
+      "es": "Volar al Grupo Local",
+      "ht": "Vole al nan Gwoup Lokal la"
      }
     }
    ],
@@ -3507,16 +3732,22 @@
     {
      "kind": "history",
      "text": {
-      "en": "In his Book of Fixed Stars (964 CE), the Persian astronomer ʿAbd al-Raḥmān al-Ṣūfī described a small cloud in the constellation Andromeda: the earliest known written record of the Andromeda galaxy."
+      "en": "In his Book of Fixed Stars (964 CE), the Persian astronomer ʿAbd al-Raḥmān al-Ṣūfī described a small cloud in the constellation Andromeda: the earliest known written record of the Andromeda galaxy.",
+      "es": "En su Libro de las estrellas fijas (964 e. c.), el astrónomo persa Abd al-Rahman al-Sufi describió una pequeña nube en la constelación de Andrómeda: el registro escrito más antiguo que se conoce de la galaxia de Andrómeda.",
+      "ht": "Nan Liv Zetwal Fiks li (964 epòk nou), astwonòm pès ʿAbd al-Raḥmān al-Ṣūfī te dekri yon ti nwaj nan konstelasyon Andwomèd: pi ansyen dosye ekri nou konnen sou galaksi Andwomèd."
      },
      "source": "sciencemuseum-alsufi",
      "year": 964,
      "date": {
-      "en": "964 CE"
+      "en": "964 CE",
+      "es": "964 e. c.",
+      "ht": "964 epòk nou"
      },
      "region": "west-asia",
      "title": {
-      "en": "Al-Ṣūfī records the Andromeda galaxy"
+      "en": "Al-Ṣūfī records the Andromeda galaxy",
+      "es": "Al-Sufi registra la galaxia de Andrómeda",
+      "ht": "Al-Ṣūfī ekri sou galaksi Andwomèd"
      }
     }
    ],
@@ -3553,6 +3784,11 @@
     "es": [
      "constelaciones oscuras",
      "Emú del Cielo",
+     "Yacana"
+    ],
+    "ht": [
+     "konstelasyon nwa",
+     "Emou nan Syèl la",
      "Yacana"
     ]
    },
@@ -3602,7 +3838,8 @@
      "href": "../#sky=1",
      "label": {
       "en": "Open the sky-from-Earth chart",
-      "es": "Abrir el mapa del cielo desde la Tierra"
+      "es": "Abrir el mapa del cielo desde la Tierra",
+      "ht": "Louvri kat syèl la jan nou wè l depi Latè"
      }
     }
    ],
@@ -3610,31 +3847,43 @@
     {
      "kind": "culture",
      "text": {
-      "en": "Emu in the Sky: described in detail by Kamilaroi and Euahlayi knowledge holders, and known to many other Aboriginal nations."
+      "en": "Emu in the Sky: described in detail by Kamilaroi and Euahlayi knowledge holders, and known to many other Aboriginal nations.",
+      "es": "El Emú del Cielo: descrito en detalle por portadores del conocimiento kamilaroi y euahlayi, y conocido por muchas otras naciones aborígenes.",
+      "ht": "Emou nan Syèl la: moun ki kenbe konesans kamilaroi ak euahlayi yo dekri l an detay, e anpil lòt nasyon aborijèn konnen l."
      },
      "source": "fuller-2014",
      "year": null,
      "date": {
-      "en": "living knowledge; published 2014"
+      "en": "living knowledge; published 2014",
+      "es": "conocimiento vivo; publicado en 2014",
+      "ht": "konesans vivan; pibliye an 2014"
      },
      "region": "oceania",
      "title": {
-      "en": "The Emu in the Sky"
+      "en": "The Emu in the Sky",
+      "es": "El Emú del Cielo",
+      "ht": "Emou nan Syèl la"
      }
     },
     {
      "kind": "culture",
      "text": {
-      "en": "Yacana and Mach'acuay: dark-cloud animals documented in the Quechua community of Misminay, Peru."
+      "en": "Yacana and Mach'acuay: dark-cloud animals documented in the Quechua community of Misminay, Peru.",
+      "es": "Yacana y Mach'acuay: animales de nubes oscuras documentados en la comunidad quechua de Misminay, Perú.",
+      "ht": "Yacana ak Mach'acuay: bèt nwaj nwa yo dokimante nan kominote kechwa Misminay, Pewou."
      },
      "source": "urton-1981",
      "year": null,
      "date": {
-      "en": "living knowledge; published 1981"
+      "en": "living knowledge; published 1981",
+      "es": "conocimiento vivo; publicado en 1981",
+      "ht": "konesans vivan; pibliye an 1981"
      },
      "region": "americas",
      "title": {
-      "en": "Yacana and Mach'acuay, Quechua dark-cloud animals"
+      "en": "Yacana and Mach'acuay, Quechua dark-cloud animals",
+      "es": "Yacana y Mach'acuay, animales de nubes oscuras quechuas",
+      "ht": "Yacana ak Mach'acuay, bèt nwaj nwa kechwa"
      }
     }
    ],
@@ -3670,6 +3919,11 @@
      "corrimiento al rojo",
      "corrimiento al azul",
      "efecto Doppler"
+    ],
+    "ht": [
+     "deplasman nan wouj",
+     "deplasman nan ble",
+     "efè Doppler"
     ]
    },
    "hover": {
@@ -3725,7 +3979,8 @@
      "href": "../black-hole/#lesson=8",
      "label": {
       "en": "Redshift colouring near a black hole",
-      "es": "Colores de corrimiento cerca de un agujero negro"
+      "es": "Colores de corrimiento cerca de un agujero negro",
+      "ht": "Koulè deplasman toupre yon twou nwa"
      }
     },
     {
@@ -3735,7 +3990,8 @@
      },
      "label": {
       "en": "Where 530 nm sits in the spectrum",
-      "es": "Dónde está 530 nm en el espectro"
+      "es": "Dónde está 530 nm en el espectro",
+      "ht": "Ki kote 530 nm ye nan espèk la"
      }
     }
    ],
@@ -3743,10 +3999,14 @@
     {
      "field": "medicine",
      "title": {
-      "en": "Doppler ultrasound"
+      "en": "Doppler ultrasound",
+      "es": "Ecografía Doppler",
+      "ht": "Ekografi Doppler"
      },
      "text": {
-      "en": "Doppler ultrasound measures blood flow from the frequency shift of sound echoes off moving red blood cells: the same Doppler effect, with sound instead of light."
+      "en": "Doppler ultrasound measures blood flow from the frequency shift of sound echoes off moving red blood cells: the same Doppler effect, with sound instead of light.",
+      "es": "La ecografía Doppler mide el flujo sanguíneo a partir del cambio de frecuencia de los ecos de sonido que rebotan en los glóbulos rojos en movimiento: el mismo efecto Doppler, con sonido en lugar de luz.",
+      "ht": "Ekografi Doppler mezire sikilasyon san apati chanjman frekans eko son ki frape globil wouj k ap deplase yo: menm efè Doppler la, ak son olye de limyè."
      },
      "concept": "velocity"
     }
@@ -3783,6 +4043,11 @@
      "elemento",
      "elementos",
      "tabla periódica"
+    ],
+    "ht": [
+     "atòm",
+     "eleman",
+     "tablo peryodik"
     ]
    },
    "hover": {
@@ -3835,14 +4100,16 @@
      "href": "../stuff/#zoom=-9.6",
      "label": {
       "en": "Zoom to a single atom",
-      "es": "Acercarse a un átomo"
+      "es": "Acercarse a un átomo",
+      "ht": "Zoume sou yon sèl atòm"
      }
     },
     {
      "href": "../stuff/#el=Fe",
      "label": {
       "en": "Iron in the element table",
-      "es": "El hierro en la tabla"
+      "es": "El hierro en la tabla",
+      "ht": "Fè nan tablo eleman yo"
      }
     }
    ],
@@ -3850,16 +4117,22 @@
     {
      "kind": "history",
      "text": {
-      "en": "The idea that matter is made of smallest parts appeared in several ancient traditions. Atomism in classical Indian philosophy, such as the Vaiśeṣika school, likely dates from several centuries before the common era, and may predate the Greek atomists."
+      "en": "The idea that matter is made of smallest parts appeared in several ancient traditions. Atomism in classical Indian philosophy, such as the Vaiśeṣika school, likely dates from several centuries before the common era, and may predate the Greek atomists.",
+      "es": "La idea de que la materia está hecha de partes mínimas apareció en varias tradiciones antiguas. El atomismo de la filosofía india clásica, como la escuela Vaiśeṣika, probablemente data de varios siglos antes de la era común, y puede ser anterior a los atomistas griegos.",
+      "ht": "Lide ke matyè fèt ak pi piti moso te parèt nan plizyè tradisyon ansyen. Atomis nan filozofi klasik End, tankou lekòl Vaiśeṣika, gen chans soti plizyè syèk anvan epòk nou, e li ka pi ansyen pase atomis grèk yo."
      },
      "source": "sep-atomism",
      "year": -400,
      "date": {
-      "en": "before the common era"
+      "en": "before the common era",
+      "es": "antes de la era común",
+      "ht": "anvan epòk nou"
      },
      "region": "south-asia",
      "title": {
-      "en": "Indian atomism (Vaiśeṣika)"
+      "en": "Indian atomism (Vaiśeṣika)",
+      "es": "El atomismo indio (Vaiśeṣika)",
+      "ht": "Atomis endyen (Vaiśeṣika)"
      }
     }
    ],
@@ -3895,6 +4168,10 @@
      "nucleosíntesis",
      "origen de los elementos",
      "supernova"
+    ],
+    "ht": [
+     "nikleyosentèz",
+     "sipènova"
     ]
    },
    "hover": {
@@ -3947,14 +4224,16 @@
      "href": "../stuff/#el=Au",
      "label": {
       "en": "Where your atoms were made",
-      "es": "Dónde se hicieron tus átomos"
+      "es": "Dónde se hicieron tus átomos",
+      "ht": "Ki kote atòm ou yo te fèt"
      }
     },
     {
      "href": "../#tour=3",
      "label": {
       "en": "Stars being born and dying in the galaxy",
-      "es": "Estrellas que nacen y mueren en la galaxia"
+      "es": "Estrellas que nacen y mueren en la galaxia",
+      "ht": "Zetwal k ap fèt e k ap mouri nan galaksi a"
      }
     }
    ],
@@ -3962,10 +4241,14 @@
     {
      "field": "medicine",
      "title": {
-      "en": "Iodine and the thyroid"
+      "en": "Iodine and the thyroid",
+      "es": "El yodo y la tiroides",
+      "ht": "Yòd ak tiwoyid"
      },
      "text": {
-      "en": "The iodine in thyroid hormone was most likely made in colliding neutron stars. Radioactive iodine-131, made in reactors, is used mainly to treat an overactive thyroid and thyroid cancer, because the gland concentrates iodine."
+      "en": "The iodine in thyroid hormone was most likely made in colliding neutron stars. Radioactive iodine-131, made in reactors, is used mainly to treat an overactive thyroid and thyroid cancer, because the gland concentrates iodine.",
+      "es": "El yodo de la hormona tiroidea probablemente se formó en colisiones de estrellas de neutrones. El yodo-131 radiactivo, fabricado en reactores, se usa sobre todo para tratar la tiroides hiperactiva y el cáncer de tiroides, porque la glándula concentra el yodo.",
+      "ht": "Yòd ki nan òmòn tiwoyid la gen plis chans te fèt nan kolizyon zetwal netwon. Yòd-131 radyoaktif, yo fè nan reyaktè, sèvi sitou pou trete tiwoyid ki twò aktif ak kansè tiwoyid, paske glann lan konsantre yòd."
      },
      "concept": "atom"
     }
@@ -3974,31 +4257,43 @@
     {
      "kind": "history",
      "text": {
-      "en": "In her 1925 thesis Cecilia Payne showed that stars are made mostly of hydrogen and helium, using the ionisation equation of the Indian astrophysicist Meghnad Saha to read stellar spectra."
+      "en": "In her 1925 thesis Cecilia Payne showed that stars are made mostly of hydrogen and helium, using the ionisation equation of the Indian astrophysicist Meghnad Saha to read stellar spectra.",
+      "es": "En su tesis de 1925, Cecilia Payne mostró que las estrellas están hechas sobre todo de hidrógeno y helio, usando la ecuación de ionización del astrofísico indio Meghnad Saha para leer los espectros estelares.",
+      "ht": "Nan tèz li an 1925, Cecilia Payne te montre zetwal yo fèt sitou ak idwojèn ak elyòm, lè l te sèvi ak ekwasyon iyonizasyon astwofizisyen endyen Meghnad Saha pou li espèk zetwal yo."
      },
      "source": "britannica-payne",
      "year": 1925,
      "date": {
-      "en": "1925"
+      "en": "1925",
+      "es": "1925",
+      "ht": "1925"
      },
      "region": "americas",
      "title": {
-      "en": "Payne: stars are mostly hydrogen"
+      "en": "Payne: stars are mostly hydrogen",
+      "es": "Payne: las estrellas son sobre todo hidrógeno",
+      "ht": "Payne: zetwal yo se sitou idwojèn"
      }
     },
     {
      "kind": "history",
      "year": 1054,
      "date": {
-      "en": "1054 CE"
+      "en": "1054 CE",
+      "es": "1054 e. c.",
+      "ht": "1054 epòk nou"
      },
      "region": "east-asia",
      "title": {
-      "en": "Chinese astronomers record a \"guest star\""
+      "en": "Chinese astronomers record a \"guest star\"",
+      "es": "Astrónomos chinos registran una «estrella invitada»",
+      "ht": "Astwonòm chinwa ekri sou yon «zetwal envite»"
      },
      "source": "nasa-crab",
      "text": {
-      "en": "In 1054 Chinese astronomers recorded a new \"guest star\", bright enough to see in daylight for several weeks. The Crab Nebula, seen today at the same spot, is the debris of that exploded star, still spreading the elements it made."
+      "en": "In 1054 Chinese astronomers recorded a new \"guest star\", bright enough to see in daylight for several weeks. The Crab Nebula, seen today at the same spot, is the debris of that exploded star, still spreading the elements it made.",
+      "es": "En 1054 los astrónomos chinos registraron una nueva «estrella invitada», tan brillante que se veía de día durante varias semanas. La nebulosa del Cangrejo, que hoy se ve en el mismo punto, son los restos de esa estrella que explotó y que todavía siguen esparciendo los elementos que fabricó.",
+      "ht": "An 1054 astwonòm chinwa te ekri sou yon nouvo «zetwal envite», ase klere pou yo te wè l lajounen pandan plizyè semèn. Nebiloz Krab la, nou wè jodi a nan menm plas la, se debri zetwal sa a ki te eksploze, k ap kontinye gaye eleman li te fè yo."
      }
     }
    ],
@@ -4033,6 +4328,10 @@
      "molécula",
      "moléculas",
      "enlace químico"
+    ],
+    "ht": [
+     "molekil",
+     "lyezon chimik"
     ]
    },
    "hover": {
@@ -4085,14 +4384,16 @@
      "href": "../stuff/#mol=h2o",
      "label": {
       "en": "Turn a water molecule",
-      "es": "Girar una molécula de agua"
+      "es": "Girar una molécula de agua",
+      "ht": "Vire yon molekil dlo"
      }
     },
     {
      "href": "../stuff/#mol=nacl",
      "label": {
       "en": "A salt crystal",
-      "es": "Un cristal de sal"
+      "es": "Un cristal de sal",
+      "ht": "Yon kristal sèl"
      }
     }
    ],
@@ -4126,6 +4427,10 @@
      "orgánico",
      "inorgánico",
      "química orgánica"
+    ],
+    "ht": [
+     "òganik",
+     "inòganik"
     ]
    },
    "hover": {
@@ -4174,14 +4479,16 @@
      "href": "../stuff/#mol=ch4",
      "label": {
       "en": "Methane, the simplest organic molecule",
-      "es": "Metano, la molécula orgánica más simple"
+      "es": "Metano, la molécula orgánica más simple",
+      "ht": "Metàn, molekil òganik ki pi senp lan"
      }
     },
     {
      "href": "../stuff/#mol=hcn",
      "label": {
       "en": "Hydrogen cyanide, a borderline case",
-      "es": "Cianuro de hidrógeno, un caso límite"
+      "es": "Cianuro de hidrógeno, un caso límite",
+      "ht": "Siyani idwojèn, yon ka sou limit lan"
      }
     }
    ],
@@ -4216,6 +4523,10 @@
      "E = mc²",
      "fusión nuclear",
      "equivalencia masa-energía"
+    ],
+    "ht": [
+     "E = mc²",
+     "fizyon nikleyè"
     ]
    },
    "hover": {
@@ -4275,7 +4586,8 @@
      "href": "../stuff/#el=He",
      "label": {
       "en": "Helium in the element table",
-      "es": "El helio en la tabla"
+      "es": "El helio en la tabla",
+      "ht": "Elyòm nan tablo eleman yo"
      }
     }
    ],
@@ -4283,10 +4595,14 @@
     {
      "field": "medicine",
      "title": {
-      "en": "PET scans"
+      "en": "PET scans",
+      "es": "Tomografías PET",
+      "ht": "Eskanè PET"
      },
      "text": {
-      "en": "PET imaging detects the pairs of 511 keV gamma rays made when a positron and an electron annihilate, turning their mass into energy."
+      "en": "PET imaging detects the pairs of 511 keV gamma rays made when a positron and an electron annihilate, turning their mass into energy.",
+      "es": "La imagen PET detecta los pares de rayos gamma de 511 keV que se forman cuando un positrón y un electrón se aniquilan y convierten su masa en energía.",
+      "ht": "Imaj PET detekte pè reyon gama 511 keV ki fòme lè yon pozitwon ak yon elektwon anile youn lòt, e mas yo tounen enèji."
      },
      "concept": "mass-energy"
     }
@@ -4452,6 +4768,9 @@
      "escala",
      "potencias de diez",
      "órdenes de magnitud"
+    ],
+    "ht": [
+     "pisans dis"
     ]
    },
    "hover": {
@@ -4500,14 +4819,16 @@
      "href": "../stuff/#zoom=-5",
      "label": {
       "en": "Zoom to a red blood cell",
-      "es": "Acercarse a un glóbulo rojo"
+      "es": "Acercarse a un glóbulo rojo",
+      "ht": "Zoume sou yon globil wouj"
      }
     },
     {
      "href": "../stuff/#zoom=21",
      "label": {
       "en": "Zoom out to the galaxy",
-      "es": "Alejarse hasta la galaxia"
+      "es": "Alejarse hasta la galaxia",
+      "ht": "Rekile jiska galaksi a"
      }
     }
    ],
@@ -4520,15 +4841,21 @@
      "kind": "history",
      "year": 1025,
      "date": {
-      "en": "11th century"
+      "en": "11th century",
+      "es": "siglo XI",
+      "ht": "11yèm syèk"
      },
      "region": "south-asia",
      "title": {
-      "en": "Al-Bīrūnī measures the size of the Earth"
+      "en": "Al-Bīrūnī measures the size of the Earth",
+      "es": "Al-Biruni mide el tamaño de la Tierra",
+      "ht": "Al-Bīrūnī mezire gwosè Latè"
      },
      "source": "mactutor-biruni",
      "text": {
-      "en": "Near Nandana fort (in today's Pakistan), al-Bīrūnī measured the height of a hill and how far the horizon dipped below level from its top. With trigonometry, those two numbers give the radius of the Earth, and his result was close to the modern value."
+      "en": "Near Nandana fort (in today's Pakistan), al-Bīrūnī measured the height of a hill and how far the horizon dipped below level from its top. With trigonometry, those two numbers give the radius of the Earth, and his result was close to the modern value.",
+      "es": "Cerca del fuerte de Nandana (en el actual Pakistán), al-Biruni midió la altura de una colina y cuánto bajaba el horizonte por debajo de la horizontal visto desde su cima. Con trigonometría, esos dos números dan el radio de la Tierra, y su resultado se acercó al valor moderno.",
+      "ht": "Toupre fò Nandana (nan Pakistan jodi a), al-Bīrūnī te mezire wotè yon ti mòn ak konbyen orizon an te desann anba nivo a lè ou gade l depi tèt mòn lan. Ak trigonometri, de nonb sa yo bay reyon Latè, e rezilta li te pre valè modèn nan."
      }
     }
    ]
@@ -4562,6 +4889,12 @@
      "elipse",
      "perihelio",
      "afelio"
+    ],
+    "ht": [
+     "lwa Kepler",
+     "elips",
+     "perielyon",
+     "afelyon"
     ]
    },
    "hover": {
@@ -4621,7 +4954,8 @@
      "href": "../solar/#follow=mercury",
      "label": {
       "en": "Watch equal areas on Mercury's orbit",
-      "es": "Áreas iguales en la órbita de Mercurio"
+      "es": "Áreas iguales en la órbita de Mercurio",
+      "ht": "Gade sifas egal sou òbit Mèki"
      }
     },
     {
@@ -4633,7 +4967,8 @@
      },
      "label": {
       "en": "An elliptical orbit around Earth",
-      "es": "Una órbita elíptica alrededor de la Tierra"
+      "es": "Una órbita elíptica alrededor de la Tierra",
+      "ht": "Yon òbit elips ozalantou Latè"
      }
     }
    ],
@@ -4641,16 +4976,22 @@
     {
      "kind": "history",
      "text": {
-      "en": "In 14th-century Damascus, Ibn al-Shāṭir, timekeeper of the Umayyad Mosque, built Earth-centred planetary models whose mathematics is essentially identical to models Copernicus used later; whether Copernicus knew of them is debated."
+      "en": "In 14th-century Damascus, Ibn al-Shāṭir, timekeeper of the Umayyad Mosque, built Earth-centred planetary models whose mathematics is essentially identical to models Copernicus used later; whether Copernicus knew of them is debated.",
+      "es": "En el Damasco del siglo XIV, Ibn al-Shatir, encargado de medir el tiempo en la Mezquita de los Omeyas, construyó modelos planetarios centrados en la Tierra cuyas matemáticas son esencialmente idénticas a las de los modelos que Copérnico usó después; se discute si Copérnico los conocía.",
+      "ht": "Nan Damas 14yèm syèk, Ibn al-Shāṭir, moun ki te kenbe lè nan Moske Omeyad la, te bati modèl planèt ki gen Latè nan mitan, e matematik yo prèske idantik ak modèl Kopènik te sèvi pita; moun toujou ap diskite si Kopènik te konnen yo."
      },
      "source": "king-ibn-shatir",
      "year": 1350,
      "date": {
-      "en": "14th century"
+      "en": "14th century",
+      "es": "siglo XIV",
+      "ht": "14yèm syèk"
      },
      "region": "west-asia",
      "title": {
-      "en": "Ibn al-Shāṭir's planetary models"
+      "en": "Ibn al-Shāṭir's planetary models",
+      "es": "Los modelos planetarios de Ibn al-Shatir",
+      "ht": "Modèl planèt Ibn al-Shāṭir"
      }
     }
    ],
@@ -4816,6 +5157,10 @@
      "sistema solar",
      "planetas",
      "planeta"
+    ],
+    "ht": [
+     "sistèm solè",
+     "planèt"
     ]
    },
    "hover": {
@@ -4872,7 +5217,8 @@
      "href": "../solar/",
      "label": {
       "en": "Solar system lab",
-      "es": "Laboratorio del sistema solar"
+      "es": "Laboratorio del sistema solar",
+      "ht": "Laboratwa sistèm solè a"
      }
     }
    ],
@@ -4880,46 +5226,64 @@
     {
      "kind": "history",
      "text": {
-      "en": "In his Āryabhaṭīya (499 CE), the Indian astronomer Āryabhaṭa held that Earth rotates on its axis, explaining the daily turning of the sky, and gave a sidereal day close to the modern value."
+      "en": "In his Āryabhaṭīya (499 CE), the Indian astronomer Āryabhaṭa held that Earth rotates on its axis, explaining the daily turning of the sky, and gave a sidereal day close to the modern value.",
+      "es": "En su Aryabhatiya (499 e. c.), el astrónomo indio Aryabhata sostuvo que la Tierra gira sobre su eje, lo que explica el giro diario del cielo, y dio un día sideral cercano al valor moderno.",
+      "ht": "Nan Āryabhaṭīya li (499 epòk nou), astwonòm endyen Āryabhaṭa te di Latè vire sou aks li, sa ki eksplike jan syèl la vire chak jou, e li te bay yon jou sideral ki pre valè modèn nan."
      },
      "source": "datta-2006",
      "year": 499,
      "date": {
-      "en": "499 CE"
+      "en": "499 CE",
+      "es": "499 e. c.",
+      "ht": "499 epòk nou"
      },
      "region": "south-asia",
      "title": {
-      "en": "Āryabhaṭa: Earth spins"
+      "en": "Āryabhaṭa: Earth spins",
+      "es": "Aryabhata: la Tierra gira",
+      "ht": "Āryabhaṭa: Latè vire"
      }
     },
     {
      "kind": "history",
      "text": {
-      "en": "The Maya Venus Table in the Dresden Codex tracked Venus's 584-day cycle (more exactly 583.92 days) and corrected for the fraction; historian Gerardo Aldana argues the correction was worked out at Chich'en Itza in the 10th century."
+      "en": "The Maya Venus Table in the Dresden Codex tracked Venus's 584-day cycle (more exactly 583.92 days) and corrected for the fraction; historian Gerardo Aldana argues the correction was worked out at Chich'en Itza in the 10th century.",
+      "es": "La Tabla de Venus maya del Códice de Dresde seguía el ciclo de 584 días de Venus (más exactamente 583,92 días) y corregía la fracción; el historiador Gerardo Aldana sostiene que la corrección se calculó en Chich'en Itza en el siglo X.",
+      "ht": "Tablo Venis maya ki nan Kodèks Dresde a te swiv sik 584 jou Venis (pi egzakteman 583,92 jou) e li te korije fraksyon an; istoryen Gerardo Aldana di koreksyon an te kalkile nan Chich'en Itza nan 10yèm syèk."
      },
      "source": "aldana-2016",
      "year": 950,
      "date": {
-      "en": "correction about 10th century; codex copied later"
+      "en": "correction about 10th century; codex copied later",
+      "es": "corrección hacia el siglo X; códice copiado después",
+      "ht": "koreksyon anviwon 10yèm syèk; kodèks kopye pita"
      },
      "region": "americas",
      "title": {
-      "en": "The Maya Venus Table"
+      "en": "The Maya Venus Table",
+      "es": "La Tabla de Venus maya",
+      "ht": "Tablo Venis maya a"
      }
     },
     {
      "kind": "history",
      "year": 1437,
      "date": {
-      "en": "1420s–1437"
+      "en": "1420s–1437",
+      "es": "década de 1420–1437",
+      "ht": "ane 1420 yo–1437"
      },
      "region": "west-asia",
      "title": {
-      "en": "Ulugh Beg's observatory, Samarkand"
+      "en": "Ulugh Beg's observatory, Samarkand",
+      "es": "El observatorio de Ulugh Beg, Samarcanda",
+      "ht": "Obsèvatwa Ulugh Beg, Samakand"
      },
      "source": "mactutor-ulughbeg",
      "text": {
-      "en": "Ulugh Beg, ruler of Samarkand, founded a school and a great observatory where al-Kāshī, Qāḍīzāde and others measured the planets and stars. Their tables (the Zīj-i Sulṭānī) included a catalogue of about a thousand stars, whose old positions from Ptolemy were checked and corrected by new observation (1437)."
+      "en": "Ulugh Beg, ruler of Samarkand, founded a school and a great observatory where al-Kāshī, Qāḍīzāde and others measured the planets and stars. Their tables (the Zīj-i Sulṭānī) included a catalogue of about a thousand stars, whose old positions from Ptolemy were checked and corrected by new observation (1437).",
+      "es": "Ulugh Beg, gobernante de Samarcanda, fundó una escuela y un gran observatorio donde al-Kashi, Qadizade y otros midieron los planetas y las estrellas. Sus tablas (el Zij-i Sultani) incluían un catálogo de unas mil estrellas, cuyas posiciones antiguas tomadas de Ptolomeo se comprobaron y corrigieron con nuevas observaciones (1437).",
+      "ht": "Ulugh Beg, chèf Samakand, te fonde yon lekòl ak yon gwo obsèvatwa kote al-Kāshī, Qāḍīzāde ak lòt moun te mezire planèt ak zetwal yo. Tablo yo (Zīj-i Sulṭānī) te gen ladan yo yon katalòg anviwon mil zetwal, ki gen ansyen pozisyon Ptoleme yo te verifye e korije ak nouvo obsèvasyon (1437)."
      }
     }
    ],
@@ -4957,6 +5321,10 @@
      "mareas",
      "marea viva",
      "marea muerta"
+    ],
+    "ht": [
+     "gwo mare",
+     "ti mare"
     ]
    },
    "hover": {
@@ -5012,21 +5380,24 @@
      "href": "../solar/#moon=0",
      "label": {
       "en": "Spring tide at new Moon",
-      "es": "Marea viva en luna nueva"
+      "es": "Marea viva en luna nueva",
+      "ht": "Gwo mare nan nouvèl lalin"
      }
     },
     {
      "href": "../solar/#moon=7.4",
      "label": {
       "en": "Neap tide at quarter Moon",
-      "es": "Marea muerta en cuarto"
+      "es": "Marea muerta en cuarto",
+      "ht": "Ti mare nan katye lalin"
      }
     },
     {
      "href": "../black-hole/#lesson=7",
      "label": {
       "en": "Tidal stretching near a black hole",
-      "es": "Estiramiento de marea cerca de un agujero negro"
+      "es": "Estiramiento de marea cerca de un agujero negro",
+      "ht": "Etirman mare toupre yon twou nwa"
      }
     }
    ],
@@ -5063,6 +5434,10 @@
      "solsticio",
      "equinoccio",
      "inclinación axial"
+    ],
+    "ht": [
+     "solstis",
+     "ekinòks"
     ]
    },
    "hover": {
@@ -5114,21 +5489,24 @@
      "href": "../solar/#lat=36.2&day=172",
      "label": {
       "en": "June solstice at Nashville",
-      "es": "Solsticio de junio en Nashville"
+      "es": "Solsticio de junio en Nashville",
+      "ht": "Solstis jen nan Nashville"
      }
     },
     {
      "href": "../solar/#lat=-33.9&day=172",
      "label": {
       "en": "The same day in Sydney",
-      "es": "El mismo día en Sídney"
+      "es": "El mismo día en Sídney",
+      "ht": "Menm jou a nan Sydney"
      }
     },
     {
      "href": "../solar/#lat=69.6&day=355",
      "label": {
       "en": "Polar night in Tromsø",
-      "es": "Noche polar en Tromsø"
+      "es": "Noche polar en Tromsø",
+      "ht": "Lannwit polè nan Tromsø"
      }
     }
    ],
@@ -5142,45 +5520,63 @@
      "kind": "archaeology",
      "year": -4300,
      "date": {
-      "en": "about 6,000–6,500 years ago"
+      "en": "about 6,000–6,500 years ago",
+      "es": "hace unos 6000–6500 años",
+      "ht": "anviwon 6000–6500 ane de sa"
      },
      "region": "africa",
      "title": {
-      "en": "Nabta Playa stone circle, Sahara"
+      "en": "Nabta Playa stone circle, Sahara",
+      "es": "El círculo de piedras de Nabta Playa, Sahara",
+      "ht": "Sèk wòch Nabta Playa, Sahara"
      },
      "source": "cu-nabta-1998",
      "text": {
-      "en": "At Nabta Playa in the Egyptian Sahara, herding communities set up a small stone circle and lines of standing stones. A survey published in 1998 found sight lines to north–south, east–west and the midsummer sunrise, making it among the oldest known astronomically aligned megalith sites, older than Stonehenge. What the builders intended is inferred from the alignments."
+      "en": "At Nabta Playa in the Egyptian Sahara, herding communities set up a small stone circle and lines of standing stones. A survey published in 1998 found sight lines to north–south, east–west and the midsummer sunrise, making it among the oldest known astronomically aligned megalith sites, older than Stonehenge. What the builders intended is inferred from the alignments.",
+      "es": "En Nabta Playa, en el Sahara egipcio, comunidades de pastores levantaron un pequeño círculo de piedras y filas de piedras verticales. Un estudio publicado en 1998 encontró líneas de visión hacia el norte–sur, el este–oeste y la salida del sol en pleno verano, lo que lo sitúa entre los sitios megalíticos alineados astronómicamente más antiguos que se conocen, más antiguo que Stonehenge. Lo que pretendían sus constructores se deduce de las alineaciones.",
+      "ht": "Nan Nabta Playa, nan Sahara peyi Lejip, kominote gadò bèt te monte yon ti sèk wòch ak ranje wòch kanpe. Yon etid ki te pibliye an 1998 te jwenn liy vizyon nò–sid, lès–lwès ak lè solèy leve nan mitan ete, sa ki mete l pami pi ansyen sit megalit nou konnen ki aliyen ak syèl la, pi ansyen pase Stonehenge. Sa bòs yo te vle fè a, nou dedui l apati aliyman yo."
      }
     },
     {
      "kind": "archaeology",
      "year": 1050,
      "date": {
-      "en": "Chacoan era, about 950–1150 CE"
+      "en": "Chacoan era, about 950–1150 CE",
+      "es": "época chacoana, hacia 950–1150 e. c.",
+      "ht": "epòk Chaco, anviwon 950–1150 epòk nou"
      },
      "region": "americas",
      "title": {
-      "en": "The Sun Dagger of Fajada Butte"
+      "en": "The Sun Dagger of Fajada Butte",
+      "es": "La Daga Solar de Fajada Butte",
+      "ht": "Ponya Solèy Fajada Butte"
      },
      "source": "sofaer-1979",
      "text": {
-      "en": "Near the top of Fajada Butte in Chaco Canyon (New Mexico), three stone slabs lean against a cliff carved with spirals. Close to noon on midsummer's day a thin blade of light runs through the centre of the large spiral, with other light patterns at the equinoxes and midwinter. Researchers read it as an Ancestral Puebloan solar calendar marker."
+      "en": "Near the top of Fajada Butte in Chaco Canyon (New Mexico), three stone slabs lean against a cliff carved with spirals. Close to noon on midsummer's day a thin blade of light runs through the centre of the large spiral, with other light patterns at the equinoxes and midwinter. Researchers read it as an Ancestral Puebloan solar calendar marker.",
+      "es": "Cerca de la cima de Fajada Butte, en el cañón del Chaco (Nuevo México), tres losas de piedra se apoyan contra un acantilado tallado con espirales. Cerca del mediodía del día de pleno verano, una delgada hoja de luz atraviesa el centro de la espiral grande, y aparecen otros patrones de luz en los equinoccios y en pleno invierno. Los investigadores lo interpretan como un marcador de calendario solar de los pueblos ancestrales.",
+      "ht": "Toupre tèt Fajada Butte nan kanyon Chaco (Nouvo Meksik), twa plak wòch apiye sou yon falèz ki gen espiral grave ladan l. Toupre midi jou mitan ete a, yon ti lam limyè fen pase nan mitan gwo espiral la, ak lòt modèl limyè nan ekinòks yo ak nan mitan livè. Chèchè yo li l kòm yon mak kalandriye solè pèp Ansèt Pueblo yo."
      }
     },
     {
      "kind": "culture",
      "year": null,
      "date": {
-      "en": "living knowledge; a public holiday since 2022"
+      "en": "living knowledge; a public holiday since 2022",
+      "es": "conocimiento vivo; día festivo nacional desde 2022",
+      "ht": "konesans vivan; jou ferye depi 2022"
      },
      "region": "oceania",
      "title": {
-      "en": "Matariki marks the Māori New Year"
+      "en": "Matariki marks the Māori New Year",
+      "es": "Matariki marca el Año Nuevo maorí",
+      "ht": "Matariki make Nouvèl Ane maori a"
      },
      "source": "tepapa-matariki",
      "text": {
-      "en": "For many iwi, the first sighting of the star cluster Matariki (the Pleiades) in the dawn sky of midwinter opens the Māori new year. It is a season for remembering people who have died, enjoying the present together and looking ahead. Aotearoa New Zealand made it a national public holiday in 2022, its first to honour te ao Māori."
+      "en": "For many iwi, the first sighting of the star cluster Matariki (the Pleiades) in the dawn sky of midwinter opens the Māori new year. It is a season for remembering people who have died, enjoying the present together and looking ahead. Aotearoa New Zealand made it a national public holiday in 2022, its first to honour te ao Māori.",
+      "es": "Para muchos iwi, el primer avistamiento del cúmulo de estrellas Matariki (las Pléyades) en el cielo del amanecer a mitad del invierno abre el año nuevo maorí. Es un tiempo para recordar a quienes han muerto, disfrutar juntos del presente y mirar hacia adelante. Aotearoa Nueva Zelanda lo convirtió en día festivo nacional en 2022, el primero que honra te ao Māori.",
+      "ht": "Pou anpil iwi, premye fwa yo wè gwoup zetwal Matariki (Pleyad yo) nan syèl granmmaten an nan mitan livè louvri nouvèl ane maori a. Se yon sezon pou sonje moun ki mouri, pwofite prezan an ansanm e gade devan. Aotearoa Nouvèl Zelann te fè l tounen yon jou ferye nasyonal an 2022, premye a ki onore te ao Māori."
      }
     }
    ]
@@ -5211,6 +5607,9 @@
      "promediado",
      "potenciales evocados",
      "relación señal-ruido"
+    ],
+    "ht": [
+     "rapò siyal-bri"
     ]
    },
    "hover": {
@@ -5258,14 +5657,16 @@
      "href": "../medicine/#avg",
      "label": {
       "en": "Average away the noise",
-      "es": "Promediar el ruido"
+      "es": "Promediar el ruido",
+      "ht": "Fè mwayèn pou retire bri a"
      }
     },
     {
      "href": "../dark-matter/",
      "label": {
       "en": "The same trick in the dark-matter clock lab",
-      "es": "El mismo truco en el reloj de materia oscura"
+      "es": "El mismo truco en el reloj de materia oscura",
+      "ht": "Menm trik la nan laboratwa revèy matyè nwa a"
      }
     }
    ],
@@ -5427,6 +5828,10 @@
     "es": [
      "límite de detección",
      "límite del blanco"
+    ],
+    "ht": [
+     "limit deteksyon",
+     "limit blan"
     ]
    },
    "hover": {
@@ -5474,7 +5879,8 @@
      "href": "../medicine/#lod",
      "label": {
       "en": "Measure blanks and low samples",
-      "es": "Medir blancos y muestras bajas"
+      "es": "Medir blancos y muestras bajas",
+      "ht": "Mezire blan ak echantiyon ba"
      }
     }
    ],
@@ -5509,6 +5915,10 @@
      "PET",
      "tomografía por emisión de positrones",
      "positrón"
+    ],
+    "ht": [
+     "PET",
+     "pozitwon"
     ]
    },
    "hover": {
@@ -5564,7 +5974,8 @@
      "href": "../medicine/#pet",
      "label": {
       "en": "Build a PET image",
-      "es": "Construir una imagen PET"
+      "es": "Construir una imagen PET",
+      "ht": "Bati yon imaj PET"
      }
     }
    ],
@@ -5599,6 +6010,10 @@
      "resonancia magnética",
      "RM",
      "frecuencia de Larmor"
+    ],
+    "ht": [
+     "IRM",
+     "frekans Larmor"
     ]
    },
    "hover": {
@@ -5650,7 +6065,8 @@
      "href": "../medicine/#mri",
      "label": {
       "en": "Change TR and TE",
-      "es": "Cambiar TR y TE"
+      "es": "Cambiar TR y TE",
+      "ht": "Chanje TR ak TE"
      }
     }
    ],
@@ -5683,6 +6099,9 @@
     "es": [
      "valor posicional",
      "sistema decimal"
+    ],
+    "ht": [
+     "valè pozisyon"
     ]
    },
    "hover": {
@@ -5727,7 +6146,8 @@
      "href": "../math/#place",
      "label": {
       "en": "Write a number in three systems",
-      "es": "Escribir un número en tres sistemas"
+      "es": "Escribir un número en tres sistemas",
+      "ht": "Ekri yon nonb nan twa sistèm"
      }
     }
    ],
@@ -5735,46 +6155,64 @@
     {
      "kind": "history",
      "text": {
-      "en": "Brahmagupta's Brāhmasphuṭasiddhānta (628 CE) gave rules for adding, subtracting and multiplying with zero and with negative numbers (\"debts\" and \"fortunes\")."
+      "en": "Brahmagupta's Brāhmasphuṭasiddhānta (628 CE) gave rules for adding, subtracting and multiplying with zero and with negative numbers (\"debts\" and \"fortunes\").",
+      "es": "El Brahmasphutasiddhanta de Brahmagupta (628 e. c.) dio reglas para sumar, restar y multiplicar con el cero y con números negativos («deudas» y «fortunas»).",
+      "ht": "Brāhmasphuṭasiddhānta Brahmagupta a (628 epòk nou) te bay règ pou adisyone, soustrè ak miltipliye ak zewo ak nonb negatif («dèt» ak «richès»)."
      },
      "source": "mactutor-brahmagupta",
      "year": 628,
      "date": {
-      "en": "628 CE"
+      "en": "628 CE",
+      "es": "628 e. c.",
+      "ht": "628 epòk nou"
      },
      "region": "south-asia",
      "title": {
-      "en": "Brahmagupta: rules for zero"
+      "en": "Brahmagupta: rules for zero",
+      "es": "Brahmagupta: reglas para el cero",
+      "ht": "Brahmagupta: règ pou zewo"
      }
     },
     {
      "kind": "history",
      "text": {
-      "en": "Surviving Maya numbers, mostly calendar counts, use three signs: a dot for one, a bar for five and a shell for zero."
+      "en": "Surviving Maya numbers, mostly calendar counts, use three signs: a dot for one, a bar for five and a shell for zero.",
+      "es": "Los números mayas que se conservan, casi todos cuentas calendáricas, usan tres signos: un punto para el uno, una barra para el cinco y una concha para el cero.",
+      "ht": "Nonb maya ki rete yo, prèske tout se kont kalandriye, sèvi ak twa siy: yon pwen pou en, yon ba pou senk ak yon kokiy pou zewo."
      },
      "source": "mactutor-maya",
      "year": 300,
      "date": {
-      "en": "first millennium CE"
+      "en": "first millennium CE",
+      "es": "primer milenio e. c.",
+      "ht": "premye milenè epòk nou"
      },
      "region": "americas",
      "title": {
-      "en": "Maya numerals with a shell for zero"
+      "en": "Maya numerals with a shell for zero",
+      "es": "Numerales mayas con una concha para el cero",
+      "ht": "Chif maya ak yon kokiy pou zewo"
      }
     },
     {
      "kind": "history",
      "text": {
-      "en": "Babylonian scribes wrote numbers in base 60 with two signs, a system inherited from Sumerian and Akkadian counting; later texts added a sign for an empty place."
+      "en": "Babylonian scribes wrote numbers in base 60 with two signs, a system inherited from Sumerian and Akkadian counting; later texts added a sign for an empty place.",
+      "es": "Los escribas babilonios escribían los números en base 60 con dos signos, un sistema heredado de la manera de contar sumeria y acadia; textos posteriores añadieron un signo para el lugar vacío.",
+      "ht": "Eskrib babilonyen yo te ekri nonb an baz 60 ak de siy, yon sistèm yo te eritye nan fason Sumeryen ak Akadyen te konte; tèks pita te ajoute yon siy pou yon plas ki vid."
      },
      "source": "mactutor-babylonian",
      "year": -1800,
      "date": {
-      "en": "mostly 1800–1600 BCE"
+      "en": "mostly 1800–1600 BCE",
+      "es": "sobre todo 1800–1600 a. e. c.",
+      "ht": "sitou 1800–1600 anvan epòk nou"
      },
      "region": "west-asia",
      "title": {
-      "en": "Babylonian base-60 place value"
+      "en": "Babylonian base-60 place value",
+      "es": "El valor posicional babilonio en base 60",
+      "ht": "Valè pozisyon babilonyen an baz 60"
      },
      "dateSource": "openlearn-babylonian"
     },
@@ -5782,15 +6220,21 @@
      "kind": "history",
      "year": 1450,
      "date": {
-      "en": "Inka Empire, about 1400–1532"
+      "en": "Inka Empire, about 1400–1532",
+      "es": "Imperio inca, hacia 1400–1532",
+      "ht": "Anpi Enka, anviwon 1400–1532"
      },
      "region": "americas",
      "title": {
-      "en": "Inka khipu: numbers in knotted cords"
+      "en": "Inka khipu: numbers in knotted cords",
+      "es": "El quipu inca: números en cuerdas anudadas",
+      "ht": "Khipu enka: nonb nan kòd ki gen ne"
      },
      "source": "mactutor-inca",
      "text": {
-      "en": "Inka record-keepers stored numbers as knots on hanging cords. They used base-10 place value: a cluster of knots at the \"hundreds\" position on a cord meant that many hundreds, and so on."
+      "en": "Inka record-keepers stored numbers as knots on hanging cords. They used base-10 place value: a cluster of knots at the \"hundreds\" position on a cord meant that many hundreds, and so on.",
+      "es": "Los encargados de los registros incas guardaban los números como nudos en cuerdas colgantes. Usaban valor posicional en base 10: un grupo de nudos en la posición de las «centenas» de una cuerda significaba esa cantidad de centenas, y así sucesivamente.",
+      "ht": "Moun ki te kenbe dosye enka yo te konsève nonb kòm ne sou kòd ki pandye. Yo te sèvi ak valè pozisyon an baz 10: yon gwoup ne nan pozisyon «santèn» yo sou yon kòd te vle di kantite santèn sa a, e konsa."
      }
     }
    ],
@@ -5824,6 +6268,10 @@
      "logaritmo",
      "escala logarítmica",
      "decibelio"
+    ],
+    "ht": [
+     "logaritm",
+     "desibèl"
     ]
    },
    "hover": {
@@ -5875,14 +6323,16 @@
      "href": "../math/#log",
      "label": {
       "en": "Linear vs log scale and decibels",
-      "es": "Escala lineal y logarítmica"
+      "es": "Escala lineal y logarítmica, y decibelios",
+      "ht": "Echèl lineyè ak logaritmik, ak desibèl"
      }
     },
     {
      "href": "../stuff/#zoom=0",
      "label": {
       "en": "A zoom that runs on a log scale",
-      "es": "Un zoom con escala logarítmica"
+      "es": "Un zoom con escala logarítmica",
+      "ht": "Yon zoum ki mache sou yon echèl logaritmik"
      }
     }
    ],
@@ -6041,6 +6491,9 @@
     "es": [
      "vector",
      "vectores"
+    ],
+    "ht": [
+     "vektè"
     ]
    },
    "hover": {
@@ -6089,14 +6542,16 @@
      "href": "../math/#vec",
      "label": {
       "en": "Add two arrows",
-      "es": "Sumar dos flechas"
+      "es": "Sumar dos flechas",
+      "ht": "Adisyone de flèch"
      }
     },
     {
      "href": "../black-hole/#lesson=5",
      "label": {
       "en": "Force and momentum arrows near a black hole",
-      "es": "Flechas de fuerza y momento"
+      "es": "Flechas de fuerza y cantidad de movimiento cerca de un agujero negro",
+      "ht": "Flèch fòs ak kantite mouvman toupre yon twou nwa"
      }
     }
    ],
@@ -6129,6 +6584,9 @@
     "es": [
      "integración numérica",
      "paso de tiempo"
+    ],
+    "ht": [
+     "entegrasyon nimerik"
     ]
    },
    "hover": {
@@ -6177,14 +6635,16 @@
      "href": "../math/#steps",
      "label": {
       "en": "Three methods, one orbit",
-      "es": "Tres métodos, una órbita"
+      "es": "Tres métodos, una órbita",
+      "ht": "Twa metòd, yon sèl òbit"
      }
     },
     {
      "href": "../solar/",
      "label": {
       "en": "The site's orbit engine at work",
-      "es": "El motor de órbitas en acción"
+      "es": "El motor de órbitas en acción",
+      "ht": "Motè òbit sit la k ap travay"
      }
     }
    ],
@@ -6192,16 +6652,22 @@
     {
      "kind": "history",
      "text": {
-      "en": "The word \"algorithm\", a step-by-step recipe, comes from the name of al-Khwārizmī, a scholar in 9th-century Baghdad whose book on calculation also gave us the word \"algebra\"."
+      "en": "The word \"algorithm\", a step-by-step recipe, comes from the name of al-Khwārizmī, a scholar in 9th-century Baghdad whose book on calculation also gave us the word \"algebra\".",
+      "es": "La palabra «algoritmo», una receta paso a paso, viene del nombre de al-Juarismi, un sabio del Bagdad del siglo IX cuyo libro sobre el cálculo también nos dio la palabra «álgebra».",
+      "ht": "Mo «algoritm» lan, yon resèt etap pa etap, soti nan non al-Khwārizmī, yon save nan Bagdad 9yèm syèk, ki gen liv sou kalkil la te ban nou mo «aljèb» la tou."
      },
      "source": "mactutor-alkhwarizmi",
      "year": 825,
      "date": {
-      "en": "9th century"
+      "en": "9th century",
+      "es": "siglo IX",
+      "ht": "9yèm syèk"
      },
      "region": "west-asia",
      "title": {
-      "en": "Al-Khwārizmī: \"algebra\" and \"algorithm\""
+      "en": "Al-Khwārizmī: \"algebra\" and \"algorithm\"",
+      "es": "Al-Juarismi: «álgebra» y «algoritmo»",
+      "ht": "Al-Khwārizmī: «aljèb» ak «algoritm»"
      }
     }
    ],
@@ -6235,6 +6701,9 @@
      "series",
      "análisis de Fourier",
      "armónicos"
+    ],
+    "ht": [
+     "analiz Fourier"
     ]
    },
    "hover": {
@@ -6283,7 +6752,8 @@
      "href": "../math/#series",
      "label": {
       "en": "Build a square wave; Mādhava's sine series",
-      "es": "Onda cuadrada; serie de Mādhava"
+      "es": "Onda cuadrada; serie de Mādhava",
+      "ht": "Bati yon vag kare; seri sinis Mādhava"
      }
     }
    ],
@@ -6291,16 +6761,22 @@
     {
      "kind": "history",
      "text": {
-      "en": "Later scholars of the Kerala school attributed infinite series for sine, cosine and arctangent to Mādhava of Sangamagrama (14th–15th centuries); his own writings are lost, but his followers recorded the series with proofs."
+      "en": "Later scholars of the Kerala school attributed infinite series for sine, cosine and arctangent to Mādhava of Sangamagrama (14th–15th centuries); his own writings are lost, but his followers recorded the series with proofs.",
+      "es": "Estudiosos posteriores de la escuela de Kerala atribuyeron series infinitas para el seno, el coseno y la arcotangente a Madhava de Sangamagrama (siglos XIV–XV); sus propios escritos se han perdido, pero sus seguidores registraron las series con demostraciones.",
+      "ht": "Save pita nan lekòl Kerala te atribiye seri enfini pou sinis, kosinis ak akotanjant bay Mādhava de Sangamagrama (14yèm–15yèm syèk); pwòp ekriti li yo pèdi, men disip li yo te ekri seri yo ak demonstrasyon."
      },
      "source": "mactutor-madhava",
      "year": 1400,
      "date": {
-      "en": "about 1350–1425"
+      "en": "about 1350–1425",
+      "es": "hacia 1350–1425",
+      "ht": "anviwon 1350–1425"
      },
      "region": "south-asia",
      "title": {
-      "en": "Mādhava's infinite series"
+      "en": "Mādhava's infinite series",
+      "es": "Las series infinitas de Madhava",
+      "ht": "Seri enfini Mādhava"
      }
     }
    ],
@@ -6336,6 +6812,11 @@
      "desviación estándar",
      "error estándar",
      "curva normal"
+    ],
+    "ht": [
+     "estatistik",
+     "devyasyon estanda",
+     "erè estanda"
     ]
    },
    "hover": {
@@ -6387,7 +6868,8 @@
      "href": "../math/#stats",
      "label": {
       "en": "Average lopsided data",
-      "es": "Promediar datos asimétricos"
+      "es": "Promediar datos asimétricos",
+      "ht": "Fè mwayèn done ki pa simetrik"
      }
     }
    ],
@@ -6395,16 +6877,22 @@
     {
      "kind": "history",
      "text": {
-      "en": "Al-Kindī (about 801–873), working in Baghdad, broke secret codes by counting how often letters appear: one of the earliest recorded uses of statistical inference, in the oldest known book on code-breaking."
+      "en": "Al-Kindī (about 801–873), working in Baghdad, broke secret codes by counting how often letters appear: one of the earliest recorded uses of statistical inference, in the oldest known book on code-breaking.",
+      "es": "Al-Kindi (hacia 801–873), que trabajaba en Bagdad, descifró códigos secretos contando con qué frecuencia aparecen las letras: uno de los primeros usos registrados de la inferencia estadística, en el libro de desciframiento de códigos más antiguo que se conoce.",
+      "ht": "Al-Kindī (anviwon 801–873), ki t ap travay nan Bagdad, te kase kòd sekrè lè l te konte konbyen fwa lèt yo parèt: youn nan premye fwa yo ekri sou itilizasyon enferans estatistik, nan pi ansyen liv nou konnen sou kase kòd."
      },
      "source": "broemeling-2011",
      "year": 850,
      "date": {
-      "en": "9th century"
+      "en": "9th century",
+      "es": "siglo IX",
+      "ht": "9yèm syèk"
      },
      "region": "west-asia",
      "title": {
-      "en": "Al-Kindī counts letters to break codes"
+      "en": "Al-Kindī counts letters to break codes",
+      "es": "Al-Kindi cuenta letras para descifrar códigos",
+      "ht": "Al-Kindī konte lèt pou kase kòd"
      }
     }
    ],
@@ -6420,14 +6908,17 @@
    "id": "newton-gravitation",
    "title": {
     "en": "Newton's law of gravitation",
-    "es": "Ley de gravitación de Newton"
+    "es": "Ley de gravitación de Newton",
+    "ht": "Lwa gravitasyon Newton"
    },
    "latex": "F = \\frac{G M m}{r^2}",
    "symbols": {
     "G": {
      "tex": "G",
      "name": {
-      "en": "gravitational constant"
+      "en": "gravitational constant",
+      "es": "constante gravitacional",
+      "ht": "konstant gravitasyonèl"
      },
      "unit": "N·m²/kg²",
      "dims": {
@@ -6442,7 +6933,9 @@
     "M": {
      "tex": "M",
      "name": {
-      "en": "mass of the larger body"
+      "en": "mass of the larger body",
+      "es": "masa del cuerpo mayor",
+      "ht": "mas kò ki pi gwo a"
      },
      "unit": "kg",
      "dims": {
@@ -6457,7 +6950,9 @@
     "m": {
      "tex": "m",
      "name": {
-      "en": "mass of the smaller body"
+      "en": "mass of the smaller body",
+      "es": "masa del cuerpo menor",
+      "ht": "mas kò ki pi piti a"
      },
      "unit": "kg",
      "dims": {
@@ -6472,7 +6967,9 @@
     "r": {
      "tex": "r",
      "name": {
-      "en": "distance between centers"
+      "en": "distance between centers",
+      "es": "distancia entre los centros",
+      "ht": "distans ant sant yo"
      },
      "unit": "m",
      "dims": {
@@ -6488,7 +6985,9 @@
     "sym": "F",
     "tex": "F",
     "name": {
-     "en": "gravitational force"
+     "en": "gravitational force",
+     "es": "fuerza gravitacional",
+     "ht": "fòs gravitasyonèl"
     },
     "unit": "N",
     "dims": {
@@ -6508,11 +7007,21 @@
     "en": [
      "Bodies are spheres or far apart (point masses)",
      "Speeds far below light and fields weak (Newtonian limit)"
+    ],
+    "es": [
+     "Los cuerpos son esferas o están muy separados (masas puntuales)",
+     "Velocidades muy por debajo de la de la luz y campos débiles (límite newtoniano)"
+    ],
+    "ht": [
+     "Kò yo se esfè oswa yo byen lwen youn ak lòt (mas pwen)",
+     "Vitès byen piti pase vitès limyè e chan yo fèb (limit Newton)"
     ]
    },
    "example": {
     "label": {
-     "en": "A 70 kg person on Earth's surface"
+     "en": "A 70 kg person on Earth's surface",
+     "es": "Una persona de 70 kg en la superficie de la Tierra",
+     "ht": "Yon moun 70 kg sou sifas Latè"
     },
     "inputs": {
      "M": 5.972e+24,
@@ -6527,6 +7036,16 @@
      "Kepler's third law for circular orbits implies the needed inward acceleration scales as 1/r².",
      "Newton's third law makes the force symmetric in the two masses, so F ∝ M m / r².",
      "G is measured in the laboratory; it was first derived from Cavendish's 1798 torsion-balance measurement of Earth's density."
+    ],
+    "es": [
+     "La tercera ley de Kepler para órbitas circulares implica que la aceleración hacia dentro necesaria varía como 1/r².",
+     "La tercera ley de Newton hace que la fuerza sea simétrica en las dos masas, así que F ∝ M m / r².",
+     "G se mide en el laboratorio; se obtuvo por primera vez de la medición de la densidad de la Tierra que hizo Cavendish en 1798 con una balanza de torsión."
+    ],
+    "ht": [
+     "Twazyèm lwa Kepler pou òbit sikilè yo montre akselerasyon anndan ki nesesè a varye tankou 1/r².",
+     "Twazyèm lwa Newton fè fòs la simetrik nan de mas yo, kidonk F ∝ M m / r².",
+     "Yo mezire G nan laboratwa; premye fwa yo te jwenn li se apati mezi dansite Latè Cavendish te fè an 1798 ak yon balans tòsyon."
     ]
    }
   },
@@ -6534,14 +7053,17 @@
    "id": "newton-second-law",
    "title": {
     "en": "Newton's second law",
-    "es": "Segunda ley de Newton"
+    "es": "Segunda ley de Newton",
+    "ht": "Dezyèm lwa Newton"
    },
    "latex": "F = m a",
    "symbols": {
     "m": {
      "tex": "m",
      "name": {
-      "en": "mass"
+      "en": "mass",
+      "es": "masa",
+      "ht": "mas"
      },
      "unit": "kg",
      "dims": {
@@ -6556,7 +7078,9 @@
     "a": {
      "tex": "a",
      "name": {
-      "en": "acceleration"
+      "en": "acceleration",
+      "es": "aceleración",
+      "ht": "akselerasyon"
      },
      "unit": "m/s²",
      "dims": {
@@ -6574,7 +7098,9 @@
     "sym": "F",
     "tex": "F",
     "name": {
-     "en": "net force"
+     "en": "net force",
+     "es": "fuerza neta",
+     "ht": "fòs total"
     },
     "unit": "N",
     "dims": {
@@ -6592,11 +7118,21 @@
     "en": [
      "Constant mass",
      "Inertial (non-accelerating) frame of reference"
+    ],
+    "es": [
+     "Masa constante",
+     "Sistema de referencia inercial (sin aceleración)"
+    ],
+    "ht": [
+     "Mas konstan",
+     "Referans inèsyèl (ki pa akselere)"
     ]
    },
    "example": {
     "label": {
-     "en": "Weight of a 70 kg person"
+     "en": "Weight of a 70 kg person",
+     "es": "Peso de una persona de 70 kg",
+     "ht": "Pwa yon moun 70 kg"
     },
     "inputs": {
      "m": 70,
@@ -6610,6 +7146,16 @@
      "Momentum p = m v.",
      "Force is the rate of change of momentum: F = dp/dt.",
      "With constant mass, dp/dt = m dv/dt = m a."
+    ],
+    "es": [
+     "Cantidad de movimiento p = m v.",
+     "La fuerza es el ritmo de cambio de la cantidad de movimiento: F = dp/dt.",
+     "Con masa constante, dp/dt = m dv/dt = m a."
+    ],
+    "ht": [
+     "Kantite mouvman p = m v.",
+     "Fòs se ritm chanjman kantite mouvman an: F = dp/dt.",
+     "Ak mas konstan, dp/dt = m dv/dt = m a."
     ]
    }
   },
@@ -6617,14 +7163,17 @@
    "id": "orbital-speed",
    "title": {
     "en": "Circular orbit speed",
-    "es": "Velocidad de órbita circular"
+    "es": "Velocidad de órbita circular",
+    "ht": "Vitès òbit sikilè"
    },
    "latex": "v = \\sqrt{\\frac{G M}{r}}",
    "symbols": {
     "G": {
      "tex": "G",
      "name": {
-      "en": "gravitational constant"
+      "en": "gravitational constant",
+      "es": "constante gravitacional",
+      "ht": "konstant gravitasyonèl"
      },
      "unit": "N·m²/kg²",
      "dims": {
@@ -6638,7 +7187,9 @@
     "M": {
      "tex": "M",
      "name": {
-      "en": "mass of the central body"
+      "en": "mass of the central body",
+      "es": "masa del cuerpo central",
+      "ht": "mas kò santral la"
      },
      "unit": "kg",
      "dims": {
@@ -6653,7 +7204,9 @@
     "r": {
      "tex": "r",
      "name": {
-      "en": "orbit radius"
+      "en": "orbit radius",
+      "es": "radio de la órbita",
+      "ht": "reyon òbit la"
      },
      "unit": "m",
      "dims": {
@@ -6669,7 +7222,9 @@
     "sym": "v",
     "tex": "v",
     "name": {
-     "en": "orbital speed"
+     "en": "orbital speed",
+     "es": "velocidad orbital",
+     "ht": "vitès òbit"
     },
     "unit": "m/s",
     "dims": {
@@ -6688,11 +7243,23 @@
      "Circular orbit",
      "Orbiting body much lighter than the central body",
      "Newtonian gravity"
+    ],
+    "es": [
+     "Órbita circular",
+     "El cuerpo que orbita es mucho más ligero que el cuerpo central",
+     "Gravedad newtoniana"
+    ],
+    "ht": [
+     "Òbit sikilè",
+     "Kò k ap fè òbit la pi lejè anpil pase kò santral la",
+     "Gravite Newton"
     ]
    },
    "example": {
     "label": {
-     "en": "International Space Station altitude (400 km)"
+     "en": "International Space Station altitude (400 km)",
+     "es": "Altitud de la Estación Espacial Internacional (400 km)",
+     "ht": "Altitid Estasyon Espasyal Entènasyonal la (400 km)"
     },
     "inputs": {
      "M": 5.972e+24,
@@ -6706,6 +7273,16 @@
      "Gravity supplies the centripetal force: G M m / r² = m v² / r.",
      "Cancel m and one factor of r: v² = G M / r.",
      "Take the square root: v = √(G M / r)."
+    ],
+    "es": [
+     "La gravedad aporta la fuerza centrípeta: G M m / r² = m v² / r.",
+     "Se cancelan m y un factor r: v² = G M / r.",
+     "Se saca la raíz cuadrada: v = √(G M / r)."
+    ],
+    "ht": [
+     "Gravite bay fòs santripèt la: G M m / r² = m v² / r.",
+     "Anile m ak yon faktè r: v² = G M / r.",
+     "Pran rasin kare a: v = √(G M / r)."
     ]
    }
   },
@@ -6713,14 +7290,17 @@
    "id": "kepler-third",
    "title": {
     "en": "Kepler's third law",
-    "es": "Tercera ley de Kepler"
+    "es": "Tercera ley de Kepler",
+    "ht": "Twazyèm lwa Kepler"
    },
    "latex": "T = 2\\pi \\sqrt{\\frac{r^3}{G M}}",
    "symbols": {
     "G": {
      "tex": "G",
      "name": {
-      "en": "gravitational constant"
+      "en": "gravitational constant",
+      "es": "constante gravitacional",
+      "ht": "konstant gravitasyonèl"
      },
      "unit": "N·m²/kg²",
      "dims": {
@@ -6734,7 +7314,9 @@
     "M": {
      "tex": "M",
      "name": {
-      "en": "mass of the central body"
+      "en": "mass of the central body",
+      "es": "masa del cuerpo central",
+      "ht": "mas kò santral la"
      },
      "unit": "kg",
      "dims": {
@@ -6749,7 +7331,9 @@
     "r": {
      "tex": "r",
      "name": {
-      "en": "orbit radius (semi-major axis)"
+      "en": "orbit radius (semi-major axis)",
+      "es": "radio de la órbita (semieje mayor)",
+      "ht": "reyon òbit la (gwo demi-aks)"
      },
      "unit": "m",
      "dims": {
@@ -6765,7 +7349,9 @@
     "sym": "T",
     "tex": "T",
     "name": {
-     "en": "orbital period"
+     "en": "orbital period",
+     "es": "período orbital",
+     "ht": "peryòd òbit"
     },
     "unit": "s",
     "dims": {
@@ -6781,11 +7367,21 @@
     "en": [
      "Orbiting body much lighter than the central body",
      "For ellipses, r is the semi-major axis"
+    ],
+    "es": [
+     "El cuerpo que orbita es mucho más ligero que el cuerpo central",
+     "En las elipses, r es el semieje mayor"
+    ],
+    "ht": [
+     "Kò k ap fè òbit la pi lejè anpil pase kò santral la",
+     "Pou elips, r se gwo demi-aks la"
     ]
    },
    "example": {
     "label": {
-     "en": "Orbit at 400 km altitude"
+     "en": "Orbit at 400 km altitude",
+     "es": "Órbita a 400 km de altitud",
+     "ht": "Òbit a 400 km altitid"
     },
     "inputs": {
      "M": 5.972e+24,
@@ -6799,6 +7395,16 @@
      "One lap is a distance 2πr at speed v, so T = 2πr / v.",
      "Substitute v = √(G M / r).",
      "T = 2πr / √(G M / r) = 2π √(r³ / (G M))."
+    ],
+    "es": [
+     "Una vuelta es una distancia 2πr recorrida con velocidad v, así que T = 2πr / v.",
+     "Se sustituye v = √(G M / r).",
+     "T = 2πr / √(G M / r) = 2π √(r³ / (G M))."
+    ],
+    "ht": [
+     "Yon wonn se yon distans 2πr ak vitès v, kidonk T = 2πr / v.",
+     "Ranplase v = √(G M / r).",
+     "T = 2πr / √(G M / r) = 2π √(r³ / (G M))."
     ]
    }
   },
@@ -6806,14 +7412,17 @@
    "id": "kinetic-energy",
    "title": {
     "en": "Kinetic energy",
-    "es": "Energía cinética"
+    "es": "Energía cinética",
+    "ht": "Enèji sinetik"
    },
    "latex": "K = \\tfrac{1}{2} m v^2",
    "symbols": {
     "m": {
      "tex": "m",
      "name": {
-      "en": "mass"
+      "en": "mass",
+      "es": "masa",
+      "ht": "mas"
      },
      "unit": "kg",
      "dims": {
@@ -6828,7 +7437,9 @@
     "v": {
      "tex": "v",
      "name": {
-      "en": "speed"
+      "en": "speed",
+      "es": "rapidez",
+      "ht": "vitès"
      },
      "unit": "m/s",
      "dims": {
@@ -6846,7 +7457,9 @@
     "sym": "K",
     "tex": "K",
     "name": {
-     "en": "kinetic energy"
+     "en": "kinetic energy",
+     "es": "energía cinética",
+     "ht": "enèji sinetik"
     },
     "unit": "J",
     "dims": {
@@ -6863,11 +7476,19 @@
    "assumptions": {
     "en": [
      "Speed far below the speed of light"
+    ],
+    "es": [
+     "Rapidez muy por debajo de la velocidad de la luz"
+    ],
+    "ht": [
+     "Vitès byen piti pase vitès limyè"
     ]
    },
    "example": {
     "label": {
-     "en": "A 1,000 kg car at 100 km/h"
+     "en": "A 1,000 kg car at 100 km/h",
+     "es": "Un auto de 1000 kg a 100 km/h",
+     "ht": "Yon machin 1000 kg a 100 km/h"
     },
     "inputs": {
      "m": 1000,
@@ -6881,6 +7502,16 @@
      "Work done by a constant force over a distance: W = F d.",
      "With F = m a and v² = 2 a d from rest, W = m a d = ½ m v².",
      "That work is stored as kinetic energy."
+    ],
+    "es": [
+     "Trabajo de una fuerza constante a lo largo de una distancia: W = F d.",
+     "Con F = m a y v² = 2 a d partiendo del reposo, W = m a d = ½ m v².",
+     "Ese trabajo queda guardado como energía cinética."
+    ],
+    "ht": [
+     "Travay yon fòs konstan sou yon distans: W = F d.",
+     "Ak F = m a ak v² = 2 a d apati repo, W = m a d = ½ m v².",
+     "Travay sa a rete estoke kòm enèji sinetik."
     ]
    }
   },
@@ -6888,14 +7519,17 @@
    "id": "gravitational-potential-energy",
    "title": {
     "en": "Gravitational potential energy",
-    "es": "Energía potencial gravitatoria"
+    "es": "Energía potencial gravitatoria",
+    "ht": "Enèji potansyèl gravitasyonèl"
    },
    "latex": "U = -\\frac{G M m}{r}",
    "symbols": {
     "G": {
      "tex": "G",
      "name": {
-      "en": "gravitational constant"
+      "en": "gravitational constant",
+      "es": "constante gravitacional",
+      "ht": "konstant gravitasyonèl"
      },
      "unit": "N·m²/kg²",
      "dims": {
@@ -6909,7 +7543,9 @@
     "M": {
      "tex": "M",
      "name": {
-      "en": "mass of the central body"
+      "en": "mass of the central body",
+      "es": "masa del cuerpo central",
+      "ht": "mas kò santral la"
      },
      "unit": "kg",
      "dims": {
@@ -6924,7 +7560,9 @@
     "m": {
      "tex": "m",
      "name": {
-      "en": "mass of the object"
+      "en": "mass of the object",
+      "es": "masa del objeto",
+      "ht": "mas objè a"
      },
      "unit": "kg",
      "dims": {
@@ -6939,7 +7577,9 @@
     "r": {
      "tex": "r",
      "name": {
-      "en": "distance from the center"
+      "en": "distance from the center",
+      "es": "distancia desde el centro",
+      "ht": "distans depi sant lan"
      },
      "unit": "m",
      "dims": {
@@ -6955,7 +7595,9 @@
     "sym": "U",
     "tex": "U",
     "name": {
-     "en": "potential energy (zero far away)"
+     "en": "potential energy (zero far away)",
+     "es": "energía potencial (cero muy lejos)",
+     "ht": "enèji potansyèl (zewo byen lwen)"
     },
     "unit": "J",
     "dims": {
@@ -6975,11 +7617,21 @@
     "en": [
      "Zero of energy chosen at infinite distance",
      "Point masses, Newtonian gravity"
+    ],
+    "es": [
+     "El cero de energía se elige a distancia infinita",
+     "Masas puntuales, gravedad newtoniana"
+    ],
+    "ht": [
+     "Yo chwazi zewo enèji a nan distans enfini",
+     "Mas pwen, gravite Newton"
     ]
    },
    "example": {
     "label": {
-     "en": "1,000 kg on Earth's surface"
+     "en": "1,000 kg on Earth's surface",
+     "es": "1000 kg en la superficie de la Tierra",
+     "ht": "1000 kg sou sifas Latè"
     },
     "inputs": {
      "M": 5.972e+24,
@@ -6994,6 +7646,16 @@
      "Potential energy is minus the work done by gravity as the mass is brought in from infinity.",
      "The force along the outward direction is F(s) = −G M m / s².",
      "U(r) = −∫ from ∞ to r of F(s) ds = −∫ from ∞ to r of (−G M m / s²) ds = −G M m / r."
+    ],
+    "es": [
+     "La energía potencial es menos el trabajo que hace la gravedad cuando la masa se trae desde el infinito.",
+     "La fuerza en la dirección hacia fuera es F(s) = −G M m / s².",
+     "U(r) = −∫ de ∞ a r de F(s) ds = −∫ de ∞ a r de (−G M m / s²) ds = −G M m / r."
+    ],
+    "ht": [
+     "Enèji potansyèl se mwens travay gravite fè pandan yo pote mas la soti nan enfini.",
+     "Fòs la nan direksyon deyò a se F(s) = −G M m / s².",
+     "U(r) = −∫ soti ∞ rive r F(s) ds = −∫ soti ∞ rive r (−G M m / s²) ds = −G M m / r."
     ]
    }
   },
@@ -7001,14 +7663,17 @@
    "id": "escape-speed",
    "title": {
     "en": "Escape speed",
-    "es": "Velocidad de escape"
+    "es": "Velocidad de escape",
+    "ht": "Vitès pou chape"
    },
    "latex": "v_{esc} = \\sqrt{\\frac{2 G M}{r}}",
    "symbols": {
     "G": {
      "tex": "G",
      "name": {
-      "en": "gravitational constant"
+      "en": "gravitational constant",
+      "es": "constante gravitacional",
+      "ht": "konstant gravitasyonèl"
      },
      "unit": "N·m²/kg²",
      "dims": {
@@ -7022,7 +7687,9 @@
     "M": {
      "tex": "M",
      "name": {
-      "en": "mass of the body"
+      "en": "mass of the body",
+      "es": "masa del cuerpo",
+      "ht": "mas kò a"
      },
      "unit": "kg",
      "dims": {
@@ -7037,7 +7704,9 @@
     "r": {
      "tex": "r",
      "name": {
-      "en": "starting distance from the center"
+      "en": "starting distance from the center",
+      "es": "distancia inicial desde el centro",
+      "ht": "distans depa depi sant lan"
      },
      "unit": "m",
      "dims": {
@@ -7053,7 +7722,9 @@
     "sym": "v_esc",
     "tex": "v_{esc}",
     "name": {
-     "en": "escape speed"
+     "en": "escape speed",
+     "es": "velocidad de escape",
+     "ht": "vitès pou chape"
     },
     "unit": "m/s",
     "dims": {
@@ -7071,11 +7742,21 @@
     "en": [
      "No air resistance or thrust after launch",
      "Newtonian gravity"
+    ],
+    "es": [
+     "Sin resistencia del aire ni empuje después del lanzamiento",
+     "Gravedad newtoniana"
+    ],
+    "ht": [
+     "Pa gen rezistans lè ni pouse apre lansman an",
+     "Gravite Newton"
     ]
    },
    "example": {
     "label": {
-     "en": "From Earth's surface"
+     "en": "From Earth's surface",
+     "es": "Desde la superficie de la Tierra",
+     "ht": "Depi sifas Latè"
     },
     "inputs": {
      "M": 5.972e+24,
@@ -7088,6 +7769,14 @@
     "en": [
      "To escape, total energy must be at least zero: ½ m v² − G M m / r ≥ 0.",
      "Solve for v: v ≥ √(2 G M / r)."
+    ],
+    "es": [
+     "Para escapar, la energía total debe ser al menos cero: ½ m v² − G M m / r ≥ 0.",
+     "Se despeja v: v ≥ √(2 G M / r)."
+    ],
+    "ht": [
+     "Pou chape, enèji total la dwe omwen zewo: ½ m v² − G M m / r ≥ 0.",
+     "Rezoud pou v: v ≥ √(2 G M / r)."
     ]
    }
   },
@@ -7095,14 +7784,17 @@
    "id": "schwarzschild-radius",
    "title": {
     "en": "Schwarzschild radius",
-    "es": "Radio de Schwarzschild"
+    "es": "Radio de Schwarzschild",
+    "ht": "Reyon Schwarzschild"
    },
    "latex": "r_s = \\frac{2 G M}{c^2}",
    "symbols": {
     "G": {
      "tex": "G",
      "name": {
-      "en": "gravitational constant"
+      "en": "gravitational constant",
+      "es": "constante gravitacional",
+      "ht": "konstant gravitasyonèl"
      },
      "unit": "N·m²/kg²",
      "dims": {
@@ -7116,7 +7808,9 @@
     "M": {
      "tex": "M",
      "name": {
-      "en": "mass"
+      "en": "mass",
+      "es": "masa",
+      "ht": "mas"
      },
      "unit": "kg",
      "dims": {
@@ -7131,7 +7825,9 @@
     "c": {
      "tex": "c",
      "name": {
-      "en": "speed of light"
+      "en": "speed of light",
+      "es": "velocidad de la luz",
+      "ht": "vitès limyè"
      },
      "unit": "m/s",
      "dims": {
@@ -7147,7 +7843,9 @@
     "sym": "r_s",
     "tex": "r_s",
     "name": {
-     "en": "horizon radius (non-spinning)"
+     "en": "horizon radius (non-spinning)",
+     "es": "radio del horizonte (sin rotación)",
+     "ht": "reyon orizon an (san wotasyon)"
     },
     "unit": "m",
     "dims": {
@@ -7163,11 +7861,19 @@
    "assumptions": {
     "en": [
      "Non-spinning, uncharged black hole"
+    ],
+    "es": [
+     "Agujero negro sin rotación y sin carga"
+    ],
+    "ht": [
+     "Twou nwa ki pa vire e ki pa gen chaj"
     ]
    },
    "example": {
     "label": {
-     "en": "A black hole with the Sun's mass"
+     "en": "A black hole with the Sun's mass",
+     "es": "Un agujero negro con la masa del Sol",
+     "ht": "Yon twou nwa ki gen mas Solèy la"
     },
     "inputs": {
      "M": 1.989e+30
@@ -7179,6 +7885,14 @@
     "en": [
      "Set the Newtonian escape speed equal to c: √(2GM/r) = c.",
      "Solve: r = 2GM/c². General relativity gives the same radius for the horizon of a non-spinning black hole (Schwarzschild, 1916)."
+    ],
+    "es": [
+     "Se iguala la velocidad de escape newtoniana a c: √(2GM/r) = c.",
+     "Se despeja: r = 2GM/c². La relatividad general da el mismo radio para el horizonte de un agujero negro sin rotación (Schwarzschild, 1916)."
+    ],
+    "ht": [
+     "Mete vitès pou chape Newton an egal ak c: √(2GM/r) = c.",
+     "Rezoud: r = 2GM/c². Relativite jeneral bay menm reyon an pou orizon yon twou nwa ki pa vire (Schwarzschild, 1916)."
     ]
    }
   },
@@ -7186,14 +7900,17 @@
    "id": "gravitational-time-dilation",
    "title": {
     "en": "Gravitational time dilation",
-    "es": "Dilatación gravitatoria del tiempo"
+    "es": "Dilatación gravitatoria del tiempo",
+    "ht": "Dilatasyon tan pa gravite"
    },
    "latex": "\\frac{d\\tau}{dt} = \\sqrt{1 - \\frac{2 G M}{r c^2}}",
    "symbols": {
     "G": {
      "tex": "G",
      "name": {
-      "en": "gravitational constant"
+      "en": "gravitational constant",
+      "es": "constante gravitacional",
+      "ht": "konstant gravitasyonèl"
      },
      "unit": "N·m²/kg²",
      "dims": {
@@ -7207,7 +7924,9 @@
     "M": {
      "tex": "M",
      "name": {
-      "en": "mass"
+      "en": "mass",
+      "es": "masa",
+      "ht": "mas"
      },
      "unit": "kg",
      "dims": {
@@ -7222,7 +7941,9 @@
     "r": {
      "tex": "r",
      "name": {
-      "en": "distance from the center"
+      "en": "distance from the center",
+      "es": "distancia desde el centro",
+      "ht": "distans depi sant lan"
      },
      "unit": "m",
      "dims": {
@@ -7236,7 +7957,9 @@
     "c": {
      "tex": "c",
      "name": {
-      "en": "speed of light"
+      "en": "speed of light",
+      "es": "velocidad de la luz",
+      "ht": "vitès limyè"
      },
      "unit": "m/s",
      "dims": {
@@ -7252,7 +7975,9 @@
     "sym": "rate",
     "tex": "d\\tau/dt",
     "name": {
-     "en": "clock rate compared with far away"
+     "en": "clock rate compared with far away",
+     "es": "ritmo del reloj comparado con muy lejos",
+     "ht": "ritm revèy la konpare ak byen lwen"
     },
     "unit": "",
     "dims": {},
@@ -7272,11 +7997,23 @@
      "Non-rotating spherical mass",
      "Clock at rest at distance r",
      "Outside the mass"
+    ],
+    "es": [
+     "Masa esférica sin rotación",
+     "Reloj en reposo a la distancia r",
+     "Fuera de la masa"
+    ],
+    "ht": [
+     "Mas esferik ki pa vire",
+     "Revèy an repo nan distans r",
+     "Deyò mas la"
     ]
    },
    "example": {
     "label": {
-     "en": "A clock on Earth's surface"
+     "en": "A clock on Earth's surface",
+     "es": "Un reloj en la superficie de la Tierra",
+     "ht": "Yon revèy sou sifas Latè"
     },
     "inputs": {
      "M": 5.972e+24,
@@ -7289,6 +8026,14 @@
     "en": [
      "From the Schwarzschild solution of Einstein's equations, the time part of the metric is (1 − 2GM/(rc²)) c² dt².",
      "For a clock at rest, proper time dτ satisfies dτ² = (1 − 2GM/(rc²)) dt², so dτ/dt = √(1 − 2GM/(rc²))."
+    ],
+    "es": [
+     "Según la solución de Schwarzschild de las ecuaciones de Einstein, la parte temporal de la métrica es (1 − 2GM/(rc²)) c² dt².",
+     "Para un reloj en reposo, el tiempo propio dτ cumple dτ² = (1 − 2GM/(rc²)) dt², así que dτ/dt = √(1 − 2GM/(rc²))."
+    ],
+    "ht": [
+     "Dapre solisyon Schwarzschild pou ekwasyon Einstein yo, pati tan nan metrik la se (1 − 2GM/(rc²)) c² dt².",
+     "Pou yon revèy an repo, tan pwòp dτ satisfè dτ² = (1 − 2GM/(rc²)) dt², kidonk dτ/dt = √(1 − 2GM/(rc²))."
     ]
    }
   },
@@ -7296,14 +8041,17 @@
    "id": "lorentz-factor",
    "title": {
     "en": "Lorentz factor",
-    "es": "Factor de Lorentz"
+    "es": "Factor de Lorentz",
+    "ht": "Faktè Lorentz"
    },
    "latex": "\\gamma = \\frac{1}{\\sqrt{1 - v^2/c^2}}",
    "symbols": {
     "v": {
      "tex": "v",
      "name": {
-      "en": "speed of the clock"
+      "en": "speed of the clock",
+      "es": "rapidez del reloj",
+      "ht": "vitès revèy la"
      },
      "unit": "m/s",
      "dims": {
@@ -7319,7 +8067,9 @@
     "c": {
      "tex": "c",
      "name": {
-      "en": "speed of light"
+      "en": "speed of light",
+      "es": "velocidad de la luz",
+      "ht": "vitès limyè"
      },
      "unit": "m/s",
      "dims": {
@@ -7335,7 +8085,9 @@
     "sym": "gamma",
     "tex": "\\gamma",
     "name": {
-     "en": "time stretch factor"
+     "en": "time stretch factor",
+     "es": "factor de estiramiento del tiempo",
+     "ht": "faktè etirman tan"
     },
     "unit": "",
     "dims": {},
@@ -7351,11 +8103,21 @@
     "en": [
      "Constant velocity (inertial motion)",
      "Flat spacetime (no gravity)"
+    ],
+    "es": [
+     "Velocidad constante (movimiento inercial)",
+     "Espacio-tiempo plano (sin gravedad)"
+    ],
+    "ht": [
+     "Velosite konstan (mouvman inèsyèl)",
+     "Espas-tan plat (san gravite)"
     ]
    },
    "example": {
     "label": {
-     "en": "60% of the speed of light"
+     "en": "60% of the speed of light",
+     "es": "60 % de la velocidad de la luz",
+     "ht": "60 % vitès limyè"
     },
     "inputs": {
      "v": 179880000.0
@@ -7368,6 +8130,16 @@
      "In a light clock of height L, one tick takes Δt₀ = 2L/c at rest.",
      "Moving at v, light travels a slanted path: (cΔt/2)² = L² + (vΔt/2)².",
      "Solve: Δt = Δt₀ / √(1 − v²/c²) = γ Δt₀."
+    ],
+    "es": [
+     "En un reloj de luz de altura L, un tic dura Δt₀ = 2L/c en reposo.",
+     "Moviéndose a v, la luz recorre un camino inclinado: (cΔt/2)² = L² + (vΔt/2)².",
+     "Se despeja: Δt = Δt₀ / √(1 − v²/c²) = γ Δt₀."
+    ],
+    "ht": [
+     "Nan yon revèy limyè ki gen wotè L, yon tik pran Δt₀ = 2L/c an repo.",
+     "Lè l ap deplase a v, limyè a fè yon chemen an pant: (cΔt/2)² = L² + (vΔt/2)².",
+     "Rezoud: Δt = Δt₀ / √(1 − v²/c²) = γ Δt₀."
     ]
    }
   },
@@ -7375,14 +8147,17 @@
    "id": "gps-drift",
    "title": {
     "en": "GPS clock drift per day",
-    "es": "Deriva diaria del reloj GPS"
+    "es": "Deriva diaria del reloj GPS",
+    "ht": "Jan revèy GPS derive chak jou"
    },
    "latex": "\\Delta = \\left[\\frac{GM}{c^2}\\left(\\frac{1}{R} - \\frac{1}{r}\\right) - \\frac{GM}{2 r c^2}\\right] \\times 86400\\,\\mathrm{s}",
    "symbols": {
     "G": {
      "tex": "G",
      "name": {
-      "en": "gravitational constant"
+      "en": "gravitational constant",
+      "es": "constante gravitacional",
+      "ht": "konstant gravitasyonèl"
      },
      "unit": "N·m²/kg²",
      "dims": {
@@ -7396,7 +8171,9 @@
     "M": {
      "tex": "M",
      "name": {
-      "en": "Earth's mass"
+      "en": "Earth's mass",
+      "es": "masa de la Tierra",
+      "ht": "mas Latè"
      },
      "unit": "kg",
      "dims": {
@@ -7411,7 +8188,9 @@
     "R": {
      "tex": "R",
      "name": {
-      "en": "Earth's radius (ground clock)"
+      "en": "Earth's radius (ground clock)",
+      "es": "radio de la Tierra (reloj en el suelo)",
+      "ht": "reyon Latè (revèy atè)"
      },
      "unit": "m",
      "dims": {
@@ -7423,7 +8202,9 @@
     "r": {
      "tex": "r",
      "name": {
-      "en": "satellite orbit radius"
+      "en": "satellite orbit radius",
+      "es": "radio de la órbita del satélite",
+      "ht": "reyon òbit satelit la"
      },
      "unit": "m",
      "dims": {
@@ -7437,7 +8218,9 @@
     "c": {
      "tex": "c",
      "name": {
-      "en": "speed of light"
+      "en": "speed of light",
+      "es": "velocidad de la luz",
+      "ht": "vitès limyè"
      },
      "unit": "m/s",
      "dims": {
@@ -7453,7 +8236,9 @@
     "sym": "drift",
     "tex": "\\Delta",
     "name": {
-     "en": "satellite clock gain per day"
+     "en": "satellite clock gain per day",
+     "es": "adelanto del reloj del satélite por día",
+     "ht": "konbyen revèy satelit la avanse chak jou"
     },
     "unit": "µs/day",
     "dims": {},
@@ -7478,11 +8263,23 @@
      "Circular orbit, v² = GM/r",
      "Ground clock idealized as at rest on a non-rotating Earth (Earth's rotation adds a small correction)",
      "Weak-field approximation"
+    ],
+    "es": [
+     "Órbita circular, v² = GM/r",
+     "El reloj del suelo se idealiza en reposo sobre una Tierra que no gira (la rotación de la Tierra añade una pequeña corrección)",
+     "Aproximación de campo débil"
+    ],
+    "ht": [
+     "Òbit sikilè, v² = GM/r",
+     "Yo konsidere revèy atè a an repo sou yon Latè ki pa vire (wotasyon Latè ajoute yon ti koreksyon)",
+     "Apwoksimasyon chan fèb"
     ]
    },
    "example": {
     "label": {
-     "en": "GPS orbit (r = 26,561 km)"
+     "en": "GPS orbit (r = 26,561 km)",
+     "es": "Órbita GPS (r = 26 561 km)",
+     "ht": "Òbit GPS (r = 26 561 km)"
     },
     "inputs": {
      "M": 5.972e+24,
@@ -7496,6 +8293,16 @@
      "Gravity term: the satellite sits higher, so its clock runs fast by GM/c² (1/R − 1/r) per unit time.",
      "Speed term: moving at v = √(GM/r), it runs slow by v²/(2c²) = GM/(2rc²).",
      "Multiply the net fraction by 86,400 s and convert to microseconds."
+    ],
+    "es": [
+     "Término de gravedad: el satélite está más alto, así que su reloj adelanta GM/c² (1/R − 1/r) por unidad de tiempo.",
+     "Término de velocidad: al moverse a v = √(GM/r), atrasa v²/(2c²) = GM/(2rc²).",
+     "Se multiplica la fracción neta por 86 400 s y se convierte a microsegundos."
+    ],
+    "ht": [
+     "Tèm gravite: satelit la pi wo, kidonk revèy li avanse GM/c² (1/R − 1/r) pou chak inite tan.",
+     "Tèm vitès: lè l ap deplase a v = √(GM/r), li reta v²/(2c²) = GM/(2rc²).",
+     "Miltipliye fraksyon total la pa 86 400 s e konvèti l an mikwosegonn."
     ]
    }
   },
@@ -7503,14 +8310,17 @@
    "id": "photon-energy",
    "title": {
     "en": "Photon energy",
-    "es": "Energía del fotón"
+    "es": "Energía del fotón",
+    "ht": "Enèji foton"
    },
    "latex": "E = h f",
    "symbols": {
     "h": {
      "tex": "h",
      "name": {
-      "en": "Planck constant"
+      "en": "Planck constant",
+      "es": "constante de Planck",
+      "ht": "konstant Planck"
      },
      "unit": "J·s",
      "dims": {
@@ -7524,7 +8334,9 @@
     "f": {
      "tex": "f",
      "name": {
-      "en": "frequency"
+      "en": "frequency",
+      "es": "frecuencia",
+      "ht": "frekans"
      },
      "unit": "Hz",
      "dims": {
@@ -7540,7 +8352,9 @@
     "sym": "E",
     "tex": "E",
     "name": {
-     "en": "photon energy"
+     "en": "photon energy",
+     "es": "energía del fotón",
+     "ht": "enèji foton an"
     },
     "unit": "J",
     "dims": {
@@ -7557,11 +8371,19 @@
    "assumptions": {
     "en": [
      "Single photon"
+    ],
+    "es": [
+     "Un solo fotón"
+    ],
+    "ht": [
+     "Yon sèl foton"
     ]
    },
    "example": {
     "label": {
-     "en": "Green light (550 nm)"
+     "en": "Green light (550 nm)",
+     "es": "Luz verde (550 nm)",
+     "ht": "Limyè vèt (550 nm)"
     },
     "inputs": {
      "f": 545000000000000.0
@@ -7573,6 +8395,14 @@
     "en": [
      "Planck (1900) and Einstein (1905): light's energy is exchanged in packets proportional to frequency.",
      "The constant of proportionality is h."
+    ],
+    "es": [
+     "Planck (1900) y Einstein (1905): la energía de la luz se intercambia en paquetes proporcionales a la frecuencia.",
+     "La constante de proporcionalidad es h."
+    ],
+    "ht": [
+     "Planck (1900) ak Einstein (1905): enèji limyè echanje an pake ki pwopòsyonèl ak frekans lan.",
+     "Konstant pwopòsyonalite a se h."
     ]
    }
   },
@@ -7580,14 +8410,17 @@
    "id": "wave-speed",
    "title": {
     "en": "Wave speed",
-    "es": "Velocidad de una onda"
+    "es": "Velocidad de una onda",
+    "ht": "Vitès yon vag"
    },
    "latex": "c = \\lambda f",
    "symbols": {
     "lam": {
      "tex": "\\lambda",
      "name": {
-      "en": "wavelength"
+      "en": "wavelength",
+      "es": "longitud de onda",
+      "ht": "longè vag"
      },
      "unit": "m",
      "dims": {
@@ -7601,7 +8434,9 @@
     "f": {
      "tex": "f",
      "name": {
-      "en": "frequency"
+      "en": "frequency",
+      "es": "frecuencia",
+      "ht": "frekans"
      },
      "unit": "Hz",
      "dims": {
@@ -7617,7 +8452,9 @@
     "sym": "c",
     "tex": "c",
     "name": {
-     "en": "wave speed"
+     "en": "wave speed",
+     "es": "velocidad de la onda",
+     "ht": "vitès vag la"
     },
     "unit": "m/s",
     "dims": {
@@ -7633,11 +8470,19 @@
    "assumptions": {
     "en": [
      "In vacuum for light"
+    ],
+    "es": [
+     "En el vacío, para la luz"
+    ],
+    "ht": [
+     "Nan vid, pou limyè"
     ]
    },
    "example": {
     "label": {
-     "en": "Green light"
+     "en": "Green light",
+     "es": "Luz verde",
+     "ht": "Limyè vèt"
     },
     "inputs": {
      "lam": 5.5e-07,
@@ -7650,6 +8495,14 @@
     "en": [
      "In one period 1/f the wave advances one wavelength λ.",
      "Speed = distance / time = λ / (1/f) = λ f."
+    ],
+    "es": [
+     "En un período 1/f la onda avanza una longitud de onda λ.",
+     "Velocidad = distancia / tiempo = λ / (1/f) = λ f."
+    ],
+    "ht": [
+     "Nan yon peryòd 1/f vag la avanse yon longè vag λ.",
+     "Vitès = distans / tan = λ / (1/f) = λ f."
     ]
    }
   },
@@ -7657,14 +8510,17 @@
    "id": "momentum",
    "title": {
     "en": "Momentum",
-    "es": "Cantidad de movimiento"
+    "es": "Cantidad de movimiento",
+    "ht": "Kantite mouvman"
    },
    "latex": "p = m v",
    "symbols": {
     "m": {
      "tex": "m",
      "name": {
-      "en": "mass"
+      "en": "mass",
+      "es": "masa",
+      "ht": "mas"
      },
      "unit": "kg",
      "dims": {
@@ -7679,7 +8535,9 @@
     "v": {
      "tex": "v",
      "name": {
-      "en": "velocity"
+      "en": "velocity",
+      "es": "velocidad",
+      "ht": "velosite"
      },
      "unit": "m/s",
      "dims": {
@@ -7697,7 +8555,9 @@
     "sym": "p",
     "tex": "p",
     "name": {
-     "en": "momentum"
+     "en": "momentum",
+     "es": "cantidad de movimiento",
+     "ht": "kantite mouvman"
     },
     "unit": "kg·m/s",
     "dims": {
@@ -7714,11 +8574,19 @@
    "assumptions": {
     "en": [
      "Speed far below light"
+    ],
+    "es": [
+     "Velocidad muy por debajo de la de la luz"
+    ],
+    "ht": [
+     "Vitès byen piti pase vitès limyè"
     ]
    },
    "example": {
     "label": {
-     "en": "A baseball pitch"
+     "en": "A baseball pitch",
+     "es": "Un lanzamiento de béisbol",
+     "ht": "Yon lanse bezbòl"
     },
     "inputs": {
      "m": 0.145,
@@ -7730,6 +8598,12 @@
    "derivation": {
     "en": [
      "Defined as mass times velocity; conserved when no outside force acts."
+    ],
+    "es": [
+     "Se define como la masa por la velocidad; se conserva cuando no actúa ninguna fuerza externa."
+    ],
+    "ht": [
+     "Yo defini l kòm mas fwa velosite; li konsève lè pa gen okenn fòs deyò k ap aji."
     ]
    }
   },
@@ -7737,14 +8611,17 @@
    "id": "centrifuge-rcf",
    "title": {
     "en": "Relative centrifugal force",
-    "es": "Fuerza centrífuga relativa"
+    "es": "Fuerza centrífuga relativa",
+    "ht": "Fòs santrifij relatif"
    },
    "latex": "\\mathrm{RCF} = \\frac{\\omega^2 r}{g},\\quad \\omega = \\frac{2\\pi\\,\\mathrm{rpm}}{60}",
    "symbols": {
     "rpm": {
      "tex": "\\mathrm{rpm}",
      "name": {
-      "en": "rotor speed (revolutions per minute)"
+      "en": "rotor speed (revolutions per minute)",
+      "es": "velocidad del rotor (revoluciones por minuto)",
+      "ht": "vitès wotò a (tou pa minit)"
      },
      "unit": "rev/min",
      "dims": {
@@ -7758,7 +8635,9 @@
     "r": {
      "tex": "r",
      "name": {
-      "en": "radius to the sample"
+      "en": "radius to the sample",
+      "es": "radio hasta la muestra",
+      "ht": "reyon rive nan echantiyon an"
      },
      "unit": "m",
      "dims": {
@@ -7772,7 +8651,9 @@
     "g": {
      "tex": "g",
      "name": {
-      "en": "standard gravity"
+      "en": "standard gravity",
+      "es": "gravedad estándar",
+      "ht": "gravite estanda"
      },
      "unit": "m/s²",
      "dims": {
@@ -7788,7 +8669,9 @@
     "sym": "RCF",
     "tex": "\\mathrm{RCF}",
     "name": {
-     "en": "multiples of gravity (× g)"
+     "en": "multiples of gravity (× g)",
+     "es": "múltiplos de la gravedad (× g)",
+     "ht": "konbyen fwa gravite (× g)"
     },
     "unit": "× g",
     "dims": {},
@@ -7803,11 +8686,21 @@
     "en": [
      "Rigid rotor at constant speed",
      "r measured from the axis to the sample"
+    ],
+    "es": [
+     "Rotor rígido a velocidad constante",
+     "r medido desde el eje hasta la muestra"
+    ],
+    "ht": [
+     "Wotò rijid a vitès konstan",
+     "r mezire depi aks la rive nan echantiyon an"
     ]
    },
    "example": {
     "label": {
-     "en": "Benchtop centrifuge, 3,000 rpm, 15 cm"
+     "en": "Benchtop centrifuge, 3,000 rpm, 15 cm",
+     "es": "Centrífuga de mesa, 3000 rpm, 15 cm",
+     "ht": "Santrifij tab, 3000 rpm, 15 cm"
     },
     "inputs": {
      "rpm": 3000,
@@ -7821,6 +8714,16 @@
      "Circular motion needs centripetal acceleration a = ω² r.",
      "Express it in units of g: RCF = ω² r / g.",
      "With r in cm, this is the lab shortcut RCF ≈ 1.118 × 10⁻⁵ · r · rpm²."
+    ],
+    "es": [
+     "El movimiento circular necesita una aceleración centrípeta a = ω² r.",
+     "Se expresa en unidades de g: FCR = ω² r / g (RCF en la fórmula).",
+     "Con r en cm, es el atajo de laboratorio RCF ≈ 1,118 × 10⁻⁵ · r · rpm²."
+    ],
+    "ht": [
+     "Mouvman sikilè bezwen yon akselerasyon santripèt a = ω² r.",
+     "Eksprime l an inite g: RCF = ω² r / g.",
+     "Ak r an cm, sa bay rakousi laboratwa a RCF ≈ 1,118 × 10⁻⁵ · r · rpm²."
     ]
    }
   },
@@ -7828,14 +8731,17 @@
    "id": "abbe-limit",
    "title": {
     "en": "Abbe resolution limit",
-    "es": "Límite de resolución de Abbe"
+    "es": "Límite de resolución de Abbe",
+    "ht": "Limit rezolisyon Abbe"
    },
    "latex": "d = \\frac{\\lambda}{2\\,\\mathrm{NA}}",
    "symbols": {
     "lam": {
      "tex": "\\lambda",
      "name": {
-      "en": "wavelength of light"
+      "en": "wavelength of light",
+      "es": "longitud de onda de la luz",
+      "ht": "longè vag limyè a"
      },
      "unit": "m",
      "dims": {
@@ -7850,7 +8756,9 @@
     "NA": {
      "tex": "\\mathrm{NA}",
      "name": {
-      "en": "numerical aperture of the objective"
+      "en": "numerical aperture of the objective",
+      "es": "apertura numérica del objetivo",
+      "ht": "ouvèti nimerik objektif la"
      },
      "unit": "",
      "dims": {},
@@ -7864,7 +8772,9 @@
     "sym": "d",
     "tex": "d",
     "name": {
-     "en": "smallest resolvable separation"
+     "en": "smallest resolvable separation",
+     "es": "separación mínima que se puede resolver",
+     "ht": "pi piti separasyon nou ka distenge"
     },
     "unit": "m",
     "dims": {
@@ -7881,11 +8791,23 @@
      "Diffraction-limited optics",
      "Condenser numerical aperture matched to the objective (otherwise the limit is λ/(NA_objective + NA_condenser))",
      "Other criteria (Rayleigh) differ by a constant factor"
+    ],
+    "es": [
+     "Óptica limitada por la difracción",
+     "Apertura numérica del condensador igual a la del objetivo (si no, el límite es λ/(NA_objetivo + NA_condensador))",
+     "Otros criterios (Rayleigh) difieren en un factor constante"
+    ],
+    "ht": [
+     "Optik ki limite pa difraksyon",
+     "Ouvèti nimerik kondansè a menm ak pa objektif la (sinon limit lan se λ/(NA_objektif + NA_kondansè))",
+     "Lòt kritè (Rayleigh) diferan pa yon faktè konstan"
     ]
    },
    "example": {
     "label": {
-     "en": "Green light, 1.4 NA oil objective"
+     "en": "Green light, 1.4 NA oil objective",
+     "es": "Luz verde, objetivo de inmersión en aceite de AN 1,4",
+     "ht": "Limyè vèt, objektif lwil NA 1,4"
     },
     "inputs": {
      "lam": 5.5e-07,
@@ -7898,6 +8820,14 @@
     "en": [
      "A grating of spacing d diffracts light at angle sin θ = λ/d.",
      "The objective collects angles up to NA = n sin θ_max; using both sides of the axis halves the smallest spacing: d = λ/(2 NA)."
+    ],
+    "es": [
+     "Una red de espaciado d difracta la luz con un ángulo sen θ = λ/d.",
+     "El objetivo recoge ángulos hasta NA = n sen θ_máx; usar los dos lados del eje reduce a la mitad el espaciado mínimo: d = λ/(2 NA)."
+    ],
+    "ht": [
+     "Yon rezo ki gen espas d difrakte limyè nan yon ang sin θ = λ/d.",
+     "Objektif la ranmase ang jiska NA = n sin θ_max; sèvi ak de bò aks la diminye pi piti espas la pa mwatye: d = λ/(2 NA)."
     ]
    }
   },
@@ -7905,14 +8835,17 @@
    "id": "hydrostatic-pressure",
    "title": {
     "en": "Hydrostatic pressure",
-    "es": "Presión hidrostática"
+    "es": "Presión hidrostática",
+    "ht": "Presyon idwostatik"
    },
    "latex": "P = \\rho g h",
    "symbols": {
     "rho": {
      "tex": "\\rho",
      "name": {
-      "en": "fluid density"
+      "en": "fluid density",
+      "es": "densidad del fluido",
+      "ht": "dansite likid la"
      },
      "unit": "kg/m³",
      "dims": {
@@ -7927,7 +8860,9 @@
     "g": {
      "tex": "g",
      "name": {
-      "en": "gravitational acceleration"
+      "en": "gravitational acceleration",
+      "es": "aceleración de la gravedad",
+      "ht": "akselerasyon gravite"
      },
      "unit": "m/s²",
      "dims": {
@@ -7943,7 +8878,9 @@
     "h": {
      "tex": "h",
      "name": {
-      "en": "height of the fluid column"
+      "en": "height of the fluid column",
+      "es": "altura de la columna de fluido",
+      "ht": "wotè kolòn likid la"
      },
      "unit": "m",
      "dims": {
@@ -7959,7 +8896,9 @@
     "sym": "P",
     "tex": "P",
     "name": {
-     "en": "extra pressure at the bottom"
+     "en": "extra pressure at the bottom",
+     "es": "presión extra en el fondo",
+     "ht": "presyon anplis anba a"
     },
     "unit": "Pa",
     "dims": {
@@ -7983,11 +8922,23 @@
      "Fluid at rest",
      "Uniform density",
      "Ignores vessel valves and muscle pumps"
+    ],
+    "es": [
+     "Fluido en reposo",
+     "Densidad uniforme",
+     "Ignora las válvulas de los vasos y las bombas musculares"
+    ],
+    "ht": [
+     "Likid an repo",
+     "Dansite egal toupatou",
+     "Li pa konte valv veso yo ak ponp misk yo"
     ]
    },
    "example": {
     "label": {
-     "en": "Blood column from heart to feet (1.2 m)"
+     "en": "Blood column from heart to feet (1.2 m)",
+     "es": "Columna de sangre del corazón a los pies (1,2 m)",
+     "ht": "Kolòn san soti nan kè rive nan pye (1,2 m)"
     },
     "inputs": {
      "rho": 1060,
@@ -8001,6 +8952,14 @@
     "en": [
      "The fluid above an area A has mass ρ A h and weight ρ A h g.",
      "Pressure is force per area: P = ρ g h."
+    ],
+    "es": [
+     "El fluido que hay encima de un área A tiene masa ρ A h y peso ρ A h g.",
+     "La presión es fuerza por área: P = ρ g h."
+    ],
+    "ht": [
+     "Likid ki anwo yon sifas A gen mas ρ A h ak pwa ρ A h g.",
+     "Presyon se fòs pou chak sifas: P = ρ g h."
     ]
    }
   },
@@ -8008,14 +8967,17 @@
    "id": "enclosed-mass",
    "title": {
     "en": "Weighing a galaxy from an orbit",
-    "es": "Pesar una galaxia a partir de una órbita"
+    "es": "Pesar una galaxia a partir de una órbita",
+    "ht": "Peze yon galaksi apati yon òbit"
    },
    "latex": "M_{\\text{inside}} = \\frac{v^2 r}{G\\,M_\\odot}",
    "symbols": {
     "v": {
      "tex": "v",
      "name": {
-      "en": "orbital speed"
+      "en": "orbital speed",
+      "es": "velocidad orbital",
+      "ht": "vitès òbit"
      },
      "unit": "m/s",
      "dims": {
@@ -8031,7 +8993,9 @@
     "r": {
      "tex": "r",
      "name": {
-      "en": "orbit radius"
+      "en": "orbit radius",
+      "es": "radio de la órbita",
+      "ht": "reyon òbit la"
      },
      "unit": "m",
      "dims": {
@@ -8045,7 +9009,9 @@
     "G": {
      "tex": "G",
      "name": {
-      "en": "gravitational constant"
+      "en": "gravitational constant",
+      "es": "constante gravitacional",
+      "ht": "konstant gravitasyonèl"
      },
      "unit": "N·m²/kg²",
      "dims": {
@@ -8059,7 +9025,9 @@
     "Msun": {
      "tex": "M_\\odot",
      "name": {
-      "en": "mass of the Sun"
+      "en": "mass of the Sun",
+      "es": "masa del Sol",
+      "ht": "mas Solèy la"
      },
      "unit": "kg",
      "dims": {
@@ -8074,7 +9042,9 @@
     "sym": "M",
     "tex": "M_{\\text{inside}}",
     "name": {
-     "en": "mass inside the orbit, in Suns"
+     "en": "mass inside the orbit, in Suns",
+     "es": "masa dentro de la órbita, en soles",
+     "ht": "mas anndan òbit la, an solèy"
     },
     "unit": "Suns",
     "dims": {},
@@ -8091,11 +9061,23 @@
      "Circular orbit",
      "Mass arranged roughly spherically (for a flat disk the answer changes by a factor of order one)",
      "Newtonian gravity"
+    ],
+    "es": [
+     "Órbita circular",
+     "Masa distribuida más o menos como una esfera (para un disco plano la respuesta cambia en un factor del orden de uno)",
+     "Gravedad newtoniana"
+    ],
+    "ht": [
+     "Òbit sikilè",
+     "Mas la gaye apeprè tankou yon esfè (pou yon disk plat repons lan chanje pa yon faktè ki toupre en)",
+     "Gravite Newton"
     ]
    },
    "example": {
     "label": {
-     "en": "The Sun: 230 km/s at 26,000 light-years"
+     "en": "The Sun: 230 km/s at 26,000 light-years",
+     "es": "El Sol: 230 km/s a 26 000 años luz",
+     "ht": "Solèy la: 230 km/s a 26 000 ane limyè"
     },
     "inputs": {
      "v": 230000.0,
@@ -8109,6 +9091,16 @@
      "For a circular orbit, gravity from the mass inside supplies the centripetal force: G M m / r² = m v² / r.",
      "Solve for the mass: M = v² r / G.",
      "Divide by the Sun's mass to express it in Suns."
+    ],
+    "es": [
+     "En una órbita circular, la gravedad de la masa interior aporta la fuerza centrípeta: G M m / r² = m v² / r.",
+     "Se despeja la masa: M = v² r / G.",
+     "Se divide entre la masa del Sol para expresarla en soles."
+    ],
+    "ht": [
+     "Pou yon òbit sikilè, gravite mas ki anndan an bay fòs santripèt la: G M m / r² = m v² / r.",
+     "Rezoud pou mas la: M = v² r / G.",
+     "Divize pa mas Solèy la pou eksprime l an solèy."
     ]
    }
   },
@@ -8116,14 +9108,17 @@
    "id": "gravitational-redshift",
    "title": {
     "en": "Gravitational redshift",
-    "es": "Corrimiento gravitacional al rojo"
+    "es": "Corrimiento gravitacional al rojo",
+    "ht": "Deplasman gravitasyonèl nan wouj"
    },
    "latex": "\\frac{\\lambda_{\\text{far}}}{\\lambda_{\\text{sent}}} = \\frac{1}{\\sqrt{1 - \\dfrac{2GM}{r c^2}}}",
    "symbols": {
     "G": {
      "tex": "G",
      "name": {
-      "en": "gravitational constant"
+      "en": "gravitational constant",
+      "es": "constante gravitacional",
+      "ht": "konstant gravitasyonèl"
      },
      "unit": "N·m²/kg²",
      "dims": {
@@ -8137,7 +9132,9 @@
     "M": {
      "tex": "M",
      "name": {
-      "en": "mass"
+      "en": "mass",
+      "es": "masa",
+      "ht": "mas"
      },
      "unit": "kg",
      "dims": {
@@ -8152,7 +9149,9 @@
     "r": {
      "tex": "r",
      "name": {
-      "en": "distance from center"
+      "en": "distance from center",
+      "es": "distancia desde el centro",
+      "ht": "distans depi sant lan"
      },
      "unit": "m",
      "dims": {
@@ -8166,7 +9165,9 @@
     "c": {
      "tex": "c",
      "name": {
-      "en": "speed of light"
+      "en": "speed of light",
+      "es": "velocidad de la luz",
+      "ht": "vitès limyè"
      },
      "unit": "m/s",
      "dims": {
@@ -8182,7 +9183,9 @@
     "sym": "s",
     "tex": "\\lambda_{\\text{far}}/\\lambda_{\\text{sent}}",
     "name": {
-     "en": "stretch factor of the wavelength"
+     "en": "stretch factor of the wavelength",
+     "es": "factor de estiramiento de la longitud de onda",
+     "ht": "faktè etirman longè vag la"
     },
     "unit": "×",
     "dims": {},
@@ -8202,11 +9205,25 @@
      "Light source at rest (hovering)",
      "Observer far away",
      "Only outside the horizon (r > 2GM/c²); inside, no light escapes"
+    ],
+    "es": [
+     "Masa sin rotación",
+     "Fuente de luz en reposo (suspendida)",
+     "Observador muy lejos",
+     "Solo fuera del horizonte (r > 2GM/c²); dentro, ninguna luz escapa"
+    ],
+    "ht": [
+     "Mas ki pa vire",
+     "Sous limyè an repo (kanpe nan plas li)",
+     "Obsèvatè byen lwen",
+     "Sèlman deyò orizon an (r > 2GM/c²); anndan, okenn limyè pa chape"
     ]
    },
    "example": {
     "label": {
-     "en": "Hovering at r = 3GM/c² from a 10-Sun black hole (3 M in the lab's units)"
+     "en": "Hovering at r = 3GM/c² from a 10-Sun black hole (3 M in the lab's units)",
+     "es": "Suspendida a r = 3GM/c² de un agujero negro de 10 soles (3 M en las unidades del laboratorio)",
+     "ht": "Kanpe a r = 3GM/c² nan yon twou nwa 10 solèy (3 M nan inite laboratwa a)"
     },
     "inputs": {
      "M": 1.989e+31,
@@ -8220,6 +9237,16 @@
      "A clock at r ticks slower than a far clock by √(1 − 2GM/(rc²)).",
      "Each wave crest is one tick of the source; far away the crests arrive spread out by the same factor.",
      "So the wavelength grows by 1/√(1 − 2GM/(rc²))."
+    ],
+    "es": [
+     "Un reloj en r marca más despacio que un reloj lejano, por el factor √(1 − 2GM/(rc²)).",
+     "Cada cresta de onda es un tic de la fuente; lejos, las crestas llegan separadas por el mismo factor.",
+     "Así que la longitud de onda se multiplica por 1/√(1 − 2GM/(rc²))."
+    ],
+    "ht": [
+     "Yon revèy nan r bat pi dousman pase yon revèy lwen, pa faktè √(1 − 2GM/(rc²)).",
+     "Chak tèt vag se yon tik sous la; byen lwen, tèt vag yo rive pi espase pa menm faktè a.",
+     "Kidonk longè vag la miltipliye pa 1/√(1 − 2GM/(rc²))."
     ]
    }
   },
@@ -8227,14 +9254,17 @@
    "id": "mass-energy",
    "title": {
     "en": "Mass turned into energy",
-    "es": "Masa convertida en energía"
+    "es": "Masa convertida en energía",
+    "ht": "Mas ki tounen enèji"
    },
    "latex": "E = \\Delta m\\,c^2",
    "symbols": {
     "dm": {
      "tex": "\\Delta m",
      "name": {
-      "en": "mass that disappears"
+      "en": "mass that disappears",
+      "es": "masa que desaparece",
+      "ht": "mas ki disparèt"
      },
      "unit": "kg",
      "dims": {
@@ -8249,7 +9279,9 @@
     "c": {
      "tex": "c",
      "name": {
-      "en": "speed of light"
+      "en": "speed of light",
+      "es": "velocidad de la luz",
+      "ht": "vitès limyè"
      },
      "unit": "m/s",
      "dims": {
@@ -8265,7 +9297,9 @@
     "sym": "E",
     "tex": "E",
     "name": {
-     "en": "energy released"
+     "en": "energy released",
+     "es": "energía liberada",
+     "ht": "enèji ki lage"
     },
     "unit": "J",
     "dims": {
@@ -8283,11 +9317,21 @@
     "en": [
      "Δm is the difference between the masses before and after (for fusing 1 kg of hydrogen into helium, about 0.71% of 1 kg)",
      "Some of the energy leaves as neutrinos, which escape the star"
+    ],
+    "es": [
+     "Δm es la diferencia entre las masas antes y después (al fusionar 1 kg de hidrógeno en helio, alrededor del 0,71 % de 1 kg)",
+     "Parte de la energía sale como neutrinos, que escapan de la estrella"
+    ],
+    "ht": [
+     "Δm se diferans ant mas yo anvan ak apre (pou fizyone 1 kg idwojèn an elyòm, anviwon 0,71 % nan 1 kg)",
+     "Yon pati nan enèji a soti kòm netrino, ki chape kite zetwal la"
     ]
    },
    "example": {
     "label": {
-     "en": "Fusing 1 kg of hydrogen into helium (Δm = 7.12 g)"
+     "en": "Fusing 1 kg of hydrogen into helium (Δm = 7.12 g)",
+     "es": "Fusionar 1 kg de hidrógeno en helio (Δm = 7,12 g)",
+     "ht": "Fizyone 1 kg idwojèn an elyòm (Δm = 7,12 g)"
     },
     "inputs": {
      "dm": 0.00712
@@ -8300,6 +9344,16 @@
      "Four hydrogen-1 atoms weigh 4 × 1.007825 = 4.031300 atomic mass units; one helium-4 atom weighs 4.002603.",
      "The difference, 0.028697 units, is 0.712% of the starting mass.",
      "That mass leaves as energy: multiply by c²."
+    ],
+    "es": [
+     "Cuatro átomos de hidrógeno-1 pesan 4 × 1,007825 = 4,031300 unidades de masa atómica; un átomo de helio-4 pesa 4,002603.",
+     "La diferencia, 0,028697 unidades, es el 0,712 % de la masa inicial.",
+     "Esa masa sale como energía: se multiplica por c²."
+    ],
+    "ht": [
+     "Kat atòm idwojèn-1 peze 4 × 1,007825 = 4,031300 inite mas atomik; yon atòm elyòm-4 peze 4,002603.",
+     "Diferans lan, 0,028697 inite, se 0,712 % nan mas depa a.",
+     "Mas sa a soti kòm enèji: miltipliye pa c²."
     ]
    }
   },
@@ -8307,14 +9361,17 @@
    "id": "tidal-acceleration",
    "title": {
     "en": "Tide-raising acceleration",
-    "es": "Aceleración de marea"
+    "es": "Aceleración de marea",
+    "ht": "Akselerasyon ki fè mare"
    },
    "latex": "\\Delta a = \\frac{2 G M R}{d^3}",
    "symbols": {
     "G": {
      "tex": "G",
      "name": {
-      "en": "gravitational constant"
+      "en": "gravitational constant",
+      "es": "constante gravitacional",
+      "ht": "konstant gravitasyonèl"
      },
      "unit": "N·m²/kg²",
      "dims": {
@@ -8328,7 +9385,9 @@
     "M": {
      "tex": "M",
      "name": {
-      "en": "mass of the Moon or Sun"
+      "en": "mass of the Moon or Sun",
+      "es": "masa de la Luna o del Sol",
+      "ht": "mas Lalin lan oswa Solèy la"
      },
      "unit": "kg",
      "dims": {
@@ -8343,7 +9402,9 @@
     "R": {
      "tex": "R",
      "name": {
-      "en": "radius of Earth"
+      "en": "radius of Earth",
+      "es": "radio de la Tierra",
+      "ht": "reyon Latè"
      },
      "unit": "m",
      "dims": {
@@ -8355,7 +9416,9 @@
     "d": {
      "tex": "d",
      "name": {
-      "en": "distance to the Moon or Sun"
+      "en": "distance to the Moon or Sun",
+      "es": "distancia a la Luna o al Sol",
+      "ht": "distans rive nan Lalin lan oswa Solèy la"
      },
      "unit": "m",
      "dims": {
@@ -8371,7 +9434,9 @@
     "sym": "Δa",
     "tex": "\\Delta a",
     "name": {
-     "en": "difference in pull between Earth's surface and centre"
+     "en": "difference in pull between Earth's surface and centre",
+     "es": "diferencia de atracción entre la superficie y el centro de la Tierra",
+     "ht": "diferans rale ant sifas ak sant Latè"
     },
     "unit": "m/s²",
     "dims": {
@@ -8390,11 +9455,21 @@
     "en": [
      "Distance much larger than Earth's radius",
      "Point on the line toward the Moon or Sun (the largest value)"
+    ],
+    "es": [
+     "Distancia mucho mayor que el radio de la Tierra",
+     "Punto en la línea hacia la Luna o el Sol (el valor más grande)"
+    ],
+    "ht": [
+     "Distans lan pi gwo anpil pase reyon Latè",
+     "Pwen sou liy ki ale bò Lalin lan oswa Solèy la (pi gwo valè a)"
     ]
    },
    "example": {
     "label": {
-     "en": "The Moon at its average distance"
+     "en": "The Moon at its average distance",
+     "es": "La Luna a su distancia media",
+     "ht": "Lalin lan nan distans mwayèn li"
     },
     "inputs": {
      "M": 7.342e+22,
@@ -8408,6 +9483,16 @@
      "Pull at distance d: G M / d². At distance d − R it is G M / (d − R)².",
      "The difference, for R much smaller than d, is about G M · 2R / d³.",
      "So tides depend on the cube of distance: the nearby Moon beats the far heavier Sun."
+    ],
+    "es": [
+     "Atracción a la distancia d: G M / d². A la distancia d − R es G M / (d − R)².",
+     "La diferencia, si R es mucho menor que d, es aproximadamente G M · 2R / d³.",
+     "Así que las mareas dependen del cubo de la distancia: la Luna cercana le gana al Sol, mucho más pesado pero lejano."
+    ],
+    "ht": [
+     "Rale nan distans d: G M / d². Nan distans d − R li se G M / (d − R)².",
+     "Diferans lan, lè R pi piti anpil pase d, se anviwon G M · 2R / d³.",
+     "Kidonk mare depann de kib distans lan: Lalin ki pre a bat Solèy la, ki pi lou anpil men ki lwen."
     ]
    }
   },
@@ -8415,14 +9500,17 @@
    "id": "day-length",
    "title": {
     "en": "Length of daylight",
-    "es": "Duración del día"
+    "es": "Duración del día",
+    "ht": "Longè lajounen"
    },
    "latex": "t_{\\text{day}} = \\frac{P}{\\pi}\\arccos\\left(-\\tan\\varphi\\,\\tan\\delta\\right)",
    "symbols": {
     "P": {
      "tex": "P",
      "name": {
-      "en": "one day"
+      "en": "one day",
+      "es": "un día",
+      "ht": "yon jou"
      },
      "unit": "h",
      "dims": {
@@ -8434,7 +9522,9 @@
     "phi": {
      "tex": "\\varphi",
      "name": {
-      "en": "latitude"
+      "en": "latitude",
+      "es": "latitud",
+      "ht": "latitid"
      },
      "unit": "°",
      "dims": {},
@@ -8445,7 +9535,9 @@
     "delta": {
      "tex": "\\delta",
      "name": {
-      "en": "Sun's declination (latitude where it is overhead)"
+      "en": "Sun's declination (latitude where it is overhead)",
+      "es": "declinación del Sol (latitud donde está en el cenit)",
+      "ht": "deklinezon Solèy la (latitid kote li dwat anwo tèt)"
      },
      "unit": "°",
      "dims": {},
@@ -8458,7 +9550,9 @@
     "sym": "t",
     "tex": "t_{\\text{day}}",
     "name": {
-     "en": "hours of daylight"
+     "en": "hours of daylight",
+     "es": "horas de luz del día",
+     "ht": "kantite èdtan lajounen"
     },
     "unit": "h",
     "dims": {
@@ -8481,11 +9575,23 @@
      "Sunrise and sunset when the Sun's centre crosses a flat horizon",
      "No bending of light by the atmosphere (real days are a few minutes longer)",
      "Latitude inside the polar circles"
+    ],
+    "es": [
+     "Salida y puesta del sol cuando el centro del Sol cruza un horizonte plano",
+     "Sin desviación de la luz por la atmósfera (los días reales duran unos minutos más)",
+     "Latitud dentro de los círculos polares"
+    ],
+    "ht": [
+     "Solèy leve ak kouche lè sant Solèy la travèse yon orizon plat",
+     "Atmosfè a pa koube limyè a (vrè jou yo dire kèk minit plis)",
+     "Latitid anndan sèk polè yo"
     ]
    },
    "example": {
     "label": {
-     "en": "Nashville (36.2° N) at the June solstice"
+     "en": "Nashville (36.2° N) at the June solstice",
+     "es": "Nashville (36,2° N) en el solsticio de junio",
+     "ht": "Nashville (36,2° N) nan solstis jen"
     },
     "inputs": {
      "phi": 36.2,
@@ -8499,6 +9605,16 @@
      "At sunrise the Sun is on the horizon: sin φ sin δ + cos φ cos δ cos H = 0, where H is the hour angle.",
      "So cos H = −tan φ tan δ.",
      "The Sun is up for 2H out of 2π of rotation: t = (P / 2π) · 2H = (P / π) arccos(−tan φ tan δ)."
+    ],
+    "es": [
+     "Al salir, el Sol está en el horizonte: sen φ sen δ + cos φ cos δ cos H = 0, donde H es el ángulo horario.",
+     "Así que cos H = −tan φ tan δ.",
+     "El Sol está arriba durante 2H de los 2π de una rotación: t = (P / 2π) · 2H = (P / π) arccos(−tan φ tan δ)."
+    ],
+    "ht": [
+     "Lè l ap leve, Solèy la sou orizon an: sin φ sin δ + cos φ cos δ cos H = 0, kote H se ang orè a.",
+     "Kidonk cos H = −tan φ tan δ.",
+     "Solèy la anwo pandan 2H sou 2π yon wotasyon: t = (P / 2π) · 2H = (P / π) arccos(−tan φ tan δ)."
     ]
    }
   },
@@ -8506,14 +9622,17 @@
    "id": "snr-averaging",
    "title": {
     "en": "Signal averaging",
-    "es": "Promediado de señales"
+    "es": "Promediado de señales",
+    "ht": "Fè mwayèn siyal"
    },
    "latex": "\\text{SNR}_N = \\text{SNR}_1\\,\\sqrt{N}",
    "symbols": {
     "snr1": {
      "tex": "\\text{SNR}_1",
      "name": {
-      "en": "signal-to-noise ratio of one sweep"
+      "en": "signal-to-noise ratio of one sweep",
+      "es": "relación señal-ruido de un barrido",
+      "ht": "rapò siyal-bri yon sèl pasaj"
      },
      "unit": "",
      "dims": {},
@@ -8525,7 +9644,9 @@
     "N": {
      "tex": "N",
      "name": {
-      "en": "number of sweeps averaged"
+      "en": "number of sweeps averaged",
+      "es": "número de barridos promediados",
+      "ht": "kantite pasaj nou fè mwayèn"
      },
      "unit": "",
      "dims": {},
@@ -8539,7 +9660,9 @@
     "sym": "SNR",
     "tex": "\\text{SNR}_N",
     "name": {
-     "en": "signal-to-noise ratio of the average"
+     "en": "signal-to-noise ratio of the average",
+     "es": "relación señal-ruido del promedio",
+     "ht": "rapò siyal-bri mwayèn lan"
     },
     "unit": "",
     "dims": {}
@@ -8557,11 +9680,21 @@
     "en": [
      "The response is identical in every sweep",
      "Noise is random, independent between sweeps, with zero average"
+    ],
+    "es": [
+     "La respuesta es idéntica en cada barrido",
+     "El ruido es aleatorio, independiente entre barridos y de promedio cero"
+    ],
+    "ht": [
+     "Repons lan menm nan chak pasaj",
+     "Bri a o aza, endepandan ant pasaj yo, e mwayèn li se zewo"
     ]
    },
    "example": {
     "label": {
-     "en": "A 0.55 µV response in 10 µV noise, 2000 sweeps"
+     "en": "A 0.55 µV response in 10 µV noise, 2000 sweeps",
+     "es": "Una respuesta de 0,55 µV en un ruido de 10 µV, 2000 barridos",
+     "ht": "Yon repons 0,55 µV nan yon bri 10 µV, 2000 pasaj"
     },
     "inputs": {
      "snr1": 0.055,
@@ -8575,6 +9708,16 @@
      "Adding N sweeps adds the signal N times: N·s.",
      "Independent noise adds like a random walk: its size grows only as √N·σ.",
      "Dividing by N: signal s, noise σ/√N, so the ratio improves by √N."
+    ],
+    "es": [
+     "Sumar N barridos suma la señal N veces: N·s.",
+     "El ruido independiente se suma como un camino aleatorio: su tamaño crece solo como √N·σ.",
+     "Al dividir entre N: señal s, ruido σ/√N, así que la relación mejora √N veces."
+    ],
+    "ht": [
+     "Adisyone N pasaj adisyone siyal la N fwa: N·s.",
+     "Bri endepandan adisyone tankou yon mache o aza: gwosè li grandi sèlman tankou √N·σ.",
+     "Lè nou divize pa N: siyal s, bri σ/√N, kidonk rapò a vin √N fwa pi bon."
     ]
    }
   },
@@ -8582,14 +9725,17 @@
    "id": "limit-of-detection",
    "title": {
     "en": "Limit of blank and limit of detection",
-    "es": "Límite del blanco y límite de detección"
+    "es": "Límite del blanco y límite de detección",
+    "ht": "Limit blan ak limit deteksyon"
    },
    "latex": "\\text{LoD} = \\bar{x}_{\\text{blank}} + 1.645\\,\\text{SD}_{\\text{blank}} + 1.645\\,\\text{SD}_{\\text{low}}",
    "symbols": {
     "mb": {
      "tex": "\\bar{x}_{\\text{blank}}",
      "name": {
-      "en": "average result of blank samples"
+      "en": "average result of blank samples",
+      "es": "resultado promedio de las muestras blanco",
+      "ht": "rezilta mwayèn echantiyon blan yo"
      },
      "unit": "ng/L",
      "dims": {},
@@ -8600,7 +9746,9 @@
     "sdb": {
      "tex": "\\text{SD}_{\\text{blank}}",
      "name": {
-      "en": "scatter of blank results"
+      "en": "scatter of blank results",
+      "es": "dispersión de los resultados del blanco",
+      "ht": "jan rezilta blan yo gaye"
      },
      "unit": "ng/L",
      "dims": {},
@@ -8611,7 +9759,9 @@
     "sdl": {
      "tex": "\\text{SD}_{\\text{low}}",
      "name": {
-      "en": "scatter of a low sample"
+      "en": "scatter of a low sample",
+      "es": "dispersión de una muestra baja",
+      "ht": "jan yon echantiyon ba gaye"
      },
      "unit": "ng/L",
      "dims": {},
@@ -8624,7 +9774,9 @@
     "sym": "LoD",
     "tex": "\\text{LoD}",
     "name": {
-     "en": "limit of detection"
+     "en": "limit of detection",
+     "es": "límite de detección",
+     "ht": "limit deteksyon"
     },
     "unit": "ng/L",
     "dims": {}
@@ -8646,11 +9798,23 @@
      "Results scatter in a bell-shaped (normal) way",
      "1.645 cuts off the top 5% of a normal distribution: about 5% false alarms on blanks and about 5% misses at the limit of detection",
      "Units are illustrative; all three inputs share one unit"
+    ],
+    "es": [
+     "Los resultados se dispersan en forma de campana (normal)",
+     "1,645 deja fuera el 5 % superior de una distribución normal: alrededor de un 5 % de falsas alarmas en los blancos y alrededor de un 5 % de fallos en el límite de detección",
+     "Las unidades son ilustrativas; las tres entradas comparten una unidad"
+    ],
+    "ht": [
+     "Rezilta yo gaye an fòm klòch (nòmal)",
+     "1,645 koupe 5 % ki pi wo nan yon distribisyon nòmal: anviwon 5 % fo alam sou blan yo e anviwon 5 % rate nan limit deteksyon an",
+     "Inite yo se egzanp; twa antre yo gen menm inite"
     ]
    },
    "example": {
     "label": {
-     "en": "Blank average 0.5, blank SD 0.8, low-sample SD 1.0"
+     "en": "Blank average 0.5, blank SD 0.8, low-sample SD 1.0",
+     "es": "Promedio del blanco 0,5, DE del blanco 0,8, DE de la muestra baja 1,0",
+     "ht": "Mwayèn blan 0,5, DS blan 0,8, DS echantiyon ba 1,0"
     },
     "inputs": {
      "mb": 0.5,
@@ -8665,6 +9829,16 @@
      "Limit of blank: the highest result blanks give 95% of the time, mean + 1.645 SD.",
      "A sample at the limit of detection must exceed the limit of blank 95% of the time, so it sits 1.645 of its own SDs above it.",
      "Add the two steps."
+    ],
+    "es": [
+     "Límite del blanco: el resultado más alto que dan los blancos el 95 % de las veces, media + 1,645 DE.",
+     "Una muestra en el límite de detección debe superar el límite del blanco el 95 % de las veces, así que queda 1,645 de sus propias DE por encima.",
+     "Se suman los dos pasos."
+    ],
+    "ht": [
+     "Limit blan: pi wo rezilta blan yo bay 95 % nan tan an, mwayèn + 1,645 DS.",
+     "Yon echantiyon nan limit deteksyon an dwe depase limit blan an 95 % nan tan an, kidonk li chita 1,645 nan pwòp DS li anwo l.",
+     "Adisyone de etap yo."
     ]
    }
   },
@@ -8672,14 +9846,17 @@
    "id": "larmor",
    "title": {
     "en": "Larmor frequency (MRI)",
-    "es": "Frecuencia de Larmor (RM)"
+    "es": "Frecuencia de Larmor (RM)",
+    "ht": "Frekans Larmor (IRM)"
    },
    "latex": "f = \\bar{\\gamma}\\,B",
    "symbols": {
     "gam": {
      "tex": "\\bar{\\gamma}",
      "name": {
-      "en": "hydrogen's gyromagnetic ratio ÷ 2π"
+      "en": "hydrogen's gyromagnetic ratio ÷ 2π",
+      "es": "razón giromagnética del hidrógeno ÷ 2π",
+      "ht": "rapò jiwomayetik idwojèn ÷ 2π"
      },
      "unit": "Hz/T",
      "dims": {
@@ -8692,7 +9869,9 @@
     "B": {
      "tex": "B",
      "name": {
-      "en": "magnetic field"
+      "en": "magnetic field",
+      "es": "campo magnético",
+      "ht": "chan mayetik"
      },
      "unit": "T",
      "dims": {
@@ -8707,7 +9886,9 @@
     "sym": "f",
     "tex": "f",
     "name": {
-     "en": "precession frequency"
+     "en": "precession frequency",
+     "es": "frecuencia de precesión",
+     "ht": "frekans presesyon"
     },
     "unit": "Hz",
     "dims": {
@@ -8721,11 +9902,19 @@
    "assumptions": {
     "en": [
      "Hydrogen nuclei (protons) in water; small chemical shifts ignored"
+    ],
+    "es": [
+     "Núcleos de hidrógeno (protones) en el agua; se ignoran los pequeños desplazamientos químicos"
+    ],
+    "ht": [
+     "Nwayo idwojèn (pwoton) nan dlo; nou pa konte ti deplasman chimik yo"
     ]
    },
    "example": {
     "label": {
-     "en": "A 1.5 T scanner"
+     "en": "A 1.5 T scanner",
+     "es": "Un escáner de 1,5 T",
+     "ht": "Yon eskanè 1,5 T"
     },
     "inputs": {
      "B": 1.5
@@ -8737,6 +9926,14 @@
     "en": [
      "A spinning, magnetic nucleus in a field wobbles (precesses) like a tilted top in gravity.",
      "The rate is proportional to the field; for hydrogen the constant is 42.577 MHz per tesla."
+    ],
+    "es": [
+     "Un núcleo magnético que gira, dentro de un campo, se tambalea (precesa) como un trompo inclinado bajo la gravedad.",
+     "El ritmo es proporcional al campo; para el hidrógeno la constante es 42,577 MHz por tesla."
+    ],
+    "ht": [
+     "Yon nwayo mayetik k ap vire, nan yon chan, balanse (fè presesyon) tankou yon toupi ki panche anba gravite.",
+     "Ritm lan pwopòsyonèl ak chan an; pou idwojèn konstant lan se 42,577 MHz pou chak tesla."
     ]
    }
   },
@@ -8744,14 +9941,17 @@
    "id": "radioactive-decay",
    "title": {
     "en": "Radioactive decay",
-    "es": "Desintegración radiactiva"
+    "es": "Desintegración radiactiva",
+    "ht": "Dezentegrasyon radyoaktif"
    },
    "latex": "A = A_0\\,2^{-t/T_{1/2}}",
    "symbols": {
     "A0": {
      "tex": "A_0",
      "name": {
-      "en": "starting activity"
+      "en": "starting activity",
+      "es": "actividad inicial",
+      "ht": "aktivite depa"
      },
      "unit": "MBq",
      "dims": {
@@ -8765,7 +9965,9 @@
     "t": {
      "tex": "t",
      "name": {
-      "en": "time elapsed"
+      "en": "time elapsed",
+      "es": "tiempo transcurrido",
+      "ht": "tan ki pase"
      },
      "unit": "min",
      "dims": {
@@ -8778,7 +9980,9 @@
     "Th": {
      "tex": "T_{1/2}",
      "name": {
-      "en": "half-life"
+      "en": "half-life",
+      "es": "vida media",
+      "ht": "demi-vi"
      },
      "unit": "min",
      "dims": {
@@ -8794,7 +9998,9 @@
     "sym": "A",
     "tex": "A",
     "name": {
-     "en": "activity left"
+     "en": "activity left",
+     "es": "actividad que queda",
+     "ht": "aktivite ki rete"
     },
     "unit": "MBq",
     "dims": {
@@ -8813,11 +10019,19 @@
    "assumptions": {
     "en": [
      "A single radioactive species; activity units illustrative"
+    ],
+    "es": [
+     "Una sola especie radiactiva; las unidades de actividad son ilustrativas"
+    ],
+    "ht": [
+     "Yon sèl kalite radyoaktif; inite aktivite yo se egzanp"
     ]
    },
    "example": {
     "label": {
-     "en": "Fluorine-18 two hours later"
+     "en": "Fluorine-18 two hours later",
+     "es": "Flúor-18 dos horas después",
+     "ht": "Fliyò-18 de èdtan apre"
     },
     "inputs": {
      "A0": 370,
@@ -8831,6 +10045,14 @@
     "en": [
      "Each nucleus has the same chance of decaying per minute, independent of the others.",
      "So the number left halves every half-life: A = A₀ × 2^(−t/T½)."
+    ],
+    "es": [
+     "Cada núcleo tiene la misma probabilidad de desintegrarse por minuto, independientemente de los demás.",
+     "Así que la cantidad que queda se reduce a la mitad cada vida media: A = A₀ × 2^(−t/T½)."
+    ],
+    "ht": [
+     "Chak nwayo gen menm chans pou l dezentegre chak minit, san rapò ak lòt yo.",
+     "Kidonk kantite ki rete a diminye pa mwatye chak demi-vi: A = A₀ × 2^(−t/T½)."
     ]
    }
   },
@@ -8838,14 +10060,17 @@
    "id": "decibel",
    "title": {
     "en": "Decibels",
-    "es": "Decibelios"
+    "es": "Decibelios",
+    "ht": "Desibèl"
    },
    "latex": "L = 10\\,\\log_{10}\\!\\left(\\frac{I}{I_0}\\right)",
    "symbols": {
     "I": {
      "tex": "I",
      "name": {
-      "en": "sound power (intensity)"
+      "en": "sound power (intensity)",
+      "es": "potencia sonora (intensidad)",
+      "ht": "pisans son (entansite)"
      },
      "unit": "W/m²",
      "dims": {
@@ -8860,7 +10085,9 @@
     "I0": {
      "tex": "I_0",
      "name": {
-      "en": "reference intensity (threshold of hearing)"
+      "en": "reference intensity (threshold of hearing)",
+      "es": "intensidad de referencia (umbral de audición)",
+      "ht": "entansite referans (sèy tande)"
      },
      "unit": "W/m²",
      "dims": {
@@ -8875,7 +10102,9 @@
     "sym": "L",
     "tex": "L",
     "name": {
-     "en": "sound level"
+     "en": "sound level",
+     "es": "nivel sonoro",
+     "ht": "nivo son"
     },
     "unit": "dB",
     "dims": {}
@@ -8890,11 +10119,19 @@
    "assumptions": {
     "en": [
      "Intensity measured relative to 10⁻¹² W/m², the conventional threshold of hearing"
+    ],
+    "es": [
+     "Intensidad medida respecto a 10⁻¹² W/m², el umbral de audición convencional"
+    ],
+    "ht": [
+     "Entansite mezire pa rapò ak 10⁻¹² W/m², sèy tande konvansyonèl la"
     ]
    },
    "example": {
     "label": {
-     "en": "A sound 1,000 times the threshold intensity"
+     "en": "A sound 1,000 times the threshold intensity",
+     "es": "Un sonido 1000 veces la intensidad umbral",
+     "ht": "Yon son 1000 fwa entansite sèy la"
     },
     "inputs": {
      "I": 1e-09
@@ -8906,6 +10143,14 @@
     "en": [
      "Count the factors of 10 between the two intensities: that is log₁₀(I / I₀), in bels.",
      "Multiply by 10 to get decibels."
+    ],
+    "es": [
+     "Se cuentan los factores de 10 entre las dos intensidades: eso es log₁₀(I / I₀), en belios.",
+     "Se multiplica por 10 para obtener decibelios."
+    ],
+    "ht": [
+     "Konte faktè 10 ant de entansite yo: sa se log₁₀(I / I₀), an bèl.",
+     "Miltipliye pa 10 pou jwenn desibèl."
     ]
    }
   },
@@ -8913,14 +10158,17 @@
    "id": "standard-error",
    "title": {
     "en": "Standard error of an average",
-    "es": "Error estándar de la media"
+    "es": "Error estándar de la media",
+    "ht": "Erè estanda yon mwayèn"
    },
    "latex": "\\text{SE} = \\frac{\\sigma}{\\sqrt{n}}",
    "symbols": {
     "sigma": {
      "tex": "\\sigma",
      "name": {
-      "en": "scatter (standard deviation) of single measurements"
+      "en": "scatter (standard deviation) of single measurements",
+      "es": "dispersión (desviación estándar) de las mediciones individuales",
+      "ht": "jan mezi separe yo gaye (devyasyon estanda)"
      },
      "unit": "",
      "dims": {},
@@ -8932,7 +10180,9 @@
     "n": {
      "tex": "n",
      "name": {
-      "en": "measurements averaged"
+      "en": "measurements averaged",
+      "es": "mediciones promediadas",
+      "ht": "kantite mezi nou fè mwayèn"
      },
      "unit": "",
      "dims": {},
@@ -8946,7 +10196,9 @@
     "sym": "SE",
     "tex": "\\text{SE}",
     "name": {
-     "en": "scatter of the average"
+     "en": "scatter of the average",
+     "es": "dispersión del promedio",
+     "ht": "jan mwayèn lan gaye"
     },
     "unit": "",
     "dims": {}
@@ -8964,11 +10216,21 @@
     "en": [
      "Measurements independent of each other",
      "σ and SE share the measurement's units"
+    ],
+    "es": [
+     "Mediciones independientes entre sí",
+     "σ y el EE comparten las unidades de la medición"
+    ],
+    "ht": [
+     "Mezi yo endepandan youn ak lòt",
+     "σ ak EE gen menm inite ak mezi a"
     ]
    },
    "example": {
     "label": {
-     "en": "Scatter 10, average of 25"
+     "en": "Scatter 10, average of 25",
+     "es": "Dispersión 10, promedio de 25",
+     "ht": "Gaye 10, mwayèn 25 mezi"
     },
     "inputs": {
      "sigma": 10,
@@ -8982,6 +10244,16 @@
      "Adding n independent measurements adds their variances: n σ².",
      "Dividing the sum by n divides the variance by n², leaving σ² / n.",
      "The square root gives σ / √n."
+    ],
+    "es": [
+     "Sumar n mediciones independientes suma sus varianzas: n σ².",
+     "Dividir la suma entre n divide la varianza entre n², y queda σ² / n.",
+     "La raíz cuadrada da σ / √n."
+    ],
+    "ht": [
+     "Adisyone n mezi endepandan adisyone varyans yo: n σ².",
+     "Divize sòm nan pa n divize varyans lan pa n², sa ki rete σ² / n.",
+     "Rasin kare a bay σ / √n."
     ]
    }
   }

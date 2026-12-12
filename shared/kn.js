@@ -90,7 +90,8 @@ const ENGLISH_OK = /(^|\/)(dark-matter|learn)\//;
 const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
 // Numbers follow the page's chosen language, not the browser's: English 15,000.5; Spanish and Haitian Creole 15 000,5 (narrow no-break space).
 const commaLang = () => { try { return ['es', 'ht'].includes((globalThis.document?.documentElement.lang || 'en').slice(0, 2)); } catch (e) { return false; } };
-const loc = t => commaLang() ? t.replace(/[,.]/g, c => (c === ',' ? '\u202f' : ',')) : t;
+// Spanish and Haitian Creole: decimal comma, narrow space between thousands, but a 4-digit whole part is not split (3000, 1509,63).
+const loc = t => commaLang() ? t.replace(/[,.]/g, c => (c === ',' ? '\u202f' : ',')).replace(/^(-?\d)\u202f(\d{3})(?=,|$)/, '$1$2') : t;
 export function fmt(x, sig = 4) {
   if (!isFinite(x)) return '—'; if (x === 0) return '0';
   const ax = Math.abs(x);
@@ -176,12 +177,15 @@ export function masterMap(kn, lang, { discipline = null, href = x => '#/c/' + x 
   return `<div style="overflow-x:auto"><svg class="kmap" viewBox="0 0 ${W} ${H}" style="min-width:${Math.min(W, 900)}px" role="group" aria-label="${esc(discipline ? pick(kn.reg.disciplines[discipline], lang) : t(lang, 'masterMapLong'))}">${heads}${edges}${nodes}</svg></div>${legend(kn, lang)}`;
 }
 
+// Licence notes on references, by language; an unknown note is shown in English and marked as English.
+const LICENCE = {"es": {"Cited": "Citado", "Cited, not reproduced": "Citado, no reproducido", "Public domain": "Dominio público", "Cited (open preprint)": "Citado (preimpresión abierta)", "CC BY 4.0": "CC BY 4.0", "Public domain (text)": "Dominio público (texto)", "Cited (linked, not reproduced)": "Citado (enlazado, no reproducido)", "Cited (open access)": "Citado (acceso abierto)", "Public data (NIST)": "Datos públicos (NIST)", "Open access": "Acceso abierto", "Public domain (US)": "Dominio público (EE. UU.)", "W3C Document License": "Licencia de documentos del W3C", "Not reproduced": "No reproducido", "Cited (open repository copy)": "Citado (copia en repositorio abierto)", "Cited (university news summary linked)": "Citado (enlace a un resumen de noticias universitario)", "CC BY 4.0 (cited, not copied)": "CC BY 4.0 (citado, no copiado)", "Public domain (US government)": "Dominio público (gobierno de EE. UU.)", "Cited (values reproduced as facts with attribution)": "Citado (valores reproducidos como datos, con atribución)"}, "ht": {"Cited": "Site", "Cited, not reproduced": "Site, pa repwodwi", "Public domain": "Domèn piblik", "Cited (open preprint)": "Site (prepiblikasyon louvri)", "CC BY 4.0": "CC BY 4.0", "Public domain (text)": "Domèn piblik (tèks)", "Cited (linked, not reproduced)": "Site (gen lyen, pa repwodwi)", "Cited (open access)": "Site (aksè louvri)", "Public data (NIST)": "Done piblik (NIST)", "Open access": "Aksè louvri", "Public domain (US)": "Domèn piblik (Etazini)", "W3C Document License": "Lisans dokiman W3C", "Not reproduced": "Pa repwodwi", "Cited (open repository copy)": "Site (kopi nan depo louvri)", "Cited (university news summary linked)": "Site (lyen sou yon rezime nouvèl inivèsite)", "CC BY 4.0 (cited, not copied)": "CC BY 4.0 (site, pa kopye)", "Public domain (US government)": "Domèn piblik (gouvènman Etazini)", "Cited (values reproduced as facts with attribution)": "Site (valè yo repwodwi kòm fè, ak non sous la)"}};
+const dimsL = (d, lang) => { const x = fmtDims(d); return x === 'dimensionless' ? t(lang, 'dimensionless') : x; };
 // ---------------- Concept card (depth 2–4) ----------------
 const ev = (k, kn, lang) => `<span class="kev ${k}" title="${esc(pick(kn.reg.evidenceClasses[k]?.desc, lang))}">${esc(pick(kn.reg.evidenceClasses[k], lang))}</span>`;
 export function cite(kn, sid, lang) {
   const s = kn.src[sid]; if (!s) return '';
   const flag = s.verified === true ? '' : ` <em>(${t(lang, 'unverifiedLink')})</em>`;
-  return `<li class="kref">${esc(s.citation)} <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(new URL(s.url).hostname)}</a> · ${esc(s.licence)}${flag}</li>`;
+  return `<li class="kref">${esc(s.citation)} <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(new URL(s.url).hostname)}</a> · ${lang === 'en' || !LICENCE[lang]?.[s.licence] ? `<span${lang === 'en' ? '' : ' lang="en"'}>${esc(s.licence)}</span>` : esc(LICENCE[lang][s.licence])}${flag}</li>`;
 }
 export function conceptCard(kn, id, { lang, depth = 2, level = 'beginner', full = false, hubHref = x => hubURL('/c/' + x), mapHref } = {}) {
   const c = kn.concept(id); if (!c) return `<p>${esc(id)}?</p>`;
@@ -220,9 +224,9 @@ export function equationWidget(el, kn, eqId, lang, { onChange } = {}) {
   const toSlider = (s, v) => s.scale === 'log' ? Math.round((Math.log10(v) - Math.log10(s.min)) / (Math.log10(s.max) - Math.log10(s.min)) * 1000) : Math.round((v - s.min) / (s.max - s.min) * 1000);
   const fromSlider = (s, x) => s.scale === 'log' ? 10 ** (Math.log10(s.min) + x / 1000 * (Math.log10(s.max) - Math.log10(s.min))) : s.min + x / 1000 * (s.max - s.min);
   const chip = (s, k) => s.concept ? `<button type="button" class="chip" data-c="${s.concept}" aria-label="${esc(k + ': ' + pick(s.name, lang))}">\\(${s.tex}\\)</button>` : `<span class="chip"><span aria-hidden="true">\\(${s.tex}\\)</span><span class="k-sr">${esc(pick(s.name, lang))}</span></span>`;
-  const rows = Object.entries(eq.symbols).map(([k, s]) => `${chip(s, k)}<div><div class="meta">${esc(pick(s.name, lang))} · ${esc(s.unit || '—')}${fmtDims(s.dims) !== s.unit ? ` · <span>SI: ${fmtDims(s.dims)}</span>` : ''}</div>${s.const ? `<div class="val">${fmt(s.value)} ${esc(s.unit)} <span class="meta">(${L('constant')})</span></div>` : `<div class="krow"><input type="range" min="0" max="1000" step="1" id="${uid}-${k}" data-k="${k}" value="${toSlider(s, s.value)}" aria-label="${esc(pick(s.name, lang))}" aria-valuetext="${esc(fmt(s.value) + ' ' + s.unit)}" style="flex:1"><span class="val" id="${uid}-${k}-v">${fmt(s.value)} ${esc(s.unit)}</span></div>`}</div>`).join('');
+  const rows = Object.entries(eq.symbols).map(([k, s]) => `${chip(s, k)}<div><div class="meta">${esc(pick(s.name, lang))} · ${esc(s.unit || '—')}${dimsL(s.dims, lang) !== s.unit ? ` · <span>SI: ${dimsL(s.dims, lang)}</span>` : ''}</div>${s.const ? `<div class="val">${fmt(s.value)} ${esc(s.unit)} <span class="meta">(${L('constant')})</span></div>` : `<div class="krow"><input type="range" min="0" max="1000" step="1" id="${uid}-${k}" data-k="${k}" value="${toSlider(s, s.value)}" aria-label="${esc(pick(s.name, lang))}" aria-valuetext="${esc(fmt(s.value) + ' ' + s.unit)}" style="flex:1"><span class="val" id="${uid}-${k}-v">${fmt(s.value)} ${esc(s.unit)}</span></div>`}</div>`).join('');
   const dimLine = () => {
-    if (eq.dimForm) { const d = dimsOf(eq.dimForm, eq.symbols), ok = sameDims(d, eq.output.dims); return `${L('dims')}: <span class="${ok ? 'ok' : 'bad'}">${fmtDims(d)} ${ok ? '=' : '≠'} ${fmtDims(eq.output.dims)} ${ok ? '✓' : '✗'}</span>`; }
+    if (eq.dimForm) { const d = dimsOf(eq.dimForm, eq.symbols), ok = sameDims(d, eq.output.dims); return `${L('dims')}: <span class="${ok ? 'ok' : 'bad'}">${dimsL(d, lang)} ${ok ? '=' : '≠'} ${dimsL(eq.output.dims, lang)} ${ok ? '✓' : '✗'}</span>`; }
     return `${L('dims')}: ${(eq.groups || []).map(g => { const ok = sameDims(dimsOf(g, eq.symbols), {}); return `<span class="${ok ? 'ok' : 'bad'}">${Object.entries(g).map(([k, p]) => eq.symbols[k].tex.replace(/\\/g, '') + (p === 1 ? '' : '^' + p)).join('·')} → dimensionless ${ok ? '✓' : '✗'}</span>`; }).join('; ')}`;
   };
   el.innerHTML = `<section class="keq" aria-labelledby="${uid}-t"><h4 id="${uid}-t">${esc(pick(eq.title, lang))} ${ev('model', kn, lang)}</h4>
@@ -232,8 +236,8 @@ export function equationWidget(el, kn, eqId, lang, { onChange } = {}) {
     <p class="kdim">${dimLine()}</p>
     <div class="krow"><button type="button" class="kbtn" data-ex>${L('worked')}: ${esc(pick(eq.example.label, lang))}</button><button type="button" class="kbtn" data-reset>${L('reset')}</button></div>
     <div id="${uid}-steps" class="kfb"></div>
-    <details class="kmore"><summary>${L('assumptions')}</summary><ul>${eq.assumptions.en.map(a => `<li>${esc(a)}</li>`).join('')}</ul></details>
-    <details class="kmore"><summary>${L('derivation')}</summary><ol>${eq.derivation.en.map(a => `<li>${esc(a)}</li>`).join('')}</ol></details></section>`;
+    <details class="kmore"><summary>${L('assumptions')}</summary><ul>${pick(eq.assumptions, lang).map(a => `<li>${esc(a)}</li>`).join('')}</ul></details>
+    <details class="kmore"><summary>${L('derivation')}</summary><ol>${pick(eq.derivation, lang).map(a => `<li>${esc(a)}</li>`).join('')}</ol></details></section>`;
   const out = el.querySelector(`#${uid}-out`);
   const fmtOut = v => { if (!isFinite(v)) return '— (' + t(lang, 'outOfRange') + ')'; let s = `${fmt(v, 6)} ${eq.output.unit}`; if (eq.output.alt) s += ` (${fmt(v * eq.output.alt.factor)} ${eq.output.alt.unit})`; if (eq.output.display === 'deficit') s += ` — ${fmt((1 - v) * 86400 * 1e6)} ${t(lang, 'usPerDay')} ${t(lang, 'slowerFar')}`; return s; };
   const update = () => { const v = evaluate(eq, vars); out.textContent = fmtOut(v); onChange?.(v, { ...vars }); return v; };

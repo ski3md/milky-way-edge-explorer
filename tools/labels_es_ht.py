@@ -1,0 +1,82 @@
+# Short labels: Kreyol simulation-link names, search aliases, evidence badges and link types.
+# AI translation, independently checked by a second AI; not reviewed by a native speaker.
+# Kreyol aliases are kept to specific terms: every alias is auto-linked in lesson text, so an everyday word would mislink.
+SIM_HT = {
+"gravity": ["Satelit ozalantou Latè", "Gravite toupre yon twou nwa", "Gravite ki kenbe yon galaksi ansanm"],
+"mass": ["Planèt ki pi lou, menm distans"],
+"force": ["Flèch fòs ak velosite", "Vole ak motè", "Fòs, kantite mouvman ak enèji toupre yon twou nwa"],
+"orbit": ["Yon òbit elips", "Dènye òbit estab toupre yon twou nwa", "Òbit Solèy la nan galaksi a"],
+"energy": ["Ba enèji sou yon elips", "Fòs, kantite mouvman ak enèji toupre yon twou nwa"],
+"time-dilation": ["Yon revèy limyè k ap deplase", "Kanpe toupre yon twou nwa", "Gravite ak vitès, separe"],
+"light": ["Koulè, frekans ak enèji foton", "Limyè yon twou nwa koube"],
+"momentum": ["Fòs, kantite mouvman ak enèji toupre yon twou nwa"],
+"event-horizon": ["Laboratwa twou nwa"],
+"gps": ["Yon satelit nan wotè GPS", "Menm de efè yo toupre yon twou nwa"],
+"radiation-dose": ["Doz youn bò lòt"],
+"interstellar-medium": ["Gade liy pousyè nwa a sou kote", "Liy pousyè sou bra espiral yo"],
+"star-formation": ["Gade jèn zetwal limen e vin pi fèb nan bra yo"],
+"galaxy-rotation": ["Galaksi ak matyè nwa", "Galaksi ak matyè vizib sèlman", "Laboratwa revèy matyè nwa"],
+"local-group": ["Vole al nan Gwoup Lokal la"],
+"dark-constellations": ["Louvri kat syèl la jan nou wè l depi Latè"],
+"redshift": ["Koulè deplasman toupre yon twou nwa", "Ki kote 530 nm ye nan espèk la"],
+"atom": ["Zoume sou yon sèl atòm", "Fè nan tablo eleman yo"],
+"nucleosynthesis": ["Ki kote atòm ou yo te fèt", "Zetwal k ap fèt e k ap mouri nan galaksi a"],
+"molecule": ["Vire yon molekil dlo", "Yon kristal sèl"],
+"organic-matter": ["Metàn, molekil òganik ki pi senp lan", "Siyani idwojèn, yon ka sou limit lan"],
+"mass-energy": ["Elyòm nan tablo eleman yo"],
+"scale": ["Zoume sou yon globil wouj", "Rekile jiska galaksi a"],
+"kepler-laws": ["Gade sifas egal sou òbit Mèki", "Yon òbit elips ozalantou Latè"],
+"solar-system": ["Laboratwa sistèm solè a"],
+"tides": ["Gwo mare nan nouvèl lalin", "Ti mare nan katye lalin", "Etirman mare toupre yon twou nwa"],
+"seasons": ["Solstis jen nan Nashville", "Menm jou a nan Sydney", "Lannwit polè nan Tromsø"],
+"signal-averaging": ["Fè mwayèn pou retire bri a", "Menm trik la nan laboratwa revèy matyè nwa a"],
+"limit-of-detection": ["Mezire blan ak echantiyon ba"],
+"pet-imaging": ["Bati yon imaj PET"],
+"mri-physics": ["Chanje TR ak TE"],
+"place-value": ["Ekri yon nonb nan twa sistèm"],
+"logarithm": ["Echèl lineyè ak logaritmik, ak desibèl", "Yon zoum ki mache sou yon echèl logaritmik"],
+"vector": ["Adisyone de flèch", "Flèch fòs ak kantite mouvman toupre yon twou nwa"],
+"numerical-integration": ["Twa metòd, yon sèl òbit", "Motè òbit sit la k ap travay"],
+"series": ["Bati yon vag kare; seri sinis Mādhava"],
+"statistics": ["Fè mwayèn done ki pa simetrik"],
+}
+# Two Spanish labels were shortened in a way that dropped meaning; restored.
+SIM_ES_FIX = {
+"force": {2: "Fuerza, cantidad de movimiento y energía cerca de un agujero negro"},
+"energy": {1: "Fuerza, cantidad de movimiento y energía cerca de un agujero negro"},
+"momentum": {0: "Fuerza, cantidad de movimiento y energía cerca de un agujero negro"},
+"vector": {1: "Flechas de fuerza y cantidad de movimiento cerca de un agujero negro"},
+"star-formation": {0: "Ver estrellas jóvenes encenderse y apagarse en los brazos"},
+"logarithm": {0: "Escala lineal y logarítmica, y decibelios"},
+}
+ALIASES_HT = {
+"gravity": ["gravitasyon", "fòs gravitasyonèl"], "mass": ["inèsi"], "force": ["dezyèm lwa Newton"], "orbit": ["òbit yo"],
+"energy": ["enèji sinetik", "enèji potansyèl", "konsèvasyon enèji"], "time-dilation": ["faktè Lorentz"],
+"light": ["radyasyon elektwomayetik", "foton"], "velocity": [], "momentum": [], "escape-velocity": [], "speed-of-light": [],
+"event-horizon": ["reyon Schwarzschild"], "gps": ["GPS"], "sedimentation": ["VS"], "centrifugation": ["santrifij", "RCF"],
+"mass-spectrometry": ["MALDI-TOF"], "radiation-dose": ["Gy"], "microscopy-resolution": ["limit Abbe"],
+"interstellar-medium": ["pousyè entèstelè", "nwaj molekilè"], "star-formation": ["fòmasyon zetwal", "jèn zetwal"],
+"galaxy-rotation": ["koub wotasyon", "matyè nwa"], "local-group": ["Gwoup Lokal", "Andwomèd", "Nwaj Magellan"],
+"dark-constellations": ["konstelasyon nwa", "Emou nan Syèl la", "Yacana"], "redshift": ["deplasman nan wouj", "deplasman nan ble", "efè Doppler"],
+"atom": ["atòm", "eleman", "tablo peryodik"], "nucleosynthesis": ["nikleyosentèz", "sipènova"], "molecule": ["molekil", "lyezon chimik"],
+"organic-matter": ["òganik", "inòganik"], "mass-energy": ["E = mc²", "fizyon nikleyè"], "scale": ["pisans dis"],
+"kepler-laws": ["lwa Kepler", "elips", "perielyon", "afelyon"], "solar-system": ["sistèm solè", "planèt"],
+"tides": ["gwo mare", "ti mare"], "seasons": ["solstis", "ekinòks"], "signal-averaging": ["rapò siyal-bri"],
+"limit-of-detection": ["limit deteksyon", "limit blan"], "pet-imaging": ["PET", "pozitwon"], "mri-physics": ["IRM", "frekans Larmor"],
+"place-value": ["valè pozisyon"], "logarithm": ["logaritm", "desibèl"], "vector": ["vektè"], "numerical-integration": ["entegrasyon nimerik"],
+"series": ["analiz Fourier"], "statistics": ["estatistik", "devyasyon estanda", "erè estanda"],
+}
+ALIASES_ES_ADD = {"escape-velocity": ["velocidad de escape"], "mass-spectrometry": ["MALDI-TOF"], "hydrostatic-pressure": ["presión hidrostática"]}
+# evidence badges: (ht label, es description, ht description). Spanish descriptions are restored to the full English meaning.
+EVID = {
+"observed": ("Obsève", "Medido directamente.", "Yo mezire l dirèkteman."),
+"reconstructed": ("Rekonstwi", "Derivado de observaciones por un análisis publicado.", "Yon analiz ki pibliye tire l nan obsèvasyon."),
+"model": ("Modèl", "Un modelo matemático con supuestos declarados.", "Yon modèl matematik ak sipozisyon ki deklare."),
+"illustration": ("Ilistrasyon", "Un dibujo para ayudar a entender; no está a escala o no es físico.", "Yon desen pou ede konprann; li pa a echèl oswa li pa fizik."),
+"history": ("Dosye istorik", "Lo que una fuente documentada dice que la gente hizo o pensó.", "Sa yon sous ki dokimante di moun te fè oswa te panse."),
+"culture": ("Konesans kiltirèl", "Saber de una cultura, viva o histórica, tomado de una fuente publicada y atribuida; no es una afirmación científica.", "Konesans yon kilti, vivan oswa istorik, ki soti nan yon sous pibliye ak non otè l; se pa yon afimasyon syantifik."),
+"archaeology": ("Entèpretasyon akeyolojik", "Una lectura publicada de restos físicos, como piedras o tallas; los especialistas pueden discrepar sobre lo que pretendían los constructores.", "Yon lekti ki pibliye sou rès fizik tankou wòch oswa eskilti; espesyalis yo ka pa dakò sou sa bòs yo te vle fè."),
+"theology": ("Tradisyon lafwa", "Palabras de una tradición religiosa, citadas de una traducción de dominio público con nombre o resumidas con nuestras palabras. Es asunto de fe e interpretación, no una afirmación científica.", "Pawòl yon tradisyon relijye, ki soti nan yon tradiksyon domèn piblik ki gen non, oswa rezime ak pwòp mo pa nou. Se yon kesyon lafwa ak entèpretasyon, se pa yon afimasyon syantifik."),
+"philosophy": ("Filozofi", "Una idea sobre cómo vivir o qué importa, de un pensador o una tradición con nombre. Se argumenta y se reflexiona; no se prueba con experimentos.", "Yon lide sou kijan pou viv oswa sa ki enpòtan, ki soti nan yon pansè oswa yon tradisyon ki gen non. Nou diskite l e reflechi sou li; nou pa teste l ak eksperyans."),
+}
+EDGE_HT = {"prerequisite": "Bati sou", "related": "Gen rapò", "application": "Aplike nan", "explains": "Eksplike"}

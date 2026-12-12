@@ -188,7 +188,10 @@ test('offline: only this site\'s own caches are ever deleted, and every library 
 test('fully translated concepts: every lesson, investigation and quiz text has Spanish and Haitian Creole drafts with the same numbers, signs, exponents and units as the English, option by option', () => {
   const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
   // English: comma groups thousands. Spanish and Haitian Creole: spaces group thousands and the comma is the decimal mark.
+  const roman = r => { const v = { I: 1, V: 5, X: 10, L: 50 }; let t = 0; for (let i = 0; i < r.length; i++) t += v[r[i]] < (v[r[i + 1]] || 0) ? -v[r[i]] : v[r[i]]; return t; };
   const norm = (s, l) => { s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + [...m].map(c => SUP[c]).join('')).replace(/−/g, '-').replace(/(\p{L})-(?=\d)/gu, '$1 '); // a hyphen after a letter (base-10, iodine-131) is not a minus sign
+    // Spanish writes centuries in Roman numerals ("siglos IV–III"); read them as the English "4th–3rd".
+    s = s.replace(/\b(siglos?) ([IVXL]+)(?:–([IVXL]+))?/g, (m, w, a, b) => `${w} ${roman(a)}${b ? '–' + roman(b) : ''}`);
     return l === 'en' ? s.replace(/(\d)[\s\u00a0\u202f,](?=\d{3}\b)/g, '$1') : s.replace(/(\d)[\s\u00a0\u202f](?=\d{3}\b)/g, '$1').replace(/(\d),(\d)/g, '$1.$2'); };
   // In order, not sorted: a reordered number (e.g. 14½ … 9¾ swapped) counts as a difference.
   const nums = (s, l) => (norm(s, l).match(/[+-]?\^?-?\d+(?:\.\d+)?/g) || []).join(' ');
@@ -209,8 +212,17 @@ test('fully translated concepts: every lesson, investigation and quiz text has S
   const full = R.translationStatus.es.fullConcepts;
   assert.deepEqual(full, R.translationStatus.ht.fullConcepts);
   for (const c of R.concepts.filter(c => c.core)) assert.ok(full.includes(c.id), `demonstration concept ${c.id} not fully translated`);
-  for (const c of R.concepts.filter(c => full.includes(c.id))) for (const f of ['levels', 'mechanism', 'investigation', 'assessment']) if (c[f]) walk(c[f], c.id + '.' + f);
-  assert.equal(n, 346);
+  for (const c of R.concepts.filter(c => full.includes(c.id))) for (const f of ['levels', 'mechanism', 'investigation', 'assessment', 'history', 'applications']) if (c[f]) walk(c[f], c.id + '.' + f);
+  assert.equal(n, 465);
+  // Equation panels: every word around the formulas, in both languages, with the same numbers and units.
+  let e = 0;
+  for (const q of R.equations) {
+    assert.ok(q.title.es && q.title.ht, `${q.id}: title`);
+    for (const [k, sy] of Object.entries(q.symbols)) walk(sy.name, `${q.id}.symbols.${k}`);
+    for (const f of ['output.name', 'example.label', 'assumptions', 'derivation']) walk(f.split('.').reduce((o, x) => o[x], q), `${q.id}.${f}`);
+    e++;
+  }
+  assert.equal(e, 28);
 });
 
 test('answers in Spanish and Haitian Creole read the comma as the decimal mark', async () => {
