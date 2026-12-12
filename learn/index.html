@@ -51,8 +51,9 @@ a{color:#4ff0d2}
   <a class="brand" href="#/">Universe Learning Environment</a>
   <nav aria-label="Applications"><a href="#/" data-i="concepts">Concepts</a><a href="../">Milky Way</a><a href="../dark-matter/">Dark matter</a><a href="../black-hole/">Black holes</a><a href="../stuff/">Star stuff</a><a href="../solar/">Solar system</a><a href="../medicine/">Clinic</a><a href="../math/">Maths</a><a href="../history/">Many hands</a><a href="../reflect/">Reflection (optional)</a></nav>
   <label><span class="k-sr" data-i="depth">Detail level</span><select id="depth" aria-label="Detail level"></select></label>
-  <label><span class="k-sr" data-i="language">Language</span><select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español</option></select></label>
+  <label><span class="k-sr" data-i="language">Language</span><select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español (draft)</option><option value="ht">Kreyòl ayisyen (draft)</option></select></label>
 </header>
+<p id="tdraft" class="kref" role="note" hidden style="margin:6px 16px;padding:6px 10px;border:1px solid #ffc861;border-radius:8px"></p>
 <div class="shell">
   <aside id="nav" aria-label="Concept navigation">
     <div class="combo" role="search">
@@ -75,7 +76,7 @@ a{color:#4ff0d2}
 <script type="module">
 import { loadKnowledge, Help, conceptCard, wireCard, masterMap, equationWidget, investigation, History, Bookmarks, Prefs, esc, typeset } from '../shared/kn.js';
 import { SIMS } from '../shared/sims.js';
-import { t, pick, getLang, setLang } from '../shared/i18n.js';
+import { t, pick, getLang, setLang, REVIEW } from '../shared/i18n.js';
 const $ = s => document.querySelector(s);
 let lang = getLang(), kn, sim = null, lastTrigger = null;
 document.documentElement.lang = lang; $('#lang').value = lang;
@@ -85,7 +86,7 @@ try { kn = await loadKnowledge(); } catch (e) { $('#main').innerHTML = `<p>Could
 function fillDepth() { $('#depth').innerHTML = [0, 1, 2, 3, 4].map(d => `<option value="${d}">${t(lang, 'depth')}: ${d} · ${t(lang, 'l' + d)}</option>`).join(''); $('#depth').value = Prefs.depth(); document.body.classList.toggle('k-depth-0', Prefs.depth() === 0); }
 $('#depth').onchange = e => { Prefs.setDepth(+e.target.value); fillDepth(); route(); };
 $('#lang').onchange = e => { lang = e.target.value; setLang(lang); document.documentElement.lang = lang; help.lang = lang; staticText(); renderNav(); route(); };
-function staticText() { document.querySelectorAll('[data-i]').forEach(el => el.textContent = t(lang, el.dataset.i)); $('#q').placeholder = t(lang, 'searchPh'); $('#insp').dataset.empty = t(lang, 'inspEmpty'); fillDepth(); }
+function staticText() { document.querySelectorAll('[data-i]').forEach(el => el.textContent = t(lang, el.dataset.i)); $('#q').placeholder = t(lang, 'searchPh'); $('#insp').dataset.empty = t(lang, 'inspEmpty'); fillDepth(); $('#tdraft').hidden = !REVIEW[lang]; $('#tdraft').textContent = REVIEW[lang] ? t(lang, 'translationDraft') : ''; }
 
 // ---------- Inspector (keeps the main view and its simulation untouched) ----------
 const help = new Help(kn, { lang, depth: () => Prefs.depth(), onOpen: (id, el) => inspect(id, el) });

@@ -102,6 +102,9 @@ async def run(p, engine):
     # Language
     await pg.select_option('#lang', 'es'); await pg.goto(U + '#/c/gravity'); await pg.wait_for_timeout(500)
     check(engine, 'Spanish terminology loads', (await pg.locator('#main h1').inner_text()).strip() == 'Gravedad')
+    await pg.select_option('#lang', 'ht'); await pg.goto(U + '#/c/gravity'); await pg.wait_for_timeout(500)
+    check(engine, 'Haitian Creole: concept title translated and draft-translation notice shown', await pg.locator('#main h1').inner_text() == 'Gravite' and await pg.locator('#tdraft').is_visible() and 'bouyon' in await pg.locator('#tdraft').inner_text())
+    await axe(pg, engine, 'hub in Haitian Creole')
     await pg.select_option('#lang', 'en')
     check(engine, 'no uncaught script errors', not errs, '; '.join(errs)[:300])
     await ctx.close()
@@ -284,6 +287,8 @@ async def run_apps(p, engine):
     check(engine, 'many hands: kind filter shows only cultural knowledge', len(cu) >= 1 and all(c == 'Cultural knowledge' for c in cu), str(cu))
     await pg.locator('#regF [data-r="all"]').click(); await pg.locator('#kindF [data-k="all"]').click(); await pg.locator('#tl a.dot').first.focus(); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(900)
     check(engine, 'many hands: a timeline dot opens its card from the keyboard', await pg.evaluate("document.activeElement.classList.contains('hc')"))
+    await pg.goto(B + 'history/#region=__proto__&kind=constructor'); await pg.reload(); await pg.wait_for_timeout(600)
+    check(engine, 'many hands: invalid filter values in the address fall back to all entries', await pg.evaluate('window.__hist.shown().length === window.__hist.items.length'))
     await axe(pg, engine, 'Many hands')
     # Reflection (Phase 8): optional and opt-in
     await pg.goto(B + 'reflect/'); await pg.evaluate("localStorage.removeItem('reflect-open')"); await pg.reload(); await pg.wait_for_timeout(400)
@@ -292,7 +297,8 @@ async def run_apps(p, engine):
     await pg.locator('#open').click(); await pg.wait_for_timeout(400)
     ps = await pg.locator('.ps').count(); labs = await pg.evaluate('[...document.querySelectorAll(".ps .lab")].map(l => l.textContent)')
     check(engine, 'reflection: opening shows labelled passages in three movements', ps >= 9 and await pg.locator('.mv').count() == 3 and all(l in ('Faith tradition', 'Philosophy') for l in labs), f'{ps} passages')
-    check(engine, 'reflection: focus moves to the first heading; no science autolinks inside', await pg.evaluate("document.activeElement.id === 'h-wonder' && !document.querySelector('#body .kterm')"))
+    check(engine, 'reflection: focus moves to the first heading; the science concept layer is never loaded here', await pg.evaluate("document.activeElement.id === 'h-wonder' && !performance.getEntriesByType('resource').some(r => /shared\\/(kn|shell)\\.js|registry\\.json/.test(r.name))"))
+    check(engine, 'reflection: scripture passages carry no links to science pages', await pg.evaluate("[...document.querySelectorAll('.ps')].filter(a => a.querySelector('.lab.theology')).every(a => ![...a.querySelectorAll('.pause a')].length)"))
     await axe(pg, engine, 'Reflection open')
     await pg.locator('#close').click(); await pg.wait_for_timeout(200)
     check(engine, 'reflection: can be closed again and the choice is remembered as closed', await pg.locator('#body').is_hidden() and await pg.evaluate("localStorage.getItem('reflect-open') === null"))

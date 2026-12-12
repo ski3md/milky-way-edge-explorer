@@ -10,52 +10,36 @@
      "kind": "theology",
      "mode": "quote",
      "text": "When I behold Thy heavens, the work of Thy fingers, / The moon and the stars, which Thou hast established; / What is man, that Thou art mindful of him?",
-     "ref": "Psalm 8:4–5 (JPS 1917 translation)",
+     "ref": "From Psalm 8:4–5 (JPS 1917 translation; 8:3–4 in many Christian Bibles)",
      "source": "jps-1917-ps8",
-     "pause": "The zoom on the Star stuff page runs from a single proton out to the whole galaxy. Does seeing the scale make you feel smaller, or more connected?",
-     "link": [
-      "../stuff/#zoom=0",
-      "Zoom through the scales"
-     ]
+     "pause": "When you last looked up at a clear night sky, did it make you feel small, or part of something larger?"
     },
     {
      "tradition": "Islam",
      "kind": "theology",
      "mode": "summary",
-     "text": "The Qur'an says that in the creation of the heavens and the earth, and in night following day, there are signs for people who use their understanding.",
+     "text": "The Qur'an says that in the creation of the heavens and the earth, and in night following day, there are signs of God for people who use their understanding.",
      "ref": "Qur'an 3:190 (in our words)",
      "source": "quran-3-190",
-     "pause": "Night follows day because Earth turns. What everyday rhythms do you notice without thinking about them?",
-     "link": [
-      "../solar/#lat=36.2&day=172",
-      "See day length change through the year"
-     ]
+     "pause": "What do you notice when you watch the sky change from day to night?"
     },
     {
      "tradition": "Hinduism",
      "kind": "theology",
      "mode": "quote",
      "text": "Who verily knows and who can here declare it, whence it was born and whence comes this creation?",
-     "ref": "Rig Veda 10.129.6 (Griffith translation, 1896)",
+     "ref": "From Rig Veda 10.129.6 (Griffith translation, 1896)",
      "source": "griffith-rv10-129",
-     "pause": "This ancient hymn asks a question and does not claim to answer it. Which questions about the universe would you most like answered?",
-     "link": [
-      "../learn/",
-      "Browse the concept map"
-     ]
+     "pause": "This ancient hymn asks a question and does not claim to answer it. Which questions about the universe would you most like answered?"
     },
     {
      "tradition": "Sikhism",
      "kind": "theology",
      "mode": "summary",
-     "text": "Guru Nanak speaks of worlds beneath worlds and hundreds of thousands of skies above, and says that anyone who tried to write out the full count would come to an end before the count did.",
+     "text": "Guru Nanak speaks of worlds beneath worlds and hundreds of thousands of skies above, says that anyone who tried to write out the full count would come to an end before the count did, and ends by saying that only God knows God's own greatness.",
      "ref": "Japji Sahib, pauri 22 (in our words)",
      "source": "japji-22",
-     "pause": "Astronomers now count hundreds of billions of stars in our galaxy alone. How do you picture a number that large?",
-     "link": [
-      "../math/#log",
-      "Logarithms: picturing huge numbers"
-     ]
+     "pause": "What feels too large for you to count or describe?"
     }
    ]
   },
@@ -69,7 +53,7 @@
      "kind": "theology",
      "mode": "quote",
      "text": "Weeping may tarry for the night, / But joy cometh in the morning.",
-     "ref": "Psalm 30:6 (JPS 1917 translation; Psalm 30:5 in many Christian Bibles)",
+     "ref": "From Psalm 30:6 (JPS 1917 translation; Psalm 30:5 in many Christian Bibles)",
      "source": "jps-1917-ps30",
      "pause": "Every night on Earth ends because the planet keeps turning. What helps you wait for a morning?"
     },
@@ -86,7 +70,7 @@
      "tradition": "Ubuntu (Southern African philosophy)",
      "kind": "philosophy",
      "mode": "summary",
-     "text": "Archbishop Desmond Tutu explained ubuntu with the saying \"a person is a person through other persons\": our humanity is bound up with each other's. He wrote that this outlook helped South Africans choose forgiveness and reconciliation after apartheid, and gives people the strength to stay human through suffering.",
+     "text": "Archbishop Desmond Tutu explained ubuntu through the Nguni saying umuntu ngumuntu ngabantu, which means roughly that we become fully human through other people: our humanity is bound up with each other's. He wrote that this outlook helped South Africans choose forgiveness and reconciliation after apartheid, and gives people the strength to stay human through suffering.",
      "ref": "Desmond Tutu, No Future Without Forgiveness (1999), in our words",
      "source": "tutu-1999",
      "pause": "Who has helped you become who you are?"
@@ -114,22 +98,31 @@
      "text": "The Buddha's discourse on loving-kindness asks us to wish that every living being, near or far, weak or strong, seen or unseen, may be at ease, and to cherish all beings the way a mother protects her only child.",
      "ref": "Karaṇīya Mettā Sutta (in our words)",
      "source": "metta-sutta",
-     "pause": "Try wishing someone you find difficult to be at ease. What changes?"
+     "pause": "Some people practise wishing even difficult people well. What might that change?"
     },
     {
      "tradition": "Daoism",
      "kind": "philosophy",
      "mode": "quote",
      "text": "The highest excellence is like (that of) water. The excellence of water appears in its benefiting all things, and in its occupying, without striving (to the contrary), the low place which all men dislike.",
-     "ref": "Tao Te Ching, chapter 8 (Legge translation, 1891)",
+     "ref": "From Tao Te Ching, chapter 8 (Legge translation, 1891)",
      "source": "legge-ddj-8",
      "pause": "Water shapes canyons by being gentle and persistent. Where could gentleness do more than force?"
+    },
+    {
+     "tradition": "Confucianism",
+     "kind": "philosophy",
+     "mode": "quote",
+     "text": "Fan Ch'ih asked about benevolence. The Master said, 'It is to love all men.'",
+     "ref": "From the Analects, Book XII, chapter 22 (Legge translation, 1861)",
+     "source": "legge-analects-12",
+     "pause": "Confucius gave a very short answer to a big question. What would your own short answer be?"
     },
     {
      "tradition": "Scientific humanism",
      "kind": "philosophy",
      "mode": "summary",
-     "text": "In 1990, at Carl Sagan's urging, the Voyager 1 spacecraft looked back from about 6 billion kilometres and photographed Earth as a dot smaller than a pixel. Sagan wrote that the picture shows our duty to be kinder to one another and to look after the only home we have ever known.",
+     "text": "In 1990, at Carl Sagan's urging, the Voyager 1 spacecraft looked back from about 6 billion kilometres away and photographed Earth as a dot smaller than a pixel. Sagan wrote that the picture shows our duty to treat one another more kindly and to take care of the one planet we live on.",
      "ref": "Carl Sagan, Pale Blue Dot (1994), in our words",
      "source": "sagan-pbd",
      "pause": "Seen from far enough away, every border disappears. What would you want to protect?",
@@ -140,5 +133,6 @@
     }
    ]
   }
- ]
+ ],
+ "closing": "The science pages are separate from this reflection. Nothing on them depends on it, and nothing here is offered as scientific evidence."
 }

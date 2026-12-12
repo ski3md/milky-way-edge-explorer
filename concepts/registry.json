@@ -2,7 +2,8 @@
  "version": "1.0.0",
  "languages": [
   "en",
-  "es"
+  "es",
+  "ht"
  ],
  "disciplines": {
   "physics": {
@@ -83,7 +84,7 @@
    "en": "Cultural knowledge",
    "es": "Saber cultural",
    "desc": {
-    "en": "Knowledge of a living culture, reported from a published source with attribution; not a scientific claim.",
+    "en": "Knowledge of a culture, living or historical, reported from a published source with attribution; not a scientific claim.",
     "es": "Saber de una cultura viva, tomado de una fuente publicada y atribuida; no es una afirmación científica."
    }
   },
@@ -141,7 +142,8 @@
    "illustration": "gravity",
    "title": {
     "en": "Gravity",
-    "es": "Gravedad"
+    "es": "Gravedad",
+    "ht": "Gravite"
    },
    "aliases": {
     "en": [
@@ -155,7 +157,8 @@
    },
    "hover": {
     "en": "The attraction between any two things that have mass. It holds you on Earth and keeps planets and stars in orbit.",
-    "es": "La atracción entre dos cosas cualesquiera que tienen masa. Te mantiene sobre la Tierra y a los planetas y estrellas en órbita."
+    "es": "La atracción entre dos cosas cualesquiera que tienen masa. Te mantiene sobre la Tierra y a los planetas y estrellas en órbita.",
+    "ht": "Atraksyon ant de bagay ki gen mas. Se li ki kenbe ou sou Latè, e se li ki kenbe planèt ak zetwal yo nan òbit."
    },
    "levels": {
     "beginner": {
@@ -384,7 +387,8 @@
    "illustration": "mass",
    "title": {
     "en": "Mass",
-    "es": "Masa"
+    "es": "Masa",
+    "ht": "Mas"
    },
    "aliases": {
     "en": [
@@ -398,7 +402,8 @@
    },
    "hover": {
     "en": "How much matter something has. It sets how hard the object is to speed up and how strongly it pulls and is pulled by gravity.",
-    "es": "Cuánta materia tiene algo. Determina cuán difícil es acelerarlo y cuánto atrae y es atraído por la gravedad."
+    "es": "Cuánta materia tiene algo. Determina cuán difícil es acelerarlo y cuánto atrae y es atraído por la gravedad.",
+    "ht": "Konbyen matyè yon bagay genyen. Li deside konbyen li difisil pou fè l ale pi vit, ak konbyen li rale e li rale pa gravite."
    },
    "levels": {
     "beginner": {
@@ -580,7 +585,8 @@
    "illustration": "force",
    "title": {
     "en": "Force",
-    "es": "Fuerza"
+    "es": "Fuerza",
+    "ht": "Fòs"
    },
    "aliases": {
     "en": [
@@ -594,7 +600,8 @@
    },
    "hover": {
     "en": "A push or pull that changes how something moves. Measured in newtons (N).",
-    "es": "Un empuje o tirón que cambia cómo se mueve algo. Se mide en newtons (N)."
+    "es": "Un empuje o tirón que cambia cómo se mueve algo. Se mide en newtons (N).",
+    "ht": "Yon pouse oswa yon rale ki chanje fason yon bagay ap deplase. Nou mezire l an newton (N)."
    },
    "levels": {
     "beginner": {
@@ -787,7 +794,8 @@
    "illustration": "orbit",
    "title": {
     "en": "Orbital mechanics",
-    "es": "Mecánica orbital"
+    "es": "Mecánica orbital",
+    "ht": "Mekanik òbit"
    },
    "aliases": {
     "en": [
@@ -802,7 +810,8 @@
    },
    "hover": {
     "en": "An orbit is falling around something forever: moving sideways fast enough that you keep missing the ground.",
-    "es": "Una órbita es caer alrededor de algo para siempre: moverse de lado tan rápido que siempre fallas el suelo."
+    "es": "Una órbita es caer alrededor de algo para siempre: moverse de lado tan rápido que siempre fallas el suelo.",
+    "ht": "Yon òbit se tonbe toutotou yon bagay pou tout tan: ou deplase sou kote tèlman vit ke ou toujou rate tè a."
    },
    "levels": {
     "beginner": {
@@ -1014,7 +1023,8 @@
    "illustration": "energy",
    "title": {
     "en": "Energy",
-    "es": "Energía"
+    "es": "Energía",
+    "ht": "Enèji"
    },
    "aliases": {
     "en": [
@@ -1030,7 +1040,8 @@
    },
    "hover": {
     "en": "The capacity to make things happen. It changes form (motion, height, heat, light) but the total is conserved.",
-    "es": "La capacidad de hacer que las cosas sucedan. Cambia de forma (movimiento, altura, calor, luz) pero el total se conserva."
+    "es": "La capacidad de hacer que las cosas sucedan. Cambia de forma (movimiento, altura, calor, luz) pero el total se conserva.",
+    "ht": "Kapasite pou fè bagay rive. Li chanje fòm (mouvman, wotè, chalè, limyè), men total la pa chanje."
    },
    "levels": {
     "beginner": {
@@ -1206,7 +1217,8 @@
    "illustration": "time-dilation",
    "title": {
     "en": "Time dilation",
-    "es": "Dilatación del tiempo"
+    "es": "Dilatación del tiempo",
+    "ht": "Dilatasyon tan"
    },
    "aliases": {
     "en": [
@@ -1221,7 +1233,8 @@
    },
    "hover": {
     "en": "Clocks tick at different rates depending on how fast they move and how deep they sit in gravity. Measured, not theoretical.",
-    "es": "Los relojes marchan a distinto ritmo según lo rápido que se mueven y lo hondo que están en la gravedad. Medido, no teórico."
+    "es": "Los relojes marchan a distinto ritmo según lo rápido que se mueven y lo hondo que están en la gravedad. Medido, no teórico.",
+    "ht": "Revèy yo pa bat menm vitès: sa depann de vitès yo ak konbyen yo fon nan gravite. Yo mezire sa, se pa yon teyori sèlman."
    },
    "levels": {
     "beginner": {
@@ -1417,7 +1430,8 @@
    "illustration": "light",
    "title": {
     "en": "Light",
-    "es": "Luz"
+    "es": "Luz",
+    "ht": "Limyè"
    },
    "aliases": {
     "en": [
@@ -1433,7 +1447,8 @@
    },
    "hover": {
     "en": "An electromagnetic wave that travels at about 300,000 km/s and arrives in packets called photons. Each photon's energy depends on its color.",
-    "es": "Una onda electromagnética que viaja a unos 300 000 km/s y llega en paquetes llamados fotones. La energía de cada fotón depende de su color."
+    "es": "Una onda electromagnética que viaja a unos 300 000 km/s y llega en paquetes llamados fotones. La energía de cada fotón depende de su color.",
+    "ht": "Yon vag elektwomayetik ki vwayaje anviwon 300 000 km chak segonn, e ki rive an ti pake yo rele foton. Enèji chak foton depann de koulè li."
    },
    "levels": {
     "beginner": {
@@ -1533,7 +1548,7 @@
       "en": "The Mohist Canon (China, around the 4th–3rd century BCE) describes the inverted image formed through a small aperture, an early record of pinhole optics."
      },
      "source": "sep-mohist",
-     "year": -290,
+     "year": -300,
      "date": {
       "en": "4th–3rd century BCE"
      },
@@ -1635,7 +1650,8 @@
    ],
    "title": {
     "en": "Acceleration",
-    "es": "Aceleración"
+    "es": "Aceleración",
+    "ht": "Akselerasyon"
    },
    "aliases": {
     "en": [],
@@ -1643,7 +1659,8 @@
    },
    "hover": {
     "en": "How quickly velocity changes, including changes of direction. Measured in m/s².",
-    "es": "Qué tan rápido cambia la velocidad, incluso de dirección. Se mide en m/s²."
+    "es": "Qué tan rápido cambia la velocidad, incluso de dirección. Se mide en m/s².",
+    "ht": "Konbyen vit vitès la ap chanje, menm lè se direksyon an ki chanje. Nou mezire l an m/s²."
    },
    "levels": {
     "beginner": {
@@ -1674,7 +1691,8 @@
    ],
    "title": {
     "en": "Velocity",
-    "es": "Velocidad"
+    "es": "Velocidad",
+    "ht": "Velosite"
    },
    "aliases": {
     "en": [
@@ -1686,7 +1704,8 @@
    },
    "hover": {
     "en": "Speed together with direction.",
-    "es": "Rapidez junto con dirección."
+    "es": "Rapidez junto con dirección.",
+    "ht": "Vitès ansanm ak direksyon."
    },
    "levels": {
     "beginner": {
@@ -1715,7 +1734,8 @@
    ],
    "title": {
     "en": "Momentum",
-    "es": "Cantidad de movimiento"
+    "es": "Cantidad de movimiento",
+    "ht": "Kantite mouvman"
    },
    "aliases": {
     "en": [
@@ -1727,7 +1747,8 @@
    },
    "hover": {
     "en": "Mass times velocity: how hard it is to stop something moving.",
-    "es": "Masa por velocidad: qué tan difícil es detener algo en movimiento."
+    "es": "Masa por velocidad: qué tan difícil es detener algo en movimiento.",
+    "ht": "Mas fwa velosite: konbyen li difisil pou kanpe yon bagay k ap deplase."
    },
    "levels": {
     "beginner": {
@@ -1771,7 +1792,8 @@
    ],
    "title": {
     "en": "Weight",
-    "es": "Peso"
+    "es": "Peso",
+    "ht": "Pwa"
    },
    "aliases": {
     "en": [],
@@ -1779,7 +1801,8 @@
    },
    "hover": {
     "en": "The force of gravity on an object: mass times the local gravitational acceleration.",
-    "es": "La fuerza de la gravedad sobre un objeto: masa por la aceleración gravitatoria local."
+    "es": "La fuerza de la gravedad sobre un objeto: masa por la aceleración gravitatoria local.",
+    "ht": "Fòs gravite sou yon objè: mas fwa akselerasyon gravite kote li ye a."
    },
    "levels": {
     "beginner": {
@@ -1811,7 +1834,8 @@
    ],
    "title": {
     "en": "Escape velocity",
-    "es": "Velocidad de escape"
+    "es": "Velocidad de escape",
+    "ht": "Vitès pou chape"
    },
    "aliases": {
     "en": [
@@ -1821,7 +1845,8 @@
    },
    "hover": {
     "en": "The launch speed needed to coast away from a mass forever, without further thrust.",
-    "es": "La velocidad de lanzamiento necesaria para alejarse de una masa para siempre, sin más empuje."
+    "es": "La velocidad de lanzamiento necesaria para alejarse de una masa para siempre, sin más empuje.",
+    "ht": "Vitès lansman ki nesesè pou yon bagay ale byen lwen yon mas pou tout tan, san li pa bezwen pouse ankò."
    },
    "levels": {
     "beginner": {
@@ -1852,7 +1877,8 @@
    ],
    "title": {
     "en": "Speed of light",
-    "es": "Velocidad de la luz"
+    "es": "Velocidad de la luz",
+    "ht": "Vitès limyè"
    },
    "aliases": {
     "en": [
@@ -1862,7 +1888,8 @@
    },
    "hover": {
     "en": "299,792,458 m/s in vacuum, the same for every observer. Nothing carrying information goes faster.",
-    "es": "299 792 458 m/s en el vacío, la misma para todo observador. Nada que lleve información va más rápido."
+    "es": "299 792 458 m/s en el vacío, la misma para todo observador. Nada que lleve información va más rápido.",
+    "ht": "299 792 458 m/s nan vid la, menm valè pou tout moun k ap obsève. Okenn bagay ki pote enfòmasyon pa ale pi vit."
    },
    "levels": {
     "beginner": {
@@ -1894,7 +1921,8 @@
    ],
    "title": {
     "en": "Event horizon",
-    "es": "Horizonte de sucesos"
+    "es": "Horizonte de sucesos",
+    "ht": "Orizon evènman"
    },
    "aliases": {
     "en": [
@@ -1906,7 +1934,8 @@
    },
    "hover": {
     "en": "The boundary around a black hole inside which nothing, not even light, can escape.",
-    "es": "El límite alrededor de un agujero negro dentro del cual nada, ni la luz, puede escapar."
+    "es": "El límite alrededor de un agujero negro dentro del cual nada, ni la luz, puede escapar.",
+    "ht": "Limit toutotou yon twou nwa: anndan l, anyen pa ka sòti, menm limyè."
    },
    "levels": {
     "beginner": {
@@ -1952,7 +1981,8 @@
    ],
    "title": {
     "en": "GPS relativity correction",
-    "es": "Corrección relativista del GPS"
+    "es": "Corrección relativista del GPS",
+    "ht": "Koreksyon relativite nan GPS"
    },
    "aliases": {
     "en": [
@@ -1965,7 +1995,8 @@
    },
    "hover": {
     "en": "GPS satellite clocks run about 38 microseconds per day fast relative to the ground; uncorrected, range errors would grow by roughly 10 km per day.",
-    "es": "Los relojes de los satélites GPS se adelantan unos 38 microsegundos al día respecto al suelo; sin corrección, los errores de distancia crecerían unos 10 km al día."
+    "es": "Los relojes de los satélites GPS se adelantan unos 38 microsegundos al día respecto al suelo; sin corrección, los errores de distancia crecerían unos 10 km al día.",
+    "ht": "Revèy satelit GPS yo avanse anviwon 38 mikwosegonn chak jou konpare ak tè a; san koreksyon, erè pozisyon an ta grandi anviwon 10 km chak jou."
    },
    "levels": {
     "beginner": {
@@ -2113,7 +2144,8 @@
    ],
    "title": {
     "en": "Hydrostatic pressure",
-    "es": "Presión hidrostática"
+    "es": "Presión hidrostática",
+    "ht": "Presyon idwostatik"
    },
    "aliases": {
     "en": [],
@@ -2121,7 +2153,8 @@
    },
    "hover": {
     "en": "Pressure from the weight of a fluid column: ρgh. In a standing adult it adds about 90 mmHg at the feet.",
-    "es": "Presión debida al peso de una columna de fluido: ρgh. En un adulto de pie añade unos 90 mmHg en los pies."
+    "es": "Presión debida al peso de una columna de fluido: ρgh. En un adulto de pie añade unos 90 mmHg en los pies.",
+    "ht": "Presyon ki soti nan pwa yon kolòn likid: ρgh. Nan yon granmoun ki kanpe, li ajoute anviwon 90 mmHg nan pye yo."
    },
    "levels": {
     "beginner": {
@@ -2148,7 +2181,8 @@
    ],
    "title": {
     "en": "Erythrocyte sedimentation",
-    "es": "Sedimentación eritrocitaria"
+    "es": "Sedimentación eritrocitaria",
+    "ht": "Sedimantasyon globil wouj"
    },
    "aliases": {
     "en": [
@@ -2161,7 +2195,8 @@
    },
    "hover": {
     "en": "Red cells settling under gravity in a tube; faster settling suggests inflammation.",
-    "es": "Glóbulos rojos que se asientan por gravedad en un tubo; un asentamiento más rápido sugiere inflamación."
+    "es": "Glóbulos rojos que se asientan por gravedad en un tubo; un asentamiento más rápido sugiere inflamación.",
+    "ht": "Globil wouj k ap desann anba gravite nan yon tib; si yo desann pi vit, sa ka vle di gen enflamasyon."
    },
    "levels": {
     "beginner": {
@@ -2187,7 +2222,8 @@
    ],
    "title": {
     "en": "Centrifugation",
-    "es": "Centrifugación"
+    "es": "Centrifugación",
+    "ht": "Santrifijasyon"
    },
    "aliases": {
     "en": [
@@ -2202,7 +2238,8 @@
    },
    "hover": {
     "en": "Spinning samples so particles separate by density; strength is given as RCF, multiples of gravity.",
-    "es": "Girar muestras para que las partículas se separen por densidad; la intensidad se da como FCR, múltiplos de la gravedad."
+    "es": "Girar muestras para que las partículas se separen por densidad; la intensidad se da como FCR, múltiplos de la gravedad.",
+    "ht": "Fè echantiyon vire tèlman vit ke patikil yo separe dapre dansite yo; fòs la ekri an RCF, kantite fwa gravite."
    },
    "levels": {
     "beginner": {
@@ -2233,7 +2270,8 @@
    ],
    "title": {
     "en": "Mass spectrometry (MALDI-TOF)",
-    "es": "Espectrometría de masas (MALDI-TOF)"
+    "es": "Espectrometría de masas (MALDI-TOF)",
+    "ht": "Espektwometri mas (MALDI-TOF)"
    },
    "aliases": {
     "en": [
@@ -2243,7 +2281,8 @@
    },
    "hover": {
     "en": "Identifying molecules by timing ions accelerated through the same voltage; for the same charge, lighter ions arrive first.",
-    "es": "Identificar moléculas cronometrando cuán rápido vuelan iones de igual energía; los más ligeros llegan antes."
+    "es": "Identificar moléculas cronometrando cuán rápido vuelan iones de igual energía; los más ligeros llegan antes.",
+    "ht": "Idantifye molekil lè nou kwonometre iyon ki akselere ak menm vòltaj; pou menm chaj, sa ki pi lejè yo rive anvan."
    },
    "levels": {
     "beginner": {
@@ -2274,7 +2313,8 @@
    ],
    "title": {
     "en": "Radiation dose (gray and sievert)",
-    "es": "Dosis de radiación (gray y sievert)"
+    "es": "Dosis de radiación (gray y sievert)",
+    "ht": "Doz radyasyon (gray ak sievert)"
    },
    "aliases": {
     "en": [
@@ -2291,7 +2331,8 @@
    },
    "hover": {
     "en": "Absorbed dose (gray) is energy per kilogram of tissue, 1 Gy = 1 J/kg. Effective dose (sievert) weights it by radiation type and organ sensitivity to compare risks.",
-    "es": "Dosis absorbida (gray): energía por kilogramo. Dosis efectiva (sievert): ponderada para comparar riesgos."
+    "es": "Dosis absorbida (gray): energía por kilogramo. Dosis efectiva (sievert): ponderada para comparar riesgos.",
+    "ht": "Doz absòbe (gray) se enèji pou chak kilogram tisi, 1 Gy = 1 J/kg. Doz efikas (sievert) peze l dapre kalite radyasyon an ak sansiblite ògàn yo pou konpare risk."
    },
    "levels": {
     "beginner": {
@@ -2333,7 +2374,8 @@
    ],
    "title": {
     "en": "Microscope resolution",
-    "es": "Resolución del microscopio"
+    "es": "Resolución del microscopio",
+    "ht": "Rezolisyon mikwoskòp"
    },
    "aliases": {
     "en": [
@@ -2346,7 +2388,8 @@
    },
    "hover": {
     "en": "The smallest separation a microscope can distinguish, about λ/(2·NA): roughly 200 nm for visible light.",
-    "es": "La menor separación que un microscopio puede distinguir, alrededor de λ/(2·AN): unos 200 nm con luz visible."
+    "es": "La menor separación que un microscopio puede distinguir, alrededor de λ/(2·AN): unos 200 nm con luz visible.",
+    "ht": "Pi piti distans yon mikwoskòp ka separe, anviwon λ/(2·NA): apeprè 200 nm ak limyè nou wè."
    },
    "levels": {
     "beginner": {
@@ -2374,7 +2417,8 @@
    ],
    "title": {
     "en": "Interstellar dust and gas",
-    "es": "Polvo y gas interestelar"
+    "es": "Polvo y gas interestelar",
+    "ht": "Pousyè ak gaz ant zetwal yo"
    },
    "aliases": {
     "en": [
@@ -2393,7 +2437,8 @@
    },
    "hover": {
     "en": "The thin gas and tiny dust grains between the stars. Dust dims and reddens starlight; cold, dense gas clouds are where new stars are born.",
-    "es": "El gas tenue y los granos de polvo entre las estrellas. El polvo atenúa y enrojece la luz; las nubes frías de gas son donde nacen estrellas."
+    "es": "El gas tenue y los granos de polvo entre las estrellas. El polvo atenúa y enrojece la luz; las nubes frías de gas son donde nacen estrellas.",
+    "ht": "Gaz fen ak ti grenn pousyè ki ant zetwal yo. Pousyè a fè limyè zetwal yo pi fèb e pi wouj; nwaj gaz frèt e dans yo se kote nouvo zetwal fèt."
    },
    "levels": {
     "beginner": {
@@ -2476,7 +2521,8 @@
    ],
    "title": {
     "en": "Star formation and the life of stars",
-    "es": "Formación y vida de las estrellas"
+    "es": "Formación y vida de las estrellas",
+    "ht": "Kijan zetwal fèt ak lavi yo"
    },
    "aliases": {
     "en": [
@@ -2495,7 +2541,8 @@
    },
    "hover": {
     "en": "Stars are born when a cold, dense gas cloud collapses under its own gravity; big stars live a few million years, small ones billions.",
-    "es": "Las estrellas nacen cuando una nube fría y densa colapsa por su propia gravedad."
+    "es": "Las estrellas nacen cuando una nube fría y densa colapsa por su propia gravedad.",
+    "ht": "Zetwal fèt lè yon nwaj gaz frèt e dans tonbe sou tèt li akoz pwòp gravite l; gwo zetwal yo viv kèk milyon ane, ti zetwal yo viv plizyè milya."
    },
    "levels": {
     "beginner": {
@@ -2560,7 +2607,7 @@
      },
      "source": "nma-songlines",
      "text": {
-      "en": "In the Western and Central Deserts of Australia, the Seven Sisters are pursued across the land by a man, Wati Nyiru, and finally rise into the night sky as the Pleiades. The songlines that carry this story hold knowledge of country, law and survival; senior Martu, Anangu Pitjantjatjara Yankunytjatjara and Ngaanyatjarra custodians directed how it was shared in the National Museum of Australia's exhibition."
+      "en": "In the Western and Central Deserts of Australia, the Seven Sisters are pursued across the land by a man, Wati Nyiru, and finally rise into the night sky as the Pleiades. The story was shared in the National Museum of Australia's 2017 exhibition, developed in collaboration with senior Martu, Anangu Pitjantjatjara Yankunytjatjara and Ngaanyatjarra custodians."
      }
     }
    ]
@@ -2573,7 +2620,8 @@
    ],
    "title": {
     "en": "Galaxy rotation and dark matter",
-    "es": "Rotación galáctica y materia oscura"
+    "es": "Rotación galáctica y materia oscura",
+    "ht": "Wotasyon galaksi ak matyè nwa"
    },
    "aliases": {
     "en": [
@@ -2592,7 +2640,8 @@
    },
    "hover": {
     "en": "Stars far out in a galaxy orbit about as fast as stars closer in. Visible matter cannot hold them, which is the main evidence for dark matter.",
-    "es": "Las estrellas lejanas orbitan casi tan rápido como las cercanas; la materia visible no basta: evidencia de materia oscura."
+    "es": "Las estrellas lejanas orbitan casi tan rápido como las cercanas; la materia visible no basta: evidencia de materia oscura.",
+    "ht": "Zetwal ki lwen nan yon galaksi fè wonn yo prèske menm vitès ak sa ki pi pre sant lan. Matyè nou wè a pa ka kenbe yo, e se prèv prensipal pou matyè nwa."
    },
    "levels": {
     "beginner": {
@@ -2768,7 +2817,8 @@
    ],
    "title": {
     "en": "The Local Group of galaxies",
-    "es": "El Grupo Local de galaxias"
+    "es": "El Grupo Local de galaxias",
+    "ht": "Gwoup Lokal galaksi yo"
    },
    "aliases": {
     "en": [
@@ -2791,7 +2841,8 @@
    },
    "hover": {
     "en": "Our galaxy's neighbourhood: the Milky Way, Andromeda, Triangulum and dozens of smaller galaxies bound together by gravity.",
-    "es": "El vecindario de nuestra galaxia: la Vía Láctea, Andrómeda, Triángulo y decenas de galaxias menores."
+    "es": "El vecindario de nuestra galaxia: la Vía Láctea, Andrómeda, Triángulo y decenas de galaxias menores.",
+    "ht": "Katye galaksi nou an: Vwa Lakte, Andwomèd, Triyang ak plizyè douzèn ti galaksi ke gravite kenbe ansanm."
    },
    "levels": {
     "beginner": {
@@ -2868,7 +2919,8 @@
    ],
    "title": {
     "en": "Dark constellations of the Milky Way",
-    "es": "Constelaciones oscuras de la Vía Láctea"
+    "es": "Constelaciones oscuras de la Vía Láctea",
+    "ht": "Konstelasyon nwa nan Vwa Lakte"
    },
    "aliases": {
     "en": [
@@ -2888,7 +2940,8 @@
    },
    "hover": {
     "en": "Figures made from the dark dust clouds of the Milky Way rather than from bright stars, known in many Southern Hemisphere sky traditions.",
-    "es": "Figuras formadas por las nubes oscuras de la Vía Láctea, no por estrellas brillantes."
+    "es": "Figuras formadas por las nubes oscuras de la Vía Láctea, no por estrellas brillantes.",
+    "ht": "Fòm ki fèt ak nwaj pousyè nwa nan Vwa Lakte olye de zetwal ki klere, ke anpil tradisyon syèl nan Emisfè Sid la konnen."
    },
    "levels": {
     "beginner": {
@@ -2976,7 +3029,8 @@
    "core": false,
    "title": {
     "en": "Redshift and blueshift",
-    "es": "Corrimiento al rojo y al azul"
+    "es": "Corrimiento al rojo y al azul",
+    "ht": "Dekalaj vè wouj ak vè ble"
    },
    "aliases": {
     "en": [
@@ -2994,7 +3048,8 @@
    },
    "hover": {
     "en": "Light arrives stretched (redder) when it climbs out of gravity or comes from something moving away, and squeezed (bluer) from something moving closer.",
-    "es": "La luz llega estirada (más roja) al salir de la gravedad o desde algo que se aleja, y comprimida (más azul) desde algo que se acerca."
+    "es": "La luz llega estirada (más roja) al salir de la gravedad o desde algo que se aleja, y comprimida (más azul) desde algo que se acerca.",
+    "ht": "Limyè rive etire (pi wouj) lè l ap monte soti nan gravite oswa lè sous la ap ale lwen, e konprese (pi ble) lè sous la ap pwoche."
    },
    "levels": {
     "beginner": {
@@ -3075,7 +3130,8 @@
    ],
    "title": {
     "en": "Atoms and elements",
-    "es": "Átomos y elementos"
+    "es": "Átomos y elementos",
+    "ht": "Atòm ak eleman"
    },
    "aliases": {
     "en": [
@@ -3097,7 +3153,8 @@
    },
    "hover": {
     "en": "The smallest piece of an element. A tiny nucleus of protons and neutrons, with electrons around it; the number of protons decides the element.",
-    "es": "La parte más pequeña de un elemento: un núcleo diminuto con electrones alrededor; el número de protones decide el elemento."
+    "es": "La parte más pequeña de un elemento: un núcleo diminuto con electrones alrededor; el número de protones decide el elemento.",
+    "ht": "Pi piti moso yon eleman. Yon ti nwayo ak pwoton ak netwon, ak elektwon toutotou l; kantite pwoton yo deside ki eleman li ye."
    },
    "levels": {
     "beginner": {
@@ -3179,7 +3236,8 @@
    ],
    "title": {
     "en": "Where the elements came from",
-    "es": "El origen de los elementos"
+    "es": "El origen de los elementos",
+    "ht": "Kote eleman yo soti"
    },
    "aliases": {
     "en": [
@@ -3199,7 +3257,8 @@
    },
    "hover": {
     "en": "Hydrogen and helium came from the Big Bang. Almost every heavier element was made in stars, in exploding stars, or in collisions of dead stars.",
-    "es": "El hidrógeno y el helio vienen del Big Bang; casi todo lo demás se hizo en estrellas."
+    "es": "El hidrógeno y el helio vienen del Big Bang; casi todo lo demás se hizo en estrellas.",
+    "ht": "Idwojèn ak elyòm soti nan Big Bang lan. Prèske tout eleman ki pi lou yo te fèt nan zetwal, nan zetwal ki eksploze, oswa nan kolizyon zetwal ki mouri."
    },
    "levels": {
     "beginner": {
@@ -3289,7 +3348,7 @@
      },
      "source": "nasa-crab",
      "text": {
-      "en": "In 1054 astronomers of the Song court recorded a new \"guest star\" in Taurus, bright enough to see in daylight for weeks. In the 20th century astronomers matched it to the Crab Nebula: the debris of an exploded star, still spreading the elements it made."
+      "en": "In 1054 Chinese astronomers recorded a new \"guest star\", bright enough to see in daylight for several weeks. The Crab Nebula, seen today at the same spot, is the debris of that exploded star, still spreading the elements it made."
      }
     }
    ],
@@ -3307,7 +3366,8 @@
    ],
    "title": {
     "en": "Molecules and chemical bonds",
-    "es": "Moléculas y enlaces químicos"
+    "es": "Moléculas y enlaces químicos",
+    "ht": "Molekil ak lyezon chimik"
    },
    "aliases": {
     "en": [
@@ -3327,7 +3387,8 @@
    },
    "hover": {
     "en": "Atoms held together by shared or swapped electrons. The shape of a molecule decides much of what it does.",
-    "es": "Átomos unidos por electrones compartidos o cedidos; la forma decide lo que hace."
+    "es": "Átomos unidos por electrones compartidos o cedidos; la forma decide lo que hace.",
+    "ht": "Atòm ki kenbe ansanm paske yo pataje oswa echanje elektwon. Fòm yon molekil deside anpil nan sa li fè."
    },
    "levels": {
     "beginner": {
@@ -3390,7 +3451,8 @@
    ],
    "title": {
     "en": "Organic and inorganic matter",
-    "es": "Materia orgánica e inorgánica"
+    "es": "Materia orgánica e inorgánica",
+    "ht": "Matyè òganik ak inòganik"
    },
    "aliases": {
     "en": [
@@ -3410,7 +3472,8 @@
    },
    "hover": {
     "en": "Organic molecules are built on carbon bonded to hydrogen; everything else is inorganic. The border is a convention, not a law of nature.",
-    "es": "Las moléculas orgánicas se basan en carbono unido a hidrógeno; la frontera es una convención."
+    "es": "Las moléculas orgánicas se basan en carbono unido a hidrógeno; la frontera es una convención.",
+    "ht": "Molekil òganik yo bati sou kabòn ki mare ak idwojèn; tout lòt yo se inòganik. Limit sa a se yon konvansyon, se pa yon lwa lanati."
    },
    "levels": {
     "beginner": {
@@ -3470,7 +3533,8 @@
    ],
    "title": {
     "en": "Mass and energy (E = mc²)",
-    "es": "Masa y energía (E = mc²)"
+    "es": "Masa y energía (E = mc²)",
+    "ht": "Mas ak enèji (E = mc²)"
    },
    "aliases": {
     "en": [
@@ -3490,7 +3554,8 @@
    },
    "hover": {
     "en": "A little mass can turn into a lot of energy: E = mc². Stars shine by turning about 0.7% of the mass of the hydrogen they fuse into light and heat.",
-    "es": "Un poco de masa puede convertirse en mucha energía: E = mc²."
+    "es": "Un poco de masa puede convertirse en mucha energía: E = mc².",
+    "ht": "Yon ti kras mas ka tounen anpil enèji: E = mc². Zetwal yo klere lè yo transfòme anviwon 0,7% mas idwojèn yo fizyone an limyè ak chalè."
    },
    "levels": {
     "beginner": {
@@ -3642,7 +3707,8 @@
    ],
    "title": {
     "en": "Powers of ten and scale",
-    "es": "Potencias de diez y escala"
+    "es": "Potencias de diez y escala",
+    "ht": "Pisans dis ak echèl"
    },
    "aliases": {
     "en": [
@@ -3662,7 +3728,8 @@
    },
    "hover": {
     "en": "Each power of ten is ten times bigger or smaller. This site's zoom spans about 36 powers of ten, from a proton to the galaxy.",
-    "es": "Cada potencia de diez es diez veces mayor o menor."
+    "es": "Cada potencia de diez es diez veces mayor o menor.",
+    "ht": "Chak pisans dis se dis fwa pi gwo oswa pi piti. Zoum sit sa a kouvri anviwon 36 pisans dis, soti nan yon pwoton rive nan galaksi a."
    },
    "levels": {
     "beginner": {
@@ -3717,15 +3784,15 @@
      "kind": "history",
      "year": 1025,
      "date": {
-      "en": "early 11th century"
+      "en": "11th century"
      },
-     "region": "west-asia",
+     "region": "south-asia",
      "title": {
       "en": "Al-Bīrūnī measures the size of the Earth"
      },
      "source": "mactutor-biruni",
      "text": {
-      "en": "Near Nandana fort (in today's Pakistan), al-Bīrūnī measured the height of a hill and how far the horizon dipped below level from its top. With trigonometry, those two numbers give the radius of the Earth. His result was close to the modern value, though how precise his angle measurement could really have been is debated."
+      "en": "Near Nandana fort (in today's Pakistan), al-Bīrūnī measured the height of a hill and how far the horizon dipped below level from its top. With trigonometry, those two numbers give the radius of the Earth, and his result was close to the modern value."
      }
     }
    ]
@@ -3739,7 +3806,8 @@
    ],
    "title": {
     "en": "Kepler's laws of planetary motion",
-    "es": "Leyes de Kepler"
+    "es": "Leyes de Kepler",
+    "ht": "Lwa Kepler sou mouvman planèt yo"
    },
    "aliases": {
     "en": [
@@ -3762,7 +3830,8 @@
    },
    "hover": {
     "en": "Planets move on ellipses with the Sun at one focus, sweep equal areas in equal times, and take longer the farther out they are (T² ∝ a³).",
-    "es": "Los planetas recorren elipses, barren áreas iguales en tiempos iguales y T² ∝ a³."
+    "es": "Los planetas recorren elipses, barren áreas iguales en tiempos iguales y T² ∝ a³.",
+    "ht": "Planèt yo fè elips ak Solèy la nan yon fwaye, yo bale menm sifas nan menm tan, e yo pran plis tan lè yo pi lwen (T² ∝ a³)."
    },
    "levels": {
     "beginner": {
@@ -3936,7 +4005,8 @@
    ],
    "title": {
     "en": "The solar system",
-    "es": "El sistema solar"
+    "es": "El sistema solar",
+    "ht": "Sistèm solè a"
    },
    "aliases": {
     "en": [
@@ -3952,7 +4022,8 @@
    },
    "hover": {
     "en": "The Sun and everything held by its gravity: eight planets, their moons, dwarf planets, asteroids and comets.",
-    "es": "El Sol y todo lo que retiene su gravedad: ocho planetas, lunas, asteroides y cometas."
+    "es": "El Sol y todo lo que retiene su gravedad: ocho planetas, lunas, asteroides y cometas.",
+    "ht": "Solèy la ak tout sa gravite l kenbe: uit planèt, lalin yo, planèt tinen, astewoyid ak komèt."
    },
    "levels": {
     "beginner": {
@@ -4021,9 +4092,9 @@
       "en": "The Maya Venus Table in the Dresden Codex tracked Venus's 584-day cycle (more exactly 583.92 days) and corrected for the fraction; historian Gerardo Aldana argues the correction was worked out at Chich'en Itza in the 10th century."
      },
      "source": "aldana-2016",
-     "year": 1250,
+     "year": 950,
      "date": {
-      "en": "Dresden Codex, about 13th–15th century"
+      "en": "correction about 10th century; codex copied later"
      },
      "region": "americas",
      "title": {
@@ -4042,7 +4113,7 @@
      },
      "source": "mactutor-ulughbeg",
      "text": {
-      "en": "Ulugh Beg, ruler of Samarkand, founded a school and a great observatory where al-Kāshī, Qāḍīzāde and others measured the planets and stars. Their tables (the Zīj-i Sulṭānī) included a catalogue of about a thousand stars, largely measured anew, and a very precise length for the year."
+      "en": "Ulugh Beg, ruler of Samarkand, founded a school and a great observatory where al-Kāshī, Qāḍīzāde and others measured the planets and stars. Their tables (the Zīj-i Sulṭānī) included a catalogue of about a thousand stars, whose old positions from Ptolemy were checked and corrected by new observation (1437)."
      }
     }
    ],
@@ -4062,7 +4133,8 @@
    ],
    "title": {
     "en": "Tides",
-    "es": "Mareas"
+    "es": "Mareas",
+    "ht": "Mare"
    },
    "aliases": {
     "en": [
@@ -4083,7 +4155,8 @@
    },
    "hover": {
     "en": "The Moon pulls the near side of Earth more strongly than the far side, stretching the oceans into two bulges, so most coasts get two high tides a day.",
-    "es": "La Luna tira más del lado cercano que del lejano: dos abultamientos, dos mareas altas al día."
+    "es": "La Luna tira más del lado cercano que del lejano: dos abultamientos, dos mareas altas al día.",
+    "ht": "Lalin lan rale bò Latè ki pi pre l la pi fò pase bò ki pi lwen an, li etire oseyan yo an de gonfleman, kidonk pifò kòt gen de mare wo chak jou."
    },
    "levels": {
     "beginner": {
@@ -4157,7 +4230,8 @@
    ],
    "title": {
     "en": "Seasons",
-    "es": "Estaciones"
+    "es": "Estaciones",
+    "ht": "Sezon yo"
    },
    "aliases": {
     "en": [
@@ -4179,7 +4253,8 @@
    },
    "hover": {
     "en": "Seasons come from Earth's 23.4° tilt: the hemisphere leaning toward the Sun gets higher sunshine and longer days. Distance from the Sun barely matters.",
-    "es": "Las estaciones se deben a la inclinación de 23,4°, no a la distancia."
+    "es": "Las estaciones se deben a la inclinación de 23,4°, no a la distancia.",
+    "ht": "Sezon yo soti nan enklinezon 23,4° Latè: emisfè ki panche bò Solèy la jwenn solèy pi wo ak jou pi long. Distans ak Solèy la prèske pa konte."
    },
    "levels": {
     "beginner": {
@@ -4243,24 +4318,24 @@
    "history": [
     {
      "kind": "archaeology",
-     "year": -4500,
+     "year": -4300,
      "date": {
-      "en": "about 6,000–7,000 years ago"
+      "en": "about 6,000–6,500 years ago"
      },
      "region": "africa",
      "title": {
       "en": "Nabta Playa stone circle, Sahara"
      },
-     "source": "malville-1998",
+     "source": "cu-nabta-1998",
      "text": {
-      "en": "At Nabta Playa in the Egyptian Sahara, herding communities set up a small stone circle and lines of standing stones. A 1998 survey found sight lines to north–south and to the midsummer sunrise, making it the oldest known astronomically aligned megalith site, about a thousand years older than Stonehenge. What the builders intended is inferred from the alignments."
+      "en": "At Nabta Playa in the Egyptian Sahara, herding communities set up a small stone circle and lines of standing stones. A survey published in 1998 found sight lines to north–south, east–west and the midsummer sunrise, making it among the oldest known astronomically aligned megalith sites, older than Stonehenge. What the builders intended is inferred from the alignments."
      }
     },
     {
      "kind": "archaeology",
      "year": 1050,
      "date": {
-      "en": "Chacoan era, about 900–1150 CE"
+      "en": "Chacoan era, about 950–1150 CE"
      },
      "region": "americas",
      "title": {
@@ -4268,14 +4343,14 @@
      },
      "source": "sofaer-1979",
      "text": {
-      "en": "Near the top of Fajada Butte in Chaco Canyon (New Mexico), three stone slabs lean against a cliff carved with spirals. Close to noon on midsummer's day a thin blade of light runs through the centre of the large spiral, with other light patterns at the equinoxes and midwinter. Researchers read it as an Ancestral Puebloan solar calendar marker; since 1989 shifted slabs have changed the pattern."
+      "en": "Near the top of Fajada Butte in Chaco Canyon (New Mexico), three stone slabs lean against a cliff carved with spirals. Close to noon on midsummer's day a thin blade of light runs through the centre of the large spiral, with other light patterns at the equinoxes and midwinter. Researchers read it as an Ancestral Puebloan solar calendar marker."
      }
     },
     {
      "kind": "culture",
-     "year": 2022,
+     "year": null,
      "date": {
-      "en": "ancient knowledge; national holiday since 2022"
+      "en": "living knowledge; a public holiday since 2022"
      },
      "region": "oceania",
      "title": {
@@ -4283,7 +4358,7 @@
      },
      "source": "tepapa-matariki",
      "text": {
-      "en": "For Māori, the first rising of the star cluster Matariki (the Pleiades) before dawn in midwinter opens the new year: a time to remember those who have died, celebrate the present and plan for the future. Since 2022 it has been a public holiday in Aotearoa New Zealand, the first to recognise te ao Māori."
+      "en": "For many iwi, the first sighting of the star cluster Matariki (the Pleiades) in the dawn sky of midwinter opens the Māori new year. It is a season for remembering people who have died, enjoying the present together and looking ahead. Aotearoa New Zealand made it a national public holiday in 2022, its first to honour te ao Māori."
      }
     }
    ]
@@ -4297,7 +4372,8 @@
    ],
    "title": {
     "en": "Signal averaging",
-    "es": "Promediado de señales"
+    "es": "Promediado de señales",
+    "ht": "Fè mwayèn yon siyal"
    },
    "aliases": {
     "en": [
@@ -4317,7 +4393,8 @@
    },
    "hover": {
     "en": "Repeating a measurement and averaging cancels random noise but keeps the repeating signal: the noise shrinks as one over the square root of the number of repeats.",
-    "es": "Promediar muchas repeticiones cancela el ruido y conserva la señal."
+    "es": "Promediar muchas repeticiones cancela el ruido y conserva la señal.",
+    "ht": "Repete yon mezi e fè mwayèn anile bri aza a men kenbe siyal ki repete a: bri a diminye kòm yon sou rasin kare kantite repetisyon yo."
    },
    "levels": {
     "beginner": {
@@ -4452,7 +4529,8 @@
    ],
    "title": {
     "en": "Limit of detection",
-    "es": "Límite de detección"
+    "es": "Límite de detección",
+    "ht": "Limit deteksyon"
    },
    "aliases": {
     "en": [
@@ -4469,7 +4547,8 @@
    },
    "hover": {
     "en": "The smallest amount a test can reliably tell apart from zero. It depends on how much results scatter, not just on the instrument's readout.",
-    "es": "La cantidad más pequeña que una prueba distingue de cero con fiabilidad."
+    "es": "La cantidad más pequeña que una prueba distingue de cero con fiabilidad.",
+    "ht": "Pi piti kantite yon tès ka separe ak zewo ak konfyans. Li depann de konbyen rezilta yo gaye, pa sèlman de sa aparèy la afiche."
    },
    "levels": {
     "beginner": {
@@ -4520,7 +4599,8 @@
    ],
    "title": {
     "en": "PET scans",
-    "es": "Tomografía por emisión de positrones (PET)"
+    "es": "Tomografía por emisión de positrones (PET)",
+    "ht": "Eskanè PET"
    },
    "aliases": {
     "en": [
@@ -4541,7 +4621,8 @@
    },
    "hover": {
     "en": "A tracer emits positrons; each meets an electron and both turn into two gamma rays flying apart. Detectors record the pairs, and a computer works out where the tracer collected.",
-    "es": "Un trazador emite positrones; cada uno se aniquila con un electrón y produce dos rayos gamma opuestos."
+    "es": "Un trazador emite positrones; cada uno se aniquila con un electrón y produce dos rayos gamma opuestos.",
+    "ht": "Yon trasè voye pozitwon; chak pozitwon rankontre yon elektwon e de a tounen de reyon gama ki pati nan direksyon opoze. Detektè yo anrejistre pè yo, e yon òdinatè kalkile kote trasè a rasanble."
    },
    "levels": {
     "beginner": {
@@ -4601,7 +4682,8 @@
    ],
    "title": {
     "en": "How MRI works",
-    "es": "Cómo funciona la resonancia magnética"
+    "es": "Cómo funciona la resonancia magnética",
+    "ht": "Kijan IRM mache"
    },
    "aliases": {
     "en": [
@@ -4621,7 +4703,8 @@
    },
    "hover": {
     "en": "In a strong magnet, hydrogen nuclei wobble at a radio frequency. A radio pulse tips them; how fast each tissue recovers (T1) and loses its echo (T2) sets its brightness.",
-    "es": "En un imán, los núcleos de hidrógeno giran a una radiofrecuencia; T1 y T2 dan el contraste."
+    "es": "En un imán, los núcleos de hidrógeno giran a una radiofrecuencia; T1 y T2 dan el contraste.",
+    "ht": "Nan yon leman fò, nwayo idwojèn yo balanse nan yon frekans radyo. Yon pilsasyon radyo panche yo; vitès chak tisi refè (T1) ak pèdi eko l (T2) deside klète li."
    },
    "levels": {
     "beginner": {
@@ -4677,7 +4760,8 @@
    ],
    "title": {
     "en": "Place value and zero",
-    "es": "Valor posicional y cero"
+    "es": "Valor posicional y cero",
+    "ht": "Valè pozisyon ak zewo"
    },
    "aliases": {
     "en": [
@@ -4695,7 +4779,8 @@
    },
    "hover": {
     "en": "A digit's position multiplies its value (by 10, 20 or 60 depending on the system); zero marks an empty place.",
-    "es": "La posición de una cifra multiplica su valor; el cero marca un lugar vacío."
+    "es": "La posición de una cifra multiplica su valor; el cero marca un lugar vacío.",
+    "ht": "Pozisyon yon chif miltipliye valè l (pa 10, 20 oswa 60 dapre sistèm nan); zewo make yon plas ki vid."
    },
    "levels": {
     "beginner": {
@@ -4769,12 +4854,13 @@
      "source": "mactutor-babylonian",
      "year": -1800,
      "date": {
-      "en": "about 4,000 years ago"
+      "en": "mostly 1800–1600 BCE"
      },
      "region": "west-asia",
      "title": {
       "en": "Babylonian base-60 place value"
-     }
+     },
+     "dateSource": "openlearn-babylonian"
     },
     {
      "kind": "history",
@@ -4788,7 +4874,7 @@
      },
      "source": "mactutor-inca",
      "text": {
-      "en": "Inka record-keepers (khipukamayuq) stored census, tax and calendar records as knots on hanging cords. Numbers used base-10 place value: a cluster of knots at the \"hundreds\" position on a cord meant hundreds, and so on. Whether some khipu also recorded words is still being studied."
+      "en": "Inka record-keepers stored numbers as knots on hanging cords. They used base-10 place value: a cluster of knots at the \"hundreds\" position on a cord meant that many hundreds, and so on."
      }
     }
    ],
@@ -4807,7 +4893,8 @@
    ],
    "title": {
     "en": "Logarithms and log scales",
-    "es": "Logaritmos y escalas logarítmicas"
+    "es": "Logaritmos y escalas logarítmicas",
+    "ht": "Logaritm ak echèl logaritmik"
    },
    "aliases": {
     "en": [
@@ -4825,7 +4912,8 @@
    },
    "hover": {
     "en": "A logarithm counts how many times you multiply by 10 (or another base). Log scales put equal factors at equal distances.",
-    "es": "Un logaritmo cuenta cuántas veces se multiplica por 10."
+    "es": "Un logaritmo cuenta cuántas veces se multiplica por 10.",
+    "ht": "Yon logaritm konte konbyen fwa ou miltipliye pa 10 (oswa yon lòt baz). Echèl logaritmik mete menm faktè yo a menm distans."
    },
    "levels": {
     "beginner": {
@@ -4963,7 +5051,8 @@
    ],
    "title": {
     "en": "Vectors",
-    "es": "Vectores"
+    "es": "Vectores",
+    "ht": "Vektè"
    },
    "aliases": {
     "en": [
@@ -4978,7 +5067,8 @@
    },
    "hover": {
     "en": "A quantity with both size and direction, drawn as an arrow. Vectors add tip to tail.",
-    "es": "Una cantidad con tamaño y dirección; se suman punta con cola."
+    "es": "Una cantidad con tamaño y dirección; se suman punta con cola.",
+    "ht": "Yon kantite ki gen ni gwosè ni direksyon, desine tankou yon flèch. Nou adisyone vektè pwent ak ke."
    },
    "levels": {
     "beginner": {
@@ -5038,7 +5128,8 @@
    ],
    "title": {
     "en": "Stepping a simulation forward",
-    "es": "Avanzar una simulación paso a paso"
+    "es": "Avanzar una simulación paso a paso",
+    "ht": "Fè yon simulasyon avanse etap pa etap"
    },
    "aliases": {
     "en": [
@@ -5056,7 +5147,8 @@
    },
    "hover": {
     "en": "Computers follow motion by taking small time steps: the force updates the speed, the speed updates the position. The order of the updates decides whether energy stays put.",
-    "es": "Las computadoras avanzan en pasos pequeños; el orden importa."
+    "es": "Las computadoras avanzan en pasos pequeños; el orden importa.",
+    "ht": "Òdinatè yo swiv mouvman an ti etap tan: fòs la chanje vitès la, vitès la chanje pozisyon an. Lòd chanjman yo deside si enèji a rete estab."
    },
    "levels": {
     "beginner": {
@@ -5134,7 +5226,8 @@
    ],
    "title": {
     "en": "Series and Fourier analysis",
-    "es": "Series y análisis de Fourier"
+    "es": "Series y análisis de Fourier",
+    "ht": "Seri ak analiz Fourier"
    },
    "aliases": {
     "en": [
@@ -5152,7 +5245,8 @@
    },
    "hover": {
     "en": "Complicated curves can be built by adding simple pieces: powers of x, or sine waves of different frequencies.",
-    "es": "Curvas complicadas se construyen sumando piezas simples."
+    "es": "Curvas complicadas se construyen sumando piezas simples.",
+    "ht": "Nou ka bati koub konplike lè nou adisyone ti moso senp: pisans x, oswa vag sinis ak diferan frekans."
    },
    "levels": {
     "beginner": {
@@ -5223,7 +5317,8 @@
    ],
    "title": {
     "en": "Statistics of measurement",
-    "es": "Estadística de las mediciones"
+    "es": "Estadística de las mediciones",
+    "ht": "Estatistik mezi yo"
    },
    "aliases": {
     "en": [
@@ -5243,7 +5338,8 @@
    },
    "hover": {
     "en": "Measurements scatter; the standard deviation measures how much. Averages of n measurements scatter √n times less and form a bell curve.",
-    "es": "Las medidas se dispersan; los promedios se dispersan √n veces menos."
+    "es": "Las medidas se dispersan; los promedios se dispersan √n veces menos.",
+    "ht": "Mezi yo gaye; devyasyon estanda a mezire konbyen. Mwayèn n mezi gaye √n fwa mwens e yo fòme yon koub an fòm klòch."
    },
    "levels": {
     "beginner": {
@@ -7952,7 +8048,7 @@
     }
    },
    "text": {
-    "en": "Working in Damascus and Cairo, Ibn al-Nafīs argued that blood cannot seep through the wall between the heart's two sides, as Galen taught; it must travel from the right side through the lungs to the left. This was the first known description of the pulmonary circulation, about 300 years before it appeared in European texts."
+    "en": "Working in Damascus and Cairo, Ibn al-Nafīs argued that blood cannot seep through the wall between the heart's two sides, as Galen taught; it must travel from the right side through the lungs to the left. He was the first known to challenge Galen on this point, about 300 years before the idea appeared in European texts."
    }
   },
   {
@@ -7974,7 +8070,7 @@
     }
    },
    "text": {
-    "en": "In his Dream Pool Essays, the Song scholar Shen Kuo described a magnetised needle compass and noted that it points not exactly north but slightly off: the first known record of magnetic declination."
+    "en": "In his Dream Pool Essays, the Song scholar Shen Kuo described a magnetised needle compass and noted that it points not exactly north but slightly off: one of the earliest known records of magnetic declination."
    }
   },
   {
@@ -7982,7 +8078,7 @@
    "kind": "history",
    "year": 1550,
    "date": {
-    "en": "mainly 13th–19th centuries"
+    "en": "mainly 16th–19th centuries"
    },
    "region": "africa",
    "title": {
@@ -7996,7 +8092,7 @@
     }
    },
    "text": {
-    "en": "Family and mosque libraries in Timbuktu, Mali, preserved large collections of manuscripts, including works on astronomy, mathematics and medicine written and copied by West African scholars."
+    "en": "Private libraries in Timbuktu, Mali, such as the Mamma Haidara Commemorative Library, preserved manuscripts on astronomy, mathematics, medicine and law, written and copied by West African scholars."
    }
   },
   {
@@ -8018,7 +8114,7 @@
     }
    },
    "text": {
-    "en": "Onesimus, an enslaved West African man in Boston, described how he had been protected from smallpox by deliberate inoculation in Africa. His testimony persuaded Cotton Mather to push for inoculation during the 1721 epidemic, when the doctor Zabdiel Boylston inoculated hundreds of people and kept records comparing their deaths with those of the uninoculated."
+    "en": "Onesimus, an enslaved West African man in Boston, described how he had been protected from smallpox by deliberate inoculation in Africa. His account persuaded Cotton Mather to push for inoculation during the 1721 epidemic. The doctor Zabdiel Boylston inoculated 242 people; 6 of them died (about 1 in 40), compared with about 1 in 7 of those who caught smallpox in the city."
    }
   },
   {
@@ -8026,7 +8122,7 @@
    "kind": "culture",
    "year": 1873,
    "date": {
-    "en": "ancient story; recorded 1873"
+    "en": "told by ||kabbo, who learned it from his mother; recorded 1873"
    },
    "region": "africa",
    "title": {
@@ -8040,8 +8136,20 @@
     }
    },
    "text": {
-    "en": "In a story told by the |xam storyteller ||kabbo to Lucy Lloyd in Cape Town in 1873, a girl of the early people threw wood ashes into the sky so that people walking home at night would have a little light. The ashes became the Milky Way."
+    "en": "In a story the |xam storyteller ||kabbo told to Lucy Lloyd in Cape Town in 1873, learned from his mother, a girl of the early people threw wood ashes into the sky so that people walking home at night would have a little light. The ashes became the Milky Way."
    }
   }
- ]
+ ],
+ "translationStatus": {
+  "es": {
+   "status": "draft",
+   "reviewedBy": null,
+   "coverage": "interface, concept titles and definitions, some lesson text"
+  },
+  "ht": {
+   "status": "draft",
+   "reviewedBy": null,
+   "coverage": "interface, concept titles and definitions"
+  }
+ }
 }

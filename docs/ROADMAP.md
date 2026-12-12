@@ -45,10 +45,10 @@ This file is the durable plan. Progress and evidence live in `LEDGER.md`.
 | 3 | Star stuff: element origins, molecules (inorganic and organic), molecular clouds; scale navigator cosmic → planetary → molecular → cellular → human | Done (E6) |
 | 4 | Solar system: Kepler's laws from the same gravity engine, tides, seasons | Done (E7) |
 | 5 | Medicine bridges: signal averaging (evoked potentials), limit of detection, PET and MRI physics, radiation dose | Done (E8) |
-| 6 | **Next.** Mathematics lens: logarithms, scientific notation, vectors, numerical integration, folding/Fourier, statistics; global history of each | Planned |
-| 7 | History, culture and sky stories layer across all pages (Africa, Asia, Indigenous Americas, Oceania, Middle East), with epistemic labels | Planned |
-| 8 | Optional, separate Faith, Hope and Love reflection experience, multiple traditions, opt-in | Planned |
-| 9 | Hardening: full ES/HT translations with native review, offline support, teacher mode, progress saving | Planned |
+| 6 | Mathematics lens: logarithms, scientific notation, vectors, numerical integration, folding/Fourier, statistics; global history of each | Done (E9) |
+| 7 | History, culture and sky stories layer across all pages (Africa, Asia, Indigenous Americas, Oceania, Middle East), with epistemic labels | Done (E10) |
+| 8 | Optional, separate Faith, Hope and Love reflection experience, multiple traditions, opt-in | Done (E11) |
+| 9 | **Next.** Hardening: full ES/HT translations with native review, offline support, teacher mode, progress saving | Planned |
 
 ## Open items needing human review (non-blocking)
 

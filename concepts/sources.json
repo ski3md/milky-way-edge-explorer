@@ -345,140 +345,160 @@
   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Brahmagupta/",
   "licence": "Cited",
   "type": "encyclopedia",
-  "verified": true
+  "verified": true,
+  "short": "MacTutor, Brahmagupta"
  },
  "mactutor-alkhwarizmi": {
   "citation": "O'Connor, J. J., & Robertson, E. F. Abu Ja'far Muhammad ibn Musa al-Khwarizmi. MacTutor History of Mathematics.",
   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/",
   "licence": "Cited",
   "type": "encyclopedia",
-  "verified": true
+  "verified": true,
+  "short": "MacTutor, al-Khwārizmī"
  },
  "mactutor-madhava": {
   "citation": "O'Connor, J. J., & Robertson, E. F. Madhava of Sangamagrama. MacTutor History of Mathematics.",
   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Madhava/",
   "licence": "Cited",
   "type": "encyclopedia",
-  "verified": true
+  "verified": true,
+  "short": "MacTutor, Mādhava"
  },
  "mactutor-babylonian": {
   "citation": "O'Connor, J. J., & Robertson, E. F. Babylonian numerals. MacTutor History of Mathematics.",
   "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Babylonian_numerals/",
   "licence": "Cited",
   "type": "encyclopedia",
-  "verified": true
+  "verified": true,
+  "short": "MacTutor, Babylonian numerals"
  },
  "mactutor-maya": {
   "citation": "O'Connor, J. J., & Robertson, E. F. Mayan mathematics. MacTutor History of Mathematics.",
   "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Mayan_mathematics/",
   "licence": "Cited",
   "type": "encyclopedia",
-  "verified": true
+  "verified": true,
+  "short": "MacTutor, Mayan mathematics"
  },
  "broemeling-2011": {
   "citation": "Broemeling, L. D. (2011). An account of early statistical inference in Arab cryptology. The American Statistician 65(4), 255–257.",
   "url": "https://doi.org/10.1198/tas.2011.10191",
   "licence": "Cited",
   "type": "paper",
-  "verified": true
+  "verified": true,
+  "short": "Broemeling, American Statistician 2011"
  },
  "malville-1998": {
   "citation": "Malville, J. M., Wendorf, F., Mazar, A. A., & Schild, R. (1998). Megaliths and Neolithic astronomy in southern Egypt. Nature 392, 488–491.",
   "url": "https://www.nature.com/articles/33131",
   "licence": "Cited",
   "type": "paper",
-  "verified": true
+  "verified": true,
+  "short": "Malville et al., Nature 1998"
  },
  "sofaer-1979": {
   "citation": "Sofaer, A., Zinser, V., & Sinclair, R. M. (1979). A unique solar marking construct. Science 206, 283–291.",
   "url": "https://solsticeproject.org/wp-content/uploads/2021/12/19-uniquesolar2028197929.pdf",
   "licence": "Cited",
   "type": "paper",
-  "verified": true
+  "verified": true,
+  "short": "Sofaer et al., Science 1979"
  },
  "nasa-crab": {
   "citation": "NASA Science. Peering into the heart of the Crab Nebula (Hubble).",
   "url": "https://science.nasa.gov/missions/hubble/peering-into-the-heart-of-the-crab-nebula/",
   "licence": "Cited",
   "type": "agency",
-  "verified": true
+  "verified": true,
+  "short": "NASA Science"
  },
  "mactutor-ulughbeg": {
   "citation": "Ulugh Beg. Biographical Encyclopedia of Astronomers (Springer, 2007), via MacTutor History of Mathematics.",
   "url": "https://mathshistory.st-andrews.ac.uk/BEA/ulugh_beg_bea.pdf",
   "licence": "Cited",
   "type": "encyclopedia",
-  "verified": true
+  "verified": true,
+  "short": "Biographical Encyclopedia of Astronomers"
  },
  "mactutor-biruni": {
   "citation": "Al-Biruni: mathematician, astronomer and founder of Indology. MacTutor History of Mathematics, University of St Andrews.",
   "url": "https://mathshistory.st-andrews.ac.uk/SH/al_biruni_sh.pdf",
   "licence": "Cited",
   "type": "encyclopedia",
-  "verified": true
+  "verified": true,
+  "short": "MacTutor, al-Bīrūnī"
  },
  "mactutor-inca": {
   "citation": "O'Connor, J. J., & Robertson, E. F. Mathematics of the Incas. MacTutor History of Mathematics.",
   "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Inca_mathematics/",
   "licence": "Cited",
   "type": "encyclopedia",
-  "verified": true
+  "verified": true,
+  "short": "MacTutor, Mathematics of the Incas"
  },
  "nlm-smith-papyrus": {
   "citation": "U.S. National Library of Medicine (2010). An ancient medical treasure at your fingertips: the Edwin Smith Papyrus. NLM Technical Bulletin 373, e7.",
   "url": "https://www.nlm.nih.gov/pubs/techbull/ma10/ma10_hmd_reprint_papyrus.html",
   "licence": "Cited",
   "type": "agency",
-  "verified": true
+  "verified": true,
+  "short": "U.S. National Library of Medicine"
  },
  "west-2008": {
   "citation": "West, J. B. (2008). Ibn al-Nafis, the pulmonary circulation, and the Islamic Golden Age. Journal of Applied Physiology 105(6), 1877–1880.",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2612469",
   "licence": "Cited",
   "type": "paper",
-  "verified": true
+  "verified": true,
+  "short": "West, J Appl Physiol 2008"
  },
  "houghton-1721": {
   "citation": "Houghton Library, Harvard University (2020). Three Bostonians and the smallpox epidemic of 1721.",
   "url": "https://sites.harvard.edu/houghton-library/2020/06/04/three-bostonians-and-the-smallpox-epidemic-of-1721",
   "licence": "Cited",
   "type": "archive",
-  "verified": true
+  "verified": true,
+  "short": "Houghton Library, Harvard"
  },
  "loc-timbuktu": {
   "citation": "Library of Congress. Ancient Manuscripts from the Desert Libraries of Timbuktu (exhibition).",
   "url": "https://loc.gov/exhibits/mali/mali-exhibit.html",
   "licence": "Cited",
   "type": "archive",
-  "verified": true
+  "verified": true,
+  "short": "Library of Congress"
  },
  "aaas-shenkuo": {
   "citation": "AAAS. Shen Kuo, the first Renaissance man? (on the Dream Pool Essays, 1088).",
   "url": "https://www.aaas.org/shen-kuo-first-renaissance-man",
   "licence": "Cited",
   "type": "article",
-  "verified": true
+  "verified": true,
+  "short": "AAAS"
  },
  "bleek-lloyd-milkyway": {
   "citation": "Digital Bleek and Lloyd, University of Cape Town. The girl who made the Milky Way, by throwing ashes into the sky (told by ||kabbo, 1873; Lucy Lloyd |xam notebooks).",
-  "url": "https://lloydbleekcollection.cs.uct.ac.za/stories/285/index.html",
+  "url": "https://digitalbleeklloyd.uct.ac.za/metadata/stories/Lucy_Lloyd__xam_notebooks/story_285/index.html",
   "licence": "Cited",
   "type": "archive",
-  "verified": true
+  "verified": true,
+  "short": "Digital Bleek and Lloyd"
  },
  "tepapa-matariki": {
   "citation": "Te Papa Tongarewa, Museum of New Zealand. What is Matariki?",
   "url": "https://www.tepapa.govt.nz/what-matariki",
   "licence": "Cited",
   "type": "museum",
-  "verified": true
+  "verified": true,
+  "short": "Te Papa"
  },
  "nma-songlines": {
-  "citation": "National Museum of Australia. Songlines: Tracking the Seven Sisters (exhibition, directed by senior Martu, APY and Ngaanyatjarra custodians).",
+  "citation": "National Museum of Australia. Songlines: Tracking the Seven Sisters (exhibition, 2017, developed with senior Martu, APY and Ngaanyatjarra custodians). The museum notes that its pages contain names, images and voices of deceased people.",
   "url": "https://nma.gov.au/explore/blog/from-the-vault-songlines",
   "licence": "Cited",
   "type": "museum",
-  "verified": true
+  "verified": true,
+  "short": "National Museum of Australia"
  },
  "jps-1917-ps8": {
   "citation": "The Holy Scriptures According to the Masoretic Text (Jewish Publication Society, 1917; public domain). Psalm 8:4–5.",
@@ -496,7 +516,7 @@
  },
  "web-1cor13": {
   "citation": "World English Bible (public domain). 1 Corinthians 13:13.",
-  "url": "https://mail.biblehub.com/web/1_corinthians/13.htm",
+  "url": "https://biblehub.com/web/1_corinthians/13.htm",
   "licence": "Public domain",
   "type": "scripture",
   "verified": true
@@ -540,7 +560,7 @@
   "citation": "Laozi, Tao Te Ching, trans. James Legge, Sacred Books of the East vol. 39 (1891; public domain). Chapter 8.",
   "url": "https://sacred-texts.com/tao/taote.htm",
   "licence": "Public domain",
-  "type": "scripture",
+  "type": "philosophy",
   "verified": true
  },
  "tutu-1999": {
@@ -551,10 +571,33 @@
   "verified": true
  },
  "sagan-pbd": {
-  "citation": "The Planetary Society. A Pale Blue Dot (on Voyager 1's 14 February 1990 image and Carl Sagan's 1994 book).",
-  "url": "https://www.planetary.org/worlds/pale-blue-dot",
+  "citation": "NASA Science. Voyager 1's Pale Blue Dot (photograph of 14 February 1990, taken about 6 billion km from the Sun; it inspired Carl Sagan's 1994 book Pale Blue Dot).",
+  "url": "https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/",
   "licence": "Cited",
-  "type": "article",
+  "type": "agency",
+  "verified": true
+ },
+ "cu-nabta-1998": {
+  "citation": "University of Colorado Boulder (1998). Oldest astronomical megalith alignment discovered in southern Egypt by science team (press release on Malville et al., Nature 392).",
+  "short": "University of Colorado, 1998",
+  "url": "https://www.colorado.edu/today/1998/03/30/oldest-astronomical-megalith-alignment-discovered-southern-egypt-science-team",
+  "licence": "Cited",
+  "type": "press",
+  "verified": true
+ },
+ "openlearn-babylonian": {
+  "citation": "The Open University, OpenLearn. Babylonian mathematics (course notes: nearly all surviving texts date from about 1800–1600 BC).",
+  "short": "OpenLearn, Babylonian mathematics",
+  "url": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=1976&printable=1",
+  "licence": "Cited",
+  "type": "course",
+  "verified": true
+ },
+ "legge-analects-12": {
+  "citation": "Confucius, Analects, trans. James Legge (1861; public domain), Book XII, chapter 22. Project Gutenberg eBook 3330.",
+  "url": "https://www.gutenberg.org/ebooks/3330",
+  "licence": "Public domain",
+  "type": "philosophy",
   "verified": true
  }
 }
