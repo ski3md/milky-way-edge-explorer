@@ -184,3 +184,22 @@ test('offline: only this site\'s own caches are ever deleted, and every library 
   const used = new Set(); for (const p of pages) for (const m of readFileSync(new URL(p, root), 'utf8').matchAll(/from 'three\/addons\/([\w/]+)\.js'/g)) used.add(m[1]);
   for (const a of used) assert.ok(sw.includes(`'${a}'`), `three addon ${a} not pre-saved`);
 });
+
+test('demonstration path: every lesson, investigation and quiz text has Spanish and Haitian Creole drafts with the same numbers as the English', () => {
+  const norm = s => (Array.isArray(s) ? s.join(' ') : s).replace(/(\d)[ ,](?=\d{3}\b)/g, '$1').replace(/(\d),(\d)/g, '$1.$2');
+  const nums = s => (norm(s).match(/\d+(?:\.\d+)?/g) || []).sort().join(' ');
+  let n = 0;
+  const walk = (o, path) => {
+    if (o && typeof o === 'object' && !Array.isArray(o) && 'en' in o) {
+      for (const l of ['es', 'ht']) {
+        assert.ok(o[l], `${path}: missing ${l}`);
+        if (Array.isArray(o.en)) assert.equal(o[l].length, o.en.length, `${path}: ${l} option count`);
+        assert.equal(nums(o[l]), nums(o.en), `${path}: numbers differ in ${l}`);
+      }
+      n++; return;
+    }
+    if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) walk(v, path + '.' + k);
+  };
+  for (const c of R.concepts.filter(c => c.core)) for (const f of ['levels', 'mechanism', 'investigation', 'assessment']) if (c[f]) walk(c[f], c.id + '.' + f);
+  assert.equal(n, 133);
+});

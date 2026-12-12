@@ -170,17 +170,25 @@
    },
    "levels": {
     "beginner": {
-     "en": "Everything with mass pulls on everything else. The pull is stronger for bigger masses and weaker the farther apart they are. Earth's pull is what we call weight."
+     "en": "Everything with mass pulls on everything else. The pull is stronger for bigger masses and weaker the farther apart they are. Earth's pull is what we call weight.",
+     "es": "Todo lo que tiene masa atrae a todo lo demás. La atracción es más fuerte cuanto mayores son las masas y más débil cuanto más lejos están. La atracción de la Tierra es lo que llamamos peso.",
+     "ht": "Tout bagay ki gen mas rale tout lòt bagay. Rale a pi fò lè mas yo pi gwo, e li pi fèb lè yo pi lwen youn ak lòt. Rale Latè se sa nou rele pwa."
     },
     "intermediate": {
-     "en": "Newton's law: the force between two masses equals G times the product of the masses divided by the square of the distance between them. Double the distance and the force drops to a quarter. Because the force on an object is proportional to its own mass, every object falls with the same acceleration in the same place."
+     "en": "Newton's law: the force between two masses equals G times the product of the masses divided by the square of the distance between them. Double the distance and the force drops to a quarter. Because the force on an object is proportional to its own mass, every object falls with the same acceleration in the same place.",
+     "es": "Ley de Newton: la fuerza entre dos masas es G por el producto de las masas, dividido entre el cuadrado de la distancia que las separa. Si la distancia se duplica, la fuerza baja a la cuarta parte. Como la fuerza sobre un objeto es proporcional a su propia masa, en un mismo lugar todos los objetos caen con la misma aceleración.",
+     "ht": "Lwa Newton: fòs ant de mas egal G fwa pwodwi de mas yo, divize pa kare distans ki separe yo. Si distans lan double, fòs la tonbe nan yon ka. Kòm fòs sou yon objè pwopòsyonèl ak pwòp mas li, nan menm kote a tout objè tonbe ak menm akselerasyon."
     },
     "advanced": {
-     "en": "In general relativity gravity is not a force but the curvature of spacetime produced by mass and energy; freely falling objects follow the straightest possible paths (geodesics) in that curved geometry. Newton's law is the weak-field, slow-motion limit. Relativity adds measurable effects: clocks run slower deeper in a gravitational field, light paths bend, and orbits close to compact masses precess."
+     "en": "In general relativity gravity is not a force but the curvature of spacetime produced by mass and energy; freely falling objects follow the straightest possible paths (geodesics) in that curved geometry. Newton's law is the weak-field, slow-motion limit. Relativity adds measurable effects: clocks run slower deeper in a gravitational field, light paths bend, and orbits close to compact masses precess.",
+     "es": "En la relatividad general, la gravedad no es una fuerza sino la curvatura del espacio-tiempo que producen la masa y la energía; los objetos en caída libre siguen los caminos más rectos posibles (geodésicas) en esa geometría curva. La ley de Newton es el límite de campo débil y movimiento lento. La relatividad añade efectos medibles: los relojes van más lentos más hondo en un campo gravitatorio, la trayectoria de la luz se curva y las órbitas cercanas a masas compactas precesan.",
+     "ht": "Nan relativite jeneral, gravite se pa yon fòs: se koub espas-tan ke mas ak enèji fè. Objè k ap tonbe lib swiv chemen ki pi dwat posib yo (jeyodezik) nan jeyometri koub sa a. Lwa Newton se ka kote jaden an fèb e mouvman an dousman. Relativite ajoute efè nou ka mezire: revèy bat pi dousman pi fon nan yon jaden gravite, chemen limyè koube, e òbit ki pre mas ki trè konpak yo vire tou dousman (presesyon)."
     }
    },
    "mechanism": {
-    "en": "Mass sets the strength of the pull; distance spreads it out over a growing sphere, which is why the force falls as one over distance squared."
+    "en": "Mass sets the strength of the pull; distance spreads it out over a growing sphere, which is why the force falls as one over distance squared.",
+    "es": "La masa fija la intensidad de la atracción; la distancia la reparte sobre una esfera cada vez mayor, y por eso la fuerza disminuye como uno entre la distancia al cuadrado.",
+    "ht": "Mas la deside fòs rale a; distans lan gaye l sou yon esfè ki ap grandi, se poutèt sa fòs la diminye tankou en sou distans lan o kare."
    },
    "edges": [
     {
@@ -310,11 +318,15 @@
    ],
    "investigation": {
     "observe": {
-     "en": "Watch the satellite circle Earth. The orange arrow is the force of gravity on it; it always points to Earth's center."
+     "en": "Watch the satellite circle Earth. The orange arrow is the force of gravity on it; it always points to Earth's center.",
+     "es": "Observa el satélite que gira alrededor de la Tierra. La flecha naranja es la fuerza de gravedad sobre él; siempre apunta al centro de la Tierra.",
+     "ht": "Gade satelit la k ap fè wonn Latè. Flèch oranj lan se fòs gravite sou li; li toujou montre sant Latè."
     },
     "predict": {
      "q": {
-      "en": "If the satellite were twice as far from Earth's center, how strong would the pull be?"
+      "en": "If the satellite were twice as far from Earth's center, how strong would the pull be?",
+      "es": "Si el satélite estuviera al doble de distancia del centro de la Tierra, ¿qué tan fuerte sería la atracción?",
+      "ht": "Si satelit la te de fwa pi lwen sant Latè, ki fòs rale a ta genyen?"
      },
      "options": {
       "en": [
@@ -322,66 +334,118 @@
        "A quarter as strong",
        "The same",
        "Twice as strong"
+      ],
+      "es": [
+       "La mitad",
+       "La cuarta parte",
+       "Igual",
+       "El doble"
+      ],
+      "ht": [
+       "Mwatye",
+       "Yon ka",
+       "Menm jan an",
+       "De fwa pi fò"
       ]
      },
      "answer": 1,
      "feedback": {
-      "en": "Gravity falls with the square of distance: (1/2)² = 1/4."
+      "en": "Gravity falls with the square of distance: (1/2)² = 1/4.",
+      "es": "La gravedad disminuye con el cuadrado de la distancia: (1/2)² = 1/4.",
+      "ht": "Gravite diminye ak kare distans lan: (1/2)² = 1/4."
      }
     },
     "manipulate": {
-     "en": "Use the distance slider to double the starting distance (for example from 6,771 km to 13,542 km)."
+     "en": "Use the distance slider to double the starting distance (for example from 6,771 km to 13,542 km).",
+     "es": "Usa el control de distancia para duplicar la distancia inicial (por ejemplo, de 6 771 km a 13 542 km).",
+     "ht": "Sèvi ak kontwòl distans lan pou double distans depa a (pa egzanp, soti 6 771 km rive 13 542 km)."
     },
     "measure": {
-     "en": "Read the force value at both distances. Their ratio should be close to 4."
+     "en": "Read the force value at both distances. Their ratio should be close to 4.",
+     "es": "Lee el valor de la fuerza en ambas distancias. Su cociente debería acercarse a 4.",
+     "ht": "Li valè fòs la nan de distans yo. Rapò ant yo ta dwe pre 4."
     },
     "calculate": {
      "eq": "newton-gravitation",
      "prompt": {
-      "en": "Calculate the pull of Earth on a 70 kg person standing on the surface (r = 6.371 × 10⁶ m). Answer in newtons."
+      "en": "Calculate the pull of Earth on a 70 kg person standing on the surface (r = 6.371 × 10⁶ m). Answer in newtons.",
+      "es": "Calcula la atracción de la Tierra sobre una persona de 70 kg de pie en la superficie (r = 6.371 × 10⁶ m). Responde en newtons.",
+      "ht": "Kalkile rale Latè sou yon moun 70 kg ki kanpe sou sifas la (r = 6.371 × 10⁶ m). Reponn an newton."
      },
      "answer": 687.4,
      "tol": 0.01
     },
     "explain": {
-     "en": "The pull spreads out over the surface of a sphere whose area grows as r², so the force per kilogram falls as 1/r²."
+     "en": "The pull spreads out over the surface of a sphere whose area grows as r², so the force per kilogram falls as 1/r².",
+     "es": "La atracción se reparte sobre la superficie de una esfera cuya área crece como r², así que la fuerza por kilogramo disminuye como 1/r².",
+     "ht": "Rale a gaye sou sifas yon esfè ki gen yon sifas ki grandi tankou r², kidonk fòs pou chak kilogram diminye tankou 1/r²."
     },
     "apply": {
-     "en": "The same pull acts on a column of blood: pressure at the feet of a standing person is about 90 mmHg higher than at the heart."
+     "en": "The same pull acts on a column of blood: pressure at the feet of a standing person is about 90 mmHg higher than at the heart.",
+     "es": "La misma atracción actúa sobre una columna de sangre: la presión en los pies de una persona de pie es unos 90 mmHg mayor que a la altura del corazón.",
+     "ht": "Menm rale sa a aji sou yon kolòn san: presyon nan pye yon moun ki kanpe anviwon 90 mmHg pi wo pase nan nivo kè a."
     },
     "recall": "assessment"
    },
    "assessment": [
     {
      "q": {
-      "en": "Two objects of different mass are dropped side by side in a vacuum. Which lands first?"
+      "en": "Two objects of different mass are dropped side by side in a vacuum. Which lands first?",
+      "es": "Se dejan caer lado a lado, en el vacío, dos objetos de masa distinta. ¿Cuál llega primero?",
+      "ht": "Nou lage de objè ki pa gen menm mas kòt a kòt nan vid la. Kilès ki rive atè an premye?"
      },
      "options": {
       "en": [
        "The heavier one",
        "The lighter one",
        "They land together"
+      ],
+      "es": [
+       "El más pesado",
+       "El más ligero",
+       "Llegan juntos"
+      ],
+      "ht": [
+       "Sa ki pi lou a",
+       "Sa ki pi lejè a",
+       "Yo rive ansanm"
       ]
      },
      "answer": 2,
      "why": {
-      "en": "The force is proportional to the object's mass, and so is its resistance to acceleration; the mass cancels."
+      "en": "The force is proportional to the object's mass, and so is its resistance to acceleration; the mass cancels.",
+      "es": "La fuerza es proporcional a la masa del objeto, y también lo es su resistencia a acelerar; la masa se cancela.",
+      "ht": "Fòs la pwopòsyonèl ak mas objè a, e rezistans li pou akselere pwopòsyonèl ak li tou; mas la anile."
      }
     },
     {
      "q": {
-      "en": "What does gravity's strength depend on?"
+      "en": "What does gravity's strength depend on?",
+      "es": "¿De qué depende la intensidad de la gravedad?",
+      "ht": "Kisa fòs gravite a depann de li?"
      },
      "options": {
       "en": [
        "Only the larger mass",
        "Both masses and the distance between them",
        "Only the distance"
+      ],
+      "es": [
+       "Solo de la masa mayor",
+       "De ambas masas y de la distancia entre ellas",
+       "Solo de la distancia"
+      ],
+      "ht": [
+       "Sèlman mas ki pi gwo a",
+       "De mas yo ak distans ki separe yo",
+       "Sèlman distans lan"
       ]
      },
      "answer": 1,
      "why": {
-      "en": "F = G M m / r²: both masses and the distance appear."
+      "en": "F = G M m / r²: both masses and the distance appear.",
+      "es": "F = G M m / r²: aparecen ambas masas y la distancia.",
+      "ht": "F = G M m / r²: de mas yo ak distans lan parèt ladan l."
      }
     }
    ]
@@ -415,17 +479,25 @@
    },
    "levels": {
     "beginner": {
-     "en": "Mass is the amount of stuff in an object. A full suitcase is harder to push than an empty one because it has more mass. Mass is not the same as weight: your mass is the same on the Moon, but you weigh less there."
+     "en": "Mass is the amount of stuff in an object. A full suitcase is harder to push than an empty one because it has more mass. Mass is not the same as weight: your mass is the same on the Moon, but you weigh less there.",
+     "es": "La masa es la cantidad de materia de un objeto. Una maleta llena cuesta más empujarla que una vacía porque tiene más masa. Masa no es lo mismo que peso: en la Luna tu masa es la misma, pero pesas menos.",
+     "ht": "Mas se kantite matyè ki nan yon objè. Li pi difisil pou pouse yon valiz ki plen pase yon valiz ki vid paske li gen plis mas. Mas pa menm ak pwa: sou Lalin lan mas ou menm jan an, men ou peze mwens."
     },
     "intermediate": {
-     "en": "Mass plays two roles. Inertial mass resists acceleration (F = ma). Gravitational mass sets the strength of gravity (F = GMm/r²). Experiments show the two are equal to about one part in 10¹⁵ (MICROSCOPE satellite, 2022), which is why all objects fall at the same rate."
+     "en": "Mass plays two roles. Inertial mass resists acceleration (F = ma). Gravitational mass sets the strength of gravity (F = GMm/r²). Experiments show the two are equal to about one part in 10¹⁵ (MICROSCOPE satellite, 2022), which is why all objects fall at the same rate.",
+     "es": "La masa cumple dos funciones. La masa inercial se opone a la aceleración (F = ma). La masa gravitatoria fija la intensidad de la gravedad (F = GMm/r²). Los experimentos muestran que ambas son iguales con una precisión de una parte en 10¹⁵ (satélite MICROSCOPE, 2022), y por eso todos los objetos caen al mismo ritmo.",
+     "ht": "Mas gen de wòl. Mas inèsi a reziste akselerasyon (F = ma). Mas gravitasyonèl la deside fòs gravite a (F = GMm/r²). Eksperyans montre de a egal jiska yon pati sou 10¹⁵ (satelit MICROSCOPE, 2022), se poutèt sa tout objè tonbe menm vitès."
     },
     "advanced": {
-     "en": "The equality of inertial and gravitational mass (the equivalence principle) is the foundation of general relativity. Mass is also a form of energy, E = mc²; in nuclei and in the PET scanner, mass converts measurably into energy."
+     "en": "The equality of inertial and gravitational mass (the equivalence principle) is the foundation of general relativity. Mass is also a form of energy, E = mc²; in nuclei and in the PET scanner, mass converts measurably into energy.",
+     "es": "La igualdad entre masa inercial y masa gravitatoria (el principio de equivalencia) es la base de la relatividad general. La masa también es una forma de energía, E = mc²; en los núcleos atómicos y en el escáner PET, la masa se convierte en energía de forma medible.",
+     "ht": "Egalite ant mas inèsi ak mas gravitasyonèl (prensip ekivalans lan) se fondasyon relativite jeneral. Mas se yon fòm enèji tou, E = mc²; nan nwayo atòm yo ak nan eskanè PET la, mas tounen enèji yon fason nou ka mezire."
     }
    },
    "mechanism": {
-    "en": "Mass resists changes in motion and sources gravity; the same number does both jobs."
+    "en": "Mass resists changes in motion and sources gravity; the same number does both jobs.",
+    "es": "La masa se opone a los cambios de movimiento y produce gravedad; el mismo número cumple ambas funciones.",
+    "ht": "Mas reziste chanjman nan mouvman e li bay gravite; menm nonb lan fè de travay yo."
    },
    "edges": [
     {
@@ -507,11 +579,15 @@
    ],
    "investigation": {
     "observe": {
-     "en": "Watch the satellite in a circular orbit. Note its speed."
+     "en": "Watch the satellite in a circular orbit. Note its speed.",
+     "es": "Observa el satélite en una órbita circular. Fíjate en su velocidad.",
+     "ht": "Gade satelit la nan yon òbit sèk. Remake vitès li."
     },
     "predict": {
      "q": {
-      "en": "Earth is replaced by a planet with twice the mass. To stay in a circle at the same distance, the satellite must move…"
+      "en": "Earth is replaced by a planet with twice the mass. To stay in a circle at the same distance, the satellite must move…",
+      "es": "La Tierra se sustituye por un planeta con el doble de masa. Para seguir en un círculo a la misma distancia, el satélite debe moverse…",
+      "ht": "Nou ranplase Latè pa yon planèt ki gen de fwa plis mas. Pou satelit la rete nan yon sèk a menm distans lan, li dwe deplase…"
      },
      "options": {
       "en": [
@@ -519,39 +595,65 @@
        "About 1.41 times faster",
        "Twice as fast",
        "Slower"
+      ],
+      "es": [
+       "A la misma velocidad",
+       "Unas 1,41 veces más rápido",
+       "El doble de rápido",
+       "Más despacio"
+      ],
+      "ht": [
+       "Menm vitès",
+       "Anviwon 1,41 fwa pi vit",
+       "De fwa pi vit",
+       "Pi dousman"
       ]
      },
      "answer": 1,
      "feedback": {
-      "en": "v = √(GM/r): doubling M multiplies v by √2 ≈ 1.41. The satellite's own mass does not matter."
+      "en": "v = √(GM/r): doubling M multiplies v by √2 ≈ 1.41. The satellite's own mass does not matter.",
+      "es": "v = √(GM/r): duplicar M multiplica v por √2 ≈ 1,41. La masa del propio satélite no importa.",
+      "ht": "v = √(GM/r): lè M double, v miltipliye pa √2 ≈ 1,41. Pwòp mas satelit la pa konte."
      }
     },
     "manipulate": {
-     "en": "Starting 15,000 km from the center, set planet mass to 2 and keep the distance the same. Then change the satellite's mass and see that nothing about the orbit changes. (The model keeps the planet's density fixed, so a heavier planet is also larger.)"
+     "en": "Starting 15,000 km from the center, set planet mass to 2 and keep the distance the same. Then change the satellite's mass and see that nothing about the orbit changes. (The model keeps the planet's density fixed, so a heavier planet is also larger.)",
+     "es": "Empezando a 15 000 km del centro, pon la masa del planeta en 2 y mantén la distancia. Después cambia la masa del satélite y comprueba que la órbita no cambia en nada. (El modelo mantiene fija la densidad del planeta, así que un planeta más masivo también es más grande.)",
+     "ht": "Kòmanse a 15 000 km sant lan, mete mas planèt la sou 2 e kenbe menm distans lan. Apre sa, chanje mas satelit la e wè òbit la pa chanje ditou. (Modèl la kenbe dansite planèt la fiks, kidonk yon planèt ki gen plis mas pi gwo tou.)"
     },
     "measure": {
-     "en": "Compare the speed readout at the start for planet mass 1 and planet mass 2 (speed setting 1 = circular)."
+     "en": "Compare the speed readout at the start for planet mass 1 and planet mass 2 (speed setting 1 = circular).",
+     "es": "Compara la velocidad que se muestra al inicio con masa del planeta 1 y con masa 2 (velocidad 1 = circular).",
+     "ht": "Konpare vitès ki afiche nan kòmansman an ak mas planèt 1 epi ak mas 2 (vitès 1 = sèk)."
     },
     "calculate": {
      "eq": "orbital-speed",
      "prompt": {
-      "en": "Find the circular orbit speed 400 km above Earth (r = 6.771 × 10⁶ m). Answer in m/s."
+      "en": "Find the circular orbit speed 400 km above Earth (r = 6.771 × 10⁶ m). Answer in m/s.",
+      "es": "Calcula la velocidad de una órbita circular a 400 km sobre la Tierra (r = 6.771 × 10⁶ m). Responde en m/s.",
+      "ht": "Kalkile vitès yon òbit sèk 400 km anwo Latè (r = 6.771 × 10⁶ m). Reponn an m/s."
      },
      "answer": 7673,
      "tol": 0.01
     },
     "explain": {
-     "en": "More planet mass means a stronger pull, which can bend a faster path into a circle. The satellite's mass cancels because it appears in both the force and the inertia."
+     "en": "More planet mass means a stronger pull, which can bend a faster path into a circle. The satellite's mass cancels because it appears in both the force and the inertia.",
+     "es": "Más masa del planeta significa una atracción más fuerte, capaz de curvar en círculo una trayectoria más rápida. La masa del satélite se cancela porque aparece tanto en la fuerza como en la inercia.",
+     "ht": "Plis mas nan planèt la vle di yon rale ki pi fò, ki ka koube yon chemen ki pi vit an sèk. Mas satelit la anile paske li parèt ni nan fòs la ni nan inèsi a."
     },
     "apply": {
-     "en": "This is why astronauts float: they and their station fall around Earth together at the same rate."
+     "en": "This is why astronauts float: they and their station fall around Earth together at the same rate.",
+     "es": "Por eso los astronautas flotan: ellos y su estación caen alrededor de la Tierra juntos, al mismo ritmo.",
+     "ht": "Se poutèt sa astwonòt yo flote: yo menm ak estasyon yo tonbe toutotou Latè ansanm, menm vitès."
     },
     "recall": "assessment"
    },
    "assessment": [
     {
      "q": {
-      "en": "You travel to the Moon. What changes?"
+      "en": "You travel to the Moon. What changes?",
+      "es": "Viajas a la Luna. ¿Qué cambia?",
+      "ht": "Ou vwayaje sou Lalin lan. Kisa ki chanje?"
      },
      "options": {
       "en": [
@@ -559,27 +661,55 @@
        "Your weight",
        "Both",
        "Neither"
+      ],
+      "es": [
+       "Tu masa",
+       "Tu peso",
+       "Ambos",
+       "Ninguno"
+      ],
+      "ht": [
+       "Mas ou",
+       "Pwa ou",
+       "Toude",
+       "Ni youn ni lòt"
       ]
      },
      "answer": 1,
      "why": {
-      "en": "Weight is the gravitational force on you, which is about 1/6 on the Moon; your mass is unchanged."
+      "en": "Weight is the gravitational force on you, which is about 1/6 on the Moon; your mass is unchanged.",
+      "es": "El peso es la fuerza de gravedad sobre ti, que en la Luna es más o menos 1/6; tu masa no cambia.",
+      "ht": "Pwa se fòs gravite sou ou, ki anviwon 1/6 sou Lalin lan; mas ou pa chanje."
      }
     },
     {
      "q": {
-      "en": "Does a heavier satellite need a different speed to orbit at the same height?"
+      "en": "Does a heavier satellite need a different speed to orbit at the same height?",
+      "es": "¿Un satélite más pesado necesita otra velocidad para orbitar a la misma altura?",
+      "ht": "Èske yon satelit ki pi lou bezwen yon lòt vitès pou fè òbit nan menm wotè a?"
      },
      "options": {
       "en": [
        "Yes, faster",
        "Yes, slower",
        "No"
+      ],
+      "es": [
+       "Sí, más rápida",
+       "Sí, más lenta",
+       "No"
+      ],
+      "ht": [
+       "Wi, pi vit",
+       "Wi, pi dousman",
+       "Non"
       ]
      },
      "answer": 2,
      "why": {
-      "en": "Orbital speed depends only on the planet's mass and the distance."
+      "en": "Orbital speed depends only on the planet's mass and the distance.",
+      "es": "La velocidad orbital depende solo de la masa del planeta y de la distancia.",
+      "ht": "Vitès òbit la depann sèlman de mas planèt la ak distans lan."
      }
     }
    ]
@@ -613,17 +743,25 @@
    },
    "levels": {
     "beginner": {
-     "en": "A force is a push or a pull. Forces make things start moving, stop, speed up, slow down or turn. A bigger force, or a smaller mass, gives a bigger change."
+     "en": "A force is a push or a pull. Forces make things start moving, stop, speed up, slow down or turn. A bigger force, or a smaller mass, gives a bigger change.",
+     "es": "Una fuerza es un empujón o un tirón. Las fuerzas hacen que las cosas empiecen a moverse, se detengan, aceleren, frenen o giren. Una fuerza mayor, o una masa menor, produce un cambio mayor.",
+     "ht": "Yon fòs se yon pouse oswa yon rale. Fòs fè bagay kòmanse deplase, kanpe, ale pi vit, ralanti oswa vire. Yon fòs ki pi gwo, oswa yon mas ki pi piti, bay yon chanjman ki pi gwo."
     },
     "intermediate": {
-     "en": "Newton's second law: net force equals mass times acceleration (F = ma). Force has a direction; forces add like arrows (vectors). An object moving in a circle needs a force pointing toward the center (centripetal force) even at constant speed."
+     "en": "Newton's second law: net force equals mass times acceleration (F = ma). Force has a direction; forces add like arrows (vectors). An object moving in a circle needs a force pointing toward the center (centripetal force) even at constant speed.",
+     "es": "Segunda ley de Newton: la fuerza neta es igual a la masa por la aceleración (F = ma). La fuerza tiene dirección; las fuerzas se suman como flechas (vectores). Un objeto que se mueve en círculo necesita una fuerza que apunte hacia el centro (fuerza centrípeta), incluso a velocidad constante.",
+     "ht": "Dezyèm lwa Newton: fòs total la egal mas fwa akselerasyon (F = ma). Fòs gen yon direksyon; fòs yo adisyone tankou flèch (vektè). Yon objè k ap fè wonn bezwen yon fòs ki montre sant lan (fòs santripèt), menm si vitès li pa chanje."
     },
     "advanced": {
-     "en": "More generally, force is the rate of change of momentum, F = dp/dt. In relativity, gravity is replaced by geometry, and a freely falling observer feels no force at all; what remains is tidal force, the difference in gravity across an object."
+     "en": "More generally, force is the rate of change of momentum, F = dp/dt. In relativity, gravity is replaced by geometry, and a freely falling observer feels no force at all; what remains is tidal force, the difference in gravity across an object.",
+     "es": "En general, la fuerza es el ritmo de cambio del momento lineal, F = dp/dt. En la relatividad, la gravedad se sustituye por geometría, y un observador en caída libre no siente ninguna fuerza; lo que queda es la fuerza de marea, la diferencia de gravedad de un extremo a otro de un objeto.",
+     "ht": "Pi jeneralman, fòs se vitès chanjman kantite mouvman an, F = dp/dt. Nan relativite, jeyometri ranplase gravite, e yon obsèvatè k ap tonbe lib pa santi okenn fòs ditou; sa ki rete se fòs mare a, diferans gravite ant de bout yon objè."
     }
    },
    "mechanism": {
-    "en": "Forces change velocity, not position directly: a force produces acceleration, and acceleration changes speed or direction."
+    "en": "Forces change velocity, not position directly: a force produces acceleration, and acceleration changes speed or direction.",
+    "es": "Las fuerzas cambian la velocidad, no directamente la posición: una fuerza produce aceleración, y la aceleración cambia la rapidez o la dirección.",
+    "ht": "Fòs chanje velosite a, pa pozisyon an dirèkteman: yon fòs bay akselerasyon, e akselerasyon chanje vitès la oswa direksyon an."
    },
    "edges": [
     {
@@ -719,75 +857,125 @@
    ],
    "investigation": {
     "observe": {
-     "en": "Turn on the arrows. Orange is force (gravity), blue is velocity. In a circular orbit they are at right angles."
+     "en": "Turn on the arrows. Orange is force (gravity), blue is velocity. In a circular orbit they are at right angles.",
+     "es": "Activa las flechas. La naranja es la fuerza (gravedad); la azul, la velocidad. En una órbita circular forman ángulo recto.",
+     "ht": "Limen flèch yo. Oranj se fòs la (gravite), ble se velosite a. Nan yon òbit sèk yo fè yon ang dwat."
     },
     "predict": {
      "q": {
-      "en": "In a circular orbit, gravity pulls toward Earth but the satellite never gets closer. Why?"
+      "en": "In a circular orbit, gravity pulls toward Earth but the satellite never gets closer. Why?",
+      "es": "En una órbita circular, la gravedad tira hacia la Tierra, pero el satélite nunca se acerca. ¿Por qué?",
+      "ht": "Nan yon òbit sèk, gravite rale bò Latè, men satelit la pa janm vin pi pre. Poukisa?"
      },
      "options": {
       "en": [
        "Gravity is switched off in orbit",
        "The force only changes the direction of motion, not the speed",
        "The satellite is too light to be pulled"
+      ],
+      "es": [
+       "En órbita la gravedad se apaga",
+       "La fuerza solo cambia la dirección del movimiento, no la rapidez",
+       "El satélite es demasiado ligero para que lo atraiga"
+      ],
+      "ht": [
+       "Gravite etenn nan òbit",
+       "Fòs la chanje sèlman direksyon mouvman an, pa vitès la",
+       "Satelit la twò lejè pou li rale l"
       ]
      },
      "answer": 1,
      "feedback": {
-      "en": "A force at right angles to the motion turns the path without speeding it up."
+      "en": "A force at right angles to the motion turns the path without speeding it up.",
+      "es": "Una fuerza perpendicular al movimiento curva la trayectoria sin acelerarla.",
+      "ht": "Yon fòs ki fè ang dwat ak mouvman an koube chemen an san li pa fè l ale pi vit."
      }
     },
     "manipulate": {
-     "en": "With the satellite starting 15,000 km from Earth's center, lower the speed to 0.8. The path becomes an ellipse, and the arrows are no longer at right angles."
+     "en": "With the satellite starting 15,000 km from Earth's center, lower the speed to 0.8. The path becomes an ellipse, and the arrows are no longer at right angles.",
+     "es": "Con el satélite empezando a 15 000 km del centro de la Tierra, baja la velocidad a 0,8. La trayectoria se vuelve una elipse y las flechas dejan de formar ángulo recto.",
+     "ht": "Avèk satelit la ki kòmanse a 15 000 km sant Latè, bese vitès la sou 0,8. Chemen an tounen yon elips, e flèch yo pa fè ang dwat ankò."
     },
     "measure": {
-     "en": "Read the acceleration at the start: it is the force divided by the satellite's mass."
+     "en": "Read the acceleration at the start: it is the force divided by the satellite's mass.",
+     "es": "Lee la aceleración al inicio: es la fuerza dividida entre la masa del satélite.",
+     "ht": "Li akselerasyon an nan kòmansman an: se fòs la divize pa mas satelit la."
     },
     "calculate": {
      "eq": "centrifuge-rcf",
      "prompt": {
-      "en": "A centrifuge spins at 3,000 rpm with a 15 cm radius. How many times gravity (RCF) do the samples feel?"
+      "en": "A centrifuge spins at 3,000 rpm with a 15 cm radius. How many times gravity (RCF) do the samples feel?",
+      "es": "Una centrífuga gira a 3000 rpm con un radio de 15 cm. ¿Cuántas veces la gravedad (FCR) sienten las muestras?",
+      "ht": "Yon santrifijèz vire a 3000 tou pa minit ak yon reyon 15 cm. Konbyen fwa gravite (RCF) echantiyon yo santi?"
      },
      "answer": 1510,
      "tol": 0.01
     },
     "explain": {
-     "en": "Circular motion needs an inward force of mv²/r. In orbit, gravity provides it; in a centrifuge, the tube wall does."
+     "en": "Circular motion needs an inward force of mv²/r. In orbit, gravity provides it; in a centrifuge, the tube wall does.",
+     "es": "El movimiento circular necesita una fuerza hacia dentro de mv²/r. En órbita la aporta la gravedad; en una centrífuga, la pared del tubo.",
+     "ht": "Mouvman sèk bezwen yon fòs ki montre anndan ki egal mv²/r. Nan òbit, se gravite ki bay li; nan yon santrifijèz, se mi tib la."
     },
     "apply": {
-     "en": "Centrifuge protocols specify RCF (× g), not rpm, because the force depends on both speed and radius."
+     "en": "Centrifuge protocols specify RCF (× g), not rpm, because the force depends on both speed and radius.",
+     "es": "Los protocolos de centrifugación indican la FCR (× g), no las rpm, porque la fuerza depende tanto de la velocidad como del radio.",
+     "ht": "Pwotokòl santrifijasyon yo bay RCF (× g), pa tou pa minit, paske fòs la depann ni de vitès la ni de reyon an."
     },
     "recall": "assessment"
    },
    "assessment": [
     {
      "q": {
-      "en": "A car turns a corner at constant speed. Is there a net force on it?"
+      "en": "A car turns a corner at constant speed. Is there a net force on it?",
+      "es": "Un coche toma una curva a velocidad constante. ¿Actúa sobre él una fuerza neta?",
+      "ht": "Yon machin vire nan yon kwen ak menm vitès. Èske gen yon fòs total sou li?"
      },
      "options": {
       "en": [
        "No, the speed is constant",
        "Yes, pointing toward the center of the turn"
+      ],
+      "es": [
+       "No, la rapidez es constante",
+       "Sí, hacia el centro de la curva"
+      ],
+      "ht": [
+       "Non, vitès la pa chanje",
+       "Wi, li montre sant vire a"
       ]
      },
      "answer": 1,
      "why": {
-      "en": "Changing direction is acceleration; it needs an inward force."
+      "en": "Changing direction is acceleration; it needs an inward force.",
+      "es": "Cambiar de dirección es acelerar; para eso hace falta una fuerza hacia dentro.",
+      "ht": "Chanje direksyon se akselere; sa bezwen yon fòs ki montre anndan."
      }
     },
     {
      "q": {
-      "en": "Why do centrifuge protocols specify × g rather than rpm?"
+      "en": "Why do centrifuge protocols specify × g rather than rpm?",
+      "es": "¿Por qué los protocolos de centrifugación indican × g y no rpm?",
+      "ht": "Poukisa pwotokòl santrifijasyon yo bay × g olye de tou pa minit?"
      },
      "options": {
       "en": [
        "Tradition",
        "Because the force depends on radius as well as spin rate"
+      ],
+      "es": [
+       "Por tradición",
+       "Porque la fuerza depende del radio además de la velocidad de giro"
+      ],
+      "ht": [
+       "Se abitid",
+       "Paske fòs la depann de reyon an anplis de vitès wotasyon an"
       ]
      },
      "answer": 1,
      "why": {
-      "en": "RCF = ω²r/g: the same rpm in a bigger rotor gives a larger force."
+      "en": "RCF = ω²r/g: the same rpm in a bigger rotor gives a larger force.",
+      "es": "FCR = ω²r/g: las mismas rpm en un rotor más grande dan una fuerza mayor.",
+      "ht": "RCF = ω²r/g: menm tou pa minit nan yon wotò ki pi gwo bay yon fòs ki pi gwo."
      }
     }
    ]
@@ -823,17 +1011,25 @@
    },
    "levels": {
     "beginner": {
-     "en": "Throw a ball sideways and it curves to the ground. Throw it faster and it lands farther away. Throw it fast enough and the ground curves away as fast as the ball falls: it is in orbit."
+     "en": "Throw a ball sideways and it curves to the ground. Throw it faster and it lands farther away. Throw it fast enough and the ground curves away as fast as the ball falls: it is in orbit.",
+     "es": "Lanza una pelota de lado y su trayectoria se curva hasta el suelo. Lánzala más rápido y cae más lejos. Si la lanzas lo bastante rápido, el suelo se curva alejándose tan deprisa como la pelota cae: está en órbita.",
+     "ht": "Voye yon boul sou kote, li koube li tonbe atè. Voye l pi vit, li tonbe pi lwen. Si ou voye l ase vit, tè a koube ale pi lwen menm vitès boul la ap tonbe: li an òbit."
     },
     "intermediate": {
-     "en": "For a circular orbit, gravity supplies exactly the centripetal force: GMm/r² = mv²/r, so v = √(GM/r). Slower than that and the orbit becomes an ellipse that dips closer; faster gives a larger ellipse, and at or above √2 times the circular speed the object escapes. Kepler's third law follows: the period squared is proportional to the orbit size cubed."
+     "en": "For a circular orbit, gravity supplies exactly the centripetal force: GMm/r² = mv²/r, so v = √(GM/r). Slower than that and the orbit becomes an ellipse that dips closer; faster gives a larger ellipse, and at or above √2 times the circular speed the object escapes. Kepler's third law follows: the period squared is proportional to the orbit size cubed.",
+     "es": "En una órbita circular, la gravedad aporta exactamente la fuerza centrípeta: GMm/r² = mv²/r, de modo que v = √(GM/r). Con menos velocidad, la órbita se vuelve una elipse que se acerca más; con más, una elipse mayor, y a partir de √2 veces la velocidad circular el objeto escapa. De aquí sale la tercera ley de Kepler: el periodo al cuadrado es proporcional al tamaño de la órbita al cubo.",
+     "ht": "Pou yon òbit sèk, gravite bay egzakteman fòs santripèt la: GMm/r² = mv²/r, kidonk v = √(GM/r). Ak mwens vitès, òbit la tounen yon elips ki vin pi pre; ak plis, yon elips ki pi gwo, e apati √2 fwa vitès sèk la objè a chape. Twazyèm lwa Kepler soti la: peryòd la o kare pwopòsyonèl ak gwosè òbit la o kib."
     },
     "advanced": {
-     "en": "Orbits conserve energy and angular momentum. Near very compact masses, relativity changes the picture: orbits precess, and inside the innermost stable circular orbit (6 GM/c² for a non-spinning black hole) no stable circular orbit exists."
+     "en": "Orbits conserve energy and angular momentum. Near very compact masses, relativity changes the picture: orbits precess, and inside the innermost stable circular orbit (6 GM/c² for a non-spinning black hole) no stable circular orbit exists.",
+     "es": "Las órbitas conservan la energía y el momento angular. Cerca de masas muy compactas, la relatividad cambia el panorama: las órbitas precesan y, por dentro de la órbita circular estable más interna (6 GM/c² para un agujero negro sin rotación), no existe ninguna órbita circular estable.",
+     "ht": "Òbit yo konsève enèji ak moman angilè. Toupre mas ki trè konpak, relativite chanje bagay yo: òbit yo vire tou dousman (presesyon), e anndan dènye òbit sèk ki estab la (6 GM/c² pou yon twou nwa ki pa vire), pa gen okenn òbit sèk ki estab."
     }
    },
    "mechanism": {
-    "en": "Sideways speed plus inward pull: the pull bends the path, the speed keeps it from hitting."
+    "en": "Sideways speed plus inward pull: the pull bends the path, the speed keeps it from hitting.",
+    "es": "Velocidad lateral más atracción hacia dentro: la atracción curva el camino y la velocidad impide el choque.",
+    "ht": "Vitès sou kote plis rale anndan: rale a koube chemen an, vitès la anpeche l frape."
    },
    "edges": [
     {
@@ -947,77 +1143,131 @@
    ],
    "investigation": {
     "observe": {
-     "en": "The satellite starts at the circular-orbit speed and traces a circle."
+     "en": "The satellite starts at the circular-orbit speed and traces a circle.",
+     "es": "El satélite empieza con la velocidad de órbita circular y traza un círculo.",
+     "ht": "Satelit la kòmanse ak vitès òbit sèk la e li trase yon sèk."
     },
     "predict": {
      "q": {
-      "en": "If you start the satellite at 85% of the circular speed, what happens?"
+      "en": "If you start the satellite at 85% of the circular speed, what happens?",
+      "es": "Si el satélite empieza con el 85 % de la velocidad circular, ¿qué ocurre?",
+      "ht": "Si satelit la kòmanse ak 85 % vitès sèk la, kisa k ap pase?"
      },
      "options": {
       "en": [
        "It falls straight down",
        "It follows an ellipse that dips closer to Earth",
        "It flies away"
+      ],
+      "es": [
+       "Cae en línea recta",
+       "Sigue una elipse que se acerca más a la Tierra",
+       "Sale despedido"
+      ],
+      "ht": [
+       "Li tonbe tou dwat",
+       "Li swiv yon elips ki vin pi pre Latè",
+       "Li pati ale"
       ]
      },
      "answer": 1,
      "feedback": {
-      "en": "With too little speed it falls inward, speeds up, swings around and climbs back: an ellipse."
+      "en": "With too little speed it falls inward, speeds up, swings around and climbs back: an ellipse.",
+      "es": "Con poca velocidad cae hacia dentro, acelera, da la vuelta y vuelve a subir: una elipse.",
+      "ht": "Ak twò piti vitès li tonbe anndan, li ale pi vit, li fè wonn e li remonte: yon elips."
      }
     },
     "manipulate": {
-     "en": "Start 15,000 km from Earth's center. Set speed to 0.85, then 1.2, then 1.42. (Close to Earth, 0.85 would dip below the surface and crash.)"
+     "en": "Start 15,000 km from Earth's center. Set speed to 0.85, then 1.2, then 1.42. (Close to Earth, 0.85 would dip below the surface and crash.)",
+     "es": "Empieza a 15 000 km del centro de la Tierra. Pon la velocidad en 0,85, luego en 1,2 y luego en 1,42. (Cerca de la Tierra, 0,85 bajaría de la superficie y se estrellaría.)",
+     "ht": "Kòmanse a 15 000 km sant Latè. Mete vitès la sou 0,85, apre sou 1,2, apre sou 1,42. (Pre Latè, 0,85 ta desann anba sifas la e li ta kraze.)"
     },
     "measure": {
-     "en": "Read the period for the circular orbit and compare with the formula."
+     "en": "Read the period for the circular orbit and compare with the formula.",
+     "es": "Lee el periodo de la órbita circular y compáralo con la fórmula.",
+     "ht": "Li peryòd òbit sèk la e konpare l ak fòmil la."
     },
     "calculate": {
      "eq": "kepler-third",
      "prompt": {
-      "en": "Find the period of a circular orbit 400 km above Earth (r = 6.771 × 10⁶ m). Answer in seconds."
+      "en": "Find the period of a circular orbit 400 km above Earth (r = 6.771 × 10⁶ m). Answer in seconds.",
+      "es": "Calcula el periodo de una órbita circular a 400 km sobre la Tierra (r = 6.771 × 10⁶ m). Responde en segundos.",
+      "ht": "Kalkile peryòd yon òbit sèk 400 km anwo Latè (r = 6.771 × 10⁶ m). Reponn an segonn."
      },
      "answer": 5545,
      "tol": 0.01
     },
     "explain": {
-     "en": "Gravity bends the path; speed decides how much of the fall is 'missed'. Energy and angular momentum stay constant all the way round."
+     "en": "Gravity bends the path; speed decides how much of the fall is 'missed'. Energy and angular momentum stay constant all the way round.",
+     "es": "La gravedad curva la trayectoria; la velocidad decide cuánto de la caída se 'falla'. La energía y el momento angular se mantienen constantes en toda la vuelta.",
+     "ht": "Gravite koube chemen an; vitès la deside konbyen nan tonbe a li 'rate'. Enèji ak moman angilè rete menm bagay sou tout wonn lan."
     },
     "apply": {
-     "en": "The same rules time GPS satellites and the Sun's lap around the galaxy, roughly 230 million years (published estimates range about 225–250 million years)."
+     "en": "The same rules time GPS satellites and the Sun's lap around the galaxy, roughly 230 million years (published estimates range about 225–250 million years).",
+     "es": "Las mismas reglas marcan el tiempo de los satélites GPS y la vuelta del Sol alrededor de la galaxia, de unos 230 millones de años (las estimaciones publicadas van de unos 225 a 250 millones).",
+     "ht": "Menm règ yo regle tan satelit GPS yo ak wonn Solèy la fè toutotou galaksi a, anviwon 230 milyon ane (estimasyon ki pibliye yo varye ant anviwon 225 ak 250 milyon)."
     },
     "recall": "assessment"
    },
    "assessment": [
     {
      "q": {
-      "en": "In an elliptical orbit, where does the satellite move fastest?"
+      "en": "In an elliptical orbit, where does the satellite move fastest?",
+      "es": "En una órbita elíptica, ¿dónde se mueve más rápido el satélite?",
+      "ht": "Nan yon òbit elips, ki kote satelit la ale pi vit?"
      },
      "options": {
       "en": [
        "Farthest from the planet",
        "Closest to the planet",
        "It moves at constant speed"
+      ],
+      "es": [
+       "En el punto más lejano del planeta",
+       "En el punto más cercano al planeta",
+       "Va siempre a la misma velocidad"
+      ],
+      "ht": [
+       "Kote li pi lwen planèt la",
+       "Kote li pi pre planèt la",
+       "Li toujou ale menm vitès"
       ]
      },
      "answer": 1,
      "why": {
-      "en": "Falling inward converts potential energy into kinetic energy."
+      "en": "Falling inward converts potential energy into kinetic energy.",
+      "es": "Al caer hacia dentro, la energía potencial se convierte en energía cinética.",
+      "ht": "Lè li tonbe anndan, enèji potansyèl tounen enèji sinetik."
      }
     },
     {
      "q": {
-      "en": "What starting speed lets an object escape Earth from a given distance?"
+      "en": "What starting speed lets an object escape Earth from a given distance?",
+      "es": "¿Qué velocidad inicial permite a un objeto escapar de la Tierra desde una distancia dada?",
+      "ht": "Ki vitès depa ki pèmèt yon objè chape anba Latè apati yon distans?"
      },
      "options": {
       "en": [
        "The circular speed",
        "√2 times the circular speed",
        "Twice the circular speed"
+      ],
+      "es": [
+       "La velocidad circular",
+       "√2 veces la velocidad circular",
+       "El doble de la velocidad circular"
+      ],
+      "ht": [
+       "Vitès sèk la",
+       "√2 fwa vitès sèk la",
+       "De fwa vitès sèk la"
       ]
      },
      "answer": 1,
      "why": {
-      "en": "v_esc = √(2GM/r) = √2 · √(GM/r)."
+      "en": "v_esc = √(2GM/r) = √2 · √(GM/r).",
+      "es": "v_esc = √(2GM/r) = √2 · √(GM/r).",
+      "ht": "v_esc = √(2GM/r) = √2 · √(GM/r)."
      }
     }
    ]
@@ -1053,17 +1303,25 @@
    },
    "levels": {
     "beginner": {
-     "en": "Energy comes in forms: moving things have kinetic energy, raised things have potential energy, hot things have thermal energy. Energy can change form but is never created or destroyed."
+     "en": "Energy comes in forms: moving things have kinetic energy, raised things have potential energy, hot things have thermal energy. Energy can change form but is never created or destroyed.",
+     "es": "La energía tiene formas: lo que se mueve tiene energía cinética, lo que está en alto tiene energía potencial y lo caliente tiene energía térmica. La energía puede cambiar de forma, pero nunca se crea ni se destruye.",
+     "ht": "Enèji gen plizyè fòm: bagay k ap deplase gen enèji sinetik, bagay ki leve gen enèji potansyèl, bagay ki cho gen enèji tèmik. Enèji ka chanje fòm, men li pa janm kreye ni detwi."
     },
     "intermediate": {
-     "en": "Kinetic energy is ½mv². Gravitational potential energy between two masses is −GMm/r (zero at infinite distance, more negative closer in). In an orbit, the sum stays constant: as the satellite falls closer it speeds up. If the total is zero or positive the object escapes."
+     "en": "Kinetic energy is ½mv². Gravitational potential energy between two masses is −GMm/r (zero at infinite distance, more negative closer in). In an orbit, the sum stays constant: as the satellite falls closer it speeds up. If the total is zero or positive the object escapes.",
+     "es": "La energía cinética es ½mv². La energía potencial gravitatoria entre dos masas es −GMm/r (cero a distancia infinita y más negativa cuanto más cerca). En una órbita, la suma se mantiene constante: al acercarse, el satélite acelera. Si el total es cero o positivo, el objeto escapa.",
+     "ht": "Enèji sinetik se ½mv². Enèji potansyèl gravite ant de mas se −GMm/r (zewo a distans enfini, pi negatif lè yo pi pre). Nan yon òbit, total la rete menm bagay: lè satelit la vin pi pre, li ale pi vit. Si total la zewo oswa pozitif, objè a chape."
     },
     "advanced": {
-     "en": "Energy conservation follows from the laws of physics being the same at all times (Noether's theorem). In relativity, mass is a form of energy (E = mc²); light carries energy in packets E = hf. The absorbed radiation dose in medicine, the gray, is energy per mass: 1 Gy = 1 J/kg."
+     "en": "Energy conservation follows from the laws of physics being the same at all times (Noether's theorem). In relativity, mass is a form of energy (E = mc²); light carries energy in packets E = hf. The absorbed radiation dose in medicine, the gray, is energy per mass: 1 Gy = 1 J/kg.",
+     "es": "La conservación de la energía se debe a que las leyes de la física son las mismas en todo momento (teorema de Noether). En la relatividad, la masa es una forma de energía (E = mc²); la luz transporta energía en paquetes E = hf. La dosis de radiación absorbida en medicina, el gray, es energía por masa: 1 Gy = 1 J/kg.",
+     "ht": "Konsèvasyon enèji soti nan lefèt lwa fizik yo menm nan tout moman (teyorèm Noether). Nan relativite, mas se yon fòm enèji (E = mc²); limyè pote enèji an ti pake E = hf. Doz radyasyon absòbe nan medsin, gray la, se enèji pou chak mas: 1 Gy = 1 J/kg."
     }
    },
    "mechanism": {
-    "en": "Falling converts height energy into motion energy; climbing does the reverse; the total stays fixed unless something pushes or rubs."
+    "en": "Falling converts height energy into motion energy; climbing does the reverse; the total stays fixed unless something pushes or rubs.",
+    "es": "Al caer, la energía de altura se convierte en energía de movimiento; al subir, al revés; el total no cambia salvo que algo empuje o roce.",
+    "ht": "Lè l ap tonbe, enèji wotè tounen enèji mouvman; lè l ap monte, se lekontrè; total la pa chanje sof si yon bagay pouse oswa fwote."
    },
    "edges": [
     {
@@ -1140,77 +1398,131 @@
    ],
    "investigation": {
     "observe": {
-     "en": "Turn on energy bars. Green is kinetic, purple is potential, white is the total."
+     "en": "Turn on energy bars. Green is kinetic, purple is potential, white is the total.",
+     "es": "Activa las barras de energía. Verde es cinética, morado es potencial y blanco es el total.",
+     "ht": "Limen ba enèji yo. Vèt se sinetik, vyolèt se potansyèl, blan se total la."
     },
     "predict": {
      "q": {
-      "en": "On an elliptical orbit, what happens to the total energy as the satellite swings close?"
+      "en": "On an elliptical orbit, what happens to the total energy as the satellite swings close?",
+      "es": "En una órbita elíptica, ¿qué le pasa a la energía total cuando el satélite pasa cerca?",
+      "ht": "Nan yon òbit elips, kisa ki rive enèji total la lè satelit la pase pre?"
      },
      "options": {
       "en": [
        "It rises",
        "It falls",
        "It stays the same"
+      ],
+      "es": [
+       "Aumenta",
+       "Disminuye",
+       "Se mantiene igual"
+      ],
+      "ht": [
+       "Li monte",
+       "Li desann",
+       "Li rete menm jan an"
       ]
      },
      "answer": 2,
      "feedback": {
-      "en": "Kinetic rises exactly as potential falls; the total is constant."
+      "en": "Kinetic rises exactly as potential falls; the total is constant.",
+      "es": "La cinética sube exactamente lo que baja la potencial; el total es constante.",
+      "ht": "Sinetik la monte egzakteman sa potansyèl la desann; total la pa chanje."
      }
     },
     "manipulate": {
-     "en": "Starting 15,000 km from Earth's center, use speed 0.85 and watch the bars around one lap."
+     "en": "Starting 15,000 km from Earth's center, use speed 0.85 and watch the bars around one lap.",
+     "es": "Empezando a 15 000 km del centro de la Tierra, usa velocidad 0,85 y observa las barras durante una vuelta.",
+     "ht": "Kòmanse a 15 000 km sant Latè, sèvi ak vitès 0,85 e gade ba yo pandan yon wonn."
     },
     "measure": {
-     "en": "Read kinetic energy at closest and farthest points."
+     "en": "Read kinetic energy at closest and farthest points.",
+     "es": "Lee la energía cinética en el punto más cercano y en el más lejano.",
+     "ht": "Li enèji sinetik la kote li pi pre ak kote li pi lwen."
     },
     "calculate": {
      "eq": "escape-speed",
      "prompt": {
-      "en": "What speed would a rocket need to escape Earth from its surface (r = 6.371 × 10⁶ m), ignoring air? Answer in m/s."
+      "en": "What speed would a rocket need to escape Earth from its surface (r = 6.371 × 10⁶ m), ignoring air? Answer in m/s.",
+      "es": "¿Qué velocidad necesitaría un cohete para escapar de la Tierra desde su superficie (r = 6.371 × 10⁶ m), sin contar el aire? Responde en m/s.",
+      "ht": "Ki vitès yon fize ta bezwen pou chape anba Latè apati sifas li (r = 6.371 × 10⁶ m), san konte lè a? Reponn an m/s."
      },
      "answer": 11186,
      "tol": 0.01
     },
     "explain": {
-     "en": "Gravity does work on the satellite as it falls, converting potential into kinetic energy and back."
+     "en": "Gravity does work on the satellite as it falls, converting potential into kinetic energy and back.",
+     "es": "La gravedad realiza trabajo sobre el satélite al caer, y convierte energía potencial en cinética y viceversa.",
+     "ht": "Gravite fè travay sou satelit la lè l ap tonbe, li fè enèji potansyèl tounen sinetik, e lekontrè."
     },
     "apply": {
-     "en": "The gray, the unit of radiation dose, is literally energy per mass."
+     "en": "The gray, the unit of radiation dose, is literally energy per mass.",
+     "es": "El gray, la unidad de dosis de radiación, es literalmente energía por masa.",
+     "ht": "Gray la, inite doz radyasyon an, se literalman enèji pou chak mas."
     },
     "recall": "assessment"
    },
    "assessment": [
     {
      "q": {
-      "en": "A satellite's total orbital energy is negative. What does that mean?"
+      "en": "A satellite's total orbital energy is negative. What does that mean?",
+      "es": "La energía orbital total de un satélite es negativa. ¿Qué significa?",
+      "ht": "Enèji total òbit yon satelit negatif. Kisa sa vle di?"
      },
      "options": {
       "en": [
        "It is bound and cannot escape without more energy",
        "It is about to crash",
        "Energy is not conserved"
+      ],
+      "es": [
+       "Está ligado y no puede escapar sin más energía",
+       "Está a punto de estrellarse",
+       "La energía no se conserva"
+      ],
+      "ht": [
+       "Li mare e li pa ka chape san plis enèji",
+       "Li prèt pou kraze",
+       "Enèji pa konsève"
       ]
      },
      "answer": 0,
      "why": {
-      "en": "Potential energy is defined as zero far away; a negative total means it cannot reach infinity."
+      "en": "Potential energy is defined as zero far away; a negative total means it cannot reach infinity.",
+      "es": "La energía potencial se define como cero muy lejos; un total negativo significa que no puede llegar al infinito.",
+      "ht": "Nou defini enèji potansyèl kòm zewo byen lwen; yon total negatif vle di li pa ka rive nan enfini."
      }
     },
     {
      "q": {
-      "en": "1 gray equals…"
+      "en": "1 gray equals…",
+      "es": "1 gray equivale a…",
+      "ht": "1 gray egal…"
      },
      "options": {
       "en": [
        "1 joule per kilogram",
        "1 watt",
        "1 sievert per second"
+      ],
+      "es": [
+       "1 julio por kilogramo",
+       "1 vatio",
+       "1 sievert por segundo"
+      ],
+      "ht": [
+       "1 joul pou chak kilogram",
+       "1 wat",
+       "1 sievert pou chak segonn"
       ]
      },
      "answer": 0,
      "why": {
-      "en": "Absorbed dose is energy per mass."
+      "en": "Absorbed dose is energy per mass.",
+      "es": "La dosis absorbida es energía por masa.",
+      "ht": "Doz absòbe a se enèji pou chak mas."
      }
     }
    ]
@@ -1246,17 +1558,25 @@
    },
    "levels": {
     "beginner": {
-     "en": "Time does not pass at the same rate everywhere. A clock that moves fast, or sits closer to a big mass, ticks slower than one at rest far away. The effect is tiny on Earth but real: GPS satellites must correct for it every day."
+     "en": "Time does not pass at the same rate everywhere. A clock that moves fast, or sits closer to a big mass, ticks slower than one at rest far away. The effect is tiny on Earth but real: GPS satellites must correct for it every day.",
+     "es": "El tiempo no pasa al mismo ritmo en todas partes. Un reloj que se mueve rápido, o que está más cerca de una gran masa, marca más despacio que uno en reposo y lejos. En la Tierra el efecto es diminuto pero real: los satélites GPS tienen que corregirlo cada día.",
+     "ht": "Tan pa pase menm vitès toupatou. Yon revèy k ap deplase vit, oswa ki pi pre yon gwo mas, bat pi dousman pase yon revèy ki kanpe byen lwen. Sou Latè efè a piti anpil men li reyèl: satelit GPS yo oblije korije l chak jou."
     },
     "intermediate": {
-     "en": "Speed: a moving clock ticks slower by the Lorentz factor γ = 1/√(1 − v²/c²). Gravity: a clock at distance r from mass M ticks at √(1 − 2GM/(rc²)) of the rate far away. For GPS satellites, gravity makes their clocks run about 45.7 µs/day fast compared with ground clocks, and speed makes them about 7.2 µs/day slow: net about +38 µs/day."
+     "en": "Speed: a moving clock ticks slower by the Lorentz factor γ = 1/√(1 − v²/c²). Gravity: a clock at distance r from mass M ticks at √(1 − 2GM/(rc²)) of the rate far away. For GPS satellites, gravity makes their clocks run about 45.7 µs/day fast compared with ground clocks, and speed makes them about 7.2 µs/day slow: net about +38 µs/day.",
+     "es": "Velocidad: un reloj en movimiento marca más despacio según el factor de Lorentz γ = 1/√(1 − v²/c²). Gravedad: un reloj a distancia r de una masa M marca al ritmo √(1 − 2GM/(rc²)) respecto a uno muy lejano. En los satélites GPS, la gravedad hace que sus relojes adelanten unos 45,7 µs/día respecto a los del suelo, y la velocidad los atrasa unos 7,2 µs/día: en total, unos +38 µs/día.",
+     "ht": "Vitès: yon revèy k ap deplase bat pi dousman dapre faktè Lorentz γ = 1/√(1 − v²/c²). Gravite: yon revèy a distans r yon mas M bat a vitès √(1 − 2GM/(rc²)) konpare ak yon revèy byen lwen. Pou satelit GPS yo, gravite fè revèy yo avanse anviwon 45,7 µs chak jou konpare ak revèy atè, e vitès fè yo reta anviwon 7,2 µs chak jou: total anviwon +38 µs chak jou."
     },
     "advanced": {
-     "en": "Both effects come from the geometry of spacetime: proper time is the length of a path through spacetime. Measurements: Pound and Rebka (1960) measured gravitational frequency shift over 22.5 m; Hafele and Keating (1972) flew atomic clocks around the world; Chou et al. (2010) detected the difference from a 33 cm height change with optical clocks."
+     "en": "Both effects come from the geometry of spacetime: proper time is the length of a path through spacetime. Measurements: Pound and Rebka (1960) measured gravitational frequency shift over 22.5 m; Hafele and Keating (1972) flew atomic clocks around the world; Chou et al. (2010) detected the difference from a 33 cm height change with optical clocks.",
+     "es": "Ambos efectos vienen de la geometría del espacio-tiempo: el tiempo propio es la longitud de un camino a través del espacio-tiempo. Mediciones: Pound y Rebka (1960) midieron el desplazamiento gravitatorio de frecuencia en 22,5 m; Hafele y Keating (1972) dieron la vuelta al mundo en avión con relojes atómicos; Chou y colaboradores (2010) detectaron la diferencia por un cambio de altura de 33 cm con relojes ópticos.",
+     "ht": "De efè yo soti nan jeyometri espas-tan: tan pwòp la se longè yon chemen atravè espas-tan. Mezi: Pound ak Rebka (1960) te mezire chanjman frekans gravitasyonèl sou 22,5 m; Hafele ak Keating (1972) te fè wonn latè nan avyon ak revèy atomik; Chou ak kòlèg li (2010) te detekte diferans lan pou yon chanjman wotè 33 cm ak revèy optik."
     }
    },
    "mechanism": {
-    "en": "Motion: light travels at the same speed for every observer, so a moving clock's light must cover a longer path per tick, and the clock ticks slower. Gravity: by the equivalence principle and the curvature of spacetime, clocks deeper in a gravitational field tick slower than clocks higher up."
+    "en": "Motion: light travels at the same speed for every observer, so a moving clock's light must cover a longer path per tick, and the clock ticks slower. Gravity: by the equivalence principle and the curvature of spacetime, clocks deeper in a gravitational field tick slower than clocks higher up.",
+    "es": "Movimiento: la luz viaja a la misma velocidad para todo observador, así que la luz de un reloj en movimiento recorre un camino más largo en cada tic, y el reloj marca más despacio. Gravedad: por el principio de equivalencia y la curvatura del espacio-tiempo, los relojes más hondo en un campo gravitatorio marcan más despacio que los que están más arriba.",
+    "ht": "Mouvman: limyè vwayaje menm vitès pou tout obsèvatè, kidonk limyè yon revèy k ap deplase oblije fè yon chemen pi long pou chak tik, e revèy la bat pi dousman. Gravite: dapre prensip ekivalans lan ak koub espas-tan, revèy ki pi fon nan yon jaden gravite bat pi dousman pase revèy ki pi wo."
    },
    "edges": [
     {
@@ -1354,75 +1674,125 @@
    ],
    "investigation": {
     "observe": {
-     "en": "In the light clock, a pulse of light bounces between two mirrors. Each bounce is one tick. Watch the moving clock beside the resting one."
+     "en": "In the light clock, a pulse of light bounces between two mirrors. Each bounce is one tick. Watch the moving clock beside the resting one.",
+     "es": "En el reloj de luz, un pulso de luz rebota entre dos espejos. Cada rebote es un tic. Observa el reloj en movimiento junto al que está en reposo.",
+     "ht": "Nan revèy limyè a, yon kout limyè rebondi ant de glas. Chak rebon se yon tik. Gade revèy k ap deplase a bò kote sa ki kanpe a."
     },
     "predict": {
      "q": {
-      "en": "The moving clock's light must travel a longer, slanted path. If light's speed is fixed, the moving clock will tick…"
+      "en": "The moving clock's light must travel a longer, slanted path. If light's speed is fixed, the moving clock will tick…",
+      "es": "La luz del reloj en movimiento debe recorrer un camino más largo e inclinado. Si la velocidad de la luz es fija, el reloj en movimiento marcará…",
+      "ht": "Limyè revèy k ap deplase a oblije fè yon chemen pi long ki panche. Si vitès limyè fiks, revèy k ap deplase a ap bat…"
      },
      "options": {
       "en": [
        "Faster",
        "Slower",
        "At the same rate"
+      ],
+      "es": [
+       "Más rápido",
+       "Más despacio",
+       "Al mismo ritmo"
+      ],
+      "ht": [
+       "Pi vit",
+       "Pi dousman",
+       "Menm vitès"
       ]
      },
      "answer": 1,
      "feedback": {
-      "en": "A longer path at the same speed takes longer per tick."
+      "en": "A longer path at the same speed takes longer per tick.",
+      "es": "Un camino más largo a la misma velocidad tarda más en cada tic.",
+      "ht": "Yon chemen pi long ak menm vitès pran plis tan pou chak tik."
      }
     },
     "manipulate": {
-     "en": "Raise the speed to 0.6 c, then 0.9 c."
+     "en": "Raise the speed to 0.6 c, then 0.9 c.",
+     "es": "Sube la velocidad a 0,6 c y luego a 0,9 c.",
+     "ht": "Monte vitès la sou 0,6 c, apre sou 0,9 c."
     },
     "measure": {
-     "en": "Count ticks of each clock and compare the ratio with γ."
+     "en": "Count ticks of each clock and compare the ratio with γ.",
+     "es": "Cuenta los tics de cada reloj y compara el cociente con γ.",
+     "ht": "Konte tik chak revèy e konpare rapò a ak γ."
     },
     "calculate": {
      "eq": "lorentz-factor",
      "prompt": {
-      "en": "Find γ at 60% of the speed of light (v = 1.7988 × 10⁸ m/s)."
+      "en": "Find γ at 60% of the speed of light (v = 1.7988 × 10⁸ m/s).",
+      "es": "Calcula γ al 60 % de la velocidad de la luz (v = 1.7988 × 10⁸ m/s).",
+      "ht": "Kalkile γ a 60 % vitès limyè (v = 1.7988 × 10⁸ m/s)."
      },
      "answer": 1.25,
      "tol": 0.005
     },
     "explain": {
-     "en": "The slanted path is longer by γ; because light's speed is the same for everyone, the time per tick is longer by γ."
+     "en": "The slanted path is longer by γ; because light's speed is the same for everyone, the time per tick is longer by γ.",
+     "es": "El camino inclinado es más largo en un factor γ; como la velocidad de la luz es la misma para todos, el tiempo de cada tic es mayor en un factor γ.",
+     "ht": "Chemen ki panche a pi long pa yon faktè γ; kòm vitès limyè menm pou tout moun, tan chak tik pi long pa yon faktè γ."
     },
     "apply": {
-     "en": "GPS satellite clocks are deliberately set to tick slightly slow before launch so that, in orbit, they match ground clocks."
+     "en": "GPS satellite clocks are deliberately set to tick slightly slow before launch so that, in orbit, they match ground clocks.",
+     "es": "Los relojes de los satélites GPS se ajustan a propósito antes del lanzamiento para que marquen un poco más despacio y, ya en órbita, coincidan con los del suelo.",
+     "ht": "Yo regle revèy satelit GPS yo espre anvan lansman pou yo bat yon ti kras pi dousman, konsa lè yo nan òbit yo koresponn ak revèy atè yo."
     },
     "recall": "assessment"
    },
    "assessment": [
     {
      "q": {
-      "en": "Which GPS effect is larger?"
+      "en": "Which GPS effect is larger?",
+      "es": "¿Qué efecto es mayor en el GPS?",
+      "ht": "Ki efè ki pi gwo nan GPS?"
      },
      "options": {
       "en": [
        "Speed slowing the clocks",
        "Weaker gravity speeding them up"
+      ],
+      "es": [
+       "La velocidad, que atrasa los relojes",
+       "La gravedad más débil, que los adelanta"
+      ],
+      "ht": [
+       "Vitès la, ki fè revèy yo reta",
+       "Gravite ki pi fèb la, ki fè yo avanse"
       ]
      },
      "answer": 1,
      "why": {
-      "en": "About +45.7 µs/day from gravity versus −7.2 µs/day from speed."
+      "en": "About +45.7 µs/day from gravity versus −7.2 µs/day from speed.",
+      "es": "Unos +45,7 µs/día por la gravedad frente a −7,2 µs/día por la velocidad.",
+      "ht": "Anviwon +45,7 µs chak jou akoz gravite kont −7,2 µs chak jou akoz vitès."
      }
     },
     {
      "q": {
-      "en": "Is time dilation only a theory?"
+      "en": "Is time dilation only a theory?",
+      "es": "¿La dilatación del tiempo es solo una teoría?",
+      "ht": "Èske dilatasyon tan se yon teyori sèlman?"
      },
      "options": {
       "en": [
        "Yes, it has never been measured",
        "No, it is measured with atomic clocks and used in GPS"
+      ],
+      "es": [
+       "Sí, nunca se ha medido",
+       "No, se mide con relojes atómicos y se usa en el GPS"
+      ],
+      "ht": [
+       "Wi, yo pa janm mezire l",
+       "Non, yo mezire l ak revèy atomik e GPS sèvi avè l"
       ]
      },
      "answer": 1,
      "why": {
-      "en": "Pound–Rebka (1960), Hafele–Keating (1972) and optical clocks (2010) all measured it."
+      "en": "Pound–Rebka (1960), Hafele–Keating (1972) and optical clocks (2010) all measured it.",
+      "es": "Pound–Rebka (1960), Hafele–Keating (1972) y los relojes ópticos (2010) la midieron.",
+      "ht": "Pound–Rebka (1960), Hafele–Keating (1972) ak revèy optik yo (2010) te mezire l."
      }
     }
    ]
@@ -1460,17 +1830,25 @@
    },
    "levels": {
     "beginner": {
-     "en": "Light is a wave of electric and magnetic fields. Its color is set by its wavelength: red has long waves, blue has short ones. Light also comes in tiny packets called photons; blue photons carry more energy than red ones."
+     "en": "Light is a wave of electric and magnetic fields. Its color is set by its wavelength: red has long waves, blue has short ones. Light also comes in tiny packets called photons; blue photons carry more energy than red ones.",
+     "es": "La luz es una onda de campos eléctricos y magnéticos. Su color depende de su longitud de onda: el rojo tiene ondas largas y el azul, cortas. La luz también llega en paquetes diminutos llamados fotones; los fotones azules llevan más energía que los rojos.",
+     "ht": "Limyè se yon vag jaden elektrik ak mayetik. Koulè li depann de longè vag li: wouj gen vag ki long, ble gen vag ki kout. Limyè vini tou an ti pake yo rele foton; foton ble pote plis enèji pase foton wouj."
     },
     "intermediate": {
-     "en": "Speed, wavelength and frequency are linked: c = λf. Photon energy is E = hf. Visible light spans about 400–700 nm. The fixed speed of light is the basis of relativity, and gravity bends light's path, as measured during the 1919 solar eclipse."
+     "en": "Speed, wavelength and frequency are linked: c = λf. Photon energy is E = hf. Visible light spans about 400–700 nm. The fixed speed of light is the basis of relativity, and gravity bends light's path, as measured during the 1919 solar eclipse.",
+     "es": "Velocidad, longitud de onda y frecuencia están ligadas: c = λf. La energía de un fotón es E = hf. La luz visible abarca unos 400–700 nm. La velocidad fija de la luz es la base de la relatividad, y la gravedad curva la trayectoria de la luz, como se midió durante el eclipse solar de 1919.",
+     "ht": "Vitès, longè vag ak frekans mare ansanm: c = λf. Enèji yon foton se E = hf. Limyè nou wè a kouvri anviwon 400–700 nm. Vitès fiks limyè se baz relativite, e gravite koube chemen limyè, jan yo te mezire l pandan eklips solè 1919 la."
     },
     "advanced": {
-     "en": "Wavelength limits what optics can resolve: a microscope cannot separate points closer than about λ/(2·NA) (Abbe). Light near black holes is bent so strongly that it can orbit (the photon sphere at 3GM/c² for a non-spinning hole), which produces the dark shadow imaged by the Event Horizon Telescope in 2019."
+     "en": "Wavelength limits what optics can resolve: a microscope cannot separate points closer than about λ/(2·NA) (Abbe). Light near black holes is bent so strongly that it can orbit (the photon sphere at 3GM/c² for a non-spinning hole), which produces the dark shadow imaged by the Event Horizon Telescope in 2019.",
+     "es": "La longitud de onda limita lo que puede resolver la óptica: un microscopio no puede separar puntos más cercanos que unos λ/(2·NA) (Abbe). Cerca de los agujeros negros, la luz se curva tanto que puede orbitar (la esfera de fotones, a 3GM/c² en un agujero sin rotación), lo que produce la sombra oscura que fotografió el Telescopio del Horizonte de Sucesos en 2019.",
+     "ht": "Longè vag limite sa optik ka separe: yon mikwoskòp pa ka separe pwen ki pi pre pase anviwon λ/(2·NA) (Abbe). Toupre twou nwa, limyè koube tèlman li ka fè òbit (esfè foton an, a 3GM/c² pou yon twou ki pa vire), sa ki bay lonbraj nwa Teleskòp Orizon Evènman an te foto an 2019."
     }
    },
    "mechanism": {
-    "en": "Changing electric fields make magnetic fields and vice versa, so the disturbance sustains itself and travels at c."
+    "en": "Changing electric fields make magnetic fields and vice versa, so the disturbance sustains itself and travels at c.",
+    "es": "Los campos eléctricos que cambian generan campos magnéticos y viceversa, así que la perturbación se mantiene sola y viaja a c.",
+    "ht": "Jaden elektrik k ap chanje fè jaden mayetik, e lekontrè, kidonk twoub la kenbe tèt li e li vwayaje a vitès c."
    },
    "edges": [
     {
@@ -1576,77 +1954,131 @@
    ],
    "investigation": {
     "observe": {
-     "en": "Slide the wavelength through the visible range and watch the color and the photon energy."
+     "en": "Slide the wavelength through the visible range and watch the color and the photon energy.",
+     "es": "Desliza la longitud de onda por el rango visible y observa el color y la energía del fotón.",
+     "ht": "Glise longè vag la nan limit limyè nou wè a e gade koulè a ak enèji foton an."
     },
     "predict": {
      "q": {
-      "en": "Which photon carries more energy?"
+      "en": "Which photon carries more energy?",
+      "es": "¿Qué fotón lleva más energía?",
+      "ht": "Ki foton ki pote plis enèji?"
      },
      "options": {
       "en": [
        "Red (700 nm)",
        "Blue (450 nm)",
        "They are equal"
+      ],
+      "es": [
+       "Rojo (700 nm)",
+       "Azul (450 nm)",
+       "Son iguales"
+      ],
+      "ht": [
+       "Wouj (700 nm)",
+       "Ble (450 nm)",
+       "Yo egal"
       ]
      },
      "answer": 1,
      "feedback": {
-      "en": "Shorter wavelength means higher frequency, and E = hf."
+      "en": "Shorter wavelength means higher frequency, and E = hf.",
+      "es": "Una longitud de onda más corta significa una frecuencia más alta, y E = hf.",
+      "ht": "Yon longè vag ki pi kout vle di yon frekans ki pi wo, e E = hf."
      }
     },
     "manipulate": {
-     "en": "Move from 700 nm to 450 nm."
+     "en": "Move from 700 nm to 450 nm.",
+     "es": "Pasa de 700 nm a 450 nm.",
+     "ht": "Ale soti 700 nm rive 450 nm."
     },
     "measure": {
-     "en": "Read the photon energy in electronvolts at each end."
+     "en": "Read the photon energy in electronvolts at each end.",
+     "es": "Lee la energía del fotón en electronvoltios en cada extremo.",
+     "ht": "Li enèji foton an an elektwon-vòlt nan chak bout."
     },
     "calculate": {
      "eq": "abbe-limit",
      "prompt": {
-      "en": "Best resolution with 550 nm light and NA 1.4? Answer in nanometres."
+      "en": "Best resolution with 550 nm light and NA 1.4? Answer in nanometres.",
+      "es": "¿Mejor resolución con luz de 550 nm y NA 1,4? Responde en nanómetros.",
+      "ht": "Pi bon rezolisyon ak limyè 550 nm ak NA 1,4? Reponn an nanomèt."
      },
      "answer": 196.4,
      "tol": 0.01
     },
     "explain": {
-     "en": "A wave cannot outline details much smaller than its own wavelength, and a photon's energy rises as its wavelength shrinks."
+     "en": "A wave cannot outline details much smaller than its own wavelength, and a photon's energy rises as its wavelength shrinks.",
+     "es": "Una onda no puede dibujar detalles mucho más pequeños que su propia longitud de onda, y la energía de un fotón sube a medida que su longitud de onda se acorta.",
+     "ht": "Yon vag pa ka montre detay ki pi piti anpil pase pwòp longè vag li, e enèji yon foton monte lè longè vag li vin pi kout."
     },
     "apply": {
-     "en": "Electron microscopes reach far higher resolution because electrons have far shorter wavelengths than visible light."
+     "en": "Electron microscopes reach far higher resolution because electrons have far shorter wavelengths than visible light.",
+     "es": "Los microscopios electrónicos logran una resolución mucho mayor porque los electrones tienen longitudes de onda muchísimo más cortas que la luz visible.",
+     "ht": "Mikwoskòp elektwonik rive nan yon rezolisyon pi wo anpil paske elektwon gen longè vag ki pi kout anpil pase limyè nou wè a."
     },
     "recall": "assessment"
    },
    "assessment": [
     {
      "q": {
-      "en": "Why can't an ordinary light microscope resolve most viruses?"
+      "en": "Why can't an ordinary light microscope resolve most viruses?",
+      "es": "¿Por qué un microscopio óptico corriente no puede resolver la mayoría de los virus?",
+      "ht": "Poukisa yon mikwoskòp limyè òdinè pa ka separe pifò viris?"
      },
      "options": {
       "en": [
        "They are transparent",
        "Most are smaller than the roughly 200 nm resolution limit",
        "They move too fast"
+      ],
+      "es": [
+       "Son transparentes",
+       "La mayoría son más pequeños que el límite de resolución de unos 200 nm",
+       "Se mueven demasiado rápido"
+      ],
+      "ht": [
+       "Yo transparan",
+       "Pifò ladan yo pi piti pase limit rezolisyon anviwon 200 nm lan",
+       "Yo deplase twò vit"
       ]
      },
      "answer": 1,
      "why": {
-      "en": "The Abbe limit is about λ/(2NA) ≈ 200 nm with green light at NA 1.4; most viruses are 20–300 nm. Large poxviruses sit near the limit, and fluorescence can detect, but not resolve, smaller particles."
+      "en": "The Abbe limit is about λ/(2NA) ≈ 200 nm with green light at NA 1.4; most viruses are 20–300 nm. Large poxviruses sit near the limit, and fluorescence can detect, but not resolve, smaller particles.",
+      "es": "El límite de Abbe es de unos λ/(2NA) ≈ 200 nm con luz verde y NA 1,4; la mayoría de los virus miden 20–300 nm. Los poxvirus grandes están cerca del límite, y la fluorescencia puede detectar, pero no resolver, partículas más pequeñas.",
+      "ht": "Limit Abbe a se anviwon λ/(2NA) ≈ 200 nm ak limyè vèt ak NA 1,4; pifò viris mezire 20–300 nm. Gwo pokviris yo toupre limit lan, e fliyoresans ka detekte patikil ki pi piti yo, men li pa ka separe yo."
      }
     },
     {
      "q": {
-      "en": "What did the 1919 eclipse measurement show?"
+      "en": "What did the 1919 eclipse measurement show?",
+      "es": "¿Qué mostró la medición del eclipse de 1919?",
+      "ht": "Kisa mezi eklips 1919 la te montre?"
      },
      "options": {
       "en": [
        "Gravity bends light",
        "Light has mass",
        "The Sun is hollow"
+      ],
+      "es": [
+       "La gravedad curva la luz",
+       "La luz tiene masa",
+       "El Sol es hueco"
+      ],
+      "ht": [
+       "Gravite koube limyè",
+       "Limyè gen mas",
+       "Solèy la vid anndan"
       ]
      },
      "answer": 0,
      "why": {
-      "en": "Starlight passing the Sun was deflected by about the amount general relativity predicted. The 1919 uncertainties were large; later radio measurements confirmed the prediction to high precision."
+      "en": "Starlight passing the Sun was deflected by about the amount general relativity predicted. The 1919 uncertainties were large; later radio measurements confirmed the prediction to high precision.",
+      "es": "La luz de las estrellas que pasaba cerca del Sol se desvió más o menos lo que predijo la relatividad general. Las incertidumbres de 1919 eran grandes; mediciones posteriores con radio confirmaron la predicción con gran precisión.",
+      "ht": "Limyè zetwal ki te pase toupre Solèy la te devye anviwon kantite relativite jeneral te prevwa a. Ensètitid 1919 yo te gwo; pita mezi ak radyo te konfime prediksyon an ak anpil presizyon."
      }
     }
    ]
@@ -8159,12 +8591,12 @@
   "es": {
    "status": "draft",
    "reviewedBy": null,
-   "coverage": "interface, concept titles and definitions, some lesson text"
+   "coverage": "interface; concept titles and definitions; full lessons, investigations and quizzes for the seven-concept demonstration path"
   },
   "ht": {
    "status": "draft",
    "reviewedBy": null,
-   "coverage": "interface, concept titles and definitions"
+   "coverage": "interface; concept titles and definitions; full lessons, investigations and quizzes for the seven-concept demonstration path"
   }
  }
 }
