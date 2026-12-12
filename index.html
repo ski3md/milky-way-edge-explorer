@@ -485,7 +485,7 @@ const labels = [
 labels.forEach(l => { l.el = document.createElement(l.cls === 'sun' ? 'button' : 'div'); l.el.className = 'lab ' + l.cls; l.el.textContent = l.t; $('labels').appendChild(l.el); });
 // The Sun's label opens the scale note: where the solar system is, and the way to the Solar system lab.
 labels[1].el.type = 'button'; labels[1].el.setAttribute('aria-controls', 'scaleNote'); labels[1].el.setAttribute('aria-expanded', 'false');
-labels[1].el.setAttribute('aria-label', 'Sun, 26,000 light-years from the centre: where is the solar system?');
+labels[1].el.setAttribute('aria-label', 'Sun · 26,000 ly: where is the solar system?'); // starts with the visible text (WCAG 2.5.3)
 labels[1].el.onclick = () => { noteOpener = labels[1].el; goView('sun'); };
 $('scaleClose').onclick = () => closeNote();
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('scaleNote').hidden) { e.preventDefault(); closeNote(); } });

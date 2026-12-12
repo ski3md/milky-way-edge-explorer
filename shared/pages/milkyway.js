@@ -39,7 +39,7 @@ export default [
 ["Glow effect<small>Turn off if the page feels slow</small>", "Efecto de brillo<small>Apágalo si la página va lenta</small>", "Efè klète<small>Etenn li si paj la mache dousman</small>"],
 ["Galactic center · Sgr A*", "Centro galáctico · Sgr A*", "Sant galaksi a · Sgr A*"],
 ["Sun · {#} ly", "Sol · {#} años luz", "Solèy · {#} ane limyè"],
-["Sun, 26,000 light-years from the centre: where is the solar system?", "Sol, a 26 000 años luz del centro: ¿dónde está el sistema solar?", "Solèy, 26 000 ane limyè de sant lan: ki kote sistèm solè a ye?"],
+["Sun · {#} ly: where is the solar system?", "Sol · {#} años luz: ¿dónde está el sistema solar?", "Solèy · {#} ane limyè: ki kote sistèm solè a ye?"],
 ["Milky Way (we are here)", "Vía Láctea (aquí estamos)", "Lavwa Lakte (nou la a)"],
 ["The solar system is here, too small to see", "El sistema solar está aquí, demasiado pequeño para verse", "Sistèm solè a la a, men li twò piti pou nou wè l"],
 ["The yellow dot marks the Sun. It is drawn about 900 light-years wide so you can find it. The real solar system, out to Neptune's orbit, is about 8 light-hours across: roughly 100 million times smaller than the galaxy on this map.",
