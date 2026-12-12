@@ -104,7 +104,7 @@
    "desc": {
     "en": "Knowledge of a culture, living or historical, reported from a published source with attribution; not a scientific claim.",
     "es": "Saber de una cultura, viva o histórica, tomado de una fuente publicada y atribuida; no es una afirmación científica.",
-    "ht": "Konesans yon kilti, vivan oswa istorik, ki soti nan yon sous pibliye ak non otè l; se pa yon afimasyon syantifik."
+    "ht": "Konesans yon kilti, vivan oswa istorik, ki soti nan yon sous pibliye ak non sous la; se pa yon afimasyon syantifik."
    },
    "ht": "Konesans kiltirèl"
   },
@@ -617,7 +617,7 @@
      "kind": "history",
      "text": {
       "en": "Al-Khāzinī's Book of the Balance of Wisdom (1121, written in Merv, in today's Turkmenistan) described precision balances and tables of specific weights for metals and minerals, used to test purity.",
-      "es": "El Libro de la Balanza de la Sabiduría de al-Jaziní (1121, escrito en Merv, en el actual Turkmenistán) describió balanzas de precisión y tablas de pesos específicos de metales y minerales, usadas para comprobar su pureza.",
+      "es": "El Libro de la Balanza de la Sabiduría de al-Khāzinī (1121, escrito en Merv, en el actual Turkmenistán) describió balanzas de precisión y tablas de pesos específicos de metales y minerales, usadas para comprobar su pureza.",
       "ht": "Liv Balans Sajès al-Khāzinī a (1121, ekri nan Merv, nan Tirkmenistan jodi a) te dekri balans presizyon ak tablo pwa espesifik metal ak mineral, yo te sèvi avè yo pou teste pite."
      },
      "source": "khanikoff-1859",
@@ -630,7 +630,7 @@
      "region": "west-asia",
      "title": {
       "en": "Al-Khāzinī's Balance of Wisdom",
-      "es": "La Balanza de la Sabiduría de al-Jaziní",
+      "es": "La Balanza de la Sabiduría de al-Khāzinī",
       "ht": "Balans Sajès al-Khāzinī"
      }
     }
@@ -1203,7 +1203,7 @@
      "kind": "history",
      "text": {
       "en": "Āryabhaṭa (India, 499 CE) taught in the Āryabhaṭīya that the apparent daily motion of the stars is caused by Earth spinning on its axis.",
-      "es": "Aryabhata (India, 499 e. c.) enseñó en el Aryabhatiya que el movimiento diario aparente de las estrellas se debe a que la Tierra gira sobre su eje.",
+      "es": "Āryabhaṭa (India, 499 e. c.) enseñó en el Āryabhaṭīya que el movimiento diario aparente de las estrellas se debe a que la Tierra gira sobre su eje.",
       "ht": "Āryabhaṭa (End, 499 epòk nou) te anseye nan Āryabhaṭīya a ke mouvman zetwal yo sanble fè chak jou a soti nan Latè k ap vire sou aks li."
      },
      "source": "clark-1930",
@@ -1771,7 +1771,7 @@
      "text": {
       "en": "Measuring time precisely: Su Song's astronomical clock tower in Kaifeng, China (built about 1088–1092, described in his 1092 treatise), used a water-driven escapement to keep time and turn an armillary sphere, building on earlier escapements by Yi Xing (725) and Zhang Sixun (976). It preceded the first weight-driven mechanical clocks in Europe by about two centuries.",
       "es": "Medir el tiempo con precisión: la torre del reloj astronómico de Su Song en Kaifeng, China (construida hacia 1088–1092 y descrita en su tratado de 1092), usaba un escape movido por agua para marcar el tiempo y hacer girar una esfera armilar, a partir de escapes anteriores de Yi Xing (725) y Zhang Sixun (976). Precedió en unos dos siglos a los primeros relojes mecánicos de pesas de Europa.",
-      "ht": "Mezire tan ak presizyon: gwo fò revèy astwonomik Su Song nan Kaifeng, Lachin (bati anviwon 1088–1092, dekri nan trete li te ekri an 1092), te sèvi ak yon echapman dlo fè mache pou kenbe lè e fè yon esfè amilè vire, apati echapman pi ansyen Yi Xing (725) ak Zhang Sixun (976). Li te vini anviwon de syèk anvan premye revèy mekanik ak pwa an Ewòp."
+      "ht": "Mezire tan ak presizyon: tou revèy astwonomik Su Song nan Kaifeng, Lachin (bati anviwon 1088–1092, dekri nan trete li te ekri an 1092), te sèvi ak yon echapman dlo fè mache pou kenbe lè e fè yon esfè amilè vire, apati echapman pi ansyen Yi Xing (725) ak Zhang Sixun (976). Li te vini anviwon de syèk anvan premye revèy mekanik ak pwa an Ewòp."
      },
      "source": "needham-1960",
      "year": 1092,
@@ -1784,7 +1784,7 @@
      "title": {
       "en": "Su Song's astronomical clock tower",
       "es": "La torre del reloj astronómico de Su Song",
-      "ht": "Gwo fò revèy astwonomik Su Song"
+      "ht": "Tou revèy astwonomik Su Song"
      }
     }
    ],
@@ -2041,7 +2041,7 @@
      "text": {
       "en": "With green light and a 1.4 NA oil objective, the best resolution is about 200 nm, so bacteria are resolved but most viruses are not resolved by ordinary light microscopy.",
       "es": "Con luz verde y un objetivo de inmersión en aceite de AN 1,4, la mejor resolución es de unos 200 nm, así que las bacterias se resuelven, pero la mayoría de los virus no se resuelven con la microscopía óptica común.",
-      "ht": "Ak limyè vèt ak yon objektif lwil NA 1,4, pi bon rezolisyon an se anviwon 200 nm, kidonk nou ka separe bakteri, men pifò viris pa ka separe ak mikwoskòp limyè òdinè."
+      "ht": "Ak limyè vèt ak yon objektif lwil NA 1,4, pi bon rezolisyon an se anviwon 200 nm, kidonk nou ka distenge bakteri, men pifò viris pa ka distenge ak mikwoskòp limyè òdinè."
      },
      "concept": "microscopy-resolution"
     }
@@ -2052,7 +2052,7 @@
      "text": {
       "en": "Ibn al-Haytham's Book of Optics (Cairo, early 11th century) argued from experiment that vision occurs when light enters the eye, and used darkened rooms with pinholes to study light travelling in straight lines.",
       "es": "El Libro de óptica de Ibn al-Haytham (El Cairo, principios del siglo XI) defendió con experimentos que la visión ocurre cuando la luz entra en el ojo, y usó cuartos oscuros con un agujero pequeño para estudiar cómo la luz viaja en línea recta.",
-      "ht": "Liv Optik Ibn al-Haytham (Kè, kòmansman 11yèm syèk) te demontre ak eksperyans ke nou wè lè limyè antre nan je a, e li te sèvi ak chanm fènwa ki gen yon ti twou pou etidye limyè k ap vwayaje an liy dwat."
+      "ht": "Liv Optik Ibn al-Haytham (Kè, kapital Lejip, kòmansman 11yèm syèk) te defann, apati eksperyans, lide ke nou wè lè limyè antre nan je a, e li te sèvi ak chanm fènwa ki gen yon ti twou pou etidye limyè k ap vwayaje an liy dwat."
      },
      "source": "sabra-1989",
      "year": 1020,
@@ -3238,7 +3238,7 @@
      "text": {
       "en": "Tissue, like dust, scatters and absorbs short wavelengths most. Pulse oximeters use red and infrared light partly because these get through skin and blood, just as astronomers use infrared to see through dust.",
       "es": "El tejido, como el polvo, dispersa y absorbe sobre todo las longitudes de onda cortas. Los oxímetros de pulso usan luz roja e infrarroja en parte porque atraviesan la piel y la sangre, igual que los astrónomos usan el infrarrojo para ver a través del polvo.",
-      "ht": "Tisi, tankou pousyè, gaye e absòbe sitou longè vag ki kout yo. Oksimèt pou pou yo sèvi ak limyè wouj ak enfrawouj an pati paske yo travèse po ak san, menm jan astwonòm yo sèvi ak enfrawouj pou wè atravè pousyè."
+      "ht": "Tisi, tankou pousyè, gaye e absòbe sitou longè vag ki kout yo. Oksimèt yo mete sou dwèt (oksimèt pou) sèvi ak limyè wouj ak enfrawouj an pati paske yo travèse po ak san, menm jan astwonòm yo sèvi ak enfrawouj pou wè atravè pousyè."
      },
      "concept": "light"
     }
@@ -3360,8 +3360,8 @@
      "source": "nma-songlines",
      "text": {
       "en": "In the Western and Central Deserts of Australia, the Seven Sisters are pursued across the land by a man, Wati Nyiru, and finally rise into the night sky as the Pleiades. The story was shared in the National Museum of Australia's 2017 exhibition, developed in collaboration with senior Martu, Anangu Pitjantjatjara Yankunytjatjara and Ngaanyatjarra custodians.",
-      "es": "En los desiertos Occidental y Central de Australia, un hombre, Wati Nyiru, persigue a las Siete Hermanas a través de la tierra, y al final ellas suben al cielo nocturno como las Pléyades. El relato se compartió en la exposición de 2017 del Museo Nacional de Australia, desarrollada en colaboración con custodios mayores martu, anangu pitjantjatjara yankunytjatjara y ngaanyatjarra.",
-      "ht": "Nan Dezè Lwès ak Dezè Santral Ostrali, yon gason, Wati Nyiru, kouri dèyè Sèt Sè yo atravè peyi a, e alafen yo monte nan syèl lannwit lan kòm Pleyad yo. Istwa a te pataje nan ekspozisyon 2017 Mize Nasyonal Ostrali a, ki te devlope an kolaborasyon ak gadyen ansyen martu, anangu pitjantjatjara yankunytjatjara ak ngaanyatjarra."
+      "es": "En los desiertos Occidental y Central de Australia, un hombre, Wati Nyiru, persigue a las Siete Hermanas a través de la tierra, y al final ellas suben al cielo nocturno como las Pléyades. El relato se compartió en la exposición de 2017 del Museo Nacional de Australia, desarrollada en colaboración con custodios mayores Martu, Anangu Pitjantjatjara Yankunytjatjara y Ngaanyatjarra.",
+      "ht": "Nan Dezè Lwès ak Dezè Santral Ostrali, yon gason, Wati Nyiru, kouri dèyè Sèt Sè yo atravè peyi a, e alafen yo monte nan syèl lannwit lan kòm Pleyad yo. Istwa a te pataje nan ekspozisyon 2017 Mize Nasyonal Ostrali a, ki te devlope an kolaborasyon ak gran gadyen Martu, Anangu Pitjantjatjara Yankunytjatjara ak Ngaanyatjarra."
      }
     }
    ]
@@ -3733,7 +3733,7 @@
      "kind": "history",
      "text": {
       "en": "In his Book of Fixed Stars (964 CE), the Persian astronomer ʿAbd al-Raḥmān al-Ṣūfī described a small cloud in the constellation Andromeda: the earliest known written record of the Andromeda galaxy.",
-      "es": "En su Libro de las estrellas fijas (964 e. c.), el astrónomo persa Abd al-Rahman al-Sufi describió una pequeña nube en la constelación de Andrómeda: el registro escrito más antiguo que se conoce de la galaxia de Andrómeda.",
+      "es": "En su Libro de las estrellas fijas (964 e. c.), el astrónomo persa ʿAbd al-Raḥmān al-Ṣūfī describió una pequeña nube en la constelación de Andrómeda: el registro escrito más antiguo que se conoce de la galaxia de Andrómeda.",
       "ht": "Nan Liv Zetwal Fiks li (964 epòk nou), astwonòm pès ʿAbd al-Raḥmān al-Ṣūfī te dekri yon ti nwaj nan konstelasyon Andwomèd: pi ansyen dosye ekri nou konnen sou galaksi Andwomèd."
      },
      "source": "sciencemuseum-alsufi",
@@ -3746,7 +3746,7 @@
      "region": "west-asia",
      "title": {
       "en": "Al-Ṣūfī records the Andromeda galaxy",
-      "es": "Al-Sufi registra la galaxia de Andrómeda",
+      "es": "Al-Ṣūfī registra la galaxia de Andrómeda",
       "ht": "Al-Ṣūfī ekri sou galaksi Andwomèd"
      }
     }
@@ -3848,8 +3848,8 @@
      "kind": "culture",
      "text": {
       "en": "Emu in the Sky: described in detail by Kamilaroi and Euahlayi knowledge holders, and known to many other Aboriginal nations.",
-      "es": "El Emú del Cielo: descrito en detalle por portadores del conocimiento kamilaroi y euahlayi, y conocido por muchas otras naciones aborígenes.",
-      "ht": "Emou nan Syèl la: moun ki kenbe konesans kamilaroi ak euahlayi yo dekri l an detay, e anpil lòt nasyon aborijèn konnen l."
+      "es": "El Emú del Cielo: descrito en detalle por portadores del conocimiento Kamilaroi y Euahlayi, y conocido por muchas otras naciones aborígenes.",
+      "ht": "Emou nan Syèl la: moun ki kenbe konesans Kamilaroi ak Euahlayi yo dekri l an detay, e anpil lòt nasyon Aborijèn konnen l."
      },
      "source": "fuller-2014",
      "year": null,
@@ -3921,8 +3921,8 @@
      "efecto Doppler"
     ],
     "ht": [
-     "deplasman nan wouj",
-     "deplasman nan ble",
+     "dekalaj nan wouj",
+     "dekalaj nan ble",
      "efè Doppler"
     ]
    },
@@ -3980,7 +3980,7 @@
      "label": {
       "en": "Redshift colouring near a black hole",
       "es": "Colores de corrimiento cerca de un agujero negro",
-      "ht": "Koulè deplasman toupre yon twou nwa"
+      "ht": "Koulè dekalaj toupre yon twou nwa"
      }
     },
     {
@@ -4109,7 +4109,7 @@
      "label": {
       "en": "Iron in the element table",
       "es": "El hierro en la tabla",
-      "ht": "Fè nan tablo eleman yo"
+      "ht": "Eleman fè a nan tablo peryodik la"
      }
     }
    ],
@@ -4247,7 +4247,7 @@
      },
      "text": {
       "en": "The iodine in thyroid hormone was most likely made in colliding neutron stars. Radioactive iodine-131, made in reactors, is used mainly to treat an overactive thyroid and thyroid cancer, because the gland concentrates iodine.",
-      "es": "El yodo de la hormona tiroidea probablemente se formó en colisiones de estrellas de neutrones. El yodo-131 radiactivo, fabricado en reactores, se usa sobre todo para tratar la tiroides hiperactiva y el cáncer de tiroides, porque la glándula concentra el yodo.",
+      "es": "El yodo de la hormona tiroidea muy probablemente se formó en colisiones de estrellas de neutrones. El yodo-131 radiactivo, fabricado en reactores, se usa sobre todo para tratar la tiroides hiperactiva y el cáncer de tiroides, porque la glándula concentra el yodo.",
       "ht": "Yòd ki nan òmòn tiwoyid la gen plis chans te fèt nan kolizyon zetwal netwon. Yòd-131 radyoaktif, yo fè nan reyaktè, sèvi sitou pou trete tiwoyid ki twò aktif ak kansè tiwoyid, paske glann lan konsantre yòd."
      },
      "concept": "atom"
@@ -4719,7 +4719,7 @@
        "the scanner is tuned to it by choice"
       ],
       "es": [
-       "esa es la vida media del trazador",
+       "esa es la semivida del trazador",
        "esa es la masa de un electrón expresada como energía",
        "el escáner está ajustado a ese valor por elección"
       ],
@@ -4848,13 +4848,13 @@
      "region": "south-asia",
      "title": {
       "en": "Al-Bīrūnī measures the size of the Earth",
-      "es": "Al-Biruni mide el tamaño de la Tierra",
+      "es": "Al-Bīrūnī mide el tamaño de la Tierra",
       "ht": "Al-Bīrūnī mezire gwosè Latè"
      },
      "source": "mactutor-biruni",
      "text": {
       "en": "Near Nandana fort (in today's Pakistan), al-Bīrūnī measured the height of a hill and how far the horizon dipped below level from its top. With trigonometry, those two numbers give the radius of the Earth, and his result was close to the modern value.",
-      "es": "Cerca del fuerte de Nandana (en el actual Pakistán), al-Biruni midió la altura de una colina y cuánto bajaba el horizonte por debajo de la horizontal visto desde su cima. Con trigonometría, esos dos números dan el radio de la Tierra, y su resultado se acercó al valor moderno.",
+      "es": "Cerca del fuerte de Nandana (en el actual Pakistán), al-Bīrūnī midió la altura de una colina y cuánto bajaba el horizonte por debajo de la horizontal visto desde su cima. Con trigonometría, esos dos números dan el radio de la Tierra, y su resultado se acercó al valor moderno.",
       "ht": "Toupre fò Nandana (nan Pakistan jodi a), al-Bīrūnī te mezire wotè yon ti mòn ak konbyen orizon an te desann anba nivo a lè ou gade l depi tèt mòn lan. Ak trigonometri, de nonb sa yo bay reyon Latè, e rezilta li te pre valè modèn nan."
      }
     }
@@ -4977,7 +4977,7 @@
      "kind": "history",
      "text": {
       "en": "In 14th-century Damascus, Ibn al-Shāṭir, timekeeper of the Umayyad Mosque, built Earth-centred planetary models whose mathematics is essentially identical to models Copernicus used later; whether Copernicus knew of them is debated.",
-      "es": "En el Damasco del siglo XIV, Ibn al-Shatir, encargado de medir el tiempo en la Mezquita de los Omeyas, construyó modelos planetarios centrados en la Tierra cuyas matemáticas son esencialmente idénticas a las de los modelos que Copérnico usó después; se discute si Copérnico los conocía.",
+      "es": "En el Damasco del siglo XIV, Ibn al-Shāṭir, encargado de medir el tiempo en la Mezquita de los Omeyas, construyó modelos planetarios centrados en la Tierra cuyas matemáticas son esencialmente idénticas a las de los modelos que Copérnico usó después; se discute si Copérnico los conocía.",
       "ht": "Nan Damas 14yèm syèk, Ibn al-Shāṭir, moun ki te kenbe lè nan Moske Omeyad la, te bati modèl planèt ki gen Latè nan mitan, e matematik yo prèske idantik ak modèl Kopènik te sèvi pita; moun toujou ap diskite si Kopènik te konnen yo."
      },
      "source": "king-ibn-shatir",
@@ -4990,7 +4990,7 @@
      "region": "west-asia",
      "title": {
       "en": "Ibn al-Shāṭir's planetary models",
-      "es": "Los modelos planetarios de Ibn al-Shatir",
+      "es": "Los modelos planetarios de Ibn al-Shāṭir",
       "ht": "Modèl planèt Ibn al-Shāṭir"
      }
     }
@@ -5005,7 +5005,7 @@
      "q": {
       "en": "Mars is about 1.5 times farther from the Sun than Earth. How long is its year?",
       "es": "Marte está unas 1,5 veces más lejos del Sol que la Tierra. ¿Cuánto dura su año?",
-      "ht": "Mas anviwon 1,5 fwa pi lwen Solèy la pase Latè. Konbyen tan ane li dire?"
+      "ht": "Planèt Mas anviwon 1,5 fwa pi lwen Solèy la pase Latè. Konbyen tan ane li dire?"
      },
      "options": {
       "en": [
@@ -5034,19 +5034,19 @@
     "manipulate": {
      "en": "In the solar system lab, follow Mars and speed up time. In the Kepler plot, invent planets at different distances.",
      "es": "En el laboratorio del sistema solar, sigue a Marte y acelera el tiempo. En la gráfica de Kepler, inventa planetas a distintas distancias.",
-     "ht": "Nan laboratwa sistèm solè a, swiv Mas e fè tan an ale pi vit. Nan graf Kepler a, envante planèt a diferan distans."
+     "ht": "Nan laboratwa sistèm solè a, swiv planèt Mas e fè tan an ale pi vit. Nan graf Kepler a, envante planèt a diferan distans."
     },
     "measure": {
      "en": "Read the lap time the model measures for Mars and compare it with NASA's 687 days.",
      "es": "Lee el tiempo de vuelta que mide el modelo para Marte y compáralo con los 687 días de la NASA.",
-     "ht": "Li tan wonn modèl la mezire pou Mas e konpare l ak 687 jou NASA a."
+     "ht": "Li tan wonn modèl la mezire pou planèt Mas e konpare l ak 687 jou NASA a."
     },
     "calculate": {
      "eq": "kepler-third",
      "prompt": {
       "en": "Use the Sun's mass, M = 1.989 × 10³⁰ kg, and Mars's distance, r = 2.28 × 10¹¹ m. Find its year in seconds.",
       "es": "Usa la masa del Sol, M = 1,989 × 10³⁰ kg, y la distancia de Marte, r = 2,28 × 10¹¹ m. Calcula su año en segundos.",
-      "ht": "Sèvi ak mas Solèy la, M = 1,989 × 10³⁰ kg, ak distans Mas, r = 2,28 × 10¹¹ m. Kalkile ane li an segonn."
+      "ht": "Sèvi ak mas Solèy la, M = 1,989 × 10³⁰ kg, ak distans planèt Mas, r = 2,28 × 10¹¹ m. Kalkile ane li an segonn."
      },
      "answer": 59370000.0,
      "tol": 0.02,
@@ -5172,7 +5172,7 @@
     "beginner": {
      "en": "Eight planets go round the Sun. The four inner ones (Mercury, Venus, Earth, Mars) are small and rocky; the four outer ones (Jupiter, Saturn, Uranus, Neptune) are giants of gas and ice. Light from the Sun takes about 8 minutes to reach Earth and about 4 hours to reach Neptune.",
      "es": "Ocho planetas giran alrededor del Sol. Los cuatro interiores (Mercurio, Venus, la Tierra, Marte) son pequeños y rocosos; los cuatro exteriores (Júpiter, Saturno, Urano, Neptuno) son gigantes de gas y hielo. La luz del Sol tarda unos 8 minutos en llegar a la Tierra y unas 4 horas en llegar a Neptuno.",
-     "ht": "Uit planèt fè wonn Solèy la. Kat ki anndan yo (Mèki, Venis, Latè, Mas) piti e fèt ak wòch; kat ki deyò yo (Jipitè, Satin, Iranis, Neptin) se jeyan gaz ak glas. Limyè Solèy la pran anviwon 8 minit pou rive sou Latè e anviwon 4 èdtan pou rive sou Neptin."
+     "ht": "Uit planèt fè wonn Solèy la. Kat ki anndan yo (Mèki, Venis, Latè ak planèt Mas) piti e fèt ak wòch; kat ki deyò yo (Jipitè, Satin, Iranis, Neptin) se jeyan gaz ak glas. Limyè Solèy la pran anviwon 8 minit pou rive sou Latè e anviwon 4 èdtan pou rive sou Neptin."
     },
     "intermediate": {
      "en": "Distances: Earth is on average 149.6 million km from the Sun (1 astronomical unit); Neptune about 30 times farther. Orbits are nearly circular: Earth's distance changes only from 147.1 to 152.1 million km. All the planets orbit in the same direction and nearly in the same plane, a leftover of the spinning disk of gas and dust they formed from about 4.6 billion years ago.",
@@ -5227,7 +5227,7 @@
      "kind": "history",
      "text": {
       "en": "In his Āryabhaṭīya (499 CE), the Indian astronomer Āryabhaṭa held that Earth rotates on its axis, explaining the daily turning of the sky, and gave a sidereal day close to the modern value.",
-      "es": "En su Aryabhatiya (499 e. c.), el astrónomo indio Aryabhata sostuvo que la Tierra gira sobre su eje, lo que explica el giro diario del cielo, y dio un día sideral cercano al valor moderno.",
+      "es": "En su Āryabhaṭīya (499 e. c.), el astrónomo indio Āryabhaṭa sostuvo que la Tierra gira sobre su eje, lo que explica el giro diario del cielo, y dio un día sideral cercano al valor moderno.",
       "ht": "Nan Āryabhaṭīya li (499 epòk nou), astwonòm endyen Āryabhaṭa te di Latè vire sou aks li, sa ki eksplike jan syèl la vire chak jou, e li te bay yon jou sideral ki pre valè modèn nan."
      },
      "source": "datta-2006",
@@ -5240,7 +5240,7 @@
      "region": "south-asia",
      "title": {
       "en": "Āryabhaṭa: Earth spins",
-      "es": "Aryabhata: la Tierra gira",
+      "es": "Āryabhaṭa: la Tierra gira",
       "ht": "Āryabhaṭa: Latè vire"
      }
     },
@@ -5249,7 +5249,7 @@
      "text": {
       "en": "The Maya Venus Table in the Dresden Codex tracked Venus's 584-day cycle (more exactly 583.92 days) and corrected for the fraction; historian Gerardo Aldana argues the correction was worked out at Chich'en Itza in the 10th century.",
       "es": "La Tabla de Venus maya del Códice de Dresde seguía el ciclo de 584 días de Venus (más exactamente 583,92 días) y corregía la fracción; el historiador Gerardo Aldana sostiene que la corrección se calculó en Chich'en Itza en el siglo X.",
-      "ht": "Tablo Venis maya ki nan Kodèks Dresde a te swiv sik 584 jou Venis (pi egzakteman 583,92 jou) e li te korije fraksyon an; istoryen Gerardo Aldana di koreksyon an te kalkile nan Chich'en Itza nan 10yèm syèk."
+      "ht": "Tablo Venis maya ki nan Kodèks Dresde a te swiv sik 584 jou Venis (pi egzakteman 583,92 jou) e li te korije fraksyon an; istoryen Gerardo Aldana soutni koreksyon an te kalkile nan Chich'en Itza nan 10yèm syèk."
      },
      "source": "aldana-2016",
      "year": 950,
@@ -5270,7 +5270,7 @@
      "year": 1437,
      "date": {
       "en": "1420s–1437",
-      "es": "década de 1420–1437",
+      "es": "de la década de 1420 a 1437",
       "ht": "ane 1420 yo–1437"
      },
      "region": "west-asia",
@@ -5282,7 +5282,7 @@
      "source": "mactutor-ulughbeg",
      "text": {
       "en": "Ulugh Beg, ruler of Samarkand, founded a school and a great observatory where al-Kāshī, Qāḍīzāde and others measured the planets and stars. Their tables (the Zīj-i Sulṭānī) included a catalogue of about a thousand stars, whose old positions from Ptolemy were checked and corrected by new observation (1437).",
-      "es": "Ulugh Beg, gobernante de Samarcanda, fundó una escuela y un gran observatorio donde al-Kashi, Qadizade y otros midieron los planetas y las estrellas. Sus tablas (el Zij-i Sultani) incluían un catálogo de unas mil estrellas, cuyas posiciones antiguas tomadas de Ptolomeo se comprobaron y corrigieron con nuevas observaciones (1437).",
+      "es": "Ulugh Beg, gobernante de Samarcanda, fundó una escuela y un gran observatorio donde al-Kāshī, Qāḍīzāde y otros midieron los planetas y las estrellas. Sus tablas (el Zīj-i Sulṭānī) incluían un catálogo de unas mil estrellas, cuyas posiciones antiguas tomadas de Ptolomeo se comprobaron y corrigieron con nuevas observaciones (1437).",
       "ht": "Ulugh Beg, chèf Samakand, te fonde yon lekòl ak yon gwo obsèvatwa kote al-Kāshī, Qāḍīzāde ak lòt moun te mezire planèt ak zetwal yo. Tablo yo (Zīj-i Sulṭānī) te gen ladan yo yon katalòg anviwon mil zetwal, ki gen ansyen pozisyon Ptoleme yo te verifye e korije ak nouvo obsèvasyon (1437)."
      }
     }
@@ -5554,7 +5554,7 @@
      "source": "sofaer-1979",
      "text": {
       "en": "Near the top of Fajada Butte in Chaco Canyon (New Mexico), three stone slabs lean against a cliff carved with spirals. Close to noon on midsummer's day a thin blade of light runs through the centre of the large spiral, with other light patterns at the equinoxes and midwinter. Researchers read it as an Ancestral Puebloan solar calendar marker.",
-      "es": "Cerca de la cima de Fajada Butte, en el cañón del Chaco (Nuevo México), tres losas de piedra se apoyan contra un acantilado tallado con espirales. Cerca del mediodía del día de pleno verano, una delgada hoja de luz atraviesa el centro de la espiral grande, y aparecen otros patrones de luz en los equinoccios y en pleno invierno. Los investigadores lo interpretan como un marcador de calendario solar de los pueblos ancestrales.",
+      "es": "Cerca de la cima de Fajada Butte, en el cañón del Chaco (Nuevo México), tres losas de piedra se apoyan contra un acantilado tallado con espirales. Cerca del mediodía del día de pleno verano, una delgada hoja de luz atraviesa el centro de la espiral grande, y aparecen otros patrones de luz en los equinoccios y en pleno invierno. Los investigadores lo interpretan como un marcador de calendario solar de los puebloanos ancestrales (ancestros de los pueblos indígenas pueblo).",
       "ht": "Toupre tèt Fajada Butte nan kanyon Chaco (Nouvo Meksik), twa plak wòch apiye sou yon falèz ki gen espiral grave ladan l. Toupre midi jou mitan ete a, yon ti lam limyè fen pase nan mitan gwo espiral la, ak lòt modèl limyè nan ekinòks yo ak nan mitan livè. Chèchè yo li l kòm yon mak kalandriye solè pèp Ansèt Pueblo yo."
      }
     },
@@ -5939,7 +5939,7 @@
     },
     "advanced": {
      "en": "Fluorine-18's half-life is 109.8 minutes, so it is made in a cyclotron, often at a regional site a few hours away, and used the same day; tracers with shorter half-lives such as carbon-11 need a cyclotron on site. Real reconstruction filters the data or iterates, and corrects for gamma rays absorbed or scattered in the body; simple back-projection, as in this site's model, gives a blurred picture.",
-     "es": "El flúor-18 tiene una vida media de 109,8 minutos, así que se produce en un ciclotrón, a menudo en un centro regional a unas horas de distancia, y se usa el mismo día; trazadores de vida media más corta, como el carbono-11, necesitan un ciclotrón en el propio hospital. La reconstrucción real filtra los datos o itera, y corrige los rayos gamma absorbidos o dispersados en el cuerpo; la retroproyección simple, como en el modelo de este sitio, da una imagen borrosa.",
+     "es": "El flúor-18 tiene una semivida de 109,8 minutos, así que se produce en un ciclotrón, a menudo en un centro regional a unas horas de distancia, y se usa el mismo día; trazadores de vida media más corta, como el carbono-11, necesitan un ciclotrón en el propio hospital. La reconstrucción real filtra los datos o itera, y corrige los rayos gamma absorbidos o dispersados en el cuerpo; la retroproyección simple, como en el modelo de este sitio, da una imagen borrosa.",
      "ht": "Fliyò-18 gen yon demi-vi 109,8 minit, kidonk yo fabrike l nan yon siklotwon, souvan nan yon sant rejyonal ki a kèk èdtan, e yo sèvi avè l menm jou a; trasè ki gen demi-vi ki pi kout tankou kabòn-11 bezwen yon siklotwon sou plas. Vrè rekonstriksyon an filtre done yo oswa li repete kalkil yo, e li korije reyon gama kò a absòbe oswa gaye; senp retwo-pwojeksyon, tankou nan modèl sit sa a, bay yon imaj ki flou."
     }
    },
@@ -6156,7 +6156,7 @@
      "kind": "history",
      "text": {
       "en": "Brahmagupta's Brāhmasphuṭasiddhānta (628 CE) gave rules for adding, subtracting and multiplying with zero and with negative numbers (\"debts\" and \"fortunes\").",
-      "es": "El Brahmasphutasiddhanta de Brahmagupta (628 e. c.) dio reglas para sumar, restar y multiplicar con el cero y con números negativos («deudas» y «fortunas»).",
+      "es": "El Brāhmasphuṭasiddhānta de Brahmagupta (628 e. c.) dio reglas para sumar, restar y multiplicar con el cero y con números negativos («deudas» y «fortunas»).",
       "ht": "Brāhmasphuṭasiddhānta Brahmagupta a (628 epòk nou) te bay règ pou adisyone, soustrè ak miltipliye ak zewo ak nonb negatif («dèt» ak «richès»)."
      },
      "source": "mactutor-brahmagupta",
@@ -6177,8 +6177,8 @@
      "kind": "history",
      "text": {
       "en": "Surviving Maya numbers, mostly calendar counts, use three signs: a dot for one, a bar for five and a shell for zero.",
-      "es": "Los números mayas que se conservan, casi todos cuentas calendáricas, usan tres signos: un punto para el uno, una barra para el cinco y una concha para el cero.",
-      "ht": "Nonb maya ki rete yo, prèske tout se kont kalandriye, sèvi ak twa siy: yon pwen pou en, yon ba pou senk ak yon kokiy pou zewo."
+      "es": "Los números mayas que se conservan, en su mayoría cuentas calendáricas, usan tres signos: un punto para el uno, una barra para el cinco y una concha para el cero.",
+      "ht": "Nonb maya ki rete yo, sitou kont kalandriye, sèvi ak twa siy: yon pwen pou en, yon ba pou senk ak yon kokiy pou zewo."
      },
      "source": "mactutor-maya",
      "year": 300,
@@ -6653,7 +6653,7 @@
      "kind": "history",
      "text": {
       "en": "The word \"algorithm\", a step-by-step recipe, comes from the name of al-Khwārizmī, a scholar in 9th-century Baghdad whose book on calculation also gave us the word \"algebra\".",
-      "es": "La palabra «algoritmo», una receta paso a paso, viene del nombre de al-Juarismi, un sabio del Bagdad del siglo IX cuyo libro sobre el cálculo también nos dio la palabra «álgebra».",
+      "es": "La palabra «algoritmo», una receta paso a paso, viene del nombre de al-Khwārizmī, un sabio del Bagdad del siglo IX cuyo libro sobre el cálculo también nos dio la palabra «álgebra».",
       "ht": "Mo «algoritm» lan, yon resèt etap pa etap, soti nan non al-Khwārizmī, yon save nan Bagdad 9yèm syèk, ki gen liv sou kalkil la te ban nou mo «aljèb» la tou."
      },
      "source": "mactutor-alkhwarizmi",
@@ -6666,7 +6666,7 @@
      "region": "west-asia",
      "title": {
       "en": "Al-Khwārizmī: \"algebra\" and \"algorithm\"",
-      "es": "Al-Juarismi: «álgebra» y «algoritmo»",
+      "es": "Al-Khwārizmī: «álgebra» y «algoritmo»",
       "ht": "Al-Khwārizmī: «aljèb» ak «algoritm»"
      }
     }
@@ -6762,7 +6762,7 @@
      "kind": "history",
      "text": {
       "en": "Later scholars of the Kerala school attributed infinite series for sine, cosine and arctangent to Mādhava of Sangamagrama (14th–15th centuries); his own writings are lost, but his followers recorded the series with proofs.",
-      "es": "Estudiosos posteriores de la escuela de Kerala atribuyeron series infinitas para el seno, el coseno y la arcotangente a Madhava de Sangamagrama (siglos XIV–XV); sus propios escritos se han perdido, pero sus seguidores registraron las series con demostraciones.",
+      "es": "Estudiosos posteriores de la escuela de Kerala atribuyeron series infinitas para el seno, el coseno y la arcotangente a Mādhava de Sangamagrama (siglos XIV–XV); sus propios escritos se han perdido, pero sus seguidores registraron las series con demostraciones.",
       "ht": "Save pita nan lekòl Kerala te atribiye seri enfini pou sinis, kosinis ak akotanjant bay Mādhava de Sangamagrama (14yèm–15yèm syèk); pwòp ekriti li yo pèdi, men disip li yo te ekri seri yo ak demonstrasyon."
      },
      "source": "mactutor-madhava",
@@ -6775,7 +6775,7 @@
      "region": "south-asia",
      "title": {
       "en": "Mādhava's infinite series",
-      "es": "Las series infinitas de Madhava",
+      "es": "Las series infinitas de Mādhava",
       "ht": "Seri enfini Mādhava"
      }
     }
@@ -6878,7 +6878,7 @@
      "kind": "history",
      "text": {
       "en": "Al-Kindī (about 801–873), working in Baghdad, broke secret codes by counting how often letters appear: one of the earliest recorded uses of statistical inference, in the oldest known book on code-breaking.",
-      "es": "Al-Kindi (hacia 801–873), que trabajaba en Bagdad, descifró códigos secretos contando con qué frecuencia aparecen las letras: uno de los primeros usos registrados de la inferencia estadística, en el libro de desciframiento de códigos más antiguo que se conoce.",
+      "es": "Al-Kindī (hacia 801–873), que trabajaba en Bagdad, descifró códigos secretos contando con qué frecuencia aparecen las letras: uno de los primeros usos registrados de la inferencia estadística, en el libro de desciframiento de códigos más antiguo que se conoce.",
       "ht": "Al-Kindī (anviwon 801–873), ki t ap travay nan Bagdad, te kase kòd sekrè lè l te konte konbyen fwa lèt yo parèt: youn nan premye fwa yo ekri sou itilizasyon enferans estatistik, nan pi ansyen liv nou konnen sou kase kòd."
      },
      "source": "broemeling-2011",
@@ -6891,7 +6891,7 @@
      "region": "west-asia",
      "title": {
       "en": "Al-Kindī counts letters to break codes",
-      "es": "Al-Kindi cuenta letras para descifrar códigos",
+      "es": "Al-Kindī cuenta letras para descifrar códigos",
       "ht": "Al-Kindī konte lèt pou kase kòd"
      }
     }
@@ -8717,7 +8717,7 @@
     ],
     "es": [
      "El movimiento circular necesita una aceleración centrípeta a = ω² r.",
-     "Se expresa en unidades de g: FCR = ω² r / g (RCF en la fórmula).",
+     "Se expresa en unidades de g: RCF = ω² r / g (FCR, fuerza centrífuga relativa).",
      "Con r en cm, es el atajo de laboratorio RCF ≈ 1,118 × 10⁻⁵ · r · rpm²."
     ],
     "ht": [
@@ -9109,7 +9109,7 @@
    "title": {
     "en": "Gravitational redshift",
     "es": "Corrimiento gravitacional al rojo",
-    "ht": "Deplasman gravitasyonèl nan wouj"
+    "ht": "Dekalaj gravitasyonèl nan wouj"
    },
    "latex": "\\frac{\\lambda_{\\text{far}}}{\\lambda_{\\text{sent}}} = \\frac{1}{\\sqrt{1 - \\dfrac{2GM}{r c^2}}}",
    "symbols": {
@@ -9222,7 +9222,7 @@
    "example": {
     "label": {
      "en": "Hovering at r = 3GM/c² from a 10-Sun black hole (3 M in the lab's units)",
-     "es": "Suspendida a r = 3GM/c² de un agujero negro de 10 soles (3 M en las unidades del laboratorio)",
+     "es": "Fuente suspendida a r = 3GM/c² de un agujero negro de 10 soles (3 M en las unidades del laboratorio)",
      "ht": "Kanpe a r = 3GM/c² nan yon twou nwa 10 solèy (3 M nan inite laboratwa a)"
     },
     "inputs": {
@@ -9814,7 +9814,7 @@
     "label": {
      "en": "Blank average 0.5, blank SD 0.8, low-sample SD 1.0",
      "es": "Promedio del blanco 0,5, DE del blanco 0,8, DE de la muestra baja 1,0",
-     "ht": "Mwayèn blan 0,5, DS blan 0,8, DS echantiyon ba 1,0"
+     "ht": "Mwayèn blan 0,5, devyasyon estanda (DS) blan 0,8, DS echantiyon ba 1,0"
     },
     "inputs": {
      "mb": 0.5,
@@ -9981,7 +9981,7 @@
      "tex": "T_{1/2}",
      "name": {
       "en": "half-life",
-      "es": "vida media",
+      "es": "semivida",
       "ht": "demi-vi"
      },
      "unit": "min",
@@ -10048,7 +10048,7 @@
     ],
     "es": [
      "Cada núcleo tiene la misma probabilidad de desintegrarse por minuto, independientemente de los demás.",
-     "Así que la cantidad que queda se reduce a la mitad cada vida media: A = A₀ × 2^(−t/T½)."
+     "Así que la cantidad que queda se reduce a la mitad en cada semivida: A = A₀ × 2^(−t/T½)."
     ],
     "ht": [
      "Chak nwayo gen menm chans pou l dezentegre chak minit, san rapò ak lòt yo.",

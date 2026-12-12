@@ -48,7 +48,7 @@ export async function initShell({ autolink = [], lang: langFn = () => (document.
   addEventListener('keydown', e => { if (e.key !== 'Escape' || e.defaultPrevented) return; if (dr.classList.contains('open')) close(dr); else if (nav.classList.contains('open')) close(nav); });
   const item = id => `<li><button type="button" class="kterm" data-c="${id}">${esc(pick(kn.concept(id).title, L()))}</button></li>`;
   function paintNav() {
-    const lang = L(); nav.querySelectorAll('[data-kt]').forEach(e => e.textContent = t(lang, e.dataset.kt)); dr.querySelector('[data-kt]').textContent = t(lang, 'inspector');
+    const lang = L(); nav.setAttribute('aria-label', t(lang, 'concepts')); dr.setAttribute('aria-label', t(lang, 'inspector')); document.querySelectorAll('#knav [data-kclose], #kdrawer [data-kclose]').forEach(b => b.setAttribute('aria-label', t(lang, 'close'))); nav.querySelectorAll('[data-kt]').forEach(e => e.textContent = t(lang, e.dataset.kt)); dr.querySelector('[data-kt]').textContent = t(lang, 'inspector');
     nav.querySelector('#kq').placeholder = t(lang, 'searchPh'); nav.querySelector('#khub').href = hubURL('/'); nav.querySelector('#khub').textContent = t(lang, 'masterMap') + ' ↗';
     nav.querySelector('#kdepth').innerHTML = [0, 1, 2, 3].map(d => `<button type="button" data-d="${d}" aria-pressed="${Prefs.depth() === d}">${d} · ${t(lang, 'l' + d)}</button>`).join('');
     nav.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { Prefs.setDepth(+b.dataset.d); document.body.classList.toggle('k-depth-0', Prefs.depth() === 0); paintNav(); });

@@ -17,6 +17,22 @@ def serve():
     socketserver.ThreadingTCPServer.allow_reuse_address = True
     srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), h); PORT = srv.server_address[1]; srv.serve_forever()
 
+# The browsers here cannot always reach cdn.jsdelivr.net directly; the shell can. Serve the 3D library and MathJax
+# to the page from a local cache filled with curl, so the checks test the site, not this workspace's network.
+CDN_CACHE = '/tmp/cdn-cache'
+async def _cdn(route):
+    import hashlib, subprocess
+    url = route.request.url; os.makedirs(CDN_CACHE, exist_ok=True); f = os.path.join(CDN_CACHE, hashlib.sha1(url.encode()).hexdigest())
+    if not os.path.exists(f) or os.path.getsize(f) == 0:
+        subprocess.run(['curl', '-sfL', '--max-time', '60', '-o', f, url], check=False)
+    if os.path.exists(f) and os.path.getsize(f):
+        path = url.split('?')[0]
+        ct = 'text/javascript' if path.endswith(('.js', '.mjs')) else 'font/woff' if path.endswith('.woff') else 'font/woff2' if path.endswith('.woff2') else 'text/css' if path.endswith('.css') else 'application/octet-stream'
+        await route.fulfill(body=open(f, 'rb').read(), content_type=ct, headers={'access-control-allow-origin': '*'})
+    else: await route.continue_()
+async def newctx(b, **kw):
+    c = await b.new_context(**kw); await c.route('https://cdn.jsdelivr.net/**', _cdn); await c.route('https://cdnjs.cloudflare.com/**', _cdn); return c
+
 def check(engine, name, ok, detail=''):
     results.append((engine, name, bool(ok), detail)); print(f"{'PASS' if ok else 'FAIL'} [{engine}] {name} {detail}")
 
@@ -29,7 +45,7 @@ async def axe(pg, engine, label):
 async def run(p, engine):
     proxy = os.environ.get('HTTPS_PROXY'); kw = dict(proxy={'server': proxy, 'bypass': '127.0.0.1,localhost'} if proxy else None)
     b = await (p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'], **kw) if engine == 'chromium' else p.webkit.launch(**kw))
-    ctx = await b.new_context(viewport={'width': 1400, 'height': 900}); pg = await ctx.new_page(); errs = []
+    ctx = await newctx(b, viewport={'width': 1400, 'height': 900}); pg = await ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     U = f'http://127.0.0.1:{PORT}/learn/'
     await pg.goto(U + '#/'); await pg.wait_for_function('window.__hub'); await pg.wait_for_timeout(800)
@@ -138,6 +154,13 @@ async def run(p, engine):
     check(engine, 'Spanish: galaxy topic (galaxy rotation) lesson and investigation shown in Spanish', 'La velocidad orbital mide la atracción' in tx and 'Pesa la galaxia dentro de la órbita del Sol' in tx and 'Texto en inglés' not in tx)
     inv = pg.locator('#main [data-inv]'); await inv.locator('[data-ans]').fill('9,8 × 10¹⁰'); await inv.locator('[data-chk]').click(); await pg.wait_for_timeout(300)
     check(engine, 'Spanish: galaxy-weighing answer typed with a decimal comma and a superscript exponent is accepted', await pg.evaluate("JSON.parse(localStorage.getItem('ule.progress')||'{}')['galaxy-rotation']?.calc === true"))
+    await pg.goto(U + '#/c/gps?depth=4'); await pg.wait_for_timeout(1500)
+    links = await pg.locator('#main .kterm').evaluate_all('els => els.map(e => [e.dataset.c, e.textContent])')
+    tx = await pg.locator('#main').inner_text()
+    check(engine, 'Spanish: "Estación Espacial Internacional" is not linked to the Seasons concept', not any(c == 'seasons' and 'staci' in w.lower() for c, w in links))
+    await pg.evaluate("document.querySelectorAll('#main details').forEach(d => d.open = true)")
+    tx = await pg.locator('#main').inner_text()
+    check(engine, 'Spanish: equation panels show units and the dimension check in Spanish (µs/día, adimensional)', 'µs/día' in tx and 'adimensional' in tx and 'dimensionless' not in tx and 'µs/day' not in tx)
     await pg.goto(U + '#/c/sedimentation'); await pg.wait_for_timeout(1200)
     links = await pg.locator('#main .kterm').evaluate_all('els => els.map(e => e.dataset.c)')
     check(engine, 'Spanish: "velocidad de sedimentación" (a settling rate) is not linked to the Velocity concept', 'velocidad de sedimentación' in await pg.locator('#main').inner_text() and 'velocity' not in links)
@@ -152,7 +175,7 @@ async def run(p, engine):
     await ctx.close()
 
     # Touch: first tap shows definition, second tap opens inspector drawer (narrow screen)
-    tctx = await b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=engine == 'chromium')
+    tctx = await newctx(b, viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=engine == 'chromium')
     tp = await tctx.new_page(); await tp.goto(U + '#/c/gravity'); await tp.wait_for_timeout(1200)
     t1 = tp.locator('#main .kdef .kterm').first; await t1.tap(); await tp.wait_for_timeout(200)
     check(engine, 'touch: first tap shows definition', await tp.locator('#ktip').is_visible())
@@ -163,7 +186,7 @@ async def run(p, engine):
     await tctx.close()
 
     # Phase 1 hub: galaxy weighing investigation and cultural-knowledge labelling
-    ctx = await b.new_context(viewport={'width': 1400, 'height': 900}); pg = await ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
+    ctx = await newctx(b, viewport={'width': 1400, 'height': 900}); pg = await ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.goto(U + '#/c/galaxy-rotation?depth=4'); await pg.wait_for_timeout(1800)
     inv = pg.locator('#main [data-inv]')
     await inv.locator('[data-ans]').fill('5e10'); await inv.locator('[data-chk]').click()
@@ -235,7 +258,7 @@ async def run(p, engine):
     await ctx.close()
 
     # Reduced motion: simulations start paused
-    rctx = await b.new_context(reduced_motion='reduce'); rp = await rctx.new_page(); await rp.goto(U + '#/c/orbit?depth=4'); await rp.wait_for_timeout(1200)
+    rctx = await newctx(b, reduced_motion='reduce'); rp = await rctx.new_page(); await rp.goto(U + '#/c/orbit?depth=4'); await rp.wait_for_timeout(1200)
     check(engine, 'reduced motion: simulation starts paused', (await rp.locator('[data-play]').inner_text()) == 'Play')
     await rctx.close(); await b.close()
 
@@ -243,7 +266,7 @@ async def run(p, engine):
 async def run_apps(p, engine):
     proxy = os.environ.get('HTTPS_PROXY'); kw = dict(proxy={'server': proxy, 'bypass': '127.0.0.1,localhost'} if proxy else None)
     b = await (p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'], **kw) if engine == 'chromium' else p.webkit.launch(**kw))
-    ctx = await b.new_context(viewport={'width': 1400, 'height': 900}); pg = await ctx.new_page(); errs = []
+    ctx = await newctx(b, viewport={'width': 1400, 'height': 900}); pg = await ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     B = f'http://127.0.0.1:{PORT}/'
     # Galaxy

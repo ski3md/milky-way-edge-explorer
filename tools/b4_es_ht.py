@@ -68,7 +68,7 @@ T = {
  ["Li boule tankou yon dife", "Fizyon tounen anviwon 0,7 % mas ki fizyone a an enèji", "Li evapore nan espas"]),
 "mass-energy.assessment[0].why": ("Los productos de la fusión pesan menos que los ingredientes; E = mc² explica la diferencia.", "Pwodwi fizyon yo peze mwens pase engredyan yo; E = mc² eksplike diferans lan."),
 "mass-energy.assessment[1].q": ("En una PET, cada rayo gamma tiene 511 keV porque…", "Nan yon eskanè PET, chak reyon gama gen 511 keV paske…"),
-"mass-energy.assessment[1].options": (["esa es la vida media del trazador", "esa es la masa de un electrón expresada como energía", "el escáner está ajustado a ese valor por elección"],
+"mass-energy.assessment[1].options": (["esa es la semivida del trazador", "esa es la masa de un electrón expresada como energía", "el escáner está ajustado a ese valor por elección"],
  ["se demi-vi trasè a", "se mas yon elektwon eksprime kòm enèji", "yo regle eskanè a sou valè sa a pa chwa"]),
 "mass-energy.assessment[1].why": ("Un electrón y un positrón tienen cada uno una masa equivalente a 511 keV; la aniquilación convierte esa masa en dos fotones.",
  "Yon elektwon ak yon pozitwon gen chak yon mas ki egal 511 keV; anihilasyon tounen mas sa a de foton."),

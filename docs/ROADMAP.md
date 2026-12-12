@@ -48,12 +48,14 @@ This file is the durable plan. Progress and evidence live in `LEDGER.md`.
 | 6 | Mathematics lens: logarithms, scientific notation, vectors, numerical integration, folding/Fourier, statistics; global history of each | Done (E9) |
 | 7 | History, culture and sky stories layer across all pages (Africa, Asia, Indigenous Americas, Oceania, Middle East), with epistemic labels | Done (E10) |
 | 8 | Optional, separate Faith, Hope and Love reflection experience, multiple traditions, opt-in | Done (E11) |
-| 9 | Hardening: ES/HT translations (draft, native review pending), offline support, teacher mode, progress saving | Done (E12); native-speaker review outstanding |
-| 10 | Spanish and Haitian Creole drafts for the full demonstration path (lessons, investigations, quizzes, simulation controls) | Done (E13); native-speaker review outstanding |
-| 11 | Spanish and Haitian Creole drafts for the Solar system and Clinic topics (9 concepts) | Done (E14); native-speaker review outstanding |
-| 12 | Translation batch: motion, light and relativity (9 concepts) | Done (E15); native-speaker review outstanding |
-| 13 | Translation batch: matter and the laboratory (10 concepts) | Done (E16); native-speaker review outstanding |
-| 14 | Translation batch: galaxy, sky and maths (12 concepts) | Done (E17); native-speaker review outstanding |
+| 9 | Hardening: ES/HT translations (draft, native review pending), offline support, teacher mode, progress saving | Done (E12); AI-checked |
+| 10 | Spanish and Haitian Creole drafts for the full demonstration path (lessons, investigations, quizzes, simulation controls) | Done (E13); AI-checked |
+| 11 | Spanish and Haitian Creole drafts for the Solar system and Clinic topics (9 concepts) | Done (E14); AI-checked |
+| 12 | Translation batch: motion, light and relativity (9 concepts) | Done (E15); AI-checked |
+| 13 | Translation batch: matter and the laboratory (10 concepts) | Done (E16); AI-checked |
+| 14 | Translation batch: galaxy, sky and maths (12 concepts) | Done (E17) |
+| 15 | Concept hub fully translated: history, applications, equation panels, labels | Done (E18) |
+| 16 | Stand-alone lab pages translated (Milky Way, Solar system, Clinic, Maths, Black holes, Star stuff, Many hands, Reflection) | In progress |
 
 ## Open items needing human review (non-blocking)
 
