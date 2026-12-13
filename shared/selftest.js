@@ -36,6 +36,8 @@ export function selfTest(root, name) {
       b.setAttribute('aria-pressed', 'true'); b.dataset.r = ok ? 'ok' : 'no'; li.querySelector(`[data-j="${q.k}"]`).dataset.r = 'ok';
       li.querySelector('.stfb').innerHTML = `<b>${ok ? T.right : T.wrong}</b>${ok ? '' : ` ${T.answer} <i>${esc(L(q.a[q.k]))}</i>.`} ${esc(L(q.why))}`;
       root.querySelector('.stscore').textContent = T.score(right, done);
+      li.querySelectorAll('button').forEach(o => { if (o !== b) o.setAttribute('aria-disabled', 'true'); });
+      const fb = li.querySelector('.stfb'); if (fb.scrollIntoView) fb.scrollIntoView({ block: 'nearest' });
     });
   });
 }

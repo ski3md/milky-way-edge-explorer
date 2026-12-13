@@ -363,6 +363,19 @@ async def run_find(p, engine):
     note = await pg.evaluate("(() => { const n = document.getElementById('scaleNote'); return !n.hidden && !!n.querySelector('a[href=\"solar/\"]') && !!n.querySelector('a[href=\"pale-blue-dot/\"]'); })()")
     check(engine, 'Milky Way: clicking the Sun explains why the solar system is too small to draw and links to the Solar system lab and Pale Blue Dot', note)
     await ctx.close()
+    ctx = await newctx(b, viewport={'width': 1400, 'height': 900}); pg = await ctx.new_page()
+    await pg.goto(U + '?z=1'); await pg.wait_for_function('window.__gxReady', timeout=60000); await pg.wait_for_timeout(800)
+    D = "window.__gx.camera.position.distanceTo(window.__gx.controls.target)"
+    d0 = await pg.evaluate(D); await pg.click('#zIn'); await pg.click('#zIn'); await pg.wait_for_timeout(900); d1 = await pg.evaluate(D)
+    check(engine, 'Milky Way zoom: two clicks on + bring the camera to about half the distance', 0.35 < d1 / d0 < 0.65, f'{d0:.0f} -> {d1:.0f}')
+    await pg.mouse.move(1050, 280)
+    for _ in range(6): await pg.mouse.wheel(0, -200); await pg.wait_for_timeout(80)
+    await pg.wait_for_timeout(600); tg = await pg.evaluate("window.__gx.controls.target.length()")
+    check(engine, 'Milky Way zoom: scrolling zooms toward the pointer, not only toward the galaxy centre', tg > 1, f'target moved {tg:.1f}')
+    await pg.select_option('#focus', 'm31'); await pg.wait_for_timeout(5000)
+    labs = await pg.evaluate("[...document.querySelectorAll('#labels .lab')].filter(e => e.style.display === 'block').map(e => e.textContent)")
+    check(engine, '"Focus on" Andromeda glides there and its label is shown', any('Andromeda' in l for l in labs), json.dumps(labs[:6]))
+    await ctx.close()
     LABS = """[...document.querySelectorAll('#labels .lab')].filter(e => e.style.display === 'block').map(e => { const r = e.getBoundingClientRect(); return [e.textContent, r.left, r.top, r.right, r.bottom]; })"""
     for vw, vh in ((1400, 900), (390, 844)):
         ctx = await newctx(b, viewport={'width': vw, 'height': vh}); pg = await ctx.new_page()

@@ -117,6 +117,14 @@ input[type=range]{width:100%;accent-color:var(--edge);height:28px}
       <input type="range" id="warp" min="0" max="40" step="0.5" value="8" aria-label="Simulation speed">
       <div style="display:flex;gap:8px;margin-top:6px"><button class="btn" id="pause">Pause</button><button class="btn" id="rewind">Reset clock</button></div>
     </div>
+    <div class="blk" id="camBlk">
+      <h3>Zoom and focus</h3>
+      <div class="row"><span>Distance from focus</span><b id="zoomV"></b></div>
+      <div style="display:flex;gap:8px;align-items:center"><button class="btn" id="zOut" type="button" aria-label="Zoom out">−</button><input type="range" id="zoom" min="0" max="4.04" step="0.01" value="2" aria-label="Distance from focus" style="flex:1"><button class="btn" id="zIn" type="button" aria-label="Zoom in">+</button></div>
+      <div class="row"><label for="focus">Focus on</label></div>
+      <select id="focus" class="btn" style="width:100%"><option value="">Choose a place…</option><option value="center">Galactic center</option><option value="sun">The Sun</option><option value="lmc">Large Magellanic Cloud</option><option value="smc">Small Magellanic Cloud</option><option value="sgr-dsph">Sagittarius dwarf galaxy</option><option value="m31">Andromeda (M31)</option><option value="m33">Triangulum (M33)</option></select>
+      <p class="note">Scroll or pinch to zoom toward the pointer. Drag to turn; right-drag, Shift-drag or two fingers to slide sideways. Double-click the galaxy's disk to centre there.</p>
+    </div>
     <div class="blk">
       <h3>Edge of star birth</h3>
       <div class="row"><span>Radius</span><b id="edgeV"></b></div>
@@ -252,7 +260,9 @@ const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 20000);
 // control panels at every tested window size (390 to 1920 px wide).
 camera.position.set(82 * Math.sin(3.665), 58, 82 * Math.cos(3.665));
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true; controls.dampingFactor = 0.07; controls.minDistance = 6; controls.maxDistance = 11000; controls.rotateSpeed = 0.5;
+controls.enableDamping = true; controls.dampingFactor = 0.07; controls.minDistance = 1; controls.maxDistance = 11000; controls.rotateSpeed = 0.5;
+// Zoom goes toward the pointer, not only toward the centre; finer steps; slide sideways with right-drag, Shift-drag or two fingers.
+controls.zoomToCursor = true; controls.zoomSpeed = 0.6; controls.enablePan = true; controls.screenSpacePanning = true;
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.85, 0.45, 0.0);
@@ -478,6 +488,34 @@ function sunCam() { const d = sunPos.clone().normalize(); return sunPos.clone().
 document.querySelectorAll('#views button[data-v]').forEach(b => b.onclick = () => goView(b.dataset.v));
 controls.addEventListener('start', () => { if (tween && tween.t < 1) return; if (follow) { follow = false; document.querySelectorAll('#views button[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === 'free')); } });
 
+
+// ---------- Zoom and focus ----------
+const zoomEl = $('zoom');
+function camDist() { return camera.position.distanceTo(controls.target); }
+function showZoom() { const d = camDist(); if (document.activeElement !== zoomEl) zoomEl.value = Math.log10(d).toFixed(2); $('zoomV').textContent = (d * 1000 >= 1e6 ? (d / 1000).toFixed(d < 1e4 ? 2 : 1) + ' million' : Math.round(d * 1000).toLocaleString('en')) + ' ly'; zoomEl.setAttribute('aria-valuetext', $('zoomV').textContent); }
+function setDist(d) { d = Math.min(controls.maxDistance, Math.max(controls.minDistance, d)); const dir = camera.position.clone().sub(controls.target).normalize(); camera.position.copy(controls.target).addScaledVector(dir, d); tween = null; showZoom(); }
+zoomEl.addEventListener('input', () => setDist(10 ** +zoomEl.value));
+$('zIn').onclick = () => setDist(camDist() / 1.4); $('zOut').onclick = () => setDist(camDist() * 1.4);
+controls.addEventListener('change', showZoom);
+// Glide to a new focus, keeping the current viewing direction.
+function focusOn(p, d) {
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  follow = false; document.querySelectorAll('#views button[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === 'free')); showNote(false);
+  tween = { from: camera.position.clone(), to: p.clone().addScaledVector(dir, d), fromT: controls.target.clone(), toT: p.clone(), t: 0 };
+}
+$('focus').onchange = e => {
+  const v = e.target.value; if (!v) return;
+  if (v === 'center') focusOn(new THREE.Vector3(0, 0, 0), 60);
+  else if (v === 'sun') focusOn(sunPos.clone(), 12);
+  else { const g = LG.list.find(x => x.id === v); if (g) { S.layers.lg = true; applyLayers(); focusOn(g.pos, Math.max(40, g.size * 2.5)); } }
+};
+// Double-click the disk: centre the view on that spot.
+renderer.domElement.addEventListener('dblclick', e => {
+  const r = renderer.domElement.getBoundingClientRect(), ndc = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  const ray = new THREE.Raycaster(); ray.setFromCamera(ndc, camera); const hit = new THREE.Vector3();
+  if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit) && hit.length() < 400) focusOn(hit, camDist());
+});
+showZoom();
 // ---------- Labels ----------
 const labels = [
   { t: 'Galactic center · Sgr A*', cls: '', p: () => new THREE.Vector3(0, 2.5, 0), on: () => true },
@@ -703,7 +741,7 @@ function applyHash() {
 }
 addEventListener('hashchange', applyHash); applyHash();
 import('./shared/shell.js').then(m => m.initShell({ autolink: ['#tourBody', '#dmNote', '#cnote', '#explore .note', '#panel header p'] })).catch(e => console.warn('concept shell unavailable', e));
-window.__gx = { S, G, LG, SUN0, camera, get tourI() { return tourI; } };
+window.__gx = { S, G, LG, SUN0, camera, controls, get tourI() { return tourI; } };
 </script>
 <dialog id="sky" aria-labelledby="skyTitle">
   <div class="skyhead"><h2 id="skyTitle">The southern Milky Way from Earth</h2><button type="button" id="skyClose" class="btn">Close</button></div>
