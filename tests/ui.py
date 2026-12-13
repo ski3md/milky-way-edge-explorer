@@ -322,6 +322,21 @@ async def run_audit(p, engine):
     vis = await pg.evaluate("(() => { const b = document.getElementById('bhPause'); return !!b.offsetParent && b.textContent.trim() === 'Play'; })()")
     await pg.evaluate("document.getElementById('bhPause').click()"); await pg.wait_for_timeout(200)
     check(engine, 'reduced motion at 390 px: the Black Hole Play button is visible and starts the motion', vis and (await pg.locator('#bhPause').inner_text()).strip() == 'Pause')
+    # Dark Matter parameter space: the design limits and the coherence bend change the verdict as the maths says.
+    ctx2 = await newctx(b, viewport={'width': 1300, 'height': 900}); pg = await ctx2.new_page()
+    await pg.goto(U + 'dark-matter/'); await pg.wait_for_timeout(2500)
+    async def setv(sel, v): await pg.evaluate(f"(() => {{ const e = document.querySelector('{sel}'); e.value = '{v}'; e.dispatchEvent(new Event('input', {{bubbles: true}})); }})()")
+    v0 = await pg.locator('#spSteps li').last.inner_text()
+    await setv('#spT', '6'); v1 = await pg.locator('#spSteps li').last.inner_text()          # 12-day run: a 48-day wobble is too slow
+    await setv('#spT', '7.5'); await setv('#spDt', '4.9'); await setv('#spT', '3.6'); v2 = await pg.locator('#spSteps li').last.inner_text()
+    await setv('#spT', '8.5'); await setv('#spDt', '0'); await pg.evaluate("document.getElementById('spPair').value = 'th'; document.getElementById('spPair').dispatchEvent(new Event('change'))")
+    steps = await pg.evaluate("document.getElementById('spSteps').textContent")  # equations are hidden until switched on
+    check(engine, 'Dark Matter parameter space: verdict follows the design (detectable by default; too slow for a 12-day run; too few readings; thorium uses the measured ΔK 5900)',
+          v0.startswith('Verdict: detectable') and 'longer than your whole run' in v1 and 'too few readings' in v2 and '5900' in steps, f'{v0[:40]!r} {v1[:40]!r} {v2[:40]!r}')
+    await pg.select_option('#lang', 'es'); await pg.wait_for_timeout(400)
+    es = await pg.locator('#space').inner_text()
+    check(engine, 'Dark Matter parameter space in Spanish: no English left, decimal commas', not any(w in es for w in ['Verdict', 'wobble', 'Clock pair', 'Run lasts', 'Why quantum']) and '0,40' in es)
+    await ctx2.close()
     await b.close()
 
 async def run_find(p, engine):
