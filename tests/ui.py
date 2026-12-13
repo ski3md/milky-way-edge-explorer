@@ -390,6 +390,56 @@ async def run_find(p, engine):
         await ctx.close()
     await b.close()
 
+async def run_ladder(p, engine):
+    """Milky Way Explorer scale ladder: Milky Way → Sun's neighbourhood → Solar system → one planet; Hide panels toggle."""
+    proxy = os.environ.get('HTTPS_PROXY'); kw = dict(proxy={'server': proxy, 'bypass': '127.0.0.1,localhost'} if proxy else None)
+    b = await (p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'], **kw) if engine == 'chromium' else p.webkit.launch(**kw))
+    U = f'http://127.0.0.1:{PORT}/'
+    VIS = "[...document.querySelectorAll('#labels .lab')].filter(e => e.style.display === 'block').map(e => e.textContent)"
+    ctx = await newctx(b, viewport={'width': 1400, 'height': 900}); pg = await ctx.new_page(); errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    await pg.goto(U + '?lad=1'); await pg.wait_for_function('window.__gxReady', timeout=60000); await pg.wait_for_timeout(800)
+    await pg.select_option('#focus', 'sun'); await pg.wait_for_timeout(2500)
+    for _ in range(14): await pg.click('#zIn'); await pg.wait_for_timeout(40)
+    await pg.wait_for_timeout(2500); lv = await pg.evaluate('window.__gx.LV'); labs = await pg.evaluate(VIS)
+    check(engine, 'Scale ladder: zooming past the closest view of the Sun steps into the Sun\'s neighbourhood, which names nearby stars (Alpha Centauri, Sirius)', lv == 'near' and any('Alpha Centauri' in l for l in labs) and any('Sirius' in l for l in labs), f'{lv} {labs[:5]}')
+    await axe(pg, engine, "Milky Way Explorer: Sun's neighbourhood")
+    for _ in range(30): await pg.click('#zIn'); await pg.wait_for_timeout(30)
+    await pg.wait_for_timeout(2500); lv = await pg.evaluate('window.__gx.LV'); labs = await pg.evaluate(VIS)
+    eight = ['Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune']
+    check(engine, 'Scale ladder: zooming further steps into the solar system, which labels all eight planets', lv == 'solar' and all(n in labs for n in eight), f'{lv} {labs}')
+    pos = await pg.evaluate("(() => { const p = window.__gx.LAD.pos; return Object.fromEntries(Object.entries(p).map(([k, v]) => [k, v.length()])); })()")
+    check(engine, 'Solar system: planets sit at their real distances from the Sun (Earth about 1 au, Jupiter about 5, Neptune about 30)', 0.98 < pos['earth'] < 1.02 and 4.9 < pos['jupiter'] < 5.5 and 29.7 < pos['neptune'] < 30.4, json.dumps({k: round(v, 2) for k, v in pos.items()}))
+    await axe(pg, engine, 'Milky Way Explorer: solar system')
+    await pg.click('#solList [data-p=saturn]'); await pg.wait_for_timeout(1500)
+    t = await pg.locator('#lvCard').inner_text()
+    check(engine, 'Planet view: Saturn opens with NASA fact-sheet values (120,536 km; 274 known moons) and focus moves to its heading', 'Saturn' in t and '120,536 km' in t and '274' in t and await pg.evaluate("document.activeElement.id === 'lvTitle'"), t[:200])
+    await axe(pg, engine, 'Milky Way Explorer: planet view')
+    await pg.click('#lvOut'); await pg.wait_for_timeout(1500)
+    for _ in range(30): await pg.click('#zOut'); await pg.wait_for_timeout(30)
+    await pg.wait_for_timeout(2500); lv1 = await pg.evaluate('window.__gx.LV')
+    await pg.click('#ladder [data-lv=galaxy]'); await pg.wait_for_timeout(1200); lv2 = await pg.evaluate('window.__gx.LV')
+    check(engine, 'Scale ladder: zooming out past the farthest view steps back up, and the top bar returns to the Milky Way', lv1 == 'near' and lv2 == 'galaxy', f'{lv1} {lv2}')
+    await pg.click('#cleanBtn'); await pg.wait_for_timeout(200)
+    hid = await pg.evaluate("['panel', 'hud', 'views', 'ladder'].every(i => getComputedStyle(document.getElementById(i)).display === 'none') && getComputedStyle(document.getElementById('cleanBtn')).display !== 'none'")
+    await pg.keyboard.press('h'); await pg.wait_for_timeout(200)
+    back = await pg.evaluate("getComputedStyle(document.getElementById('panel')).display !== 'none' && document.getElementById('cleanBtn').getAttribute('aria-pressed') === 'false'")
+    check(engine, '"Hide panels" hides every floating panel, leaves one button to bring them back, and the H key toggles it', hid and back, f'{hid} {back}')
+    check(engine, 'Scale ladder: no script errors', not errs, str(errs[:3]))
+    await ctx.close()
+    for lang in ('es', 'ht'):
+        ctx = await newctx(b, viewport={'width': 1400, 'height': 900}); pg = await ctx.new_page()
+        await pg.add_init_script(f"localStorage.setItem('ule.lang', '{lang}')")
+        await pg.goto(U + f'?ladl={lang}'); await pg.wait_for_function('window.__gxReady', timeout=60000); await pg.wait_for_timeout(800)
+        for lv in ('near', 'solar'):
+            await pg.evaluate(f"window.__gx.setLevel('{lv}')"); await pg.wait_for_timeout(900)
+        for pid in ('mercury', 'earth', 'saturn', 'uranus', 'pluto', 'eris'):
+            await pg.evaluate(f"window.__gx.setLevel('planet', {{ planet: '{pid}' }})"); await pg.wait_for_timeout(500)
+        miss = await pg.evaluate('[...(window.__i18nMissing || [])]')
+        check(engine, f'Scale ladder in {lang}: every new label, card and button is translated', not miss, str(miss[:5]))
+        await ctx.close()
+    await b.close()
+
 async def run_pbd(p, engine):
     """Pale Blue Dot module: real NASA pictures load with credits; depth levels; keyboard-only use; calm view; sound clean-up; touch targets; AAA contrast."""
     proxy = os.environ.get('HTTPS_PROXY'); kw = dict(proxy={'server': proxy, 'bypass': '127.0.0.1,localhost'} if proxy else None)
@@ -682,7 +732,7 @@ async def main():
     while PORT is None: await asyncio.sleep(0.05)
     async with async_playwright() as p:
         for engine in (sys.argv[1:] or ['chromium', 'webkit']):
-            await run(p, engine); await run_apps(p, engine); await run_pbd(p, engine); await run_find(p, engine); await run_audit(p, engine)
+            await run(p, engine); await run_apps(p, engine); await run_pbd(p, engine); await run_find(p, engine); await run_ladder(p, engine); await run_audit(p, engine)
     fails = [r for r in results if not r[2]]
     print(f"\n{len(results) - len(fails)} of {len(results)} checks passed")
     sys.exit(len(fails))

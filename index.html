@@ -51,7 +51,46 @@ button,input{font:inherit;color:inherit}
 #loader{position:fixed;inset:0;display:grid;place-items:center;z-index:20;background:var(--bg);text-align:center;padding:24px}
 #loader p{color:var(--mute);max-width:36ch}
 </style>
+<style>
+#ladder{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:2px;padding:5px;flex-wrap:nowrap}
+#ladder button{border:0;background:none;border-radius:10px;padding:7px 11px;cursor:pointer;min-height:36px;font-size:13px;color:var(--mute);white-space:nowrap}
+#ladder button[aria-current=true]{background:rgba(255,224,102,.14);color:var(--ink);box-shadow:inset 0 -3px 0 var(--sun)}
+#ladder .sep{color:var(--mute);opacity:.6;font-size:12px;flex-shrink:0}#ladder button{flex-shrink:0}
+@media (max-width:1300px) and (min-width:761px){#ladder{left:380px;transform:none}#hud{top:66px}}
+#lvCard{position:fixed;right:14px;top:14px;z-index:5;width:360px;max-height:calc(100vh - 100px);overflow:auto;padding:14px 16px}
+@media (max-width:1300px) and (min-width:761px){#lvCard{top:66px}}
+#lvCard h2{font-size:18px;margin:0 0 6px}#lvCard p{margin:0 0 8px;font-size:14px}#lvCard .note{font-size:12px;color:var(--mute)}
+#lvCard .row2{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}#lvCard .row2 .btn{min-height:36px}
+#lvCard label.ck{display:flex;gap:6px;align-items:center;min-height:30px;font-size:14px}
+#lvCard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:6px 0 10px;font-size:14px}#lvCard dt{color:var(--mute)}#lvCard dd{margin:0}
+#lvCard summary{cursor:pointer;font:600 16px/1.3 Sora,sans-serif;min-height:30px}
+#fade{position:fixed;inset:0;background:#03050d;opacity:0;pointer-events:none;z-index:4;transition:opacity .28s ease}
+#fade.on{opacity:1}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lab.star{color:#eef1ff}.lab.gc{color:#ffb08f;border-color:rgba(255,138,92,.45)}.lab.dim{color:var(--mute)}.lab.planet{color:var(--ink)}.lab.dwarf{color:#cfd6f2;font-size:11px}
+#labels button.lab.planet,#labels button.lab.dwarf{border-color:rgba(160,180,255,.4)}
+body[data-lv=near] #hud,body[data-lv=solar] #hud,body[data-lv=planet] #hud,body[data-lv=near] #chart,body[data-lv=solar] #chart,body[data-lv=planet] #chart,
+body[data-lv=near] #views,body[data-lv=solar] #views,body[data-lv=planet] #views,body[data-lv=near] #chartBtn{display:none!important}
+body:is([data-lv=near],[data-lv=solar],[data-lv=planet]) #explore .blk:not(#camBlk){display:none}
+</style>
 <div id="stage"></div>
+<div id="fade" aria-hidden="true"></div>
+<style>
+#cleanBtn{position:fixed;right:14px;bottom:14px;z-index:7;min-height:36px;font-size:13px}
+@media (max-width:1100px) and (min-width:761px){#views{right:130px!important}}
+body.clean #panel,body.clean #hud,body.clean #chart,body.clean #views,body.clean #ladder,body.clean #lvCard,body.clean #scaleNote,body.clean #menuBtn{display:none!important}
+body.clean #cleanBtn{display:block}
+@media (max-width:760px){#cleanBtn{top:8px;bottom:auto;right:8px;min-height:32px;padding:6px 10px;font-size:12px}#ladder{right:112px!important}}
+</style>
+<button type="button" id="cleanBtn" class="btn" aria-pressed="false" title="Hide or show the floating panels (shortcut: H)">Hide panels</button>
+<nav id="ladder" class="card" aria-label="Scale">
+  <button type="button" data-lv="galaxy" aria-current="true">Milky Way</button><span class="sep" aria-hidden="true">›</span>
+  <button type="button" data-lv="near">Sun's neighbourhood</button><span class="sep" aria-hidden="true">›</span>
+  <button type="button" data-lv="solar">Solar system</button><span class="sep" aria-hidden="true">›</span>
+  <button type="button" data-lv="planet" id="lvPlanetBtn">Earth</button>
+</nav>
+<section id="lvCard" class="card" role="region" aria-labelledby="lvTitle" hidden></section>
+<p id="lvLive" class="vh" aria-live="polite"></p>
 <div id="labels"></div>
 <div id="loader"><div><h2>Milky Way Edge Explorer</h2><p id="loadmsg">Loading the 3D galaxy…</p></div></div>
 
@@ -123,7 +162,7 @@ input[type=range]{width:100%;accent-color:var(--edge);height:28px}
       <div style="display:flex;gap:8px;align-items:center"><button class="btn" id="zOut" type="button" aria-label="Zoom out">−</button><input type="range" id="zoom" min="0" max="4.04" step="0.01" value="2" aria-label="Distance from focus" style="flex:1"><button class="btn" id="zIn" type="button" aria-label="Zoom in">+</button></div>
       <div class="row"><label for="focus">Focus on</label></div>
       <select id="focus" class="btn" style="width:100%"><option value="">Choose a place…</option><option value="center">Galactic center</option><option value="sun">The Sun</option><option value="lmc">Large Magellanic Cloud</option><option value="smc">Small Magellanic Cloud</option><option value="sgr-dsph">Sagittarius dwarf galaxy</option><option value="m31">Andromeda (M31)</option><option value="m33">Triangulum (M33)</option></select>
-      <p class="note">Scroll or pinch to zoom toward the pointer. Drag to turn; right-drag, Shift-drag or two fingers to slide sideways. Double-click the galaxy's disk to centre there.</p>
+      <p class="note">Keep zooming in on the Sun, past the closest view, to step down to the Sun's neighbourhood and then the solar system; keep zooming out to step back up. Scroll or pinch to zoom toward the pointer. Drag to turn; right-drag, Shift-drag or two fingers to slide sideways. Double-click the galaxy's disk to centre there.</p>
     </div>
     <div class="blk">
       <h3>Edge of star birth</h3>
@@ -165,6 +204,9 @@ input[type=range]{width:100%;accent-color:var(--edge);height:28px}
   #panel{top:auto;left:8px;right:8px;width:auto;bottom:8px;height:52vh;transform:translateY(calc(100% + 20px));transition:transform .3s}
   #panel.open{transform:none}
   #menuBtn{display:block;position:fixed;left:8px;bottom:8px;z-index:6}
+  #ladder{top:8px;left:8px;right:8px;transform:none;overflow-x:auto;justify-content:flex-start}#ladder button{padding:6px 8px;font-size:12px;min-height:32px}
+  #hud{top:58px!important}#chart{top:124px!important}
+  #lvCard{left:8px;right:8px;top:58px;width:auto;max-height:42vh;padding:10px 12px}
   #views{left:auto;right:8px;bottom:8px;transform:none;max-width:calc(100% - 110px)}
   #views button{padding:6px 8px}
   #hud{right:8px;top:8px;grid-template-columns:repeat(3,auto);gap:2px 12px;padding:8px 10px}#hud div b{font-size:15px}
@@ -200,7 +242,7 @@ input[type=range]{width:100%;accent-color:var(--edge);height:28px}
 <section id="scaleNote" class="card" role="region" hidden aria-labelledby="hScale">
   <h3 id="hScale" tabindex="-1">The solar system is here, too small to see</h3>
   <p>The yellow dot marks the Sun. It is drawn about 900 light-years wide so you can find it. The real solar system, out to Neptune's orbit, is about 8 light-hours across: roughly 100 million times smaller than the galaxy on this map.</p>
-  <div class="row"><a href="solar/">Open the Solar system lab →</a><a href="pale-blue-dot/">See Earth from Voyager 1 →</a><button class="btn" id="scaleClose">Close</button></div>
+  <div class="row"><button class="btn pri" id="toNear" type="button">Zoom in: the Sun's neighbourhood ›</button><a href="solar/">Open the Solar system lab →</a><a href="pale-blue-dot/">See Earth from Voyager 1 →</a><button class="btn" id="scaleClose">Close</button></div>
 </section>
 <button id="menuBtn" class="btn pri">Controls</button>
 
@@ -230,6 +272,8 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { galacticToScene } from './shared/physics.js';
 import { GALAXIES, STARS, COALSACK, DARK_CONSTELLATIONS } from './shared/sky.js';
+import { makeLadder } from './shared/ladder.js';
+import { FACTS, NEAR as NEAR_LIST, NEAR_SRC, ELEM_SRC, DWARF_SRC, FACT_SRC, position as bodyPos } from './shared/ladderdata.js';
 
 // ---------- Physics (teaching model; 1 scene unit = 1,000 light-years) ----------
 const KLY_PER_MYR = 0.003336;       // 1 km/s ≈ 0.003336 thousand light-years per million years
@@ -243,6 +287,7 @@ const omega = (v, r) => v * KLY_PER_MYR / Math.max(r, 0.5); // radians per Myr
 
 // ---------- State ----------
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches; // the visitor's 'reduce motion' setting
+let LV = 'galaxy'; // current step on the scale ladder: galaxy | near | solar | planet
 const S = { dm: 1, dmTarget: 1, warp: 8, paused: RM, edge: 39, bright: 1, tF: 0, tK: 0, sim: 0, sunAngle: 0,
   layers: { young: true, old: true, bar: true, dust: true, gmc: true, ring: true, orbit: true, halo: true, gc: true, lg: false, dmc: false, sun: true, labels: true, glow: true } };
 const rnd = Math.random;
@@ -456,13 +501,13 @@ $('bright').oninput({ target: $('bright') });
 document.querySelectorAll('#panel .tabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#panel .tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
   document.querySelectorAll('.pane').forEach(p => p.hidden = p.id !== b.dataset.pane);
-  if (b.dataset.pane === 'tour') showStep(tourI);
+  if (b.dataset.pane === 'tour') { if (LV !== 'galaxy') setLevel('galaxy', { from: 'in', then: () => showStep(tourI) }); else showStep(tourI); }
 });
 $('chartBtn').onclick = () => { document.body.classList.toggle('chart'); drawChart(); };
 $('menuBtn').onclick = () => { $('panel').classList.toggle('open'); document.body.classList.toggle('menu', $('panel').classList.contains('open')); $('menuBtn').textContent = $('panel').classList.contains('open') ? 'Close' : 'Controls'; };
 
 // ---------- Camera views ----------
-let tween = null, follow = false, noteOpener = null;
+let tween = null, follow = false, noteOpener = null, trackSun = false; const lastSun = new THREE.Vector3(); // trackSun: the view stays centred on the moving Sun
 // The scale note: opened by the Sun's label or the "Ride with the Sun" view; focus goes to its heading and comes back on close.
 function showNote(on) {
   const n = $('scaleNote'), was = !n.hidden; n.hidden = !on; labels[1].el.setAttribute('aria-expanded', on);
@@ -476,7 +521,8 @@ function closeNote() {
 const sunPos = new THREE.Vector3();
 function goView(v) {
   document.querySelectorAll('#views button[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
-  follow = v === 'sun'; showNote(v === 'sun');
+  if (LV !== 'galaxy') { setLevel('galaxy', { from: 'in', then: () => goView(v) }); return; }
+  follow = v === 'sun'; trackSun = false; showNote(v === 'sun');
   const presets = { top: [0, 150, 0.01], edge: [0, 7, 150], halo: [0, 260, 460] };
   if (v === 'free') { tween = null; return; }
   let to = presets[v] ? new THREE.Vector3(...presets[v]) : sunCam(), toT = new THREE.Vector3();
@@ -492,25 +538,27 @@ controls.addEventListener('start', () => { if (tween && tween.t < 1) return; if 
 // ---------- Zoom and focus ----------
 const zoomEl = $('zoom');
 function camDist() { return camera.position.distanceTo(controls.target); }
-function showZoom() { const d = camDist(); if (document.activeElement !== zoomEl) zoomEl.value = Math.log10(d).toFixed(2); $('zoomV').textContent = (d * 1000 >= 1e6 ? (d / 1000).toFixed(d < 1e4 ? 2 : 1) + ' million' : Math.round(d * 1000).toLocaleString('en')) + ' ly'; zoomEl.setAttribute('aria-valuetext', $('zoomV').textContent); }
-function setDist(d) { d = Math.min(controls.maxDistance, Math.max(controls.minDistance, d)); const dir = camera.position.clone().sub(controls.target).normalize(); camera.position.copy(controls.target).addScaledVector(dir, d); tween = null; showZoom(); }
+function showZoom() { const d = camDist(); if (LV !== 'galaxy') { if (document.activeElement !== zoomEl) zoomEl.value = Math.log10(d).toFixed(2); $('zoomV').textContent = LV === 'near' ? d.toFixed(d < 10 ? 2 : 1) + ' ly' : LV === 'solar' ? (d < 10 ? d.toFixed(2) : Math.round(d).toLocaleString('en')) + ' au' : Math.round(d * 1000).toLocaleString('en') + ' km'; return; } if (document.activeElement !== zoomEl) zoomEl.value = Math.log10(d).toFixed(2); $('zoomV').textContent = (d * 1000 >= 1e6 ? (d / 1000).toFixed(d < 1e4 ? 2 : 1) + ' million' : Math.round(d * 1000).toLocaleString('en')) + ' ly'; zoomEl.setAttribute('aria-valuetext', $('zoomV').textContent); }
+function setDist(d) { if (tween) { camera.position.copy(tween.to); controls.target.copy(tween.toT); tween = null; } // a zoom during a glide finishes the glide first
+  if (d < controls.minDistance * 0.999 && camDist() <= controls.minDistance * 1.01 && stepIn()) return; if (d > controls.maxDistance * 1.001 && camDist() >= controls.maxDistance * 0.99 && stepOut()) return; d = Math.min(controls.maxDistance, Math.max(controls.minDistance, d)); const dir = camera.position.clone().sub(controls.target).normalize(); camera.position.copy(controls.target).addScaledVector(dir, d); tween = null; showZoom(); }
 zoomEl.addEventListener('input', () => setDist(10 ** +zoomEl.value));
 $('zIn').onclick = () => setDist(camDist() / 1.4); $('zOut').onclick = () => setDist(camDist() * 1.4);
 controls.addEventListener('change', showZoom);
 // Glide to a new focus, keeping the current viewing direction.
 function focusOn(p, d) {
   const dir = camera.position.clone().sub(controls.target).normalize();
-  follow = false; document.querySelectorAll('#views button[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === 'free')); showNote(false);
+  follow = false; trackSun = false; document.querySelectorAll('#views button[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === 'free')); showNote(false);
   tween = { from: camera.position.clone(), to: p.clone().addScaledVector(dir, d), fromT: controls.target.clone(), toT: p.clone(), t: 0 };
 }
 $('focus').onchange = e => {
-  const v = e.target.value; if (!v) return;
+  const v = e.target.value; if (!v) return; if (LV !== 'galaxy') { setLevel('galaxy', { from: 'in', then: () => $('focus').onchange(e) }); return; }
   if (v === 'center') focusOn(new THREE.Vector3(0, 0, 0), 60);
-  else if (v === 'sun') focusOn(sunPos.clone(), 12);
+  else if (v === 'sun') { focusOn(sunPos.clone(), 12); trackSun = true; }
   else { const g = LG.list.find(x => x.id === v); if (g) { S.layers.lg = true; applyLayers(); focusOn(g.pos, Math.max(40, g.size * 2.5)); } }
 };
 // Double-click the disk: centre the view on that spot.
 renderer.domElement.addEventListener('dblclick', e => {
+  if (LV !== 'galaxy') return;
   const r = renderer.domElement.getBoundingClientRect(), ndc = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
   const ray = new THREE.Raycaster(); ray.setFromCamera(ndc, camera); const hit = new THREE.Vector3();
   if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit) && hit.length() < 400) focusOn(hit, camDist());
@@ -538,7 +586,7 @@ const tmp = new THREE.Vector3();
 function placeLabels() {
   const w = innerWidth, h = innerHeight;
   for (const l of labels) {
-    if (!S.layers.labels || !l.on() || (!l.lg && camera.position.length() > 900)) { l.el.style.display = 'none'; continue; }
+    if ((l.lv || 'galaxy') !== LV || (LV === 'galaxy' && (!S.layers.labels || (!l.lg && camera.position.length() > 900))) || !l.on()) { l.el.style.display = 'none'; continue; }
     tmp.copy(l.p()).project(camera);
     if (tmp.z > 1 || Math.abs(tmp.x) > 1.1 || Math.abs(tmp.y) > 1.1) { l.el.style.display = 'none'; continue; }
     l.el.style.display = 'block'; l.el.style.left = ((tmp.x + 1) / 2 * w) + 'px'; l.el.style.top = ((1 - tmp.y) / 2 * h) + 'px';
@@ -556,6 +604,131 @@ function placeLabels() {
     placed.push({ left: r.left, right: r.right, top: r.top + dy, bottom: r.bottom + dy });
   });
 }
+
+// ---------- Scale ladder: Milky Way → Sun's neighbourhood → Solar system → one planet ----------
+// Each step is a separate scene with its own true scale (ly, au, km); the camera and controls are shared.
+// Moving between steps: the bar at the top, the Sun's label, planet labels, or zooming past the closest / farthest view.
+let galSaved = null, wheelAcc = 0, wheelT = 0;
+const LAD = makeLadder(THREE, renderer);
+for (const lv of ['near', 'solar', 'planet']) for (const l of LAD.labels[lv]) {
+  l.lv = lv; l.el = document.createElement(l.act ? 'button' : 'div'); l.el.className = 'lab ' + l.cls; l.el.textContent = l.t; if (l.act) { l.el.type = 'button'; l.el.onclick = () => runAct(l.act); }
+  $('labels').appendChild(l.el); labels.push(l);
+}
+function runAct(a) { if (a === 'solar') setLevel('solar', { from: 'in' }); else if (a.startsWith('planet:')) setLevel('planet', { planet: a.slice(7), from: 'in' }); }
+const LIMITS = { galaxy: [1, 11000] };
+function stepIn() {
+  if (LV === 'galaxy' && (trackSun || controls.target.distanceTo(sunPos) < 3)) { setLevel('near', { from: 'out' }); return true; }
+  if (LV === 'near' && controls.target.length() < 0.6) { setLevel('solar', { from: 'out' }); return true; }
+  return false;
+}
+function stepOut() {
+  if (LV === 'near') { setLevel('galaxy', { from: 'in' }); return true; }
+  if (LV === 'solar') { setLevel('near', { from: 'in' }); return true; }
+  if (LV === 'planet') { setLevel('solar', { from: 'in' }); return true; }
+  return false;
+}
+// Zooming past a limit: two or three more wheel turns at the limit move to the next scale (one turn could be an accident).
+renderer.domElement.addEventListener('wheel', e => {
+  const now = performance.now(); if (now - wheelT > 700) wheelAcc = 0; wheelT = now;
+  const atMin = camDist() <= controls.minDistance * 1.02, atMax = camDist() >= controls.maxDistance * 0.98;
+  if ((e.deltaY < 0 && atMin) || (e.deltaY > 0 && atMax)) { wheelAcc += Math.abs(e.deltaY); if (wheelAcc > 260) { wheelAcc = 0; (e.deltaY < 0 ? stepIn : stepOut)(); } } else wheelAcc = 0;
+}, { passive: true });
+let fading = false;
+function setLevel(lv, o = {}) {
+  if (fading || (lv === LV && lv !== 'planet')) { if (lv === LV) cardFocus(o); return; }
+  const go = () => {
+    if (LV === 'galaxy') galSaved = { pos: camera.position.clone(), target: controls.target.clone(), sun: sunPos.clone() };
+    if (lv === 'planet' && o.planet) LAD.setPlanet(o.planet);
+    if (lv === 'planet') $('lvPlanetBtn').textContent = LAD.NAMES[LAD.PL.id];
+    const prev = LV; LV = lv; document.body.dataset.lv = lv; follow = false; tween = null; showNote(false);
+    document.querySelectorAll('#ladder button').forEach(b => b.setAttribute('aria-current', b.dataset.lv === lv));
+    if (lv === 'galaxy') {
+      [controls.minDistance, controls.maxDistance] = LIMITS.galaxy; camera.near = 0.1; camera.far = 20000;
+      if (galSaved) { const d = trackSun ? sunPos.clone().sub(galSaved.sun) : new THREE.Vector3(); camera.position.copy(galSaved.pos).add(d); controls.target.copy(galSaved.target).add(d); }
+      else { controls.target.copy(sunPos); camera.position.copy(sunPos).add(new THREE.Vector3(0.6, 0.5, 0.6)); trackSun = true; }
+    } else {
+      const v = LAD.view(lv); controls.minDistance = v.min; controls.maxDistance = v.max; camera.near = v.min / 50; camera.far = v.max * 4;
+      // Arriving from the larger scale: start far out and glide in. From the smaller scale: start close and glide out.
+      const dir = v.pos.clone().sub(v.target).normalize(), start = o.from === 'out' ? v.max * 0.9 : (prev === 'planet' || prev === 'solar') && lv !== 'planet' ? v.min * 1.6 : v.max * 0.6;
+      controls.target.copy(v.target); camera.position.copy(v.target).addScaledVector(dir, lv === 'planet' ? v.pos.distanceTo(v.target) : start);
+      if (lv !== 'planet') tween = { from: camera.position.clone(), to: v.pos.clone(), fromT: v.target.clone(), toT: v.target.clone(), t: 0 };
+    }
+    resize(); controls.update(); // the galaxy view is shifted right of the panel; the other scales sit between panel and card
+    zoomEl.min = Math.log10(controls.minDistance).toFixed(2); zoomEl.max = Math.log10(controls.maxDistance).toFixed(2); showZoom();
+    fillCard(); $('lvLive').textContent = $('lvCard').hidden ? 'Milky Way' : $('lvTitle').textContent; cardFocus(o); if (o.then) o.then();
+  };
+  if (RM) { go(); return; }
+  fading = true; $('fade').classList.add('on'); setTimeout(() => { go(); $('fade').classList.remove('on'); fading = false; }, 280);
+}
+function cardFocus(o) { if (o.focus && !$('lvCard').hidden) setTimeout(() => $('lvTitle').focus(), 0); else if (o.focus && LV === 'galaxy') $('content').focus(); }
+document.querySelectorAll('#ladder button').forEach(b => b.onclick = () => setLevel(b.dataset.lv, { from: ['galaxy', 'near', 'solar', 'planet'].indexOf(b.dataset.lv) > ['galaxy', 'near', 'solar', 'planet'].indexOf(LV) ? 'out' : 'in', focus: true }));
+$('toNear').onclick = () => { focusOn(sunPos.clone(), 1); trackSun = true; tween = null; camera.position.copy(sunPos).add(new THREE.Vector3(0.6, 0.5, 0.6)); controls.target.copy(sunPos); setLevel('near', { from: 'out', focus: true }); };
+const fmt = (x, d = 0) => x.toLocaleString('en', { maximumFractionDigits: d, minimumFractionDigits: d });
+const dateStr = jd => new Date((jd - 2440587.5) * 86400000).toISOString().slice(0, 10);
+function fillCard() {
+  const c = $('lvCard'); c.hidden = LV === 'galaxy'; if (LV === 'galaxy') { c.innerHTML = ''; return; }
+  const src = (h, t) => `<a href="${h}" rel="noopener">${t}</a>`;
+  const open = innerWidth > 760 ? ' open' : '';
+  if (LV === 'near') {
+    const stars = NEAR_LIST.reduce((a, s) => a + s.n, 0);
+    c.innerHTML = `<details${open}><summary><h2 id="lvTitle" tabindex="-1" style="display:inline">The Sun's neighbourhood</h2></summary>
+      <p>Every star system within 12 light-years of the Sun: <b>${NEAR_LIST.length}</b> systems holding <b>${stars}</b> stars and brown dwarfs, at their measured distances and directions.</p>
+      <p>Lines drop to the plane of the galaxy's disk, so you can see which stars sit above it and which below. The orange arrow points to the galactic centre; the teal arrow is the way the Sun travels around the galaxy.</p>
+      <p>The faint blue haze around the Sun is the Oort Cloud of comets, reaching perhaps 1.6 light-years out.</p>
+      <div class="row2"><button class="btn pri" type="button" id="lvIn">Enter the solar system ›</button><button class="btn" type="button" id="lvOut">‹ Back to the Milky Way</button></div>
+      <p class="note">This map is 1,000 times closer than the galaxy map's closest view. Stars are drawn as dots far larger than real. Positions: ${src(NEAR_SRC, 'List of nearest stars')} (compiled from RECONS, Gaia and Hipparcos). Oort Cloud extent: ${src('https://science.nasa.gov/solar-system/oort-cloud/facts/', 'NASA')}.</p></details>`;
+    $('lvIn').onclick = () => setLevel('solar', { from: 'out', focus: true }); $('lvOut').onclick = () => setLevel('galaxy', { from: 'in', focus: true });
+  } else if (LV === 'solar') {
+    const S2 = LAD.SOL, names = LAD.BODIES;
+    c.innerHTML = `<details${open}><summary><h2 id="lvTitle" tabindex="-1" style="display:inline">The solar system</h2></summary>
+      <p>The eight planets and five dwarf planets on their real orbits, where they are on <b id="solDate">${dateStr(S2.jd)}</b>. Distances are to scale; the dots are drawn hundreds of times too big so you can find them.</p>
+      <div class="row"><label for="solRate">Speed</label><b id="solRateV"></b></div>
+      <select id="solRate" class="btn" style="width:100%"><option value="1">1 day per second</option><option value="7">1 week per second</option><option value="30">1 month per second</option><option value="365.25">1 year per second</option><option value="3652.5">10 years per second</option></select>
+      <div class="row2"><button class="btn" type="button" id="solPause">${S2.paused ? 'Play' : 'Pause'}</button><button class="btn" type="button" id="solNow">Back to today</button></div>
+      <label class="ck"><input type="checkbox" id="solDw"${S2.dwarfs ? ' checked' : ''}> Dwarf planets (dashed orbits)</label>
+      <label class="ck"><input type="checkbox" id="solBelts"${S2.belts ? ' checked' : ''}> Asteroid belt, Kuiper Belt and Oort Cloud</label>
+      <p style="margin-top:8px">Jump to</p><div class="row2"><button class="btn" type="button" data-go="4">Inner planets</button><button class="btn" type="button" data-go="55">Outer planets</button><button class="btn" type="button" data-go="160">Kuiper Belt</button><button class="btn" type="button" data-go="9000">Oort Cloud</button></div>
+      <p>Open a world</p><div class="row2" id="solList">${names.map(id => `<button class="btn" type="button" data-p="${id}">${LAD.NAMES[id]}</button>`).join('')}</div>
+      <div class="row2"><button class="btn" type="button" id="lvOut">‹ Back to the Sun's neighbourhood</button></div>
+      <p class="note">Orbits are tilted as they really are; the flat plane is Earth's orbit. Planet positions: ${src(ELEM_SRC, 'JPL approximate planetary positions')}; dwarf planets: ${src(DWARF_SRC, 'JPL Small-Body Database')}. Belt and cloud extents from NASA; the dots inside them are placed at random. Physics and orbit lessons: <a href="solar/">Solar system lab</a>.</p></details>`;
+    $('solRate').value = String(S2.rate); const RATE_EN = { 1: '1 day per second', 7: '1 week per second', 30: '1 month per second', 365.25: '1 year per second', 3652.5: '10 years per second' }; const rateV = () => { $('solRateV').textContent = RATE_EN[S2.rate]; }; rateV();
+    $('solRate').onchange = () => { S2.rate = +$('solRate').value; rateV(); };
+    $('solPause').onclick = () => { S2.paused = !S2.paused; $('solPause').textContent = S2.paused ? 'Play' : 'Pause'; };
+    $('solNow').onclick = () => { S2.jd = Date.now() / 86400000 + 2440587.5; };
+    $('solDw').onchange = e => { S2.dwarfs = e.target.checked; LAD.setSolarLayers(); };
+    $('solBelts').onchange = e => { S2.belts = e.target.checked; LAD.setSolarLayers(); };
+    c.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const d = +b.dataset.go, dir = camera.position.clone().sub(controls.target).normalize(); tween = { from: camera.position.clone(), to: dir.multiplyScalar(d), fromT: controls.target.clone(), toT: new THREE.Vector3(), t: 0 }; });
+    c.querySelectorAll('[data-p]').forEach(b => b.onclick = () => setLevel('planet', { planet: b.dataset.p, from: 'in', focus: true }));
+    $('lvOut').onclick = () => setLevel('near', { from: 'in', focus: true });
+  } else {
+    const id = LAD.PL.id, f = FACTS[id], e = FACTS.earth, p = bodyPos(id, LAD.SOL.jd), r = Math.hypot(...p);
+    const hrs = h => Math.abs(h) >= 48 ? `${fmt(Math.abs(h) / 24, 1)} Earth days` : `${fmt(Math.abs(h), 1)} hours`;
+    const yr = f.yr >= 730 ? `${fmt(f.yr / 365.25, 1)} Earth years` : `${fmt(f.yr, 0)} Earth days`;
+    const all = LAD.BODIES, k = all.indexOf(id);
+    c.innerHTML = `<details${open}><summary><h2 id="lvTitle" tabindex="-1" style="display:inline">${LAD.NAMES[id]}</h2></summary>
+      <p>${f.dwarf ? 'A dwarf planet.' : 'A planet.'} ${id === 'earth' ? 'Our home, drawn at true shape and tilt.' : 'Drawn at true size beside Earth, at the same scale.'}</p>
+      <dl><dt>Diameter</dt><dd>${fmt(f.d)} km${id === 'earth' ? '' : ` (${fmt(f.d / e.d, f.d / e.d < 1 ? 2 : 1)} × Earth)`}</dd>
+      ${f.day ? `<dt>Day (sunrise to sunrise)</dt><dd>${hrs(f.day)}</dd>` : ''}<dt>Spin</dt><dd>${hrs(f.rot)}${f.rot < 0 ? ', backward' : ''}</dd>
+      <dt>Year</dt><dd>${yr}</dd>${f.tilt !== undefined ? `<dt>Axis tilt</dt><dd>${fmt(f.tilt, 1)}°</dd>` : ''}
+      <dt>Known moons</dt><dd>${f.moons}</dd><dt>Rings</dt><dd>${f.rings ? 'Yes' : 'No'}</dd>
+      <dt>From the Sun on ${dateStr(LAD.SOL.jd)}</dt><dd>${fmt(r, 2)} au</dd></dl>
+      <p class="note">The globe is plain colour, not a map of the surface. ${id === 'saturn' ? 'Only Saturn\'s bright main rings are drawn. ' : f.rings ? 'Its rings are faint and not drawn. ' : ''}It spins at 2 hours per second; the white line is its spin axis.</p>
+      <div class="row2"><button class="btn" type="button" id="plPrev">‹ ${LAD.NAMES[all[(k + all.length - 1) % all.length]]}</button><button class="btn" type="button" id="plNext">${LAD.NAMES[all[(k + 1) % all.length]]} ›</button></div>
+      <div class="row2"><button class="btn" type="button" id="lvOut">‹ Back to the solar system</button></div>
+      <p class="note">Facts: ${src(FACT_SRC, 'NASA Planetary Fact Sheet')}${f.dwarf && id !== 'pluto' ? ' and the dwarf-planet table in ' + src('https://en.wikipedia.org/wiki/Dwarf_planet', 'Dwarf planet') : ''}.</p></details>`;
+    $('plPrev').onclick = () => setLevel('planet', { planet: all[(k + all.length - 1) % all.length], focus: true });
+    $('plNext').onclick = () => setLevel('planet', { planet: all[(k + 1) % all.length], focus: true });
+    $('lvOut').onclick = () => setLevel('solar', { from: 'in', focus: true });
+  }
+}
+let dateTick = 0;
+function ladderTick(dt) { LAD.update(LV, RM && LV === 'planet' ? 0 : dt, camera); if (LV === 'solar' && ++dateTick % 15 === 0 && $('solDate')) $('solDate').textContent = dateStr(LAD.SOL.jd); }
+if (RM) LAD.SOL.paused = true;
+
+// ---------- Clean view: hide every floating panel so only the sky and its labels remain (button or the H key) ----------
+function setClean(on) { document.body.classList.toggle('clean', on); $('cleanBtn').setAttribute('aria-pressed', on); $('cleanBtn').textContent = on ? 'Show panels' : 'Hide panels'; }
+$('cleanBtn').onclick = () => setClean(!document.body.classList.contains('clean'));
+addEventListener('keydown', e => { if ((e.key === 'h' || e.key === 'H') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('input,select,textarea,[contenteditable]')) setClean(!document.body.classList.contains('clean')); });
 
 // ---------- Chart ----------
 let chartMode = 'speed';
@@ -646,7 +819,7 @@ document.querySelectorAll('.q').forEach(d => d.addEventListener('click', e => {
 }));
 
 // ---------- Loop ----------
-function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h); composer.setSize(w, h); camera.aspect = w / h; if (w > 760) camera.setViewOffset(w, h, -Math.min(190, w * 0.13), 0, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); uniforms.uPx.value = Math.min(devicePixelRatio, 2) * h / 900; }
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h); composer.setSize(w, h); camera.aspect = w / h; if (w > 760 && LV === 'galaxy') camera.setViewOffset(w, h, -Math.min(190, w * 0.13), 0, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); uniforms.uPx.value = Math.min(devicePixelRatio, 2) * h / 900; }
 addEventListener('resize', resize); resize();
 const clock = new THREE.Clock(); let frame = 0;
 function tick() {
@@ -658,6 +831,8 @@ function tick() {
   S.sunAngle += omega(vs, SUN_R) * myr;
   uniforms.uTF.value = S.tF; uniforms.uTK.value = S.tK; uniforms.uSim.value = S.sim; uniforms.uClock.value += RM ? 0 : dt;
   const a = SUN_T0 + DIR * S.sunAngle; sunPos.set(SUN_R * Math.cos(a), 0.4, SUN_R * Math.sin(a)); sun.position.copy(sunPos);
+  if (trackSun && LV === 'galaxy') { const d = sunPos.clone().sub(lastSun); camera.position.add(d); controls.target.add(d); if (tween) { tween.from.add(d); tween.to.add(d); tween.fromT.add(d); tween.toT.add(d); } }
+  lastSun.copy(sunPos);
   if (tween) {
     tween.t = RM ? 1 : Math.min(1, tween.t + dt / 1.6); const e = tween.t < .5 ? 4 * tween.t ** 3 : 1 - (-2 * tween.t + 2) ** 3 / 2;
     if (follow) tween.to.copy(sunCam());
@@ -674,8 +849,8 @@ function tick() {
       : `Visible matter only: the Sun could only be held at about ${vVis(SUN_R).toFixed(0)} km/s, a lap would take ${(6.2832 / omega(vVis(SUN_R), SUN_R)).toFixed(0)} million years, and outer stars lag badly.`;
     if (prev !== S.dm) drawChart();
   }
-  LG.grp.visible = S.layers.lg || far(); placeLabels();
-  if (S.layers.glow) composer.render(); else renderer.render(scene, camera);
+  LG.grp.visible = S.layers.lg || far(); if (LV !== 'galaxy') ladderTick(dt); placeLabels();
+  if (LV !== 'galaxy') renderer.render(LAD.scenes[LV], camera); else if (S.layers.glow) composer.render(); else renderer.render(scene, camera);
   requestAnimationFrame(tick);
 }
 window.__gxReady = true; $('loader').remove(); drawChart(); tick();
@@ -738,10 +913,11 @@ function applyHash() {
   if (q.has('tour')) { document.querySelector('#panel .tabs button[data-pane=tour]').click(); showStep(+q.get('tour')); }
   if (q.has('view')) goView(q.get('view'));
   if (q.get('sky') === '1') openSky();
+  if (['near', 'solar', 'planet'].includes(q.get('level'))) setLevel(q.get('level'), { planet: q.get('planet') && FACTS[q.get('planet')] ? q.get('planet') : undefined, from: 'out' });
 }
 addEventListener('hashchange', applyHash); applyHash();
 import('./shared/shell.js').then(m => m.initShell({ autolink: ['#tourBody', '#dmNote', '#cnote', '#explore .note', '#panel header p'] })).catch(e => console.warn('concept shell unavailable', e));
-window.__gx = { S, G, LG, SUN0, camera, controls, get tourI() { return tourI; } };
+window.__gx = { S, G, LG, SUN0, sunPos, camera, controls, LAD, get LV() { return LV; }, setLevel, get tourI() { return tourI; } };
 </script>
 <dialog id="sky" aria-labelledby="skyTitle">
   <div class="skyhead"><h2 id="skyTitle">The southern Milky Way from Earth</h2><button type="button" id="skyClose" class="btn">Close</button></div>
