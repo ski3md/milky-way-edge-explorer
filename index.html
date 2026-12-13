@@ -56,10 +56,11 @@ button,input{font:inherit;color:inherit}
 #ladder button{border:0;background:none;border-radius:10px;padding:7px 11px;cursor:pointer;min-height:36px;font-size:13px;color:var(--mute);white-space:nowrap}
 #ladder button[aria-current=true]{background:rgba(255,224,102,.14);color:var(--ink);box-shadow:inset 0 -3px 0 var(--sun)}
 #ladder .sep{color:var(--mute);opacity:.6;font-size:12px;flex-shrink:0}#ladder button{flex-shrink:0}
-@media (max-width:1300px) and (min-width:761px){#ladder{left:380px;transform:none}#hud{top:66px}}
-#lvCard{position:fixed;right:14px;top:14px;z-index:5;width:360px;max-height:calc(100vh - 100px);overflow:auto;padding:14px 16px}
+@media (max-width:1300px) and (min-width:761px){#ladder{left:380px;transform:none}#hud{top:66px!important}}
+@media (max-width:900px) and (min-width:761px){#ladder{right:14px;overflow-x:auto}}
+#lvCard{position:fixed;right:14px;top:14px;z-index:5;width:360px;max-height:calc(100vh - 130px);overflow:auto;padding:14px 16px}
 @media (max-width:1300px) and (min-width:761px){#lvCard{top:66px}}
-#lvCard h2{font-size:18px;margin:0 0 6px}#lvCard p{margin:0 0 8px;font-size:14px}#lvCard .note{font-size:12px;color:var(--mute)}
+#lvCard h2{font-size:18px;margin:0 0 6px}#lvCard summary{font:500 13px/1.3 Inter,sans-serif;color:var(--mute)}#lvCard p{margin:0 0 8px;font-size:14px}#lvCard .note{font-size:12px;color:var(--mute)}
 #lvCard .row2{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}#lvCard .row2 .btn{min-height:36px}
 #lvCard label.ck{display:flex;gap:6px;align-items:center;min-height:30px;font-size:14px}
 #lvCard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:6px 0 10px;font-size:14px}#lvCard dt{color:var(--mute)}#lvCard dd{margin:0}
@@ -538,7 +539,7 @@ controls.addEventListener('start', () => { if (tween && tween.t < 1) return; if 
 // ---------- Zoom and focus ----------
 const zoomEl = $('zoom');
 function camDist() { return camera.position.distanceTo(controls.target); }
-function showZoom() { const d = camDist(); if (LV !== 'galaxy') { if (document.activeElement !== zoomEl) zoomEl.value = Math.log10(d).toFixed(2); $('zoomV').textContent = LV === 'near' ? d.toFixed(d < 10 ? 2 : 1) + ' ly' : LV === 'solar' ? (d < 10 ? d.toFixed(2) : Math.round(d).toLocaleString('en')) + ' au' : Math.round(d * 1000).toLocaleString('en') + ' km'; return; } if (document.activeElement !== zoomEl) zoomEl.value = Math.log10(d).toFixed(2); $('zoomV').textContent = (d * 1000 >= 1e6 ? (d / 1000).toFixed(d < 1e4 ? 2 : 1) + ' million' : Math.round(d * 1000).toLocaleString('en')) + ' ly'; zoomEl.setAttribute('aria-valuetext', $('zoomV').textContent); }
+function showZoom() { const d = camDist(); if (LV !== 'galaxy') { if (document.activeElement !== zoomEl) zoomEl.value = Math.log10(d).toFixed(2); const t = LV === 'near' ? d.toFixed(d < 10 ? 2 : 1) + ' ly' : LV === 'solar' ? (d < 10 ? d.toFixed(2) : Math.round(d).toLocaleString('en')) + ' au' : Math.round(d * 1000).toLocaleString('en') + ' km'; $('zoomV').textContent = t; zoomEl.setAttribute('aria-valuetext', t); return; } if (document.activeElement !== zoomEl) zoomEl.value = Math.log10(d).toFixed(2); $('zoomV').textContent = (d * 1000 >= 1e6 ? (d / 1000).toFixed(d < 1e4 ? 2 : 1) + ' million' : Math.round(d * 1000).toLocaleString('en')) + ' ly'; zoomEl.setAttribute('aria-valuetext', $('zoomV').textContent); }
 function setDist(d) { if (tween) { camera.position.copy(tween.to); controls.target.copy(tween.toT); tween = null; } // a zoom during a glide finishes the glide first
   if (d < controls.minDistance * 0.999 && camDist() <= controls.minDistance * 1.01 && stepIn()) return; if (d > controls.maxDistance * 1.001 && camDist() >= controls.maxDistance * 0.99 && stepOut()) return; d = Math.min(controls.maxDistance, Math.max(controls.minDistance, d)); const dir = camera.position.clone().sub(controls.target).normalize(); camera.position.copy(controls.target).addScaledVector(dir, d); tween = null; showZoom(); }
 zoomEl.addEventListener('input', () => setDist(10 ** +zoomEl.value));
@@ -614,7 +615,7 @@ for (const lv of ['near', 'solar', 'planet']) for (const l of LAD.labels[lv]) {
   l.lv = lv; l.el = document.createElement(l.act ? 'button' : 'div'); l.el.className = 'lab ' + l.cls; l.el.textContent = l.t; if (l.act) { l.el.type = 'button'; l.el.onclick = () => runAct(l.act); }
   $('labels').appendChild(l.el); labels.push(l);
 }
-function runAct(a) { if (a === 'solar') setLevel('solar', { from: 'in' }); else if (a.startsWith('planet:')) setLevel('planet', { planet: a.slice(7), from: 'in' }); }
+function runAct(a) { if (a === 'solar') setLevel('solar', { from: 'out', focus: true }); else if (a.startsWith('planet:')) setLevel('planet', { planet: a.slice(7), from: 'out', focus: true }); }
 const LIMITS = { galaxy: [1, 11000] };
 function stepIn() {
   if (LV === 'galaxy' && (trackSun || controls.target.distanceTo(sunPos) < 3)) { setLevel('near', { from: 'out' }); return true; }
@@ -635,19 +636,20 @@ renderer.domElement.addEventListener('wheel', e => {
 }, { passive: true });
 let fading = false;
 function setLevel(lv, o = {}) {
-  if (fading || (lv === LV && lv !== 'planet')) { if (lv === LV) cardFocus(o); return; }
+  if (fading) return;
+  if (lv === LV && lv !== 'planet') { if (lv !== 'galaxy') { const v = LAD.view(lv, camera.aspect); tween = { from: camera.position.clone(), to: v.pos.clone(), fromT: controls.target.clone(), toT: v.target.clone(), t: 0 }; } cardFocus(o); return; } // pressing the current step re-centres it
   const go = () => {
     if (LV === 'galaxy') galSaved = { pos: camera.position.clone(), target: controls.target.clone(), sun: sunPos.clone() };
     if (lv === 'planet' && o.planet) LAD.setPlanet(o.planet);
     if (lv === 'planet') $('lvPlanetBtn').textContent = LAD.NAMES[LAD.PL.id];
-    const prev = LV; LV = lv; document.body.dataset.lv = lv; follow = false; tween = null; showNote(false);
-    document.querySelectorAll('#ladder button').forEach(b => b.setAttribute('aria-current', b.dataset.lv === lv));
+    const prev = LV; LV = lv; document.body.dataset.lv = lv; follow = false; tween = null; showNote(false); controls.zoomToCursor = lv !== 'near'; // in the neighbourhood, zoom stays centred on the Sun so it can lead into the solar system
+    document.querySelectorAll('#ladder button').forEach(b => { b.setAttribute('aria-current', b.dataset.lv === lv); if (b.dataset.lv === lv && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
     if (lv === 'galaxy') {
       [controls.minDistance, controls.maxDistance] = LIMITS.galaxy; camera.near = 0.1; camera.far = 20000;
       if (galSaved) { const d = trackSun ? sunPos.clone().sub(galSaved.sun) : new THREE.Vector3(); camera.position.copy(galSaved.pos).add(d); controls.target.copy(galSaved.target).add(d); }
       else { controls.target.copy(sunPos); camera.position.copy(sunPos).add(new THREE.Vector3(0.6, 0.5, 0.6)); trackSun = true; }
     } else {
-      const v = LAD.view(lv); controls.minDistance = v.min; controls.maxDistance = v.max; camera.near = v.min / 50; camera.far = v.max * 4;
+      const v = LAD.view(lv, camera.aspect); controls.minDistance = v.min; controls.maxDistance = v.max; camera.near = v.min / 50; camera.far = v.max * 4;
       // Arriving from the larger scale: start far out and glide in. From the smaller scale: start close and glide out.
       const dir = v.pos.clone().sub(v.target).normalize(), start = o.from === 'out' ? v.max * 0.9 : (prev === 'planet' || prev === 'solar') && lv !== 'planet' ? v.min * 1.6 : v.max * 0.6;
       controls.target.copy(v.target); camera.position.copy(v.target).addScaledVector(dir, lv === 'planet' ? v.pos.distanceTo(v.target) : start);
@@ -655,7 +657,7 @@ function setLevel(lv, o = {}) {
     }
     resize(); controls.update(); // the galaxy view is shifted right of the panel; the other scales sit between panel and card
     zoomEl.min = Math.log10(controls.minDistance).toFixed(2); zoomEl.max = Math.log10(controls.maxDistance).toFixed(2); showZoom();
-    fillCard(); $('lvLive').textContent = $('lvCard').hidden ? 'Milky Way' : $('lvTitle').textContent; cardFocus(o); if (o.then) o.then();
+    fillCard(); $('lvLive').textContent = o.focus ? '' : $('lvCard').hidden ? 'Milky Way' : $('lvTitle').textContent; cardFocus(o); if (o.then) o.then();
   };
   if (RM) { go(); return; }
   fading = true; $('fade').classList.add('on'); setTimeout(() => { go(); $('fade').classList.remove('on'); fading = false; }, 280);
@@ -671,17 +673,18 @@ function fillCard() {
   const open = innerWidth > 760 ? ' open' : '';
   if (LV === 'near') {
     const stars = NEAR_LIST.reduce((a, s) => a + s.n, 0);
-    c.innerHTML = `<details${open}><summary><h2 id="lvTitle" tabindex="-1" style="display:inline">The Sun's neighbourhood</h2></summary>
+    c.innerHTML = `<h2 id="lvTitle" tabindex="-1">The Sun's neighbourhood</h2><details${open}><summary>About this view</summary>
       <p>Every star system within 12 light-years of the Sun: <b>${NEAR_LIST.length}</b> systems holding <b>${stars}</b> stars and brown dwarfs, at their measured distances and directions.</p>
-      <p>Lines drop to the plane of the galaxy's disk, so you can see which stars sit above it and which below. The orange arrow points to the galactic centre; the teal arrow is the way the Sun travels around the galaxy.</p>
+      <p>Lines drop to the galactic plane through the Sun, so you can see which stars sit above it and which below. The orange arrow points to the galactic centre; the teal arrow is the way the Sun travels around the galaxy.</p>
       <p>The faint blue haze around the Sun is the Oort Cloud of comets, reaching perhaps 1.6 light-years out.</p>
       <div class="row2"><button class="btn pri" type="button" id="lvIn">Enter the solar system ›</button><button class="btn" type="button" id="lvOut">‹ Back to the Milky Way</button></div>
-      <p class="note">This map is 1,000 times closer than the galaxy map's closest view. Stars are drawn as dots far larger than real. Positions: ${src(NEAR_SRC, 'List of nearest stars')} (compiled from RECONS, Gaia and Hipparcos). Oort Cloud extent: ${src('https://science.nasa.gov/solar-system/oort-cloud/facts/', 'NASA')}.</p></details>`;
+      <p class="note">The galaxy map's closest view was 1,000 light-years from the Sun; this map opens about 34 light-years out. Stars are drawn as dots far larger than real.</p>
+      <p class="note">Positions: ${src(NEAR_SRC, 'List of nearest stars')} (compiled from RECONS, Gaia and Hipparcos). Oort Cloud extent: ${src('https://science.nasa.gov/solar-system/oort-cloud/facts/', 'NASA')}.</p></details>`;
     $('lvIn').onclick = () => setLevel('solar', { from: 'out', focus: true }); $('lvOut').onclick = () => setLevel('galaxy', { from: 'in', focus: true });
   } else if (LV === 'solar') {
     const S2 = LAD.SOL, names = LAD.BODIES;
-    c.innerHTML = `<details${open}><summary><h2 id="lvTitle" tabindex="-1" style="display:inline">The solar system</h2></summary>
-      <p>The eight planets and five dwarf planets on their real orbits, where they are on <b id="solDate">${dateStr(S2.jd)}</b>. Distances are to scale; the dots are drawn hundreds of times too big so you can find them.</p>
+    c.innerHTML = `<h2 id="lvTitle" tabindex="-1">The solar system</h2><details${open}><summary>About this view</summary>
+      <p>The eight planets and five dwarf planets on their real orbits, where they are on <b id="solDate">${dateStr(S2.jd)}</b>. Distances are to scale; the dots are drawn hundreds to many thousands of times too big (more as you zoom out) so you can find them.</p>
       <div class="row"><label for="solRate">Speed</label><b id="solRateV"></b></div>
       <select id="solRate" class="btn" style="width:100%"><option value="1">1 day per second</option><option value="7">1 week per second</option><option value="30">1 month per second</option><option value="365.25">1 year per second</option><option value="3652.5">10 years per second</option></select>
       <div class="row2"><button class="btn" type="button" id="solPause">${S2.paused ? 'Play' : 'Pause'}</button><button class="btn" type="button" id="solNow">Back to today</button></div>
@@ -690,7 +693,10 @@ function fillCard() {
       <p style="margin-top:8px">Jump to</p><div class="row2"><button class="btn" type="button" data-go="4">Inner planets</button><button class="btn" type="button" data-go="55">Outer planets</button><button class="btn" type="button" data-go="160">Kuiper Belt</button><button class="btn" type="button" data-go="9000">Oort Cloud</button></div>
       <p>Open a world</p><div class="row2" id="solList">${names.map(id => `<button class="btn" type="button" data-p="${id}">${LAD.NAMES[id]}</button>`).join('')}</div>
       <div class="row2"><button class="btn" type="button" id="lvOut">‹ Back to the Sun's neighbourhood</button></div>
-      <p class="note">Orbits are tilted as they really are; the flat plane is Earth's orbit. Planet positions: ${src(ELEM_SRC, 'JPL approximate planetary positions')}; dwarf planets: ${src(DWARF_SRC, 'JPL Small-Body Database')}. Belt and cloud extents from NASA; the dots inside them are placed at random. Physics and orbit lessons: <a href="solar/">Solar system lab</a>.</p></details>`;
+      <p class="note">Orbits are tilted as they really are; the flat plane is Earth's orbit.</p>
+      <p class="note">Planet positions (reliable from 1800 to 2050): ${src(ELEM_SRC, 'JPL approximate planetary positions')}; dwarf planets, to within about half a degree: ${src(DWARF_SRC, 'JPL Small-Body Database')}.</p>
+      <p class="note">Asteroid belt extent: ${src('https://en.wikipedia.org/wiki/Asteroid_belt', 'Asteroid belt')} (Wikipedia, citing NASA and the Minor Planet Center); Kuiper Belt and Oort Cloud: ${src('https://science.nasa.gov/solar-system/kuiper-belt/facts/', 'NASA')}. The dots inside them are placed at random.</p>
+      <p class="note">Physics and orbit lessons: <a href="solar/">Solar system lab</a>.</p></details>`;
     $('solRate').value = String(S2.rate); const RATE_EN = { 1: '1 day per second', 7: '1 week per second', 30: '1 month per second', 365.25: '1 year per second', 3652.5: '10 years per second' }; const rateV = () => { $('solRateV').textContent = RATE_EN[S2.rate]; }; rateV();
     $('solRate').onchange = () => { S2.rate = +$('solRate').value; rateV(); };
     $('solPause').onclick = () => { S2.paused = !S2.paused; $('solPause').textContent = S2.paused ? 'Play' : 'Pause'; };
@@ -705,14 +711,18 @@ function fillCard() {
     const hrs = h => Math.abs(h) >= 48 ? `${fmt(Math.abs(h) / 24, 1)} Earth days` : `${fmt(Math.abs(h), 1)} hours`;
     const yr = f.yr >= 730 ? `${fmt(f.yr / 365.25, 1)} Earth years` : `${fmt(f.yr, 0)} Earth days`;
     const all = LAD.BODIES, k = all.indexOf(id);
-    c.innerHTML = `<details${open}><summary><h2 id="lvTitle" tabindex="-1" style="display:inline">${LAD.NAMES[id]}</h2></summary>
+    const notes = ['The globe is plain colour, not a map of the surface.', id === 'saturn' ? 'Only Saturn\'s bright main rings are drawn.' : f.rings && id !== 'haumea' ? 'Its rings are faint and not drawn.' : '',
+      id === 'haumea' ? 'Drawn as a sphere; Haumea is really stretched, like an egg, and has a faint ring that is not drawn.' : '',
+      RM ? 'Spinning is paused because your device asks for reduced motion.' : 'It spins at 2 hours per second.',
+      f.tilt !== undefined ? 'The white line is its spin axis.' : 'Its axis tilt is not well measured, so no axis is drawn.'].filter(Boolean);
+    c.innerHTML = `<h2 id="lvTitle" tabindex="-1">${LAD.NAMES[id]}</h2><details${open}><summary>About this world</summary>
       <p>${f.dwarf ? 'A dwarf planet.' : 'A planet.'} ${id === 'earth' ? 'Our home, drawn at true shape and tilt.' : 'Drawn at true size beside Earth, at the same scale.'}</p>
       <dl><dt>Diameter</dt><dd>${fmt(f.d)} km${id === 'earth' ? '' : ` (${fmt(f.d / e.d, f.d / e.d < 1 ? 2 : 1)} × Earth)`}</dd>
       ${f.day ? `<dt>Day (sunrise to sunrise)</dt><dd>${hrs(f.day)}</dd>` : ''}<dt>Spin</dt><dd>${hrs(f.rot)}${f.rot < 0 ? ', backward' : ''}</dd>
       <dt>Year</dt><dd>${yr}</dd>${f.tilt !== undefined ? `<dt>Axis tilt</dt><dd>${fmt(f.tilt, 1)}°</dd>` : ''}
       <dt>Known moons</dt><dd>${f.moons}</dd><dt>Rings</dt><dd>${f.rings ? 'Yes' : 'No'}</dd>
       <dt>From the Sun on ${dateStr(LAD.SOL.jd)}</dt><dd>${fmt(r, 2)} au</dd></dl>
-      <p class="note">The globe is plain colour, not a map of the surface. ${id === 'saturn' ? 'Only Saturn\'s bright main rings are drawn. ' : f.rings ? 'Its rings are faint and not drawn. ' : ''}It spins at 2 hours per second; the white line is its spin axis.</p>
+      ${notes.map(n => `<p class="note">${n}</p>`).join('')}
       <div class="row2"><button class="btn" type="button" id="plPrev">‹ ${LAD.NAMES[all[(k + all.length - 1) % all.length]]}</button><button class="btn" type="button" id="plNext">${LAD.NAMES[all[(k + 1) % all.length]]} ›</button></div>
       <div class="row2"><button class="btn" type="button" id="lvOut">‹ Back to the solar system</button></div>
       <p class="note">Facts: ${src(FACT_SRC, 'NASA Planetary Fact Sheet')}${f.dwarf && id !== 'pluto' ? ' and the dwarf-planet table in ' + src('https://en.wikipedia.org/wiki/Dwarf_planet', 'Dwarf planet') : ''}.</p></details>`;
@@ -724,9 +734,10 @@ function fillCard() {
 let dateTick = 0;
 function ladderTick(dt) { LAD.update(LV, RM && LV === 'planet' ? 0 : dt, camera); if (LV === 'solar' && ++dateTick % 15 === 0 && $('solDate')) $('solDate').textContent = dateStr(LAD.SOL.jd); }
 if (RM) LAD.SOL.paused = true;
+LAD.SOL.onLimit = () => { if ($('solPause')) $('solPause').textContent = 'Play'; };
 
 // ---------- Clean view: hide every floating panel so only the sky and its labels remain (button or the H key) ----------
-function setClean(on) { document.body.classList.toggle('clean', on); $('cleanBtn').setAttribute('aria-pressed', on); $('cleanBtn').textContent = on ? 'Show panels' : 'Hide panels'; }
+function setClean(on) { document.body.classList.toggle('clean', on); if (on && document.activeElement && document.activeElement !== document.body && document.activeElement.offsetParent === null) $('cleanBtn').focus(); $('cleanBtn').setAttribute('aria-pressed', on); $('cleanBtn').textContent = on ? 'Show panels' : 'Hide panels'; }
 $('cleanBtn').onclick = () => setClean(!document.body.classList.contains('clean'));
 addEventListener('keydown', e => { if ((e.key === 'h' || e.key === 'H') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('input,select,textarea,[contenteditable]')) setClean(!document.body.classList.contains('clean')); });
 

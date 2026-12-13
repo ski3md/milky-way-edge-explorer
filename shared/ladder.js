@@ -37,10 +37,10 @@ export function makeLadder(THREE, renderer) {
     lab('near', `${s.name} · ${s.ly.toFixed(1)} ly`, () => s.p, { cls: 'star' });
   }
   const gcDir = new THREE.Vector3(1, 0, 0), orbDir = new THREE.Vector3(0, 0, -1);
-  near.add(new THREE.ArrowHelper(gcDir, new THREE.Vector3(12.5, 0, 0), 4, 0xff8a5c, 1, 0.6));
-  near.add(new THREE.ArrowHelper(orbDir, new THREE.Vector3(0, 0, -12.5), 4, 0x4ff0d2, 1, 0.6));
-  lab('near', 'Toward the galactic centre · 26,000 ly', () => new THREE.Vector3(15.5, 0.6, 0), { cls: 'gc' });
-  lab('near', "The Sun's direction of travel around the galaxy", () => new THREE.Vector3(0, 0.6, -15.5), { cls: 'edge' });
+  near.add(new THREE.ArrowHelper(gcDir, new THREE.Vector3(10.5, 0, 0), 3, 0xff8a5c, 0.9, 0.55));
+  near.add(new THREE.ArrowHelper(orbDir, new THREE.Vector3(0, 0, -10.5), 3, 0x4ff0d2, 0.9, 0.55));
+  lab('near', 'Toward the galactic centre · 26,000 ly', () => new THREE.Vector3(14, 0.6, 0), { cls: 'gc' });
+  lab('near', "The Sun's direction of travel around the galaxy", () => new THREE.Vector3(0, 0.6, -14), { cls: 'edge' });
   // Oort Cloud: a shell of comets around the Sun, inner edge 2,000–5,000 au, outer edge 10,000–100,000 au (0.03–1.6 ly).
   const oortLy = [D.BELTS.oortIn[0] / D.AU_PER_LY, D.BELTS.oortOut[1] / D.AU_PER_LY];
   near.add(cloud(2500, () => shell(0.08, oortLy[1]), 0x9ab4ff, 1.5, 0.45));
@@ -66,7 +66,7 @@ export function makeLadder(THREE, renderer) {
   const ast = belt(D.BELTS.asteroid, 3000, 15, 0xb9aa98, 1.6, 0.55), kui = belt(D.BELTS.kuiper, 2500, 20, 0x9ab4ff, 1.6, 0.5);
   const oort = cloud(3000, () => shell(D.BELTS.oortIn[0], D.BELTS.oortIn[1]), 0x9ab4ff, 1.5, 0.4);
   solar.add(ast, kui, oort);
-  lab('solar', 'Main asteroid belt', () => new THREE.Vector3(0, 0.5, -2.7), { cls: 'dim', on: () => SOL.belts });
+  lab('solar', 'Main asteroid belt', () => new THREE.Vector3(-2.7, 0.9, 0), { cls: 'dim', on: () => SOL.belts });
   lab('solar', 'Kuiper Belt', () => new THREE.Vector3(0, 3, -42), { cls: 'dim', on: () => SOL.belts });
   lab('solar', 'Inner edge of the Oort Cloud (estimated 2,000–5,000 au)', () => new THREE.Vector3(0, 2000, 0), { cls: 'dim', on: () => SOL.belts });
   const SOL = { jd: D.jdNow(), rate: 7, paused: false, dwarfs: true, belts: true };
@@ -89,7 +89,7 @@ export function makeLadder(THREE, renderer) {
   function setPlanet(id) {
     PL.id = id; const f = D.FACTS[id], r = f.d / 2 / 1000;
     body.clear(); cmp.clear(); body.add(sphere(id)); tilted.rotation.set(0, 0, -(f.tilt || 0) * Math.PI / 180);
-    tilted.children.filter(c => c !== body).forEach(c => tilted.remove(c)); tilted.add(axisLine(r)); // spin axis, tilted by the real obliquity
+    tilted.children.filter(c => c !== body).forEach(c => tilted.remove(c)); if (f.tilt !== undefined) tilted.add(axisLine(r)); // spin axis, tilted by the real obliquity (not drawn where the tilt is unknown)
     if (id === 'saturn') { const g = new THREE.RingGeometry(D.SATURN_RINGS[0] / 1000, D.SATURN_RINGS[1] / 1000, 128); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xe8d9a8, side: THREE.DoubleSide, transparent: true, opacity: 0.55 })); m.rotation.x = Math.PI / 2; tilted.add(m); }
     if (id !== 'earth') { cmp.add(sphere('earth')); cmp.position.set(-(r + 6.378 * 1.8 + Math.max(2, r * 0.25)) * (id === 'saturn' ? 2.3 : 1), 0, 0); }
     planetLab.t = NAMES[id]; planetLab.el && (planetLab.el.textContent = NAMES[id]);
@@ -100,19 +100,21 @@ export function makeLadder(THREE, renderer) {
   function update(lv, dt, camera) {
     if (lv === 'solar') {
       if (!SOL.paused) SOL.jd += SOL.rate * dt;
+      if (SOL.jd > JD_MAX || SOL.jd < JD_MIN) { SOL.jd = Math.min(JD_MAX, Math.max(JD_MIN, SOL.jd)); SOL.paused = true; SOL.onLimit && SOL.onLimit(); } // JPL Table 1 holds for 1800–2050
       for (const id of BODIES) { pos[id].copy(toScene(...D.position(id, SOL.jd))); dots[id].geometry.attributes.position.setXYZ(0, pos[id].x, pos[id].y, pos[id].z); dots[id].geometry.attributes.position.needsUpdate = true; }
     }
     if (lv === 'planet') {
-      const f = D.FACTS[PL.id]; if (!PL.paused) PL.spin += dt * PL.rate / (f.rot || 24) * 2 * Math.PI; body.rotation.y = PL.spin;
+      const f = D.FACTS[PL.id]; if (!PL.paused) PL.spin += dt * PL.rate / Math.abs(f.rot || 24) * 2 * Math.PI; // the tilt (over 90° for Venus, Uranus, Pluto) already makes those spin backward body.rotation.y = PL.spin;
       const sp = toScene(...D.position(PL.id, SOL.jd)).normalize().negate(); sunLight.position.copy(sp.multiplyScalar(1000)); // light from the real Sun direction
-      if (cmp.children[0]) cmp.children[0].rotation.y = PL.spin * (f.rot || 24) / 23.9;
+      if (cmp.children[0]) cmp.children[0].rotation.y = PL.spin * Math.abs(f.rot || 24) / 23.9;
     }
   }
   // Default camera for each level: position, target, and the zoom limits (scene units).
-  function view(lv) {
-    if (lv === 'near') return { pos: new THREE.Vector3(-14, 13, 20), target: new THREE.Vector3(0, 0, 0), min: 0.05, max: 60 };
+  const JD_MIN = 2378496.5, JD_MAX = 2470172.5; // 1800-01-01 and 2050-12-31
+  function view(lv, aspect = 1.6) {
+    if (lv === 'near') return { pos: new THREE.Vector3(-22, 18, 18), target: new THREE.Vector3(0, 0, 0), min: 0.05, max: 60 };
     if (lv === 'solar') return { pos: new THREE.Vector3(-14, 34, 38), target: new THREE.Vector3(0, 0, 0), min: 0.05, max: 3000 };
-    const r = D.FACTS[PL.id].d / 2 / 1000, d = r * (PL.id === 'saturn' ? 7 : 4.2) + (PL.id !== 'earth' ? 10 : 0);
+    const r = D.FACTS[PL.id].d / 2 / 1000, d = (r * (PL.id === 'saturn' ? 7 : 4.2) + (PL.id !== 'earth' ? 10 : 0)) / Math.min(1, aspect * 0.9); // narrow screens: step back so Earth stays in view
     return { pos: new THREE.Vector3(d * 0.25, d * 0.25, d), target: new THREE.Vector3(PL.id !== 'earth' ? -(r + 8) * 0.5 : 0, 0, 0), min: r * 1.3, max: Math.max(400, r * 40) };
   }
   setSolarLayers(); setPlanet('earth');

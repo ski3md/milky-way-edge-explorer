@@ -61,6 +61,8 @@ This file is the durable plan. Progress and evidence live in `LEDGER.md`.
 | 19 | Milky Way explorer: Sun, solar system and neighbour galaxies findable (audit C1) | Done (E21) |
 | 20 | Audit fixes I1–I5: two-way concept–lab links at every level, main landmark and skip link on every page, phone tap targets, keyboard-reachable scroll areas, reduced motion on animated pages | Done (E22) |
 | 21 | Audit items I6–I9 and optional items: simpler opt-in first screen on the explorer, self-test questions on every lab, link wording, consistent top menu, shared colour set | Planned |
+| 22 | Milky Way Explorer scale ladder: Milky Way → Sun's neighbourhood (every system within 12 ly) → solar system (8 planets, 5 dwarf planets at real positions, belts, Oort Cloud) → one planet (NASA facts, Earth for scale); zoom past a limit to change scale; Hide panels toggle | Done (E24) |
+| 23 | Planet gallery with real surface maps (openly licensed), moons, true-size line-up | Planned |
 
 ## Open items needing human review (non-blocking)
 

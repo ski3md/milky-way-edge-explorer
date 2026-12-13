@@ -93,7 +93,7 @@ export const FACTS = {
   eris: { d: 2326, rot: 378.9, yr: 204200, moons: 1, rings: false, col: '#e6e6ea', dwarf: true } };
 // Saturn's main rings, from the inner edge of the C ring to the outer edge of the A ring (km from Saturn's centre):
 // NASA Saturnian Rings Fact Sheet (nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html).
-export const SATURN_RINGS = [74658, 136775];
+export const SATURN_RINGS = [74658, 136780];
 // Belts and clouds (au). Main asteroid belt between the 4:1 and 2:1 resonances with Jupiter, 2.06–3.27 au ("Asteroid belt",
 // Wikipedia, citing NASA SP-345 and the Minor Planet Center); Kuiper Belt about 30–50 au (NASA, "Kuiper Belt: Facts");
 // Oort Cloud inner edge 2,000–5,000 au, outer edge 10,000–100,000 au (NASA, "Oort Cloud: Facts"). The dots that fill
