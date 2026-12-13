@@ -81,13 +81,16 @@ header p{color:var(--mute);max-width:760px;margin:0}
   <div class="cards" id="cards" tabindex="-1" data-noi18n></div>
 </section>
 <p class="note">Each entry is placed by where the work or event happened. Entries are drawn from the site's concept registry, so each one also appears on the matching concept page. Corrections and better sources are welcome.</p>
+<section class="card" id="selftest"></section>
 </main>
 </div>
 
 <script type="module">
 import { localize, tr } from '../shared/pagei18n.js';
 import ROWS from '../shared/pages/history.js';
+import { selfTest } from '../shared/selftest.js';
 const lang = localize(ROWS);
+selfTest(document.getElementById('selftest'), 'history'); // retrieval practice at the end of the lab
 // Entries come translated from the registry (pick); the page's own labels go through the phrase list (tr). Citations stay in their own language.
 const pk = o => (o && (o[lang] ?? o.en)) ?? '';
 const cit = t => lang === 'en' ? t : `<span lang="en">${t}</span>`;

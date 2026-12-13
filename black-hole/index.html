@@ -90,6 +90,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:28px}
     <div id="lessonCtl"></div>
     <div class="dots" id="lessonDots"></div>
     <div style="display:flex;gap:8px"><button class="btn" id="lPrev">Back</button><button class="btn pri" id="lNext">Next</button></div>
+    <section id="selftest" style="margin-top:22px;border-top:1px solid var(--line);padding-top:14px"></section>
   </div>
   <div class="pane" id="fly" hidden>
     <div class="blk"><h3>Black hole size</h3>
@@ -198,7 +199,9 @@ setTimeout(()=>{if(!window.__bhReady){const m=document.getElementById('loadmsg')
 // Translation runs in its own module, before the 3D library: if the CDN fails, the page is still translated.
 import { localize } from '../shared/pagei18n.js';
 import ROWS from '../shared/pages/blackhole.js';
+import { selfTest } from '../shared/selftest.js';
 localize(ROWS);
+selfTest(document.getElementById('selftest'), 'blackhole'); // retrieval practice after the lessons
 </script>
 <script type="module">
 import * as THREE from 'three';

@@ -118,13 +118,16 @@ canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
   <details><summary>Values as a list</summary><ul id="doseList" class="note"></ul></details>
 </section>
 <p class="note">Sources: Armbruster and Pry (2008), Clinical Biochemist Reviews 29 Suppl 1; RadiologyInfo.org, Radiation Dose; American Speech-Language-Hearing Association, Short Latency Auditory Evoked Potentials (1987); CODATA 2018 (proton gyromagnetic ratio); OpenStax University Physics volume 3 (nuclear physics). See the <a href="../learn/#/c/signal-averaging?depth=4">concept hub</a> for investigations and full references.</p>
+<section class="card" id="selftest"></section>
 </main>
 </div>
 
 <script type="module">
 import { localize } from '../shared/pagei18n.js';
 import ROWS from '../shared/pages/medicine.js';
+import { selfTest } from '../shared/selftest.js';
 localize(ROWS);
+selfTest(document.getElementById('selftest'), 'medicine'); // retrieval practice at the end of the lab
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function fit(cv, ar) { const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = Math.round(w * ar); cv.style.height = h + 'px'; if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } const x = cv.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); return [x, w, h]; }

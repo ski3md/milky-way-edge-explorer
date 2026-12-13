@@ -280,3 +280,20 @@ test('concept-to-lab links: backlinks point to real lab pages and known concepts
   assert.ok(!(bl.uses['time-dilation'] || []).includes('medicine/'), 'time dilation is not taught in the Clinic');
   assert.ok(!Object.values(bl.uses).flat().includes('history/'), 'Many hands is a reading page, not a lab');
 });
+
+test('self-test questions: complete in three languages, one valid answer each, same numbers in every language', async () => {
+  const { default: QZ } = await import('../shared/quizzes.js');
+  const nums = s => (s.match(/\d+(?:[.,]\d+)?/g) || []).map(n => n.replace(',', '.')).join(' ');
+  let n = 0;
+  for (const [lab, qs] of Object.entries(QZ)) {
+    assert.ok(qs.length >= 3 && qs.length <= 5, `${lab}: 3–5 questions`);
+    for (const q of qs) {
+      n++;
+      for (const part of [q.q, q.why, ...q.a]) for (const l of ['en', 'es', 'ht']) assert.ok(part[l] && part[l].trim(), `${lab}: missing ${l} in "${part.en}"`);
+      assert.ok(Number.isInteger(q.k) && q.k >= 0 && q.k < q.a.length && q.a.length >= 3, `${lab}: answer key out of range in "${q.q.en}"`);
+      assert.equal(new Set(q.a.map(a => a.en)).size, q.a.length, `${lab}: duplicate choices in "${q.q.en}"`);
+      for (const part of [q.q, q.why, ...q.a]) for (const l of ['es', 'ht']) assert.equal(nums(part[l]), nums(part.en), `${lab} ${l}: numbers differ in "${part.en}"`);
+    }
+  }
+  assert.ok(n >= 20, `${n} questions`);
+});

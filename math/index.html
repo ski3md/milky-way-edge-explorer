@@ -107,13 +107,16 @@ canvas.inst{width:100%;display:block;background:#020309;border-radius:12px}
     <p class="note"><span class="ev model">Model</span> single results come from a lopsided (exponential) distribution with an average of 1 and a standard deviation of 1 (the standard deviation measures the typical distance of single results from the average), like waiting times.</p></div></div>
 </section>
 <p class="note">History sources: MacTutor History of Mathematics (Brahmagupta, al-Khwārizmī, Mādhava, Babylonian numerals, Mayan mathematics); Broemeling (2011) on al-Kindī. See each concept in the <a href="../learn/">concept hub</a> for full references.</p>
+<section class="card" id="selftest"></section>
 </main>
 </div>
 
 <script type="module">
 import { localize } from '../shared/pagei18n.js';
 import ROWS from '../shared/pages/math.js';
+import { selfTest } from '../shared/selftest.js';
 localize(ROWS);
+selfTest(document.getElementById('selftest'), 'math'); // retrieval practice at the end of the lab
 const $ = id => document.getElementById(id);
 function fit(cv, ar) { const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = Math.round(w * ar); cv.style.height = h + 'px'; if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } const x = cv.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); return [x, w, h]; }
 

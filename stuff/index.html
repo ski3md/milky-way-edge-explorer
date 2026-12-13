@@ -104,13 +104,16 @@ header p{color:var(--mute);max-width:760px;margin:0}
   <p>Inside the Sun, four hydrogen nuclei fuse into one helium nucleus. The helium weighs about 0.7% less than the four hydrogens it came from. That missing mass leaves as energy, E = mc². <a href="../learn/#/c/mass-energy?depth=4">Calculate how much energy one kilogram of hydrogen releases →</a></p>
 </section>
 <p class="note">Sources: J. A. Johnson (2019), Science 363:474; NASA Goddard Scientific Visualization Studio, Origins of the Elements; OpenStax Anatomy and Physiology, chapter 2; molecular geometries from standard reference values. See each concept in the <a href="../learn/">concept hub</a> for full references.</p>
+<section class="card" id="selftest"></section>
 </main>
 </div>
 
 <script type="module">
 import { localize } from '../shared/pagei18n.js';
 import ROWS from '../shared/pages/stuff.js';
+import { selfTest } from '../shared/selftest.js';
 localize(ROWS);
+selfTest(document.getElementById('selftest'), 'stuff'); // retrieval practice at the end of the lab
 import { ELEMENTS, ORIGINS, IN_YOU, BODY, NOTE } from '../shared/elements.js';
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
